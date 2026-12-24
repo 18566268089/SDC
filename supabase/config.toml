@@ -1,0 +1,4 @@
+project_id = "sdc"
+[auth]
+site_url = "https://18566268089.github.io/SDC/"
+additional_redirect_urls = ["https://18566268089.github.io/SDC/"]

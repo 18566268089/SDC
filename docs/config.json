@@ -1,0 +1,6 @@
+{
+  "supabaseUrl": "",
+  "publishableKey": "",
+  "syncSeconds": 60,
+  "game": "ember-watch"
+}

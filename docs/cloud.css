@@ -1,0 +1,32 @@
+.saveLine [data-do=cloud]{border-color:#c09151;color:#ffe2a0}
+.saveLine [data-do=cloud].warn{color:#ffb18e;border-color:#f37c44}
+#panel.cloudPanel{width:min(48cqw,720px);max-height:94%;padding:2.2cqw 2.6cqw;text-align:left}
+.cloudPanel h2{margin:0 0 .6cqw;font-size:2.1cqw}
+#cloudBody{font-size:clamp(13px,1.12cqw,18px);line-height:1.65;color:#efe4d1;overflow-wrap:anywhere}
+#cloudBody p{margin:.5em 0}
+#cloudBody .quiet{color:#c1b7c5;font-size:.9em}
+#cloudBody form{display:grid;gap:.65em}
+#cloudBody input{width:100%;background:#120e1b;color:#fff3de;border:1px solid #86633e;border-radius:3px;padding:.62em .72em;font-size:16px;user-select:text;-webkit-user-select:text;touch-action:manipulation}
+#cloudBody input:focus{outline:1px solid #f5c183}
+#cloudBody .choices{display:flex;gap:.6em;flex-wrap:wrap;margin:.9em 0 .2em}
+#cloudBody .btn{min-width:0;font:inherit;padding:.43em .9em;margin:0;min-height:2.5em}
+#cloudBody .go{border-color:#deac67;color:#ffdf9c;background:linear-gradient(#913c24,#552117)}
+#cloudBody .cloudSlot{padding:.62em .85em;margin:.65em 0;background:#18121f;border:1px solid #533d3a;border-left:3px solid #ba874f}
+#cloudBody .cloudSlot strong{color:#ffd591;margin-right:1em}
+#cloudBody .notice{color:#9ee4cc}
+#cloudBody .alert{color:#ffb183}
+#cloudBody [disabled]{opacity:.6;cursor:wait}
+.touchPlay #panel.cloudPanel{width:min(75cqw,660px);padding:1.5cqw 2.6cqw;overflow:auto;touch-action:pan-y}
+.touchPlay .cloudPanel h2{font-size:clamp(18px,2.5cqw,32px)}
+.touchPlay #cloudBody :not(input,button){touch-action:pan-y}
+.touchPlay #cloudBody .btn{min-height:34px}
+@container (max-width:1020px) or (min-aspect-ratio:19 / 10){
+ #panel.cloudPanel{width:76cqw;max-height:94cqh;padding:1.5cqw 2.6cqw}
+ #panel.cloudPanel .sub{display:none}
+ #panel.cloudPanel h2{font-size:max(18px,2.4cqw);margin:0 0 3px}
+ #cloudBody{line-height:1.4}
+ #cloudBody p{margin:.28em 0}
+ #cloudBody .cloudSlot{padding:.4em .75em;margin:.4em 0}
+ #cloudBody .choices{gap:.45em;margin:.6em 0 .3em}
+ #cloudBody .btn{padding:.36em .75em;min-height:32px}
+}

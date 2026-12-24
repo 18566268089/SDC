@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>烬月城 · 守夜人 · 迷雾远征 ｜ v0.10</title>
+<title>烬月城 · 守夜人 · 迷雾远征 ｜ v0.11</title>
+<link rel="stylesheet" href="./cloud.css">
+<script defer src="./cloud.js"></script>
 <style>
 *{box-sizing:border-box;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;background:#06050c;color:#fff1ce;font-family:"Microsoft YaHei",sans-serif}
@@ -6125,7 +6127,7 @@ function relicGallery(){
  return '<div class="sub">余烬营地　 / 　珍藏目录</div><h2>藏品图鉴</h2><div class="collection">'+data+'</div><div class="note">现有 '+owned.size+' / '+all.length+' 种　·　统计行囊与仓库中的藏品，标价为单件标准售价。</div>'+button('返回','pause')
 }
 function panel(k){
- if(recall&&!['pause','import','confirm'].includes(k))breakRecall();
+ if(recall&&!['pause','import','confirm','cloud'].includes(k))breakRecall();
  if(k!=='import')incoming=null;
  modal=k;resetInput();el('tip').hidden=true;el('veil').hidden=false;
  let html='',close=true;
@@ -6155,9 +6157,12 @@ function panel(k){
   html=relicGallery();el('panel').className='panel gallery'
  }else if(k==='controls'){
   html=bindMenu();el('panel').className='panel controlsPane'
+ }else if(k==='cloud'){
+  el('panel').classList.add('cloudPanel');
+  html='<div class="sub">烬月城　 / 　进度管理</div><h2>云存档</h2><div id="cloudBody"></div>'
  }else if(k==='pause'){
   html='<div class="sub">烬月城　 / 　守夜人</div><h2>战斗暂停</h2>'+statBox([['首领',slain+' / 4'],['消灭敌人',kills],['获得物品',found],['用时',duration(elapsed)]])+
-  soundMenu()+'<div class="saveLine"><span id="saveText">'+saveStatus()+'</span>'+button('立即保存','save')+button('导出存档','export')+button('导入存档','import')+'</div>'+'<div class="pauseList">'+button('继续游戏','back',true)+button('键位设置','controls')+button('触控布局','pad')+button('查看背包','inventory')+button('藏品图鉴','gallery')+button('操作指南','help')+'</div><div class="pauseFoot">'+button(fullActive()?'退出全屏':'进入全屏','full')+button('重置存档','confirm')+'</div>'+'<div class="archiveNote"><span id="archiveMessage">换版本前导出 JSON 文件，新版可导入 v0.6 至 v0.10 存档。</span>'+(backupExists()?button('恢复导入前的存档','undo'):'')+'</div>'
+  soundMenu()+'<div class="saveLine"><span id="saveText">'+saveStatus()+'</span>'+button('立即保存','save')+button('导出存档','export')+button('导入存档','import')+button('云存档','cloud')+'</div>'+'<div class="pauseList">'+button('继续游戏','back',true)+button('键位设置','controls')+button('触控布局','pad')+button('查看背包','inventory')+button('藏品图鉴','gallery')+button('操作指南','help')+'</div><div class="pauseFoot">'+button(fullActive()?'退出全屏':'进入全屏','full')+button('重置存档','confirm')+'</div>'+'<div class="archiveNote"><span id="archiveMessage">首次从本地版迁移，请先导入 JSON 存档。兼容 v0.6 至 v0.10 存档格式。</span>'+(backupExists()?button('恢复导入前的存档','undo'):'')+'</div>'
  }else if(k==='import'&&incoming){
   let s=incoming;
   html='<div class="sub">烬月城　 / 　存档迁移</div><h2>'+(saveSource==='backup'?'恢复上次备份？':'导入这份存档？')+'</h2><div class="note">v0.'+s.version+'　·　'+new Date(s.time).toLocaleString('zh-CN',{hour12:false})+'　·　'+(s.home?'余烬营地':'第 '+s.runNumber+' 次远征')+'</div>'+
@@ -6181,6 +6186,7 @@ function panel(k){
  el('panel').scrollTop=0;
  el('panel').innerHTML=(close?'<button class="close" data-do="back" aria-label="关闭">×</button>':'')+html;
  if(k==='pause'){el('panel').classList.add('restMenu');updateSound();if(fittingWindow)$('#panel [data-do=full]').textContent='退出铺满窗口'}
+ if(k==='pause'||k==='cloud')window.sdcCloud?.draw();
  if(k==='gallery')fillArt(el('panel'));
  if(k==='map'){paintMap(el('atlas'),true);el('mapPane').onclick=pinMap}
  el('panel').querySelectorAll('[data-art]').forEach(v=>v.replaceWith(icon(v.dataset.art)));
@@ -6251,6 +6257,11 @@ let pausedFromMenu=false;
 el('panel').onclick=e=>{
  let b=e.target.closest('button[data-do]');if(!b||b.disabled)return;
  const [cmd,val]=b.dataset.do.split('-'),i=Number(val);
+ if(cmd==='cloud'&&modal==='pause'){
+  if(!window.sdcCloud){archiveMessage('云存档组件未加载，请联网刷新页面。',true);return}
+  saveGame();panel('cloud');window.sdcCloud.check();return
+ }
+ if(modal==='cloud'){if(cmd==='back')panel('pause');return}
  if(cmd==='full'&&modal==='pause'){toggleFull();return}
  if(cmd==='pad'&&modal==='pause'){openPads();return}
  if(cmd==='gallery'&&modal==='pause'){panel('gallery');return}
@@ -6280,7 +6291,7 @@ el('panel').onclick=e=>{
   modeChoice=mode;phase='play';
   leavePanel();startExpedition();toast('第 '+cycle+' 夜 · 敌人已强化',2);return
  }
- if(cmd==='reset'&&modal==='confirm'){pausedFromMenu=false;readyToSave=true;init();return}
+ if(cmd==='reset'&&modal==='confirm'){window.sdcCloud?.detach();pausedFromMenu=false;readyToSave=true;init();return}
  if(['help','inventory','pause','confirm'].includes(cmd)){pausedFromMenu=modal==='pause'&&(cmd==='help'||cmd==='inventory');panel(cmd);return}
  if(cmd==='pick'){choose(i);return}
  if(modal!=='reward'||cmd!=='refresh')return;
@@ -6353,6 +6364,7 @@ function bindInput(e){
 const bindings={Space:'roll',KeyC:'guard',KeyL:'guard',ShiftLeft:'run',ShiftRight:'run',KeyQ:'dash',KeyE:'wheel',KeyR:'star',KeyF:'potion',KeyJ:'light',KeyK:'heavy'};
 const motionKeys=['KeyW','KeyA','KeyS','KeyD','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'];
 document.addEventListener('keydown',e=>{
+ if(modal==='cloud'){if(e.code==='Escape')panel('pause');return}
  if(e.ctrlKey||e.metaKey||e.altKey)return;
  if(modal==='pads'){
   if(e.code==='Escape')closePads(false);
@@ -6720,7 +6732,7 @@ function saveGame(){
  if(!readyToSave||!p)return;
  try{
   let data=snapshot();
-  localStorage.setItem(SAVE_KEY,JSON.stringify(data));saveTime=data.time;saveNotice()
+  localStorage.setItem(SAVE_KEY,JSON.stringify(data));saveTime=data.time;saveNotice();window.sdcCloud?.saved(data)
  }catch{saveNotice('本地存档失败，请检查浏览器存储权限或空间')}
  nextSave=performance.now()+2200
 }
@@ -6863,6 +6875,7 @@ function installSave(){
   init();restoreProgress(target);
   localStorage.setItem(SAVE_KEY,JSON.stringify(snapshot()));
   incoming=null;saveTime=Date.now();readyToSave=true;saveNotice();
+  if(saveSource!=='cloud')window.sdcCloud?.detach();
   if(modal==='pause')archiveMessage('已载入存档，继续游戏即可返回远征。');
   if(home)toast('已导入存档 · 旧进度已备份',2.3);
   sound('pack')
@@ -6930,13 +6943,14 @@ function restoreProgress(s){
 window.addEventListener('pagehide',saveGame);
 window.addEventListener('storage',e=>{
  if(e.key===SAVE_KEY&&e.newValue){
+  window.sdcCloud?.stale();
   readyToSave=false;saveNotice('另一标签页更新了进度，本页已停止保存。请刷新同步。');
   if(!modal)panel('pause')
  }
 });
 window.addEventListener('click',e=>{if(!e.target.closest('[data-do="save"],[data-do="export"],[data-do="import"],[data-do="undo"],[data-do="applysave"]')&&(modal||home))saveSoon()});
 window.addEventListener('pointerup',()=>{if(isBag())saveSoon()});
-window.addEventListener('keydown',e=>{if(!e.repeat&&(modal||['KeyB','KeyG','KeyF','Escape','Tab','KeyV','Digit1','Digit2','Digit3'].includes(e.code)))saveSoon()});
+window.addEventListener('keydown',e=>{if(modal!=='cloud'&&!e.repeat&&(modal||['KeyB','KeyG','KeyF','Escape','Tab','KeyV','Digit1','Digit2','Digit3'].includes(e.code)))saveSoon()});
 function autoPause(){resetInput();if(!modal&&phase==='play')panel('pause')}
 window.addEventListener('blur',autoPause);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){autoPause();saveGame()}});
