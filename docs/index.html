@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>烬月城 · 守夜人 · 迷雾远征 ｜ v0.12</title>
-<link rel="stylesheet" href="./cloud.css?v=12">
-<script defer src="./cloud.js?v=12"></script>
+<title>烬月城 · 守夜人 · 迷雾远征 ｜ v0.13</title>
+<link rel="stylesheet" href="./cloud.css?v=13">
+<script defer src="./cloud.js?v=13"></script>
 <style>
 *{box-sizing:border-box;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;background:#06050c;color:#fff1ce;font-family:"Microsoft YaHei",sans-serif}
@@ -6298,7 +6298,7 @@ el('panel').onclick=e=>{
   modeChoice=mode;phase='play';
   leavePanel();startExpedition();toast('第 '+cycle+' 夜 · 敌人已强化',2);return
  }
- if(cmd==='reset'&&modal==='confirm'){window.sdcCloud?.detach();pausedFromMenu=false;readyToSave=true;init();return}
+ if(cmd==='reset'&&modal==='confirm'){window.sdcCloud?.github?.pause();window.sdcCloud?.detach();pausedFromMenu=false;readyToSave=true;init();return}
  if(['help','inventory','pause','confirm'].includes(cmd)){pausedFromMenu=modal==='pause'&&(cmd==='help'||cmd==='inventory');panel(cmd);return}
  if(cmd==='pick'){choose(i);return}
  if(modal!=='reward'||cmd!=='refresh')return;
@@ -6423,7 +6423,9 @@ document.addEventListener('keydown',e=>{
  else if(code in bindings){keys.add(code);press(bindings[code])}
 });
 document.addEventListener('keyup',e=>keys.delete(logicalKey(e.code)));
-stage.oncontextmenu=e=>e.preventDefault();
+stage.oncontextmenu=e=>{
+ if(!e.target.closest('input,textarea,[contenteditable="true"]'))e.preventDefault()
+};
 // Enter on the document root so the canvas, HUD, inventory and file picker share a viewport.
 let fittingWindow=false,changingScreen=false;
 function nativeFull(){return !!(document.fullscreenElement||document.webkitFullscreenElement||document.webkitIsFullScreen)}
@@ -6882,19 +6884,21 @@ function installSave(){
   init();restoreProgress(target);
   localStorage.setItem(SAVE_KEY,JSON.stringify(snapshot()));
   incoming=null;saveTime=Date.now();readyToSave=true;saveNotice();
+  if(saveSource!=='github')window.sdcCloud?.github?.pause();
   if(saveSource!=='cloud')window.sdcCloud?.detach();
   if(modal==='pause')archiveMessage('已载入存档，继续游戏即可返回远征。');
   if(home)toast('已导入存档 · 旧进度已备份',2.3);
-  sound('pack')
+  sound('pack');return true
  }catch{
   readyToSave=false;init();restoreProgress(JSON.parse(previous));readyToSave=previousReady;
   panel('pause');archiveMessage('导入失败，请检查文件和浏览器存储空间。已恢复原进度。',true)
  }
 }
+let loadedSnapshot=null,closingPage=false;
 function loadGame(){
  let raw,old=false;
  try{
-  raw=localStorage.getItem(SAVE_KEY);
+  raw=localStorage.getItem(SAVE_KEY);loadedSnapshot=raw;
   if(!raw){raw=localStorage.getItem(LEGACY_KEY)||localStorage.getItem('emberWatch.camp.v8')||localStorage.getItem('emberWatch.camp.v7')||localStorage.getItem('emberWatch.camp.v6');old=!!raw}
  }catch{saveNotice('浏览器已禁用本地存储，无法保存进度');return}
  if(!raw){readyToSave=true;saveGame();return}
@@ -6947,9 +6951,15 @@ function restoreProgress(s){
   else toast('已读取本地存档 · '+vault.items.length+' 组物品保管中',1.8);
   nextSave=performance.now()+2200
 }
-window.addEventListener('pagehide',saveGame);
+window.addEventListener('pagehide',()=>{closingPage=true;saveGame()});
+window.addEventListener('pageshow',()=>{closingPage=false});
 window.addEventListener('storage',e=>{
  if(e.key===SAVE_KEY&&e.newValue){
+  // A reload may deliver the previous document's final save after this one has already read it.
+  if(loadedSnapshot){
+   try{if(localStorage.getItem(SAVE_KEY)===loadedSnapshot)return}catch{}
+   loadedSnapshot=null
+  }
   window.sdcCloud?.stale();
   readyToSave=false;saveNotice('另一标签页更新了进度，本页已停止保存。请刷新同步。');
   if(!modal)panel('pause')
@@ -6960,7 +6970,7 @@ window.addEventListener('pointerup',()=>{if(isBag())saveSoon()});
 window.addEventListener('keydown',e=>{if(modal!=='cloud'&&modal!=='github'&&!e.repeat&&(modal||['KeyB','KeyG','KeyF','Escape','Tab','KeyV','Digit1','Digit2','Digit3'].includes(e.code)))saveSoon()});
 function autoPause(){resetInput();if(!modal&&phase==='play')panel('pause')}
 window.addEventListener('blur',autoPause);
-document.addEventListener('visibilitychange',()=>{if(document.hidden){autoPause();saveGame()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!closingPage){autoPause();saveGame()}});
 function resize(){
  let ratio=min(devicePixelRatio,2),w=round(stage.clientWidth*ratio),h=round(stage.clientHeight*ratio);
  if(ui.width!==w||ui.height!==h){

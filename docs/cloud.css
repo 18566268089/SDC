@@ -5,7 +5,16 @@
 #cloudBody .githubTarget{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.2em .7em;align-items:baseline;color:#ffdb94}
 .githubTarget span{font: .85em monospace;color:#d2c4cb}
 #cloudBody .githubConnect{display:flex;align-items:stretch;gap:.5em;margin:.8em 0}
-#cloudBody .githubConnect input{flex:1;min-width:0}
+#cloudBody .githubConnect input{flex:1;min-width:0;touch-action:auto;-webkit-touch-callout:default;-webkit-user-select:text;user-select:text}
+#cloudBody .githubOptions{display:flex;gap:.4em 1.2em;align-items:center;flex-wrap:wrap;margin:.4em 0}
+#cloudBody .githubOptions label{display:inline-flex;align-items:center;gap:.5em;min-height:34px;cursor:pointer;color:#ffe1ad;touch-action:manipulation}
+#cloudBody .githubOptions input{margin:0;accent-color:#b05628;width:19px;height:19px;cursor:pointer}
+#cloudBody .githubConnect .paste{color:#ffdf9c}
+@media(max-width:680px){
+ #cloudBody .githubConnect{flex-wrap:wrap}
+ #cloudBody .githubConnect input{min-width:52%}
+ #cloudBody .githubConnect button{padding:.4em .6em}
+}
 #cloudBody .githubConnect button{flex:none}
 #cloudBody a{color:#f3c47d;text-underline-offset:3px}
 @media(max-height:470px){.cloudTabs{margin:0 0 .35em;padding:0 30px .35em 0}
