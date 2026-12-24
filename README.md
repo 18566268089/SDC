@@ -12,6 +12,8 @@ GitHub Pages 从 main 的 docs 目录发布。更新游戏时保留存档接口�
 
 docs/config.json 中的 supabaseUrl 与 publishableKey 为空时，页面只使用本地存档。开启服务时先部署 supabase/migrations 中的 SQL，启用邮箱登录，将 Supabase Auth 的站点和回跳地址配置为游戏网址，再填写项目 URL 和浏览器发布密钥。不要填入后台密钥、GitHub 令牌或数据库密码。
 
+目前使用 Supabase 内置邮件服务，注册验证邮件仅发送到项目团队邮箱。对其他玩家开放注册之前，需要配置[自定义 SMTP](https://supabase.com/docs/guides/auth/auth-smtp)，并更新登录页的注册说明。登录时使用单独设置的游戏密码。
+
 第一次登录后需要选择使用本机进度或读取云端。换设备前建议点「立即同步」。同步不包含键位与虚拟按键布局。退出账号会保留浏览器本机存档，公共设备请使用无痕窗口。不要导入来源不明的文件。
 
 ## 数据与依赖

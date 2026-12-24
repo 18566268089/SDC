@@ -1,6 +1,6 @@
 {
-  "supabaseUrl": "",
-  "publishableKey": "",
+  "supabaseUrl": "https://qhizsviwdsntjexshuxp.supabase.co",
+  "publishableKey": "sb_publishable_nRPmMYn09XAL4dyv8k1jgA_1eRuT4kv",
   "syncSeconds": 60,
   "game": "ember-watch"
 }

@@ -62,7 +62,8 @@
    form.addEventListener('submit',e=>{e.preventDefault();command('login')});
    form.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();form.requestSubmit()}});
    actions(form,login,signup,button('返回','back'));box.append(form);
-   text(box,'首次登录请先核对两份进度。启用同步后，游戏存档会保存到 Supabase，并由游戏维护者的私有仓库定期备份。账号密码不会写入游戏存档。','quiet');
+   text(box,'目前仅支持项目团队邮箱注册。请使用独立的游戏密码（至少 8 位）。其他玩家可使用暂停菜单里的导入和导出。','quiet');
+   text(box,'首次登录请先核对进度。启用同步后，存档将保存到 Supabase，由维护者的私有仓库定期备份。存档不含账号密码。','quiet');
    return
   }
   const safe=!blocked&&readyToSave;
@@ -164,13 +165,13 @@
  function problem(e){
   const byCode={
    invalid_credentials:'邮箱或密码错误。',email_not_confirmed:'请先打开邮箱确认注册，再回来登录。',
-   weak_password:'密码强度不足，请使用更长的密码。',over_email_send_rate_limit:'邮件发送过于频繁，请稍后再试。',
+   email_address_not_authorized:'目前仅支持项目团队邮箱注册，可继续使用本机存档。',weak_password:'密码强度不足，请使用更长的密码。',over_email_send_rate_limit:'邮件发送过于频繁，请稍后再试。',
    user_already_exists:'该邮箱已注册，请登录。',signup_disabled:'此项目暂未开放注册。',
    '42501':'当前账号没有存档访问权限。',PGRST202:'云存档数据库尚未初始化。',PGRST205:'云存档数据库尚未初始化。'
   };
   const byMessage={storage:'本机存储异常或已被另一标签页更新，请刷新。',size:'当前存档过大，已保留本机进度。','invalid-cloud':'云端文件损坏或版本过高，已暂停同步。'};
   if(e.message==='invalid-cloud'){conflict=true;loaded=false}
-  say(byMessage[e.message]||byCode[e.code]||(e.status===429?'请求较频繁，请稍后重试。':'云端暂时不可用，本机进度已保留。请检查网络或重新登录。'),true)
+  say(byMessage[e.message]||byCode[e.code]||(/email address not authorized/i.test(e.message)?byCode.email_address_not_authorized:'')||(e.status===429?'请求较频繁，请稍后重试。':'云端暂时不可用，本机进度已保留。请检查网络或重新登录。'),true)
  }
  async function job(work){
   if(busy||blocked)return;
