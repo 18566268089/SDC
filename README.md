@@ -6,11 +6,21 @@
 
 ## 发布
 
-GitHub Pages 从 main 的 docs 目录发布。更新游戏时保留存档接口、云存档脚本和配置。代码版本 v0.11 沿用 v0.10 的本地存档格式。网页在断开云端连接时仍可继续游戏，本地保存不需要账号。
+GitHub Pages 从 main 的 docs 目录发布。更新游戏时保留存档接口、云存档脚本和配置。代码版本 v0.12 沿用 v0.10 的本地存档格式。网页在断开云端连接时仍可继续游戏，本地保存不需要账号。
 
-## 云同步
+## GitHub 云存档
 
-docs/config.json 中的 supabaseUrl 与 publishableKey 为空时，页面只使用本地存档。开启服务时先部署 supabase/migrations 中的 SQL，启用邮箱登录，将 Supabase Auth 的站点和回跳地址配置为游戏网址，再填写项目 URL 和浏览器发布密钥。不要填入后台密钥、GitHub 令牌或数据库密码。
+在暂停菜单点击「云存档设置 → GitHub 云存档」。仓库所有者可以在[GitHub 创建细粒度令牌](https://github.com/settings/personal-access-tokens/new)，只选 SDC_backup，授予 Contents 读写权限。不要在聊天室或公共设备中输入令牌。
+
+1. 在游戏设置里粘贴令牌并点击「连接仓库」。连接操作只读取进度。
+2. 确认本机进度正确，点击「上传本机进度 → 确认上传」。目标为 SDC_backup 的 main 分支上的 saves/github.json。
+3. 在另一台设备上重新连接，选择「读取 GitHub → 确认读取」。游戏会先保存本地备份，再切换进度并解除邮箱自动同步。
+
+此方式需要手动上传。所有有权访问该仓库的用户共用一个文件。刷新、关页或点「断开并清除令牌」后需重新输入。不要把令牌放入存档或仓库。若版本冲突，请先核对两份进度再操作。
+
+## 邮箱云存档
+
+docs/config.json 中的 supabaseUrl 与 publishableKey 为空时，邮箱同步不可用。开启服务时先部署 supabase/migrations 中的 SQL，启用邮箱登录，将 Supabase Auth 的站点和回跳地址配置为游戏网址，再填写项目 URL 和浏览器发布密钥。不要填入后台密钥、GitHub 令牌或数据库密码。
 
 目前使用 Supabase 内置邮件服务，注册验证邮件仅发送到项目团队邮箱。对其他玩家开放注册之前，需要配置[自定义 SMTP](https://supabase.com/docs/guides/auth/auth-smtp)，并更新登录页的注册说明。登录时使用单独设置的游戏密码。
 
@@ -18,6 +28,6 @@ docs/config.json 中的 supabaseUrl 与 publishableKey 为空时，页面只使�
 
 ## 数据与依赖
 
-云端只接受已登录账号自己的进度。数据库以递增版本号处理冲突。存档包括角色、背包、仓库与地图，不包含登录凭据。开启备份后，维护者的私有仓库会保留以账号 ID 标识的快照及历史版本。
+邮箱云端只接受已登录账号自己的进度。数据库以递增版本号处理冲突。存档包括角色、背包、仓库与地图，不包含登录凭据。开启备份后，维护者的私有仓库会保留以账号 ID 标识的快照及历史版本。
 
 随站点提供 Supabase JS 2.121.0 浏览器包，授权见 [MIT License](docs/supabase-LICENSE.txt)。
