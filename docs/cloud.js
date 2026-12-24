@@ -1,4 +1,4 @@
-// SDC v0.11 · Local-first saves. Only the game's snapshot goes over the wire.
+// SDC v0.12 · Local-first saves. Only the game's snapshot goes over the wire.
 (() => {
  'use strict';
  const LINK = 'sdc.pages.sync.v1', AUTH = 'sdc.pages.auth.v1';
@@ -43,7 +43,7 @@
  function draw(){
   const entry=document.querySelector('.saveLine [data-do=cloud]');
   if(entry){
-   entry.textContent=conflict?'存档有冲突':current()&&linked.dirty?'云存档 · 待同步':'云存档';
+   entry.textContent=conflict?'邮箱存档有冲突':current()&&linked.dirty?'云存档 · 待同步':'云存档设置';
    entry.classList.toggle('warn',conflict)
   }
   const box=onCloud();if(!box)return;
@@ -275,7 +275,181 @@
   linked=JSON.parse(localStorage.getItem(LINK));
   if(linked&&(!data||linked.time!==data.time))linked.dirty=true
  }catch{linked=null}
- window.sdcCloud={saved,detach,draw,check,stale};
+ // Direct saves are opt-in. Only the fixed private repository may receive this session credential.
+ function createGitHubPanel(){
+  const repo='18566268089/SDC_backup', endpoint='https://api.github.com/repos/'+repo;
+  const path='saves/github.json', file='/contents/'+path, branch='main';
+  const shaOK=value=>typeof value==='string'&&/^[0-9a-f]{40}$/.test(value);
+  let token='', record, operation, confirmGit='', notice='', failed=false;
+  const active=()=>modal==='github'&&el('cloudBody');
+  const safe=()=>readyToSave&&!blocked&&!saveError;
+  const status=(msg,bad=false)=>{notice=msg;failed=bad};
+  const fail=code=>{throw Error(code)};
+  function leave(){
+   operation?.abort();operation=null;record=undefined;confirmGit='';
+   const field=el('githubCredential');if(field)field.value=''
+  }
+  function forget(){
+   token='';leave();status('已断开 GitHub，令牌已从页面清除。');renderGit()
+  }
+  function open(){
+   confirm='';confirmGit='';record=undefined;
+   if(token)sync('read');
+   else{status('粘贴只授权给 SDC_backup 的令牌。无需邮箱账号。');renderGit()}
+  }
+  function gitButton(title,work,primary=false){
+   const b=document.createElement('button');b.type='button';b.className='btn'+(primary?' go':'');
+   b.textContent=title;b.onclick=work;return b
+  }
+  function renderGit(){
+   const box=active();if(!box)return;
+   box.replaceChildren();
+   const meta=document.createElement('div');meta.className='githubTarget';
+   const target=document.createElement('b');target.textContent=repo;
+   const slot=document.createElement('span');slot.textContent=branch+' / '+path;
+   meta.append(target,slot);box.append(meta);
+   const line=text(box,notice,failed?'alert':'notice');line.setAttribute('role','status');
+   const back=gitButton('返回',()=>panel('pause'));
+   const disconnect=gitButton('断开并清除令牌',forget);
+   if(operation){actions(box,disconnect);return}
+   if(!token){
+    if(location.protocol!=='https:'&&!['localhost','127.0.0.1'].includes(location.hostname)){
+     line.textContent='请从游戏的 HTTPS 网址打开 GitHub 云存档。';actions(box,back);return
+    }
+    const input=document.createElement('input');input.id='githubCredential';
+    input.type='password';input.placeholder='GitHub 个人访问令牌（Token）';
+    input.setAttribute('aria-label',input.placeholder);input.autocomplete='off';input.spellcheck=false;
+    input.autocapitalize='none';input.maxLength=512;input.enterKeyHint='go';
+    const connect=()=>{
+     const value=input.value.trim();input.value='';
+     if(!value||/\s/.test(value)){line.className='alert';line.textContent='请粘贴完整的 GitHub 令牌。';input.focus();return}
+     token=value;sync('read')
+    };
+    input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();connect()}};
+    const field=document.createElement('div');field.className='githubConnect';
+    field.append(input,gitButton('连接仓库',connect,true));box.append(field);
+    const help=text(box,'','quiet');
+    const link=document.createElement('a');link.href='https://github.com/settings/personal-access-tokens/new';
+    link.target='_blank';link.rel='noopener noreferrer';link.textContent='创建细粒度令牌 ↗';
+    help.append(link,'　仅选择 SDC_backup，授予 Contents 读写权限。');
+    text(box,'令牌仅发给 GitHub，刷新、关闭或断开后需重填。请勿在公用设备输入。','quiet');
+    actions(box,back);return
+   }
+   if(safe())summary(box,'本机',snapshot(),saveTime);
+   if(record!==undefined)summary(box,'GitHub',record?.data,record?.data.time);
+   if(!safe())text(box,'本机存储不可用或其他标签页已更新，请刷新后重新连接。','alert');
+   if(confirmGit&&safe()){
+    const up=confirmGit==='upload';
+    text(box,up?(record?'确认使用本机进度覆盖 GitHub 存档？历史版本将保留在私有仓库。':'确认在私有仓库创建第一份存档？'):
+     '确认用 GitHub 存档替换本机进度？会保留一份本地备份，并解除本机与邮箱存档的自动同步。','alert');
+    actions(box,gitButton(up?'确认上传':'确认读取',()=>sync(confirmGit),true),
+      gitButton('取消',()=>{confirmGit='';renderGit()}));return
+   }
+   const buttons=[];
+   const choose=action=>{confirmGit=action;renderGit()};
+   if(safe()&&record!==undefined){
+    buttons.push(gitButton('上传本机进度',()=>choose('upload'),true));
+    if(record)buttons.push(gitButton('读取 GitHub',()=>choose('download')))
+   }
+   buttons.push(gitButton('刷新',()=>sync('read')),disconnect,back);actions(box,...buttons);
+   text(box,'手动同步 · 换设备前请先上传。此文件与邮箱存档的定时备份分开保存。','quiet')
+  }
+  function encode(raw){
+   const bytes=new TextEncoder().encode(raw);if(bytes.length>MAX_SAVE_BYTES)fail('size');
+   let binary='';
+   for(let i=0;i<bytes.length;i+=16384)binary+=String.fromCharCode(...bytes.subarray(i,i+16384));
+   return btoa(binary)
+  }
+  async function getRecord(request){
+   let info;
+   try{info=await request(file+'?ref='+branch,undefined,'application/vnd.github.object+json')}
+   catch(e){
+    if(e.message!=='404')throw e;
+    // A private file and an inaccessible branch can both return 404. A create never supplies a SHA.
+    const head=await request('/branches/'+branch);
+    if(head.name!==branch)fail('repo');
+    return null
+   }
+   if(info.type!=='file'||info.path!==path||!shaOK(info.sha)||!Number.isSafeInteger(info.size)||info.size<=0)fail('invalid');
+   if(info.size>MAX_SAVE_BYTES)fail('size');
+   // The Contents endpoint intentionally omits inline data for files larger than 1 MiB.
+   const blob=info.encoding==='none'?await request('/git/blobs/'+info.sha):info;
+   if(blob.sha!==info.sha||blob.encoding!=='base64'||typeof blob.content!=='string'||blob.content.length>MAX_SAVE_BYTES*2)fail('invalid');
+   try{
+    const binary=atob(blob.content);if(binary.length!==info.size)fail('invalid');
+    const bytes=new Uint8Array(binary.length);
+    for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+    const raw=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+    return {sha:info.sha,raw,data:decodeProgress(raw)}
+   }catch{fail('invalid')}
+  }
+  async function sync(action){
+   if(operation||!token||!active())return;
+   const job=new AbortController(), previous=record;
+   const ensure=()=>{if(job!==operation||!active()||job.signal.aborted)fail('cancel')};
+   operation=job;confirmGit='';
+   status(action==='upload'?'正在检查版本并上传…':action==='download'?'正在核对 GitHub 进度…':'正在连接私有仓库…');
+   renderGit();
+   const request=async (route,body,accept='application/vnd.github+json')=>{
+    ensure();
+    const headers={Accept:accept,Authorization:'Bearer '+token};
+    if(body)headers['Content-Type']='application/json';
+    const timeout=setTimeout(()=>job.abort(),25000);
+    try{
+     const res=await fetch(endpoint+route,{method:body?'PUT':'GET',headers,body:body&&JSON.stringify(body),
+      redirect:'error',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:job.signal});
+     if(!res.ok)fail(String(res.status));
+     const data=await res.json();ensure();return data
+    }finally{clearTimeout(timeout)}
+   };
+   try{
+    const repoInfo=await request('');
+    if(repoInfo.id!==1510582865||repoInfo.full_name!==repo||repoInfo.private!==true)fail('repo');
+    const latest=await getRecord(request);ensure();
+    record=latest;
+    if(action==='read'){
+     status(latest?'已连接 · 请核对两份进度。':'已连接 · 还没有 GitHub 直连存档。');return
+    }
+    if(previous===undefined||previous?.sha!==latest?.sha){
+     status('GitHub 进度刚刚发生变化。已刷新预览，请重新选择。',true);return
+    }
+    if(!safe())fail('storage');
+    if(action==='upload'){
+     saveGame();if(!safe())fail('storage');
+     const raw=localStorage.getItem(SAVE_KEY);let data;
+     try{data=decodeProgress(raw)}catch{fail('storage')}
+     if(latest&&stateOf(latest.data)===stateOf(data)){status('已同步 · 进度相同，无需重复提交。');return}
+     const payload={branch,message:'save: update Ember Watch progress',content:encode(raw)};
+     if(latest)payload.sha=latest.sha;
+     const result=await request(file,payload);
+     if(!shaOK(result.content?.sha)||result.content.path!==path)fail('unknown');
+     record={sha:result.content.sha,raw,data};status('已上传到 GitHub · '+date(data.time))
+    }else if(action==='download'&&latest){
+     if(busy)fail('busy');
+     incoming=decodeProgress(latest.raw);saveSource='github';modal='import';installSave()
+    }
+   }catch(e){
+    if(job!==operation)return;
+    const errors={
+     '401':'令牌无效或已过期，请重新输入。','403':'访问受限，请检查 Contents 读写权限或稍后重试。',
+     '404':'无法访问 SDC_backup 或 main 分支，请检查令牌授权范围。',
+     '409':'另一设备可能已提交新进度，请刷新后重新选择。','422':'GitHub 未接受本次写入，请刷新后核对版本和权限。',
+     '429':'GitHub 请求过于频繁，请稍后再试。',repo:'目标仓库不匹配或已公开，已停止连接。',
+     storage:'本机进度尚未安全保存，已停止操作。',invalid:'云端文件损坏或格式不支持，已停止覆盖。',
+     size:'存档超过游戏的大小限制，已停止操作。',busy:'邮箱同步尚未结束，请稍后再试。'
+    };
+    if(['401','repo'].includes(e.message))token='';
+    record=undefined;
+    status(errors[e.message]||'无法确认操作结果。请检查网络并刷新云端进度。',true)
+   }finally{
+    if(job===operation){operation=null;renderGit()}
+   }
+  }
+  window.addEventListener('pagehide',forget);
+  return {open,leave,connected:()=>!!token}
+ }
+ const github=createGitHubPanel();
+ window.sdcCloud={saved,detach,draw,check,stale,github};
  window.addEventListener('online',()=>{if(!client&&configReady)boot();else if(busy)checkAgain=true;else check(false)});
  window.addEventListener('offline',()=>{if(user)say('当前离线，进度保留在本机。',true)});
  document.addEventListener('visibilitychange',()=>{

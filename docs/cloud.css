@@ -1,4 +1,15 @@
 .saveLine [data-do=cloud]{border-color:#c09151;color:#ffe2a0}
+.cloudTabs{display:flex;gap:.65em;margin:.5em 0 .9em;padding-bottom:.65em;border-bottom:1px solid #755537}
+.cloudTabs .btn{min-width:0;flex:1;font-size:clamp(14px,1.25cqw,20px);padding:.52em .3em;min-height:36px;margin:0;line-height:1.2}
+.cloudTabs .btn:disabled{opacity:1;color:#ffe4ac;cursor:default;border-color:#d69a55;background:linear-gradient(#82391f,#4b1e19)}
+#cloudBody .githubTarget{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.2em .7em;align-items:baseline;color:#ffdb94}
+.githubTarget span{font: .85em monospace;color:#d2c4cb}
+#cloudBody .githubConnect{display:flex;align-items:stretch;gap:.5em;margin:.8em 0}
+#cloudBody .githubConnect input{flex:1;min-width:0}
+#cloudBody .githubConnect button{flex:none}
+#cloudBody a{color:#f3c47d;text-underline-offset:3px}
+@media(max-height:470px){.cloudTabs{margin:0 0 .35em;padding:0 30px .35em 0}
+#panel.cloudPanel>.close{height:34px;width:34px;top:1.25cqw;right:.7cqw;font-size:23px}.cloudTabs .btn{min-height:32px}}
 .saveLine [data-do=cloud].warn{color:#ffb18e;border-color:#f37c44}
 #panel.cloudPanel{width:min(48cqw,720px);max-height:94%;padding:2.2cqw 2.6cqw;text-align:left}
 .cloudPanel h2{margin:0 0 .6cqw;font-size:2.1cqw}
