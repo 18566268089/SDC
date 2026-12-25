@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>烬月城 · 守夜人 · 九境远征 ｜ v0.28.0</title>
+<title>烬月城 · 守夜人 · 九境远征 ｜ v0.28.1</title>
 <link rel="stylesheet" href="./cloud.css?v=13">
 <script src="./platform.js?v=3"></script>
 <script defer src="./cloud.js?v=13"></script>
@@ -870,7 +870,7 @@ html,body{overscroll-behavior:none}
 .summaryGrid small{display:block;color:#b8a79c;font-size:.82cqw;margin-top:.12cqw}
 .summaryMeta{display:flex;flex-wrap:wrap;justify-content:center;gap:.45cqw .9cqw;margin:.35cqw auto .65cqw;font-size:.94cqw;color:#d6c4ae}
 .summaryMeta span{background:#141020;border:1px solid #423548;padding:.18cqw .55cqw;border-radius:.2cqw}
-#panel.summaryPanel{width:min(76cqw,860px)}
+#panel.summaryPanel{width:76cqw}
 #comboHud{position:absolute;right:1.4cqw;top:15.5cqw;z-index:16;pointer-events:none;text-align:right;opacity:0;transform:translateX(1cqw) scale(.92);transition:opacity .22s ease,transform .18s ease}
 #comboHud.show{opacity:1;transform:translateX(0) scale(1)}
 #comboHud.pop{animation:comboPop .22s cubic-bezier(.18,.89,.32,1.28)}
@@ -1018,7 +1018,7 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
 /* Sculpted Gothic Plates & Ribbons */
 .gOrnament{height:1px;width:58%;margin:.45cqw auto .75cqw;background:linear-gradient(90deg,transparent,#c7985a 25%,#ffe6ad 50%,#c7985a 75%,transparent);position:relative}
 .gOrnament:after{content:"";position:absolute;left:50%;top:50%;width:.48cqw;height:.48cqw;background:#ffda8e;border:1px solid #4d2f18;transform:translate(-50%,-50%) rotate(45deg)}
-#panel.pauseRibbon{width:min(48cqw,560px);background:radial-gradient(ellipse at 50% 35%,#22172df2,#0d0a16f7 72%);border-color:#b88d56;padding:1.8cqw 2.4cqw 1.4cqw}
+#panel.pauseRibbon{width:48cqw;background:radial-gradient(ellipse at 50% 35%,#22172df2,#0d0a16f7 72%);border-color:#b88d56;padding:1.8cqw 2.4cqw 1.4cqw}
 .pauseWhisper{display:flex;justify-content:center;align-items:center;gap:1cqw;font-size:.94cqw;color:#bfa99c;margin:.2cqw 0 .8cqw}
 .pauseWhisper b{color:#ffe09c}
 .ribbonStack{display:flex;flex-direction:column;gap:.45cqw;margin:.3cqw auto .9cqw;max-width:34cqw}
@@ -1049,7 +1049,7 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
 .campSubTabs button{background:#151020;border:1px solid #4f3d4f;color:#bfa99c;padding:.18cqw .68cqw;font-size:.84cqw;cursor:pointer;transition:border-color .12s,color .12s}
 .campSubTabs button.on{background:#342138;border-color:#f0be70;color:#ffe7b2;font-weight:bold}
 /* 3-Monolith Expedition Altar */
-#panel.monolithAltar{width:min(82cqw,960px);padding:1.35cqw 2cqw 1.45cqw}
+#panel.monolithAltar{width:82cqw;padding:1.35cqw 2cqw 1.45cqw}
 .monolithRow{display:grid;grid-template-columns:repeat(3,1fr);gap:.9cqw;margin:.55cqw 0 .6cqw;align-items:stretch}
 .gMonolith{display:flex;flex-direction:column;justify-content:space-between;gap:.55cqw;padding:1cqw .85cqw;text-align:center;background:linear-gradient(180deg,var(--mtop,#271c36),#110d1b 78%);border:1.5px solid #5c474a;box-shadow:inset 0 0 24px #000a;cursor:pointer;opacity:.76;transition:transform .16s,border-color .16s,opacity .16s,box-shadow .16s}
 .gMonolith:hover{opacity:.95;border-color:#d8aa65;transform:translateY(-.18cqw)}
@@ -1073,8 +1073,8 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
 .mCovGrid button[aria-pressed="true"]{background:#441824;border-color:#ff7e6c;color:#ffe6de}
 .gMonolith .btn{width:100%;margin:.25cqw 0 0;min-width:0;padding:.58cqw .6cqw;font-size:.98cqw}
 /* Landscape Paper-Doll Inventory & Fixed-Size Paginated Grid */
-#panel.cargo{--cell:min(4.15cqw,7.6cqh);width:min(92cqw,1120px);padding:1.15cqw 1.45cqw 1.2cqw}
-#panel.cargo.storage{--cell:min(3.55cqw,7.1cqh);width:min(95cqw,1180px)}
+#panel.cargo{--cell:min(4.15cqw,7.6cqh);width:90cqw;padding:1.15cqw 1.45cqw 1.2cqw}
+#panel.cargo.storage{--cell:min(3.55cqw,7.1cqh);width:94cqw}
 #panel.cargo .cols{grid-template-columns:20.5cqw calc(var(--cell) * 8) 1fr;gap:1.15cqw}
 #panel.cargo.storage .cols{grid-template-columns:calc(var(--cell) * 8) calc(var(--cell) * 8) 1fr;gap:1cqw}
 .pageBar{display:inline-flex;align-items:center;gap:.35cqw}
@@ -1120,7 +1120,7 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
 .paperDollWrap .safeRow .btn{padding:.18cqw .42cqw;font-size:.78cqw;min-height:1.9cqw}
 .dollFooter{display:flex;align-items:center;justify-content:space-between;gap:.3cqw;font-size:.76cqw;color:#bca99a;border-top:1px solid #49384a;padding-top:.18cqw}
 /* Illuminated Anvil Forge Altar */
-#panel.workshop{width:min(86cqw,1020px);padding:1.15cqw 1.45cqw 1.2cqw}
+#panel.workshop{width:86cqw;padding:1.15cqw 1.45cqw 1.2cqw}
 .anvilGrid{display:grid;grid-template-columns:6.6cqw 1.18fr 1fr;gap:1cqw;align-items:stretch}
 .craftRail{display:flex;flex-direction:column;gap:.35cqw;justify-content:center}
 .craftRail button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.12cqw;padding:.52cqw .25cqw;background:linear-gradient(#261d30,#14101d);border:1px solid #5e494a;color:#cbb8a8;font-size:.84cqw;cursor:pointer;transition:border-color .14s,filter .14s}
@@ -1135,7 +1135,7 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
 .anvilTray{display:flex;flex-direction:column;gap:.45cqw;height:calc(var(--cell) * 6 + 2.4cqw)}
 .anvilTray .workList{flex:1;height:auto;min-height:0}
 /* Constellation Star-Map Talent Tree */
-#panel.constellation{width:min(84cqw,980px);padding:1.2cqw 1.65cqw 1.3cqw;background:radial-gradient(ellipse at 42% 35%,#221838,#0e0b1a 72%)}
+#panel.constellation{width:84cqw;padding:1.2cqw 1.65cqw 1.3cqw;background:radial-gradient(ellipse at 42% 35%,#221838,#0e0b1a 72%)}
 .starBody{display:grid;grid-template-columns:1.38fr 1fr;gap:1cqw;margin:.55cqw 0;align-items:stretch}
 .starMapBox{position:relative;background:radial-gradient(circle at 50% 45%,#201638,#0b0816 78%);border:1px solid #634d74;padding:.45cqw;display:flex;flex-direction:column;justify-content:center}
 .starMapSvg{width:100%;height:23cqw;display:block}
