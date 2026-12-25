@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>烬月城 · 守夜人 · 九境远征 ｜ v0.27.1</title>
+<title>烬月城 · 守夜人 · 九境远征 ｜ v0.28.0</title>
 <link rel="stylesheet" href="./cloud.css?v=13">
 <script src="./platform.js?v=3"></script>
 <script defer src="./cloud.js?v=13"></script>
@@ -980,6 +980,188 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
 .campCard,.abyssBox,.summaryGrid>div,.chronicleGrid div{box-shadow:inset 0 1px 0 #ffffff12}
 #tip{border-radius:.3cqw;backdrop-filter:blur(4px);box-shadow:0 .35cqw 1.2cqw #000c,inset 0 1px 0 #ffe4a830}
 #game.gfxLow #tip{backdrop-filter:none}
+/* v0.28.0 Game-Native ARPG UI Refactor */
+#talentPortrait{width:5.8cqw;height:5.8cqw}
+#status{width:13.4cqw;margin-left:-.55cqw}
+#heroName{font-size:1.16cqw;padding-left:.85cqw}
+.meter{height:1.22cqw;margin:.48cqw 0 0}
+.meter b{font-size:.86cqw;line-height:1.06cqw;right:.4cqw}
+#energy{width:82%;height:.78cqw;margin-top:.4cqw}
+#utility #help,#utility #fullscreen{display:none}
+#interact{bottom:13.6cqh}
+#groundBtn{bottom:13.6cqh}
+#hint,#toast{bottom:13.2cqh}
+#hud #interact:not([hidden])~#hint{bottom:10.4cqh}
+.touchPlay #interact{bottom:18.5cqh}
+.touchPlay #groundBtn{bottom:calc(var(--sb) + 18cqh)}
+#campDock{display:none;position:absolute;bottom:2.6cqh;left:50%;transform:translateX(-50%);z-index:4;align-items:flex-end;gap:2.6cqw;pointer-events:none}
+#game.inCamp:not(.padsOpen) #campDock{display:flex}
+#game.inCamp:not(.padsOpen) #hint,#game.inCamp:not(.padsOpen) #toast{bottom:19.4cqh}
+#game.inCamp:not(.padsOpen) #interact{bottom:20.4cqh}
+#game.inCamp:not(.padsOpen) #bar,#game.inCamp:not(.padsOpen) #potion,#game.inCamp:not(.padsOpen) #bag,#game.inCamp:not(.padsOpen) #stick{display:none!important}
+.dockCrest{pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:.45cqw;cursor:pointer;transition:transform .14s ease,filter .14s ease}
+.dockCrest:hover{transform:translateY(-.28cqw);filter:brightness(1.22)}
+.dockCrest:active{transform:translateY(.06cqw)}
+.dockDiamond{position:relative;width:3.85cqw;height:3.85cqw;transform:rotate(45deg);background:linear-gradient(145deg,#2c2038,#140f1e);border:.13cqw solid #bf9257;box-shadow:0 0 0 .14cqw #0c0812,0 .35cqw .85cqw #000b,inset 0 0 .6cqw #ffe4a826;display:grid;place-items:center}
+.dockCrest.primary .dockDiamond{width:4.35cqw;height:4.35cqw;background:radial-gradient(circle at 35% 30%,#c84b3c,#781d27 62%,#3f0d16);border-color:#ffd788;box-shadow:0 0 0 .16cqw #12080d,0 0 1.2cqw #e8684277}
+.dockDiamond>span{transform:rotate(-45deg);font-size:1.45cqw;line-height:1}
+.dockCrest.primary .dockDiamond>span{font-size:1.68cqw}
+.dockDot{position:absolute;top:-.32cqw;right:-.32cqw;transform:rotate(-45deg);min-width:1.25cqw;height:1.25cqw;padding:0 .22cqw;border-radius:99px;background:#cf2d2a;border:1px solid #ffe09a;color:#fff7dc;font:bold .76cqw/1.15cqw Arial;display:grid;place-items:center}
+.dockLabel{font:bold .96cqw/1.15 Georgia,"SimSun",serif;letter-spacing:.12em;color:#f3dfc0;text-shadow:0 .12cqw .24cqw #07040d}
+.dockCrest.primary .dockLabel{color:#ffe4a0}
+.dockSub{font-size:.76cqw;color:#b8a396;margin-top:-.25cqw}
+.touchPlay #campDock{bottom:calc(var(--sb) + 3.2cqh);gap:3.6cqw}
+.touchPlay .dockDiamond{width:5.2cqw;height:5.2cqw}
+.touchPlay .dockCrest.primary .dockDiamond{width:5.7cqw;height:5.7cqw}
+.touchPlay .dockDiamond>span{font-size:2cqw}
+.touchPlay .dockLabel{font-size:1.2cqw}
+/* Sculpted Gothic Plates & Ribbons */
+.gOrnament{height:1px;width:58%;margin:.45cqw auto .75cqw;background:linear-gradient(90deg,transparent,#c7985a 25%,#ffe6ad 50%,#c7985a 75%,transparent);position:relative}
+.gOrnament:after{content:"";position:absolute;left:50%;top:50%;width:.48cqw;height:.48cqw;background:#ffda8e;border:1px solid #4d2f18;transform:translate(-50%,-50%) rotate(45deg)}
+#panel.pauseRibbon{width:min(48cqw,560px);background:radial-gradient(ellipse at 50% 35%,#22172df2,#0d0a16f7 72%);border-color:#b88d56;padding:1.8cqw 2.4cqw 1.4cqw}
+.pauseWhisper{display:flex;justify-content:center;align-items:center;gap:1cqw;font-size:.94cqw;color:#bfa99c;margin:.2cqw 0 .8cqw}
+.pauseWhisper b{color:#ffe09c}
+.ribbonStack{display:flex;flex-direction:column;gap:.45cqw;margin:.3cqw auto .9cqw;max-width:34cqw}
+.gRibbon{width:100%;padding:.68cqw 1.2cqw;text-align:center;font:bold 1.18cqw/1.25 Georgia,"SimSun",serif;letter-spacing:.22em;color:#f2dec0;background:linear-gradient(90deg,transparent,#181224e6 16%,#251b34f2 50%,#181224e6 84%,transparent);border-top:1px solid #c99a5c77;border-bottom:1px solid #c99a5c77;cursor:pointer;transition:filter .14s,border-color .14s,color .14s}
+.gRibbon:hover,.gRibbon.primary{background:linear-gradient(90deg,transparent,#6b2429e0 16%,#983530f2 50%,#6b2429e0 84%,transparent);border-color:#ffd786;color:#fff7dd}
+.gRibbon.danger{color:#ff9e8e}
+.gRibbon small{display:inline-block;letter-spacing:.05em;font:normal .84cqw/1 "Microsoft YaHei",sans-serif;color:#cbb5a2;margin-left:.5cqw}
+.pauseFooterBar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.45cqw .7cqw;padding-top:.65cqw;border-top:1px solid #59433d88;font-size:.86cqw;color:#9ad8b6}
+.pauseFooterBar .btn{min-width:0;margin:0;padding:.24cqw .68cqw;font-size:.86cqw}
+.codexCards{display:grid;grid-template-columns:repeat(4,1fr);gap:.65cqw;margin:.7cqw 0 .9cqw}
+.codexTile{padding:1.1cqw .6cqw;text-align:center;background:linear-gradient(180deg,#251b32,#120e1c);border:1px solid #755948;cursor:pointer;transition:transform .14s,border-color .14s,box-shadow .14s}
+.codexTile:hover{transform:translateY(-.2cqw);border-color:#ffd482;box-shadow:0 .3cqw .9cqw #0008}
+.codexTile i{display:block;font-style:normal;font-size:1.9cqw;margin-bottom:.35cqw}
+.codexTile b{display:block;font:bold 1.12cqw Georgia,"SimSun",serif;color:#ffe2a4;letter-spacing:.12em}
+.codexTile small{display:block;font-size:.82cqw;color:#b8a59b;margin-top:.22cqw}
+.settingsCols{display:grid;grid-template-columns:1fr 1fr;gap:.75cqw;text-align:left;margin:.6cqw 0 .8cqw}
+.settingsBlock{background:#120e1ce6;border:1px solid #59444c;padding:.7cqw .85cqw;display:flex;flex-direction:column;gap:.55cqw}
+.settingsBlock h3{margin:0;font:bold 1.05cqw Georgia,"SimSun",serif;color:#ffe09c;letter-spacing:.12em;border-bottom:1px solid #4a3846;padding-bottom:.3cqw}
+.settingsBlock .controls{margin:.15cqw 0;flex-wrap:wrap;justify-content:flex-start;font-size:.94cqw;gap:.45cqw}
+.settingsBlock .gfxControls{margin:.15cqw 0;justify-content:flex-start;font-size:.9cqw;padding:.38cqw .55cqw}
+.settingsBtns{display:grid;grid-template-columns:1fr 1fr;gap:.4cqw}
+.settingsBtns .btn{margin:0;min-width:0;padding:.42cqw .5cqw;font-size:.92cqw}
+/* 5-Domain Slim Camp Navigation */
+.campNavWrap{margin:-.45cqw 0 .65cqw}
+.campTabs{display:flex;justify-content:center;flex-wrap:nowrap;gap:.38cqw;margin:0;padding-bottom:.42cqw;border-bottom:1px solid #6b4f3a66}
+.campTabs button{padding:.26cqw .78cqw;font-size:.92cqw;letter-spacing:.08em;white-space:nowrap}
+.campSubTabs{display:flex;justify-content:center;gap:.35cqw;padding-top:.35cqw}
+.campSubTabs button{background:#151020;border:1px solid #4f3d4f;color:#bfa99c;padding:.18cqw .68cqw;font-size:.84cqw;cursor:pointer;transition:border-color .12s,color .12s}
+.campSubTabs button.on{background:#342138;border-color:#f0be70;color:#ffe7b2;font-weight:bold}
+/* 3-Monolith Expedition Altar */
+#panel.monolithAltar{width:min(82cqw,960px);padding:1.35cqw 2cqw 1.45cqw}
+.monolithRow{display:grid;grid-template-columns:repeat(3,1fr);gap:.9cqw;margin:.55cqw 0 .6cqw;align-items:stretch}
+.gMonolith{display:flex;flex-direction:column;justify-content:space-between;gap:.55cqw;padding:1cqw .85cqw;text-align:center;background:linear-gradient(180deg,var(--mtop,#271c36),#110d1b 78%);border:1.5px solid #5c474a;box-shadow:inset 0 0 24px #000a;cursor:pointer;opacity:.76;transition:transform .16s,border-color .16s,opacity .16s,box-shadow .16s}
+.gMonolith:hover{opacity:.95;border-color:#d8aa65;transform:translateY(-.18cqw)}
+.gMonolith.on{opacity:1;border-color:var(--mcol,#ffd27d);box-shadow:inset 0 0 28px color-mix(in srgb,var(--mcol,#ffd27d) 16%,transparent),0 0 1.4cqw color-mix(in srgb,var(--mcol,#ffd27d) 28%,transparent)}
+.mCrest{width:3.2cqw;height:3.2cqw;margin:.2cqw auto .55cqw;transform:rotate(45deg);border:1.5px solid var(--mcol,#ffd27d);background:#1a1226;display:grid;place-items:center}
+.mCrest span{transform:rotate(-45deg);font-size:1.4cqw}
+.gMonolith h3{margin:0;font:bold 1.38cqw Georgia,"SimSun",serif;letter-spacing:.18em;color:var(--mcol,#ffe2a0)}
+.gMonolith .mSub{font-size:.84cqw;color:#b8a59d;margin-top:.12cqw}
+.mBody{padding-top:.55cqw;border-top:1px solid #59444a88;display:flex;flex-direction:column;gap:.45cqw;flex:1;justify-content:center}
+.waxRow{display:flex;justify-content:center;gap:.65cqw;margin:.15cqw 0}
+.waxSeal{width:2.55cqw;height:2.55cqw;transform:rotate(45deg);background:#171222;border:1.5px solid #6b5660;color:#c7b4a6;display:grid;place-items:center;cursor:pointer;transition:border-color .14s,transform .14s}
+.waxSeal span{transform:rotate(-45deg);font:bold .96cqw Georgia,serif}
+.waxSeal[aria-pressed="true"]{background:radial-gradient(circle at 35% 30%,#cf4b3c,#7b1c26 65%,#430d15);border-color:#ffd788;color:#fff6dc;box-shadow:0 0 .75cqw #e85d4488;transform:rotate(45deg) scale(1.1)}
+.waxSeal:disabled{opacity:.36;cursor:not-allowed}
+.diffRow{display:flex;justify-content:center;gap:.35cqw}
+.diffRow button{flex:1;padding:.28cqw .2cqw;font-size:.86cqw;background:#181224;border:1px solid #5c4952;color:#cbb8a8;cursor:pointer}
+.diffRow button[aria-pressed="true"]{background:linear-gradient(#7d322c,#461722);border-color:#ffd07d;color:#fff5d6;font-weight:bold}
+.mHint{font-size:.82cqw;color:#98ebd0;line-height:1.45}
+.mCovGrid{display:grid;grid-template-columns:1fr 1fr;gap:.25cqw;text-align:left}
+.mCovGrid button{padding:.22cqw .32cqw;font-size:.74cqw;background:#160f20;border:1px solid #573d4a;color:#c7b2bd;cursor:pointer}
+.mCovGrid button[aria-pressed="true"]{background:#441824;border-color:#ff7e6c;color:#ffe6de}
+.gMonolith .btn{width:100%;margin:.25cqw 0 0;min-width:0;padding:.58cqw .6cqw;font-size:.98cqw}
+/* Landscape Paper-Doll Inventory & Fixed-Size Paginated Grid */
+#panel.cargo{--cell:min(4.15cqw,7.6cqh);width:min(92cqw,1120px);padding:1.15cqw 1.45cqw 1.2cqw}
+#panel.cargo.storage{--cell:min(3.55cqw,7.1cqh);width:min(95cqw,1180px)}
+#panel.cargo .cols{grid-template-columns:20.5cqw calc(var(--cell) * 8) 1fr;gap:1.15cqw}
+#panel.cargo.storage .cols{grid-template-columns:calc(var(--cell) * 8) calc(var(--cell) * 8) 1fr;gap:1cqw}
+.pageBar{display:inline-flex;align-items:center;gap:.35cqw}
+.pageBar button{padding:.12cqw .48cqw;min-height:1.55cqw;font-size:.82cqw;background:#22182c;border:1px solid #7d5f47;color:#f3dcba;cursor:pointer}
+.pageBar button:hover:not(:disabled){border-color:#ffda8a;color:#fff8e0}
+.pageBar button:disabled{opacity:.36;cursor:not-allowed}
+.pageBar b{font:bold .86cqw Georgia,serif;color:#ffe09c;min-width:3.2cqw;text-align:center}
+.cell.lockedCell{background:#0b0912;border-color:#231d2d;opacity:.45}
+.cell.lockedCell:before{display:none}
+.paperDollWrap{display:flex;flex-direction:column;justify-content:space-between;gap:.28cqw;height:calc(var(--cell) * 6);padding:.45cqw .65cqw;background:linear-gradient(160deg,#201828,#100d18);border:1px solid #685043;overflow:hidden}
+.dollHead{display:flex;align-items:center;justify-content:space-between;gap:.3cqw;font-size:.82cqw;color:#c7b4a6}
+.dollSeals{display:flex;gap:.22cqw}
+.dollSeals button{padding:.12cqw .38cqw;font-size:.76cqw;background:#1a1324;border:1px solid #5e4950;color:#cdb9a8;cursor:pointer}
+.dollSeals button.has{border-color:#c89852;color:#ffe29d;background:#33212a}
+.dollSeals button:hover:not(:disabled){border-color:#ffd782;color:#fff6dc}
+.dollStage{position:relative;flex:1;min-height:11.2cqw;display:flex;align-items:center;justify-content:center}
+.dollSil{width:6.8cqw;height:11.2cqw;opacity:.22;pointer-events:none}
+.dollSlot{position:absolute;width:3.4cqw;height:3.4cqw;display:grid;place-items:center;background:radial-gradient(circle at 50% 60%,#2c2138,#0e0b16 86%);border:1.5px solid #6c5345;box-shadow:inset 0 0 8px #000c;cursor:pointer;transition:border-color .12s,box-shadow .12s}
+.dollSlot.tall{height:4.5cqw}
+.dollSlot.filled{border-color:var(--stroke,#c7985a);background:radial-gradient(circle at 50% 58%,var(--shine,#c7985a33),#120e1b 86%)}
+.dollSlot.selected,.dollSlot.kbFocus{border-color:#ffe494!important;box-shadow:0 0 .8cqw #ffbe4d99,inset 0 0 .5cqw #ffe49c44!important}
+.dollSlot[data-slot="3"]{top:0;left:50%;transform:translateX(-50%)}
+.dollSlot[data-slot="0"]{left:.3cqw;top:2.85cqw}
+.dollSlot[data-slot="1"]{top:3.55cqw;left:50%;transform:translateX(-50%);width:3.85cqw;height:4.1cqw}
+.dollSlot[data-slot="5"]{right:.3cqw;top:3.15cqw}
+.dollSlot[data-slot="2"]{left:.45cqw;bottom:.15cqw;width:3.05cqw;height:3.05cqw}
+.dollSlot[data-slot="4"]{bottom:0;left:50%;transform:translateX(-50%)}
+.dollSlot canvas{width:82%!important;height:82%!important;max-height:none!important;margin:0!important;pointer-events:none}
+.dollSlot .slotEmpty{font-size:.72cqw;color:#8e7c78;pointer-events:none}
+.dollSlot .slotPlus{position:absolute;right:.12cqw;bottom:.06cqw;font:bold .72cqw/1 Georgia;color:#ffe6a0;text-shadow:0 1px 2px #000}
+.dollSlot .slotTier{position:absolute;left:.12cqw;top:.06cqw;font:bold .66cqw/1 Georgia;color:#ffd073}
+.headStats{display:flex;flex-wrap:wrap;gap:.55cqw;font-size:.86cqw;color:#c2b0a4;margin-left:.6cqw}
+.headStats b{color:#ffe09c;font-family:Georgia,serif}
+.opsPrimary{display:flex;gap:.4cqw;width:100%}
+.opsPrimary .btn{flex:1}
+.opsIcons{display:grid;grid-template-columns:repeat(4,1fr);gap:.32cqw;width:100%;margin-top:.32cqw}
+.opsIcons .btn{min-height:2.1cqw;padding:.18cqw .2cqw;font-size:.84cqw}
+#chestGrid{--cell:min(3.65cqw,6.7cqh)}
+.paperDollWrap .safePane{margin-top:.12cqw;padding-top:.22cqw}
+.paperDollWrap #safeGrid{--cell:1.95cqw}
+.paperDollWrap .safeHead{font-size:.8cqw;margin-bottom:.14cqw}
+.paperDollWrap .safeRow{gap:.35cqw}
+.paperDollWrap .safeRow .btn{padding:.18cqw .42cqw;font-size:.78cqw;min-height:1.9cqw}
+.dollFooter{display:flex;align-items:center;justify-content:space-between;gap:.3cqw;font-size:.76cqw;color:#bca99a;border-top:1px solid #49384a;padding-top:.18cqw}
+/* Illuminated Anvil Forge Altar */
+#panel.workshop{width:min(86cqw,1020px);padding:1.15cqw 1.45cqw 1.2cqw}
+.anvilGrid{display:grid;grid-template-columns:6.6cqw 1.18fr 1fr;gap:1cqw;align-items:stretch}
+.craftRail{display:flex;flex-direction:column;gap:.35cqw;justify-content:center}
+.craftRail button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.12cqw;padding:.52cqw .25cqw;background:linear-gradient(#261d30,#14101d);border:1px solid #5e494a;color:#cbb8a8;font-size:.84cqw;cursor:pointer;transition:border-color .14s,filter .14s}
+.craftRail button span{font-size:1.18cqw;line-height:1}
+.craftRail button.on{background:linear-gradient(#8e3a32,#521b26);border-color:#ffd07e;color:#fff6dc;font-weight:bold;box-shadow:0 0 .7cqw #d85a3a55}
+.anvilPedestal{display:flex;flex-direction:column;justify-content:space-between;gap:.45cqw;height:calc(var(--cell) * 6 + 2.4cqw);padding:.75cqw .95cqw;text-align:center;background:radial-gradient(ellipse at 50% 34%,#662c1c55,#181224f2 62%,#0f0c18);border:1px solid #8a6446;overflow:hidden}
+.anvilBody{flex:1;min-height:0;overflow-y:auto;padding-right:.2cqw;scrollbar-width:thin;scrollbar-color:#956442 #0f0c18}
+.anvilHalo{position:relative;width:7.4cqw;height:7.4cqw;margin:.1cqw auto;border-radius:50%;border:1px solid #ffaa5466;background:radial-gradient(circle,#ff8e3c38,transparent 72%);display:grid;place-items:center}
+.anvilHalo canvas{width:5cqw!important;height:5cqw!important;max-height:none!important;margin:0!important;filter:drop-shadow(0 .2cqw .4cqw #000)}
+.anvilGems{display:flex;justify-content:center;gap:.8cqw;font-size:.82cqw;color:#9d8c96}
+.anvilGems span.lit{color:#ffd982;font-weight:bold}
+.anvilTray{display:flex;flex-direction:column;gap:.45cqw;height:calc(var(--cell) * 6 + 2.4cqw)}
+.anvilTray .workList{flex:1;height:auto;min-height:0}
+/* Constellation Star-Map Talent Tree */
+#panel.constellation{width:min(84cqw,980px);padding:1.2cqw 1.65cqw 1.3cqw;background:radial-gradient(ellipse at 42% 35%,#221838,#0e0b1a 72%)}
+.starBody{display:grid;grid-template-columns:1.38fr 1fr;gap:1cqw;margin:.55cqw 0;align-items:stretch}
+.starMapBox{position:relative;background:radial-gradient(circle at 50% 45%,#201638,#0b0816 78%);border:1px solid #634d74;padding:.45cqw;display:flex;flex-direction:column;justify-content:center}
+.starMapSvg{width:100%;height:23cqw;display:block}
+.starNode{cursor:pointer}
+.starNode:hover polygon{filter:brightness(1.3)}
+.starLore{display:flex;flex-direction:column;justify-content:space-between;gap:.55cqw;padding:.9cqw 1cqw;text-align:left;background:#120e1ce8;border:1px solid #5f4958}
+.starLore h3{margin:0;font:bold 1.35cqw Georgia,"SimSun",serif;color:#ffe29e}
+.starLore p{margin:0;font-size:.96cqw;line-height:1.58;color:#e4d4c5}
+.starLore .starOps{display:flex;flex-wrap:wrap;gap:.45cqw}
+.starLore .starOps .btn{margin:0;flex:1;min-width:6.5cqw}
+/* Camp Pennant Banners */
+.bannerRow{display:grid;grid-template-columns:repeat(5,1fr);gap:.65cqw;margin:.6cqw 0 .75cqw}
+.campBanner{display:flex;flex-direction:column;justify-content:space-between;gap:.45cqw;padding:.85cqw .6cqw 1.15cqw;text-align:center;background:linear-gradient(180deg,#251b32,#120e1c 82%);border:1px solid #664e52;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),50% 100%,0 calc(100% - 12px));transition:transform .14s,border-color .14s}
+.campBanner:hover{transform:translateY(-.2cqw);border-color:#e8ba70}
+.campBanner.maxed{border-color:#ffd075;background:linear-gradient(180deg,#342430,#161020 82%)}
+.bannerIcon{width:3cqw;height:3cqw;margin:.2cqw auto .4cqw;transform:rotate(45deg);border:1.5px solid var(--bcol,#ffd075);background:#171124;display:grid;place-items:center}
+.bannerIcon span{transform:rotate(-45deg);font-size:1.35cqw}
+.campBanner strong{font:bold 1.06cqw Georgia,"SimSun",serif;color:var(--bcol,#ffe2a0);letter-spacing:.08em}
+.gemPips{display:flex;justify-content:center;gap:.32cqw;margin:.25cqw 0}
+.gemPips i{width:.54cqw;height:.54cqw;transform:rotate(45deg);background:#21192e;border:1px solid #594866;display:block}
+.gemPips i.lit{background:var(--bcol,#ffd075);border-color:#fff3cc;box-shadow:0 0 .4cqw var(--bcol,#ffd075)}
+.bannerFx{font-size:.82cqw;color:#d6eee3;line-height:1.4;min-height:2.8em}
+.bannerCost{font-size:.78cqw;color:#c9b4a4;line-height:1.45;padding-top:.35cqw;border-top:1px solid #48384a}
+.bannerCost .bad{color:#ff897c}
+.bannerCost .ok{color:#91efb9}
+.campBanner .btn{width:100%;margin:.25cqw 0 0;min-width:0;padding:.38cqw .3cqw;font-size:.88cqw}
 </style>
 </head>
 <body>
@@ -1006,7 +1188,7 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
  <path class="shrink" d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/>
  </g></svg></button>
  <button class="util" id="pause" aria-label="暂停 Esc" title="暂停 Esc"><svg viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button></div>
- <div id="bar"></div><div id="stick" data-pad="stick" aria-label="移动摇杆"><i></i></div>
+ <div id="bar"></div><div id="campDock" aria-label="营地快捷栏"><button type="button" class="dockCrest primary" data-dock="gate"><span class="dockDiamond"><span>⚔</span></span><span class="dockLabel">出征圣坛</span><span class="dockSub">Tab</span></button><button type="button" class="dockCrest" data-dock="camp"><span class="dockDiamond"><span>🔥</span></span><span class="dockLabel">营地建设</span><span class="dockSub" id="dockCampLv">Lv.0</span></button><button type="button" class="dockCrest" data-dock="inventory"><span class="dockDiamond"><span>🎒</span></span><span class="dockLabel">行囊仓库</span><span class="dockSub">B</span></button><button type="button" class="dockCrest" data-dock="tree"><span class="dockDiamond"><span>✦</span><i class="dockDot" id="dockTalentDot" hidden></i></span><span class="dockLabel">星盘技能</span><span class="dockSub">天赋</span></button></div><div id="stick" data-pad="stick" aria-label="移动摇杆"><i></i></div>
  <button id="radar" aria-label="区域地图 Tab"><canvas width="150" height="80"></canvas><span>Tab</span></button>
  <div id="guide"></div><div id="fpsBadge" aria-hidden="true" hidden>60 FPS</div><div id="comboHud" aria-hidden="true"><b id="comboNum">0</b><small id="comboTag">HIT · 连击</small><div class="cBar"><i id="comboFill"></i></div></div><div id="bossBanner" aria-hidden="true"><strong id="bossBannerTitle"></strong><span id="bossBannerSub"></span></div><button id="gmBadge" type="button" hidden>⚙ GM 模式（独立存档）· X 指令台 · F8 退出</button><button id="interact" data-pad="interact" hidden></button><button id="groundBtn" type="button" hidden></button><div id="hint"></div><div id="toast" hidden></div><div id="saveWarning" hidden></div><input id="loadFile" aria-label="选择 JSON 存档" type="file" accept=".json,application/json" hidden><div id="tip" hidden></div>
 </div>
@@ -4537,27 +4719,26 @@ function upgradeCampFacility(id){
 }
 function campPanelHTML(){
  const tot=campTotalLevel(),have=campResourceCounts();
+ const bCols={hearth:'#ff8c5a',forge:'#ffc266',tower:'#64e3c6',reliquary:'#c99bff',warhorn:'#ff7280'};
  const cards=campDefs.map(d=>{
-  const lv=camp[d.id]||0,maxed=lv>=5,req=maxed?null:campCosts[lv];
+  const lv=camp[d.id]||0,maxed=lv>=5,req=maxed?null:campCosts[lv],col=bCols[d.id]||'#ffd075';
   const canUp=!maxed&&have.gold>=req.gold&&have.mats>=req.mats&&have.dust>=req.dust&&(!req.core||have.core(req.core)>=req.coreN);
-  const curTxt=lv>0?d.fx[lv-1]:'尚未兴建（0 级无加成）';
-  const nextTxt=maxed?'✦ 已建成最高等级':'下一级 Lv.'+(lv+1)+'：'+d.fx[lv];
-  const costHTML=maxed?'':'<div class="campCost">'+
-   '<span class="'+(have.gold>=req.gold?'ok':'bad')+'">金币 '+have.gold+'/'+req.gold+'</span>'+
-   '<span class="'+(have.mats>=req.mats?'ok':'bad')+'">材料 '+have.mats+'/'+req.mats+'</span>'+
-   (req.dust?'<span class="'+(have.dust>=req.dust?'ok':'bad')+'">淬火石 '+have.dust+'/'+req.dust+'</span>':'')+
-   (req.core?'<span class="'+(have.core(req.core)>=req.coreN?'ok':'bad')+'">'+catalog[req.core][1]+' '+have.core(req.core)+'/'+req.coreN+'</span>':'')+
+  const gems=Array.from({length:5},(_,k)=>'<i class="'+(k<lv?'lit':'')+'"></i>').join('');
+  const fxTxt=maxed?d.fx[4]:(lv>0?d.fx[lv-1]+'<br><span style="color:#ffd88c">下阶：'+d.fx[lv]+'</span>':'<span style="color:#ffd88c">Lv.1：'+d.fx[0]+'</span>');
+  const costHTML=maxed?'<div class="bannerCost" style="color:#ffd88c">✦ 最高阶建成</div>':'<div class="bannerCost">'+
+   '<span class="'+(have.gold>=req.gold?'ok':'bad')+'">🪙 '+req.gold+'</span> · '+
+   '<span class="'+(have.mats>=req.mats?'ok':'bad')+'">🪵 '+req.mats+'</span>'+
+   (req.dust?' · <span class="'+(have.dust>=req.dust?'ok':'bad')+'">🔥 '+req.dust+'</span>':'')+
+   (req.core?'<br><span class="'+(have.core(req.core)>=req.coreN?'ok':'bad')+'">'+(req.core==='nightCore'?'🌑':'💠')+' '+catalog[req.core][1]+' ×'+req.coreN+'</span>':'')+
   '</div>';
-  return '<div class="campCard'+(maxed?' maxed':'')+'"><div><header><strong>'+d.icon+' '+d.name+'</strong><em>Lv.'+lv+' / 5</em></header>'+
-   '<div class="campDesc">'+d.desc+'</div>'+
-   '<div class="campFx"><b>当前：</b>'+curTxt+'</div>'+
-   '<div class="campNext">'+nextTxt+'</div></div>'+
-   '<div>'+costHTML+(maxed?button('✦ 已满级','noop',false,true):button('升级至 Lv.'+(lv+1),'campUp-'+d.id,canUp,!canUp))+'</div></div>'
+  return '<div class="campBanner'+(maxed?' maxed':'')+'" style="--bcol:'+col+'">'+
+   '<div><div class="bannerIcon"><span>'+d.icon+'</span></div><strong>'+d.name+'</strong><div class="gemPips">'+gems+'</div><div class="bannerFx">'+fxTxt+'</div></div>'+
+   '<div>'+costHTML+(maxed?button('✦ 满 级','noop',false,true):button('筑 建 Lv.'+(lv+1),'campUp-'+d.id,canUp,!canUp))+'</div></div>'
  }).join('');
- return campNav()+'<div class="sub">余烬营地　 / 　永久据点建设</div><h2>营地建设 · '+campRankTitle()+'</h2>'+
-  '<div class="campRankBar"><b>繁荣度 Lv.'+tot+' / 25 · '+campRankTitle()+'</b><span>可用资源（跨行囊与仓库 · 跳过已锁定）：金币 '+have.gold+' · 材料 '+have.mats+' · 淬火石 '+have.dust+' · 侵蚀核 '+have.core('erodeCore')+' · 永夜核 '+have.core('nightCore')+'</span></div>'+
-  '<div class="campGrid">'+cards+'</div>'+
-  '<div class="note">设施升级将实时改变余烬营地建筑外观，并提供永久全局战斗、铁匠、探索与无尽深渊加成。材料优先消耗低品质未锁定存货。</div>'+
+ return campNav()+'<div class="sub">余烬营地 · 永久据点建设 · 繁荣度 Lv.'+tot+' / 25</div><h2>'+campRankTitle()+'</h2>'+
+  '<div class="pauseWhisper" style="margin:.1cqw 0 .45cqw"><span>🪙 <b>'+have.gold+'</b></span><span>🪵 材料 <b>'+have.mats+'</b></span><span>🔥 淬火石 <b>'+have.dust+'</b></span><span>💠 侵蚀核 <b>'+have.core('erodeCore')+'</b></span><span>🌑 永夜核 <b>'+have.core('nightCore')+'</b></span></div>'+
+  '<div class="bannerRow">'+cards+'</div>'+
+  '<div class="note">设施升级将实时演化营地建筑外观，并提供永久全局战斗、铁匠、探索与深渊加成（跨行囊与仓库自动消耗低品质未锁材料）。</div>'+
   button('前往无尽深渊','abyssMenu',true)+button(pausedFromMenu?'返回暂停':'返回营地','back')
 }
 const SAFE_W=2;
@@ -5211,7 +5392,7 @@ function startExpedition(){
  }
  parked=null;camera.x=clamp(320-p.x,640-W,0);camera.y=travelCameraY();
  el('pips').innerHTML=expedition.bosses.map(()=>'<i></i>').join('');
- updateZone();updateRadar();saveSoon();sound('portal');toast('第 '+route.number+' 次远征 · 沿金色主路探索'+(cb.bossReveal?'（哨塔已标出首领方位）':''),1.8)
+ updateZone();updateRadar();hudState='';hud();saveSoon();sound('portal');toast('第 '+route.number+' 次远征 · 沿金色主路探索'+(cb.bossReveal?'（哨塔已标出首领方位）':''),1.8)
 }
 function startBossRush(){
  if(!home)return;
@@ -7162,25 +7343,49 @@ function rollTier(size){
 function shape(o,rotated=false){
  return rotated?{w:o.h,h:o.w,turned:!o.turned}:{w:o.w,h:o.h,turned:o.turned}
 }
+const PAGE_ROWS=6;
+let bagPage=0,vaultPage=0;
+const bagPages=()=>max(1,Math.ceil(BH/PAGE_ROWS));
+const vaultPages=()=>max(1,Math.ceil(vaultRows()/PAGE_ROWS));
+const crossesPage=(y,h,height)=>height>PAGE_ROWS&&floor(y/PAGE_ROWS)!==floor((y+h-1)/PAGE_ROWS);
+function gridPageInfo(id,h){
+ if(id==='bagGrid'){const pages=bagPages();bagPage=clamp(bagPage,0,pages-1);return {paged:true,page:bagPage,pages,start:bagPage*PAGE_ROWS,rows:PAGE_ROWS,totalH:h}}
+ if(id==='vaultGrid'){const pages=vaultPages();vaultPage=clamp(vaultPage,0,pages-1);return {paged:true,page:vaultPage,pages,start:vaultPage*PAGE_ROWS,rows:PAGE_ROWS,totalH:h}}
+ return {paged:false,page:0,pages:1,start:0,rows:h,totalH:h}
+}
+function syncPageFor(area,y){
+ if(area==='bag')bagPage=clamp(floor(y/PAGE_ROWS),0,bagPages()-1);
+ else if(area==='vault')vaultPage=clamp(floor(y/PAGE_ROWS),0,vaultPages()-1)
+}
+function pageBarHTML(kind,page,total){
+ if(total<=1)return '';
+ const prev=kind+'Prev',next=kind+'Next';
+ return '<span class="pageBar"><button type="button" data-cmd="'+prev+'" '+(page<=0?'disabled':'')+' title="上一页">◀</button><b>'+(page+1)+' / '+total+'</b><button type="button" data-cmd="'+next+'" '+(page>=total-1?'disabled':'')+' title="下一页">▶</button></span>'
+}
 function fits(items,o,x,y,width,height,turn=false){
  let {w,h}=shape(o,turn);
  return x>=0&&y>=0&&x+w<=width&&y+h<=height&&items.every(q=>q===o||x+w<=q.gx||y+h<=q.gy||x>=q.gx+q.w||y>=q.gy+q.h)
 }
 function locate(items,o,width=BW,height=BH,rotateFirst=false,order=0){
  let options=o.w===o.h?[false]:rotateFirst?[true,false]:[false,true];
- for(let turn of options)for(let i=0;i<width*height;i++){
-  let x=order?floor(i/height):i%width,y=order?i%height:floor(i/width);
-  if(fits(items,o,x,y,width,height,turn))return {gx:x,gy:y,...shape(o,turn)}
+ let paged=height>PAGE_ROWS&&(width===BW||width===VW);
+ for(let strict of paged?[true,false]:[false]){
+  for(let turn of options)for(let i=0;i<width*height;i++){
+   let x=order?floor(i/height):i%width,y=order?i%height:floor(i/width);
+   let sh=shape(o,turn);
+   if(strict&&crossesPage(y,sh.h,height))continue;
+   if(fits(items,o,x,y,width,height,turn))return {gx:x,gy:y,...sh}
+  }
  }
  return null
 }
 function rotateInPlace(o,items,w,h){
  if(!o.known||o.w===o.h)return false;
- let candidates=[];
- for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(fits(items,o,x,y,w,h,true))candidates.push({gx:x,gy:y,d:abs(o.gx-x)+abs(o.gy-y)});
+ let paged=h>PAGE_ROWS&&(w===BW||w===VW),sh=shape(o,true),candidates=[];
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(fits(items,o,x,y,w,h,true))candidates.push({gx:x,gy:y,cross:paged&&crossesPage(y,sh.h,h)?1:0,d:abs(o.gx-x)+abs(o.gy-y)});
  if(!candidates.length)return false;
- let {gx,gy}=candidates.sort((a,b)=>a.d-b.d)[0];
- Object.assign(o,{gx,gy},shape(o,true));return true
+ let {gx,gy}=candidates.sort((a,b)=>a.cross-b.cross||a.d-b.d)[0];
+ Object.assign(o,{gx,gy},sh);return true
 }
 function sortPack(items=p.bag,width=BW,height=BH){
  // Try several orderings on copies. Never discard an item on a fragmented layout.
@@ -7284,8 +7489,17 @@ function purseHTML(){
 }
 function campNav(){
  if(!home)return '';
- const tabs=[['camp','营地建设'],['vault','仓库'],['merchant','商人 · 绫'],['antiquary','古物商 · 墨尘'],['smith','铁匠 · 铁山'],['gallery','珍藏馆'],['board','悬赏板'],['achievements','成就'],['gate','远征之门']];
- return '<nav class="campTabs">'+tabs.map(([k,label])=>'<button type="button" data-nav="'+k+'" class="'+(modal===k?'on':'')+'">'+label+'</button>').join('')+'</nav>'
+ const domains=[
+  {id:'gate',label:'⚔ 出征圣坛',target:'gate',members:['gate','abyssMenu'],subs:[]},
+  {id:'forge',label:'⚒ 锻炉与营地',target:'smith',members:['smith','camp','arsenal'],subs:[['smith','铁匠 · 铁山'],['camp','营地建设'],['arsenal','试武台']]},
+  {id:'trade',label:'⚖ 商贸与悬赏',target:'merchant',members:['merchant','antiquary','board'],subs:[['merchant','商人 · 绫'],['antiquary','古物商 · 墨尘'],['board','悬赏板']]},
+  {id:'cargo',label:'📦 仓库与行囊',target:'vault',members:['vault','inventory'],subs:[['vault','营地仓库'],['inventory','随身行囊']]},
+  {id:'codex',label:'📖 守夜典籍',target:'gallery',members:['gallery','achievements','bestiary','chronicle'],subs:[['gallery','珍藏馆'],['achievements','守夜成就'],['bestiary','怪物图鉴'],['chronicle','远征档案']]}
+ ];
+ const cur=domains.find(d=>d.members.includes(modal));
+ const top='<nav class="campTabs">'+domains.map(d=>'<button type="button" data-nav="'+d.target+'" class="'+(cur===d?'on':'')+'">'+d.label+'</button>').join('')+'</nav>';
+ const sub=cur&&cur.subs.length>1?'<div class="campSubTabs">'+cur.subs.map(([k,lbl])=>'<button type="button" data-nav="'+k+'" class="'+(modal===k?'on':'')+'">'+lbl+'</button>').join('')+'</div>':'';
+ return '<div class="campNavWrap">'+top+sub+'</div>'
 }
 function price(o){
  if(o.kind==='currency')return o.count;
@@ -9011,31 +9225,37 @@ function flashScroll(o=p.bag.find(v=>v.kind==='flash')){
  if(modal)leavePanel();flashLeft+=tuning.flashTime;uncover();sound('uncover3');
  burst(p.x,p.y-24,ice,23);toast('闪光卷轴 · 视野扩大 '+tuning.flashTime+' 秒');saveSoon()
 }
+let gateTab='expedition',pauseView='root';
 function gateHTML(){
  worldTierChoice=clamp(worldTierChoice,0,unlockedWorldTier);
  let d=modes[modeChoice],wt=worldTiers[worldTierChoice];
- let tierCards=worldTiers.map((w,i)=>{
+ const cps=abyssCheckpoints(),best=chronicle?.abyssBest||0,cb=campBonus();
+ if(!cps.includes(abyssStartFloor))abyssStartFloor=cps[cps.length-1];
+ const waxSeals=worldTiers.map((w,i)=>{
   const locked=i>unlockedWorldTier;
-  const info=locked?w.unlockTip:'生命 ×'+w.life+' · 伤 ×'+w.dmg+' · 掉率 ×'+w.luck+(i>=2?' · 词缀精英':'');
-  return '<button data-do="wt-'+i+'" class="tierCard" style="--tint:'+w.color+'" aria-pressed="'+(i===worldTierChoice)+'" '+(locked?'disabled':'')+'><strong>'+(locked?'🔒 ':'')+w.name+'</strong><small>'+info+'</small></button>'
+  return '<button type="button" data-do="wt-'+i+'" class="waxSeal" title="'+(locked?w.unlockTip:w.name+' · 掉率×'+w.luck)+'" aria-pressed="'+(i===worldTierChoice)+'" '+(locked?'disabled':'')+'><span>'+(locked?'🔒':w.roman)+'</span></button>'
  }).join('');
- let cards=modes.map((m,i)=>'<button data-do="mode-'+i+'" class="modeCard" style="--tint:'+m.color+'" aria-pressed="'+(i===modeChoice)+'"><div data-art="'+['guard','heavy','star'][i]+'"></div><strong>'+m.name+'</strong><span>'+['迷雾探路','强敌增援','无光之境'][i]+'</span><small>'+(i?'敌群约 +'+text(100*m.extra)+'%':'常规敌群')+'<br>生命 ×'+m.life+'　伤害 ×'+m.attack+'</small></button>').join('');
- let covHTML='';
- if(unlockedWorldTier>=2&&worldTierChoice===2){
-  const covBonus=round(covenantChoice.reduce((s,id)=>s+(covenantDefs.find(c=>c.id===id)?.bonus||0),0)*100);
-  covHTML='<div class="note" style="margin:.25cqw 0 .1cqw;color:#ffad98">✦ 暗月契约（自由叠加终局风险词条 · 当前掉率额外 +'+covBonus+'%）</div><div class="covRow">'+covenantDefs.map(c=>{
-   const on=covenantChoice.includes(c.id);
-   return '<button data-do="cov-'+c.id+'" class="covBtn" aria-pressed="'+on+'"><strong>'+(on?'◆ ':'◇ ')+c.name+'</strong>'+c.desc+' (+'+round(c.bonus*100)+'%)</button>'
-  }).join('')+'</div>'
- }
- return campNav()+'<div class="sub">余烬营地　 / 　远征之门</div><h2>选择世界阶级与难度</h2><div class="tierRow">'+tierCards+'</div>'+covHTML+'<div class="gates">'+cards+'</div>'+
- '<div class="forecast" style="--tint:'+d.color+'">'+[
- '新远征固定从第 1 夜出发，四首领通关后可连续迎战更高夜；'+wt.name+' 下掉率倍率 ×'+wt.luck+'。',
- '精英与小怪增援，敌人的生命和攻击提高；'+wt.name+' × 困难将显著提升高品质掉落。',
- '只能看见身边的环境，掉落与宝箱品质提升最多。闪光卷轴 ×'+p.bag.filter(o=>o.kind==='flash').reduce((s,o)=>s+o.count,0)+' · 按 '+keyName('KeyX')+' 扩大照明 '+tuning.flashTime+' 秒'
- ][modeChoice]+'</div>'+
- button('出发 · '+wt.short+' · '+d.name,'depart',true)+button('无尽深渊 · 爬塔','abyssMenu')+button('首领连战 · 擂台','bossrush')+button('留在营地','back')+
- '<small class="risk">阵亡会失去背包、随身金币、快捷血瓶与穿戴装备；回营撤离即结束本次远征，无法返回旧地图；无尽深渊阵亡不掉装（仅损 70% 奖池）；首领连战阵亡无损。</small>'
+ const diffBtns=modes.map((m,i)=>'<button type="button" data-do="mode-'+i+'" aria-pressed="'+(i===modeChoice)+'">'+m.name+'</button>').join('');
+ const covHTML=unlockedWorldTier>=2&&worldTierChoice===2?'<div class="mCovGrid">'+covenantDefs.map(c=>{
+  const on=covenantChoice.includes(c.id);
+  return '<button type="button" data-do="cov-'+c.id+'" aria-pressed="'+on+'">'+(on?'◆ ':'◇ ')+c.name+' +'+round(c.bonus*100)+'%</button>'
+ }).join('')+'</div>':'';
+ const expBody=gateTab==='expedition'
+  ?'<div class="mBody"><div class="waxRow">'+waxSeals+'</div><div class="mHint" style="color:'+wt.color+'">'+wt.name+' · 掉率 ×'+wt.luck+'</div><div class="diffRow">'+diffBtns+'</div>'+covHTML+'<div class="mHint">'+(modeChoice===2?'无光之境 · 闪光卷 ×'+p.bag.filter(o=>o.kind==='flash').reduce((s,o)=>s+o.count,0):'4 首领撤离 · 哨塔标首领 '+cb.bossReveal+' 位')+'</div></div>'+button('⚔ 踏入 '+wt.short+' · '+d.name,'depart',true)
+  :'<div class="mBody"><div class="mHint" style="color:#b8a59d">点击点亮此石碑<br>搜刮撤离 · 4 位首领</div></div>';
+ const abBody=gateTab==='abyss'
+  ?'<div class="mBody"><div class="mHint" style="color:#d9b8ff">历史最高 第 '+best+' 层 · 检查点</div><div class="abyssCheckpoints" style="justify-content:center;margin:0">'+cps.map(f=>'<button type="button" data-do="abyssCp-'+f+'" aria-pressed="'+(f===abyssStartFloor)+'">'+f+'层</button>').join('')+'</div><div class="mHint">'+(camp.abyssAltar>0?'深渊祭坛 Lv.'+camp.abyssAltar+' · 攻 +'+pct(cb.abyssPower)+' · 奖池 +'+pct(cb.abyssReward):'每 5 层首领必出高阶装 · 阵亡不掉装')+'</div></div>'+button('✦ 跃入无尽深渊 · '+abyssStartFloor+'层','abyssStart',true)
+  :'<div class="mBody"><div class="mHint" style="color:#b8a59d">点击点亮此石碑<br>贪婪爬塔 · 阵亡不掉装</div></div>';
+ const rushBody=gateTab==='rush'
+  ?'<div class="mBody"><div class="waxRow">'+waxSeals+'</div><div class="diffRow">'+diffBtns+'</div><div class="mHint" style="color:#ffd899">四王连战 · 阵亡完全无损<br>历史最快：'+(chronicle.bestRushTime?duration(chronicle.bestRushTime):'暂无纪录')+'</div></div>'+button('👑 开启首领连战 · '+wt.short,'bossrush',true)
+  :'<div class="mBody"><div class="mHint" style="color:#b8a59d">点击点亮此石碑<br>四王擂台 · 阵亡无损</div></div>';
+ return campNav()+'<div class="sub">余 烬 传 送 圣 坛</div><h2>择 碑 出 征</h2><div class="gOrnament"></div>'+
+  '<div class="monolithRow">'+
+   '<div class="gMonolith'+(gateTab==='expedition'?' on':'')+'" data-do="monolith-expedition" style="--mcol:#ffcf78;--mtop:#462a24"><div><div class="mCrest"><span>🗺</span></div><h3>九境远征</h3><div class="mSub">搜刮撤离 · 4 首领</div></div>'+expBody+'</div>'+
+   '<div class="gMonolith'+(gateTab==='abyss'?' on':'')+'" data-do="monolith-abyss" style="--mcol:#d8a6ff;--mtop:#361c52"><div><div class="mCrest"><span>✦</span></div><h3>无尽深渊</h3><div class="mSub">贪婪爬塔 · 阵亡保装</div></div>'+abBody+'</div>'+
+   '<div class="gMonolith'+(gateTab==='rush'?' on':'')+'" data-do="monolith-rush" style="--mcol:#ff8e78;--mtop:#4c1d28"><div><div class="mCrest"><span>👑</span></div><h3>首领连战</h3><div class="mSub">四王擂台 · 阵亡无损</div></div>'+rushBody+'</div>'+
+  '</div>'+
+  '<small class="risk">远征阵亡损失随身装备与行囊（仓库与保险匣保留）；深渊阵亡不掉装仅损 70% 未兑奖池；擂台阵亡无损。</small>'
 }
 function paintMap(canvas,full){
  uncover();updateChart();
@@ -9166,7 +9386,13 @@ function makeHUD(){
  el('hint').innerHTML=mobile?'拖动左侧摇杆移动，点击招式出击':'<kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>　移动　·　<kbd>Tab</kbd>　地图　·　<kbd>B</kbd>　背包';
  el('talentPortrait').onclick=()=>{if(!modal)openGrowthPanel('tree')};
  el('blessingMeter').onclick=()=>{if(!modal&&!home)openGrowthPanel('bless')};
- el('help').onclick=()=>panel('help');el('pause').onclick=()=>panel('pause')
+ el('campDock').onclick=e=>{
+  const btn=e.target.closest('[data-dock]');if(!btn||modal||!home)return;
+  const target=btn.dataset.dock;
+  if(target==='tree')openGrowthPanel('tree');
+  else{if(target==='gate')gateTab='expedition';panel(target);sound('pack')}
+ };
+ el('help').onclick=()=>panel('help');el('pause').onclick=()=>{pauseView='root';panel('pause')}
 }
 function toast(msg,d=1.5){notice=d;el('toast').textContent=msg;el('toast').hidden=false}
 let hudState='',wornState='',skillHudState='';
@@ -9193,6 +9419,9 @@ function hud(){
  }
  if(!modal&&performance.now()>radarTime){updateZone();updateRadar();clearCombatView();radarTime=performance.now()+(gfxSettings.quality==='low'?280:mobile?175:86)}
  const points=available();
+ stage.classList.toggle('inCamp',home&&!draftPads);
+ const dCamp=el('dockCampLv');if(dCamp)dCamp.textContent='Lv.'+campTotalLevel();
+ const dDot=el('dockTalentDot');if(dDot){dDot.hidden=points<=0;if(points>0)dDot.textContent='+'+points}
  const starBuffOn=(trip?.flags?.bloodDomain||0)>0||fx.some(o=>o.k==='astralField');
  const shieldVal=trip?.flags?.shield||0;
  let next=[phase,modal,career.level,points,notice>0,Math.ceil(p.hp),shieldVal,p.st,p.exhaust,p.pots,p.gold,p.new,p.guard,p.running,p.act?.k,stat('hp'),curSkills,starBuffOn,...Object.values(p.cd)].join('|');
@@ -9705,24 +9934,29 @@ function cursorCarryCell(m){
  const gx=clamp(bagCursor.x,0,max(0,m.w-w)),gy=clamp(bagCursor.y,0,max(0,m.h-h));
  const stack=stackOf(m.items,o);
  const merge=stack&&!m.items.includes(o)&&(m.items===p.bag||m.items===vault.items||m.items===safe.items||(stack.gx===gx&&stack.gy===gy));
- const valid=w<=m.w&&h<=m.h&&(merge||fits(m.items,o,gx,gy,m.w,m.h,turn));
+ const paged=m.id==='bagGrid'||m.id==='vaultGrid';
+ const valid=w<=m.w&&h<=m.h&&(merge||((!paged||!crossesPage(gy,h,m.h))&&fits(m.items,o,gx,gy,m.w,m.h,turn)));
  return {gx,gy,w,h,turned,valid}
 }
 function kbCursorHTML(id){
  if(!isBag()||batch||drag)return '';
  const m=gridMeta(bagCursor.area);
  if(!m||m.id!==id)return '';
+ const pg=gridPageInfo(id,m.h);
  if(bagCursor.carry){
   const c=cursorCarryCell(m);
   if(!c)return '';
+  if(pg.paged&&(c.gy+c.h<=pg.start||c.gy>=pg.start+pg.rows))return '';
   const o=bagCursor.carry.o;
-  const sw=min(c.w,m.w-c.gx),sh=min(c.h,m.h-c.gy);
-  return '<div class="kbCursor carry '+(c.valid?'valid':'invalid')+'" style="grid-area:'+(c.gy+1)+'/'+(c.gx+1)+'/span '+sh+'/span '+sw+';--spin:'+(c.turned?'90deg':'0deg')+'"><span data-sprite="'+o.key+'"></span><i>'+(c.valid?'放置':'不可放')+'</i></div>'
+  const ly=max(0,c.gy-pg.start),sw=min(c.w,m.w-c.gx),sh=max(1,min(c.gy+c.h,pg.start+pg.rows)-max(c.gy,pg.start));
+  return '<div class="kbCursor carry '+(c.valid?'valid':'invalid')+'" style="grid-area:'+(ly+1)+'/'+(c.gx+1)+'/span '+sh+'/span '+sw+';--spin:'+(c.turned?'90deg':'0deg')+'"><span data-sprite="'+o.key+'"></span><i>'+(c.valid?'放置':'不可放')+'</i></div>'
  }
  const hit=itemAtCell(m.items,bagCursor.x,bagCursor.y);
  const gx=hit?hit.gx:clamp(bagCursor.x,0,m.w-1),gy=hit?hit.gy:clamp(bagCursor.y,0,m.h-1);
  const w=hit?hit.w:1,h=hit?hit.h:1;
- return '<div class="kbCursor" style="grid-area:'+(gy+1)+'/'+(gx+1)+'/span '+h+'/span '+w+'"></div>'
+ if(pg.paged&&(gy+h<=pg.start||gy>=pg.start+pg.rows))return '';
+ const ly=max(0,gy-pg.start),sh=max(1,min(gy+h,pg.start+pg.rows)-max(gy,pg.start));
+ return '<div class="kbCursor" style="grid-area:'+(ly+1)+'/'+(gx+1)+'/span '+sh+'/span '+w+'"></div>'
 }
 function focusItemInCursor(o){
  if(!o)return;
@@ -9730,9 +9964,9 @@ function focusItemInCursor(o){
  const gi=p.gear.indexOf(o);
  if(gi>=0&&modal==='inventory'){bagCursor.area='gear';bagCursor.idx=gi;return}
  if(opened?.items.includes(o)){bagCursor.area='chest';bagCursor.x=o.gx;bagCursor.y=o.gy;return}
- if(modal==='vault'&&vault.items.includes(o)){bagCursor.area='vault';bagCursor.x=o.gx;bagCursor.y=o.gy;return}
+ if(modal==='vault'&&vault.items.includes(o)){bagCursor.area='vault';bagCursor.x=o.gx;bagCursor.y=o.gy;syncPageFor('vault',o.gy);return}
  if(modal==='inventory'&&safe.items.includes(o)){bagCursor.area='safe';bagCursor.x=o.gx;bagCursor.y=o.gy;return}
- if(p.bag.includes(o)){bagCursor.area='bag';bagCursor.x=o.gx;bagCursor.y=o.gy}
+ if(p.bag.includes(o)){bagCursor.area='bag';bagCursor.x=o.gx;bagCursor.y=o.gy;syncPageFor('bag',o.gy)}
 }
 function initBagCursor(k){
  bagCursor.carry=null;bagCursor.scrollPending=false;
@@ -9767,6 +10001,7 @@ function syncCursorSelection(){
    const m=gridMeta(bagCursor.area),sh=shape(o,bagCursor.carry.turn);
    bagCursor.x=clamp(bagCursor.x,0,max(0,m.w-sh.w));
    bagCursor.y=clamp(bagCursor.y,0,max(0,m.h-sh.h));
+   syncPageFor(bagCursor.area,bagCursor.y);
    selected=o;selectedDrop=null;return
   }
  }
@@ -9779,6 +10014,7 @@ function syncCursorSelection(){
  if(m){
   bagCursor.x=clamp(bagCursor.x,0,m.w-1);
   bagCursor.y=clamp(bagCursor.y,0,m.h-1);
+  syncPageFor(bagCursor.area,bagCursor.y);
   const hit=itemAtCell(m.items,bagCursor.x,bagCursor.y);
   selected=hit&&hit.known?hit:null;selectedDrop=null
  }else if(bagCursor.area==='gear'){
@@ -9983,12 +10219,14 @@ function bagQuickAction(){
  else status('按空格抓取整理，U 存入保险匣，L 锁定，Delete 丢弃')
 }
 function gridHTML(list,w,h,id){
- let bhCap=min(8,h);
- let scale=id==='vaultGrid'?6.58:modal==='vault'?max(6.58,bhCap):bhCap;
- let boardStyle=id==='vaultGrid'?';align-self:flex-start;--cell:min('+(26.7/6.58)+'cqw,'+(49.5/6.58)+'cqh)':id==='bagGrid'?';align-self:'+(h>8?'flex-start':'center')+';--cell:min('+(26.7/scale)+'cqw,'+(49.5/scale)+'cqh)':'';
- let s='<div id="'+id+'" class="board" style="--n:'+w+';--h:'+h+boardStyle+'">';
- for(let i=0;i<w*h;i++)s+='<div class="cell" style="grid-area:'+(floor(i/w)+1)+'/'+(i%w+1)+'"></div>';
- return s+list.map(o=>tileHTML(o,true)).join('')+kbCursorHTML(id)+'</div>'
+ const pg=gridPageInfo(id,h);
+ let s='<div id="'+id+'" class="board" data-page="'+pg.page+'" data-rows="'+pg.rows+'" style="--n:'+w+';--h:'+pg.rows+'">';
+ for(let y=0;y<pg.rows;y++)for(let x=0;x<w;x++){
+  const locked=pg.start+y>=pg.totalH;
+  s+='<div class="cell'+(locked?' lockedCell':'')+'" style="grid-area:'+(y+1)+'/'+(x+1)+'"></div>'
+ }
+ const visible=pg.paged?list.filter(o=>o.gy<pg.start+pg.rows&&o.gy+o.h>pg.start):list;
+ return s+visible.map(o=>tileHTML(o,true,pg.start,pg.rows)).join('')+kbCursorHTML(id)+'</div>'
 }
 const affixBaseMap=Object.fromEntries(cfg.affixes.map(([,k,v])=>[k,v]));
 function gearScore(o){
@@ -10098,8 +10336,12 @@ function gearCompareHTML(o){
   (deltas.length?'<div class="cmpDeltaRow">'+deltas.join('')+'</div>':'')+
   '</div>'
 }
-function tileHTML(o,grid){
- let hidden=!o.known,col=hidden?'#4b4654':itemColor(o),pos=grid?'grid-area:'+(o.gy+1)+'/'+(o.gx+1)+'/span '+o.h+'/span '+o.w+';':'';
+function tileHTML(o,grid,startRow=0,visRows=99){
+ let hidden=!o.known,col=hidden?'#4b4654':itemColor(o),pos='';
+ if(grid){
+  let vy=max(o.gy,startRow)-startRow,ve=min(o.gy+o.h,startRow+visRows)-startRow,vh=max(1,ve-vy);
+  pos='grid-area:'+(vy+1)+'/'+(o.gx+1)+'/span '+vh+'/span '+o.w+';'
+ }
  if(hidden)return '<span class="tile locked" data-item="'+o.id+'" role="img" aria-label="未辨识 · '+o.w+' × '+o.h+'" style="'+pos+'"></span>';
  let big=grid?min(1.86,max(o.w,o.h)*.84,({gem:1.43,ingot:1.48,chalice:1.33,scroll:1.48})[o.key]||2):.8;
  let better=isBetterGear(o);
@@ -10129,18 +10371,27 @@ function safePaneHTML(){
  return '<div class="safePane"><div class="safeHead"><span>◆ 守夜保险匣 '+SAFE_W+'×'+rows+'</span><small>阵亡不丢失</small></div><div class="safeRow">'+gridHTML(safe.items,SAFE_W,rows,'safeGrid')+upBtn+'</div></div>'
 }
 function rack(){
- const row=p.gear.map((o,i)=>'<div class="gearEntry'+(o&&selected===o?' selected':'')+(!batch&&modal==='inventory'&&bagCursor.area==='gear'&&bagCursor.idx===i?' kbFocus':'')+'" data-slot="'+i+'" '+(o?'data-item="'+o.id+'"':'')+'>'+
-  (o?tileHTML(o,false):'<span class="tile locked" style="--stroke:#574135;--icon:2.1cqw"><span data-sprite="'+gearSlotIcons[i]+'" data-hidden="true"></span></span>')+
-  '<div>'+(o?'<span style="color:'+itemColor(o)+'">'+itemName(o)+'</span><small>'+gearStat(o)+' · '+gearScore(o)+'分</small>':'<span>'+gearSlotNames[i]+'</span><small>空</small>')+'</div></div>').join('');
+ const knightSil='<svg class="dollSil" viewBox="0 0 110 186" aria-hidden="true"><path d="M55 10c11 0 17 8 17 20 0 8-4 14-9 17l19 8c8 4 12 12 10 25l-5 24-11-2 2-20-6-3-2 46 11 42-15 6-11-36-11 36-15-6 11-42-2-46-6 3 2 20-11 2-5-24c-2-13 2-21 10-25l19-8c-5-3-9-9-9-17 0-12 6-20 17-20z" fill="#cbb39c" stroke="#ffe1a0" stroke-width="1.5"/></svg>';
+ const dollSlots=[3,0,1,5,2,4].map(i=>{
+  const o=p.gear[i],col=o?itemColor(o):'#6c5345';
+  const kb=!batch&&modal==='inventory'&&bagCursor.area==='gear'&&bagCursor.idx===i;
+  const cls='dollSlot'+(i===0?' tall':'')+(o?' filled':'')+(o&&selected===o?' selected':'')+(kb?' kbFocus':'');
+  const tip=o?itemName(o)+' · '+gearStat(o)+' · '+gearScore(o)+'分':gearSlotNames[i]+'（空）';
+  return '<div class="'+cls+'" data-slot="'+i+'" '+(o?'data-item="'+o.id+'"':'')+' style="--stroke:'+col+';--shine:'+col+'36" title="'+tip+'">'+
+   (o?'<span data-sprite="'+o.key+'"></span>'+(o.tier>=1?'<i class="slotTier">'+['Ⅰ','Ⅱ','Ⅲ'][o.tier]+'</i>':'')+(o.plus?'<i class="slotPlus">+'+o.plus+'</i>':''):'<span class="slotEmpty">'+gearSlotNames[i]+'</span>')+
+  '</div>'
+ }).join('');
  const sets=activeSets();
  const setBadges=Object.values(gearSets).filter(s=>sets[s.id]>=2).map(s=>'<span style="border-color:'+s.color+';color:'+s.color+'">❖ '+s.name+' '+sets[s.id]+'/4</span>').join('');
- const loadoutHTML=home&&modal==='inventory'?'<div class="loadoutBar">'+[0,1,2].map(i=>{
-  const lo=loadouts[i];
-  return '<div class="loadoutSlot"><button class="'+(lo?'has':'')+'" data-cmd="applyLoadout-'+i+'" '+(lo?'':'disabled')+' title="'+(lo?'切换至配装方案 '+(i+1):'未保存方案')+'">'+(lo?'方案'+(i+1):'空方案')+'</button><button data-cmd="saveLoadout-'+i+'" title="保存当前穿戴到方案 '+(i+1)+'">存</button></div>'
- }).join('')+'</div>':'';
- return '<div class="gearRack"><div class="gearGrid">'+row+'</div>'+(setBadges?'<div class="setPills">'+setBadges+'</div>':'')+loadoutHTML+'<div class="filigree"></div><div class="attr">'+
- [['攻击',text(stat('power'))],['生命',text(stat('hp'))],['减伤',pct(stat('armor'))],['暴击',pct(stat('crit'))],['暴伤',pct(stat('critDmg'))],['移速',pct(stat('move'))],['技伤',pct(stat('magic'))],['冷却','−'+pct(1-stat('cd'))]].map(([name,v])=>'<div>'+name+'<span>'+v+'</span></div>').join('')+'</div>'+
- safePaneHTML()+'<div class="quiet">祝福　'+(bonusIds.map(boonLabel).join(' · ')||'尚未获得')+'</div></div>'
+ const seals=home&&modal==='inventory'?'<div class="dollSeals">'+[0,1,2].map(i=>{
+  const lo=loadouts[i],rn=['Ⅰ','Ⅱ','Ⅲ'][i];
+  return '<button type="button" class="'+(lo?'has':'')+'" data-cmd="applyLoadout-'+i+'" '+(lo?'':'disabled')+' title="'+(lo?'切换至配装方案 '+rn:'空方案')+'">'+rn+'</button><button type="button" data-cmd="saveLoadout-'+i+'" title="保存当前穿戴到方案 '+rn+'">存</button>'
+ }).join('')+'</div>':'<small>血瓶 ×'+p.pots+'</small>';
+ return '<div class="paperDollWrap"><div class="dollHead"><span>总评分 <b style="color:#ffe09c">'+totalGearScore()+'</b></span>'+seals+'</div>'+
+  '<div class="dollStage">'+knightSil+dollSlots+'</div>'+
+  (setBadges?'<div class="setPills">'+setBadges+'</div>':'')+
+  safePaneHTML()+
+  '<div class="dollFooter"><span>祝福 '+(bonusIds.length?bonusIds.slice(0,2).map(boonLabel).join(' · ')+(bonusIds.length>2?'…':''):'无')+'</span><span>暴伤 '+pct(stat('critDmg'))+'</span></div></div>'
 }
 function discoveryCard(item){
   let quality=itemColor(item);
@@ -10207,32 +10458,36 @@ function inspection(o){
   if(!wear)other=gearCompareHTML(o);
  }else text=describe(o);
  if(province.has(o.key))text+='<small>产地 · '+originText(o.key)+'</small>';
- if(wear)actions.push(cargoBtn('卸下','remove'));
- else if(inSafe)actions.push(cargoBtn('取出到行囊','fromSafe',false,true));
- else if(inside)actions.push(cargoBtn(mobile?'拿取':'拿取　F','take',false,true));
+ let primaryOps=[],iconOps=[];
+ if(wear)primaryOps.push(cargoBtn('卸 下 装 备','remove',false,true));
+ else if(inSafe)primaryOps.push(cargoBtn('取 出 到 行 囊','fromSafe',false,true));
+ else if(inside)primaryOps.push(cargoBtn(mobile?'拿 取':'拿 取　F','take',false,true));
  else{
-  if(isEquip)actions.push(cargoBtn('穿戴','equip',false,true));
-  if(o.kind==='flash'&&dark())actions.push(cargoBtn('照明　'+keyName('KeyX'),'flash',false,true));
-  if(o.kind==='return'&&!home)actions.push(cargoBtn('回城　V','recall',false,true));
-  if(o.kind==='potion')actions.push(cargoBtn('补充','consume',false,true));
-  if(o.kind==='tonic'&&!home)actions.push(cargoBtn('使用','consume',false,true));
-  if(o.kind==='tome'&&home)actions.push(cargoBtn('研习','consume',false,true));
-  if(opened)actions.push(cargoBtn('存入','store'));
-  if((modal==='inventory'||modal==='chest'||modal==='ground')&&min(o.w,o.h)<=SAFE_W&&max(o.w,o.h)<=max(SAFE_W,safeRows()))actions.push(cargoBtn('放入保险匣','toSafe'));
-  if(o.kind!=='currency'&&!inside)actions.push(cargoBtn(o.locked?'解锁':'锁定','toggleLock'));
+  if(isEquip)primaryOps.push(cargoBtn('⚔ 穿 戴 装 备','equip',false,true));
+  if(o.kind==='flash'&&dark())primaryOps.push(cargoBtn('照 明　'+keyName('KeyX'),'flash',false,true));
+  if(o.kind==='return'&&!home)primaryOps.push(cargoBtn('回 城　V','recall',false,true));
+  if(o.kind==='potion')primaryOps.push(cargoBtn('补 充 血 瓶','consume',false,true));
+  if(o.kind==='tonic'&&!home)primaryOps.push(cargoBtn('使 用 药 剂','consume',false,true));
+  if(o.kind==='tome'&&home)primaryOps.push(cargoBtn('研 习 技 能','consume',false,true));
+  if(modal==='merchant'&&o.kind!=='currency')primaryOps.push(cargoBtn(o.locked?'已锁定':'出 售　+'+price(o)+' 金','sell',!!o.locked,!isEquip));
+  if(opened)primaryOps.push(cargoBtn('存 入 箱 中','store'));
+  iconOps.push(cargoBtn('↻ 转向','turn',o.w===o.h));
+  iconOps.push(cargoBtn(o.locked?'🔓 解锁':'🔒 锁','toggleLock',o.kind==='currency'));
+  const canSafe=(modal==='inventory'||modal==='chest'||modal==='ground')&&min(o.w,o.h)<=SAFE_W&&max(o.w,o.h)<=max(SAFE_W,safeRows());
+  iconOps.push(cargoBtn('🛡 保险','toSafe',!canSafe));
   if((modal==='inventory'||modal==='chest'||modal==='ground')&&p.bag.includes(o)){
    const arm=home&&confirmDropId===o.id;
-   actions.push(cargoBtn(o.locked?'已锁定':arm?'确认销毁':home?'丢弃':'丢弃到地面','dropItem',!!o.locked))
-  }
-  if(modal==='merchant'&&o.kind!=='currency')actions.push(cargoBtn(o.locked?'已锁定':'出售 '+price(o),'sell',!!o.locked))
+   iconOps.push(cargoBtn(o.locked?'🔒':'🗑 '+(arm?'确认':'丢弃'),'dropItem',!!o.locked))
+  }else iconOps.push(cargoBtn('✕ 关闭','leave'));
  }
+ const opsHTML='<div class="opsPrimary">'+(primaryOps.join('')||cargoBtn('返回探索','leave'))+'</div>'+(iconOps.length?'<div class="opsIcons">'+iconOps.join('')+'</div>':'');
  const lastRelicWarn=modal==='merchant'&&!inside&&!inSafe&&!wear&&!o.locked&&undisplayedLastRelics([o]).length?'<div class="warnBox">⚠ 珍藏馆尚未陈列此藏品，且为持有的最后一件。出售后需重新拾取才能陈列。</div>':'';
  let preview=isEquip&&o.type<=2?'<canvas id="tryOn" width="144" height="88" aria-label="穿戴预览"></canvas>':'<span data-sprite="'+o.key+'"></span>';
  if(isEquip&&o.type===0){
   let spec=weaponSpec(o.key),rate=stat('speed')-itemAffixVal(p.gear[0],'speed')+itemAffixVal(o,'speed');
   text+='<div class="fitSummary">轻击 '+weaponRate(spec,rate)+' 次/秒　首击 '+(spec.moves[0][2]/10).toFixed(1)+' 米<br>'+spec.tech[3]+'　'+reachLabel(weaponMove(o.key,3))+'</div>'
  }
- return '<div class="inspector">'+preview+'<b style="color:'+itemColor(o)+'">'+itemName(o)+(o.count>1?' ×'+o.count:'')+(o.locked?' 🔒':'')+'</b><div class="caption">'+tiers[o.grade][0]+' · '+itemClass(o)+'　'+o.w+' × '+o.h+'　'+salePrice(o)+unitPriceText(o)+'</div><div class="filigree"></div><div class="flavor">'+text+'</div>'+lastRelicWarn+'<div class="quiet">'+(wear?'已穿戴':other)+'</div></div><div class="ops">'+(actions.join('')||cargoBtn('返回探索','leave'))+'</div>'
+ return '<div class="inspector">'+preview+'<b style="color:'+itemColor(o)+'">'+itemName(o)+(o.count>1?' ×'+o.count:'')+(o.locked?' 🔒':'')+'</b><div class="caption">'+tiers[o.grade][0]+' · '+itemClass(o)+'　'+o.w+' × '+o.h+'　'+salePrice(o)+unitPriceText(o)+'</div><div class="filigree"></div><div class="flavor">'+text+'</div>'+lastRelicWarn+'<div class="quiet">'+(wear?'已穿戴':other)+'</div></div><div class="ops" style="flex-direction:column;gap:0">'+opsHTML+'</div>'
 }
 function eligibleGoods(){
  return p.bag.filter(v=>v.known&&v.kind!=='currency'&&!v.locked)
@@ -10286,9 +10541,12 @@ function vaultHTML(){
  const vRelicNext=!price&&vault.level<VAULT_MAX_LEVEL;
  const vExpandBtn=price?cargoBtn('扩容 '+VW*vaultRules.addRows+' 格 · '+price+' 金','upgradeVault',campGold()<price):vRelicNext?cargoBtn('藏品扩仓 · Lv.'+(vault.level+1),'openExpandVault',false,true):cargoBtn('已达上限','upgradeVault',true);
  const bulkCnt=bulkSalvageList('purple').length;
- const board=(bank,list,w,h)=>'<div class="col"><div class="colTitle">'+(bank?'<span class="secure">仓库　'+w+' × '+h+'</span>':'随身背包　'+w+' × '+h)+'<small>已用 '+occupied(list)+' / '+w*h+' 格'+((bank&&h>6)||(!bank&&h>8)?' · 可上下滚动':'')+'</small></div><div class="storageGrid'+(bank?' vaultScroll':h>8?' bagScroll':'')+'">'+gridHTML(list,w,h,bank?'vaultGrid':'bagGrid')+'</div><div class="ops">'+
- (bank?cargoBtn('整理仓库','arrangeVault')+vExpandBtn+(bulkCnt?cargoBtn('批量拆解 ('+bulkCnt+')','goSalvage'):''):
- cargoBtn('整理背包','sort')+cargoBtn('一键存入非金币物品','depositAll',!p.bag.some(v=>v.kind!=='currency')))+'</div></div>';
+ const board=(bank,list,w,h)=>{
+  const pBar=bank?pageBarHTML('vault',vaultPage,vaultPages()):pageBarHTML('bag',bagPage,bagPages());
+  return '<div class="col"><div class="colTitle">'+(bank?'<span class="secure">仓库　'+occupied(list)+' / '+w*h+'</span>':'随身背包　'+occupied(list)+' / '+w*h)+pBar+'</div><div class="storageGrid">'+gridHTML(list,w,h,bank?'vaultGrid':'bagGrid')+'</div><div class="ops">'+
+  (bank?cargoBtn('整理仓库','arrangeVault')+vExpandBtn+(bulkCnt?cargoBtn('批量拆解 ('+bulkCnt+')','goSalvage'):''):
+  cargoBtn('整理背包','sort')+cargoBtn('一键存入非金币','depositAll',!p.bag.some(v=>v.kind!=='currency')))+'</div></div>'
+ };
  let summary=o?'<div class="inspector"><span data-sprite="'+o.key+'"></span><b style="color:'+itemColor(o)+'">'+itemName(o)+(o.count>1?' ×'+o.count:'')+(o.locked?' 🔒':'')+'</b><div class="caption">'+tiers[o.grade][0]+' · '+itemClass(o)+'　'+o.w+' × '+o.h+'　'+salePrice(o)+unitPriceText(o)+'</div><div class="filigree"></div><div class="flavor">'+(o.kind==='gear'?describe(o)+gearCompareHTML(o):o.kind==='currency'?'营地消费时将自动优先使用随身金币，不足时补扣仓库金币。':describe(o))+'</div>'+(o.count>1?'<div class="ops">'+cargoBtn((stored?'取出':'存入')+'一半 · '+floor(o.count/2),'half')+'</div>':'')+'</div><div class="ops">'+(o.kind!=='currency'?cargoBtn(o.locked?'解锁':'锁定','toggleLock'):'')+cargoBtn('转向　R','turn',o.w===o.h)+cargoBtn((stored?'取出':'存入')+'　F','transfer',false,true)+'</div>':
  '<div class="inspector"><span data-sprite="seal"></span><b class="secure">营地保管</b><div class="filigree"></div><div class="flavor">仓库物品与金币会在阵亡后保留。<br>营地铁匠与古物商均可直接使用仓库中的材料、图纸与藏品。</div><div class="quiet">点选物品可查看、锁定和转移。<br>金币可整叠或分半存取。</div></div><div class="ops">'+cargoBtn('返回营地','leave')+'</div>';
  let cash=vaultGold();
@@ -10305,6 +10563,16 @@ function vaultTransfer(o,half=false){
 function vaultCommand(cmd){
  if(!home||modal!=='vault'||drag)return;
  if(cmd==='leave'){leavePanel();return}
+ if(cmd==='vaultPrev'||cmd==='vaultNext'){
+  vaultPage=clamp(vaultPage+(cmd==='vaultNext'?1:-1),0,vaultPages()-1);
+  if(bagCursor.area==='vault')bagCursor.y=clamp(vaultPage*PAGE_ROWS+(bagCursor.y%PAGE_ROWS),0,vaultRows()-1);
+  sound('pack');renderCargo();return
+ }
+ if(cmd==='bagPrev'||cmd==='bagNext'){
+  bagPage=clamp(bagPage+(cmd==='bagNext'?1:-1),0,bagPages()-1);
+  if(bagCursor.area==='bag')bagCursor.y=clamp(bagPage*PAGE_ROWS+(bagCursor.y%PAGE_ROWS),0,BH-1);
+  sound('pack');renderCargo();return
+ }
  if(cmd==='goSalvage'){smithTab='salvage';bulkSalvageMode=bulkSalvageList('blue').length?'blue':'purple';panel('smith');return}
  let cost=vaultRules.prices[vault.level],o=selected,bank=vault.items.includes(o),ok=false;
  if(cmd==='upgradeVault'){
@@ -10368,10 +10636,11 @@ function cargoHTML(){
  const shopExpandBtn=expand?cargoBtn('扩容 8 格 · '+expand+' 金','expand',campGold()<expand):bagRelicNext?cargoBtn('藏品扩包 · '+BW*(BH+1)+' 格','openExpandBag',false,true):cargoBtn('行囊已达上限','expand',true);
  const campBulkCnt=home&&modal==='inventory'?bulkSalvageList('purple').length:0;
  const leftOps=shop?shopExpandBtn:gMode?cargoBtn('尝试全拾','pickAllGround',!nearbyGroundDrops().length,true)+cargoBtn('返回探索　Esc','leave'):ch?cargoBtn(ch.searched?'全部拿取　T':'拿取已发现　T','all',!ch.items.some(o=>o.known),true)+cargoBtn('背包　B','bag'):cargoBtn('返回　Esc','leave')+(campBulkCnt?cargoBtn('批量拆解 ('+campBulkCnt+')','goSalvage'):'')+(home&&bagRelicNext?cargoBtn('藏品扩包 · '+BW*(BH+1)+' 格','openExpandBag',false,true):'');
+ const headStats=modal==='inventory'?'<div class="headStats"><span>攻 <b>'+text(stat('power'))+'</b></span><span>血 <b>'+text(stat('hp'))+'</b></span><span>减伤 <b>'+pct(stat('armor'))+'</b></span><span>暴击 <b>'+pct(stat('crit'))+'</b></span><span>冷却 <b>−'+pct(1-stat('cd'))+'</b></span></div>':'<span class="where">'+(home?'余烬营地':expedition.zones[region][0])+'　/　Lv.'+career.level+'</span>';
  return '<button data-do="back" class="close" aria-label="关闭">×</button>'+(shop?campNav():'')+
- '<div class="cargoHead"><h2>'+(shop?'商人 · 绫':gMode?'地面战利品':ch?(ch.kind==='corpse'?'尸骸搜寻':'宝箱搜索'):'随行背包')+'</h2><span class="where">'+(home?'余烬营地':expedition.zones[region][0])+'　/　守夜骑士 Lv. '+career.level+'</span>'+purseHTML()+'</div>'+
- '<div class="cols"><div class="col"><div class="colTitle">'+(shop?'今日货架<small>回营刷新</small>':gMode?'地面散落物<small>共 '+nearbyGroundDrops().length+' 件 · 战斗已暂停</small>':ch?cacheTitle(ch)+'<em>'+ch.size+' × '+ch.size+'</em>':'穿戴装备<small>总评分 '+totalGearScore()+' · 血瓶 × '+p.pots+'</small>')+'</div>'+shelf+'<div class="ops">'+(batch?'<span class="quiet">批量出售中，仅可勾选行囊物品</span>':leftOps)+'</div></div>'+
- '<div class="col"><div class="colTitle">行囊 <small>已用 '+area+' / '+BW*BH+' 格'+(BH>8?' · 可上下滚动':'')+'</small></div>'+(BH>8?'<div class="bagScroll">'+gridHTML(p.bag,BW,BH,'bagGrid')+'</div>':gridHTML(p.bag,BW,BH,'bagGrid'))+
+ '<div class="cargoHead"><h2>'+(shop?'商人 · 绫':gMode?'地面战利品':ch?(ch.kind==='corpse'?'尸骸搜寻':'宝箱搜索'):'随行背包')+'</h2>'+headStats+purseHTML()+'</div>'+
+ '<div class="cols"><div class="col"><div class="colTitle">'+(shop?'今日货架<small>回营刷新</small>':gMode?'地面散落物<small>共 '+nearbyGroundDrops().length+' 件 · 战斗已暂停</small>':ch?cacheTitle(ch)+'<em>'+ch.size+' × '+ch.size+'</em>':'守夜武装<small>血瓶 ×'+p.pots+'</small>')+'</div>'+shelf+'<div class="ops">'+(batch?'<span class="quiet">批量出售中，仅可勾选行囊物品</span>':leftOps)+'</div></div>'+
+ '<div class="col"><div class="colTitle">行囊　'+area+' / '+BW*BH+pageBarHTML('bag',bagPage,bagPages())+'</div>'+gridHTML(p.bag,BW,BH,'bagGrid')+
  '<div class="ops">'+(batch?cargoBtn('全选','mark-all',batch.review)+cargoBtn('取消全选','clearMarks',batch.review):cargoBtn('一键整理','sort')+cargoBtn('转向　R','turn',!selected||selected.w===selected.h||p.gear.includes(selected))+(shop?cargoBtn('批量出售','batch',!eligibleGoods().length):''))+'</div></div>'+
  '<div class="col"><div class="colTitle">'+(batch?(batch.review?'确认清单':'批量出售'):'物品详情')+' <small>'+(gMode&&selectedDrop?'地面散落':selected?selected.known?(p.gear.includes(selected)?'已穿戴':safe.items.includes(selected)?'保险匣内':ch?.items.includes(selected)?(ch.kind==='corpse'?'遗骸内':'宝箱内'):'行囊内'):'':'')+'</small></div>'+(batch?saleCard():(gMode&&selectedDrop?groundInspector(selectedDrop):inspection(selected)))+'</div></div>'+
  '<div class="statusLine"><span id="feedback" class="'+(errorMsg?'bad':'')+'">'+(message||(shop?'点选行囊物品可出售，整叠回收':gMode?'可选中行囊物品点「丢弃」腾出空间，再拾取地面高价值战利品':ch?'离开会保留搜索进度':'装备需手动穿戴，支持丢弃与锁定保护'))+'</span><span class="quiet">'+(batch?'Esc 返回上一步':mobile?'点选后点空格移动 · 双击快速操作':(ch?'WASD 选格 · 空格抓取 · F 拿取 · T 全拿 · R 转向 · Tab 切栏':'WASD 选格 · 空格抓取 · F 快捷 · R 转向 · T 整理 · Tab 切栏 · Esc 关闭'))+'</span></div>'
@@ -10502,6 +10771,11 @@ function command(cmd){
  if(batch||cmd==='batch'){saleCommand(cmd);return}
  let o=selected,box=opened,inside=box?.items.includes(o),ok=false;
  if(cmd==='leave'){leavePanel();return}
+ if(cmd==='bagPrev'||cmd==='bagNext'){
+  bagPage=clamp(bagPage+(cmd==='bagNext'?1:-1),0,bagPages()-1);
+  if(bagCursor.area==='bag')bagCursor.y=clamp(bagPage*PAGE_ROWS+(bagCursor.y%PAGE_ROWS),0,BH-1);
+  sound('pack');renderCargo();return
+ }
  if(cmd==='goSalvage'){smithTab='salvage';bulkSalvageMode=bulkSalvageList('blue').length?'blue':'purple';panel('smith');return}
  if(cmd==='bag'){opened=null;panel('inventory');return}
  if(cmd==='purchase'||cmd==='expand'||cmd.startsWith('stock-')){shopCommand(cmd);return}
@@ -10598,23 +10872,25 @@ function command(cmd){
 function gridAt(ev){
  for(let id of ['bagGrid','chestGrid','vaultGrid','safeGrid']){
   let node=el(id);if(!node)continue;
-  let clip=node.closest('.vaultScroll,.bagScroll');
-  if(clip){let cb=clip.getBoundingClientRect();if(ev.clientX<cb.left||ev.clientX>cb.right||ev.clientY<cb.top||ev.clientY>cb.bottom)continue}
   let box=node.getBoundingClientRect(),x=(ev.clientX-box.left)/box.width,y=(ev.clientY-box.top)/box.height;
   if(matchMedia('(orientation:portrait)').matches)[x,y]=[y,1-x];
   if(x<0||y<0||x>=1||y>=1)continue;
   let bag=id==='bagGrid',bank=id==='vaultGrid',sf=id==='safeGrid',w=bag?BW:bank?VW:sf?SAFE_W:opened.size,h=bag?BH:bank?vaultRows():sf?safeRows():opened.size;
-  return {node,w,h,items:bag?p.bag:bank?vault.items:sf?safe.items:opened.items,x:floor(w*x),y:floor(h*y)}
+  let pg=gridPageInfo(id,h),absY=pg.start+floor(pg.rows*y);
+  if(absY>=h)return null;
+  return {node,w,h,visRows:pg.rows,startRow:pg.start,paged:pg.paged,items:bag?p.bag:bank?vault.items:sf?safe.items:opened.items,x:floor(w*x),y:absY}
  }
 }
 function destination(ev){
  let target=gridAt(ev);if(!target||!drag)return;
  let o=drag.o,{w,h,turned}=shape(o,drag.turn);
- let gx=clamp(target.x-(drag.turn?drag.ay:drag.ax),0,target.w-w),gy=clamp(target.y-(drag.turn?drag.ax:drag.ay),0,target.h-h);
+ let minY=target.startRow,maxY=min(target.h,target.startRow+target.visRows)-h;
+ let gx=clamp(target.x-(drag.turn?drag.ay:drag.ax),0,max(0,target.w-w));
+ let gy=maxY>=minY?clamp(target.y-(drag.turn?drag.ax:drag.ay),minY,maxY):minY;
  let cell={gx,gy,w,h,turned};
  let stack=stackOf(target.items,o);
  let merge=stack&&!target.items.includes(o)&&(target.items===p.bag||target.items===vault.items||target.items===safe.items||stack.gx===gx&&stack.gy===gy);
- return {...target,cell,valid:merge||fits(target.items,o,gx,gy,target.w,target.h,drag.turn)}
+ return {...target,cell,valid:w<=target.w&&maxY>=minY&&(merge||((!target.paged||!crossesPage(gy,h,target.h))&&fits(target.items,o,gx,gy,target.w,target.h,drag.turn)))}
 }
 function moveTo(o,target){
  let {items,w,h,cell}=target;
@@ -10642,18 +10918,18 @@ function drawDrag(e){
  let icon=size*min(1.7,.78*max(w,h));
  ghost.firstChild.style.cssText+=';width:'+icon+'px;height:'+icon+'px;max-width:none;max-height:none;position:absolute';
  if(target){
-  let {node,cell}=target;
+  let {node,cell}=target,ly=cell.gy-target.startRow;
   let anchor=pointerPos({clientX:node.getBoundingClientRect().left,clientY:node.getBoundingClientRect().top});
   if(matchMedia('(orientation:portrait)').matches)anchor.y-=360*node.offsetHeight/stage.clientHeight;
   pt.x=anchor.x+640*(cell.gx+w/2)*node.offsetWidth/target.w/stage.clientWidth;
-  pt.y=anchor.y+360*(cell.gy+h/2)*node.offsetHeight/target.h/stage.clientHeight
+  pt.y=anchor.y+360*(ly+h/2)*node.offsetHeight/target.visRows/stage.clientHeight
  }
  ghost.style.left=pt.x/6.4+'%';ghost.style.top=pt.y/3.6+'%';
  ghost.style.borderColor=target?.valid?'#82feba':'#ff8b72';
  status(o.name+'　'+w+' × '+h+(w===h?'':keyText('　拖动时按 R 转向'))+(target&&!target.valid?' · 无法放置':''),!!target&&!target.valid);
  if(!target)return;
- let {gx,gy}=target.cell;
- for(let i=0;i<w;i++)for(let j=0;j<h;j++)target.node.children[(gy+j)*target.w+gx+i]?.classList.add(target.valid?'valid':'invalid')
+ let {gx,gy}=target.cell,ly=gy-target.startRow;
+ for(let i=0;i<w;i++)for(let j=0;j<h;j++)if(ly+j>=0&&ly+j<target.visRows)target.node.children[(ly+j)*target.w+gx+i]?.classList.add(target.valid?'valid':'invalid')
 }
 let lastPick=0,lastPickAt=0,batch=null;
 function quickTake(){
@@ -10675,7 +10951,7 @@ el('panel').addEventListener('pointerdown',e=>{
   status('已勾选 '+batch.ids.size+' 组，可点选调整');renderCargo();return
  }
  if(!tile){
-  const gSlot=e.target.closest('.gearEntry[data-slot]');
+  const gSlot=e.target.closest('.dollSlot[data-slot],.gearEntry[data-slot]');
   if(gSlot&&modal==='inventory'){bagCursor.area='gear';bagCursor.idx=Number(gSlot.dataset.slot);bagCursor.carry=null;renderCargo();return}
   if(!grid)return;
   bagCursor.area=gridAreaOf(grid.node.id);bagCursor.x=grid.x;bagCursor.y=grid.y;bagCursor.carry=null;
@@ -10894,21 +11170,30 @@ function renderSmith(note=''){
   const nt=gearTiers[min(2,(chosenGear.tier||0)+1)];
   extraBox='<div class="filigree"></div><div class="curioNeed"><b>阶位升阶：'+gearTiers[chosenGear.tier||0].label+' → '+nt.label+'</b><br>· 主属性与全部词缀按高阶倍率同步跃升<br>· 保留符文孔、已镶嵌符文、神话词条与暗金特效<br>· 强化等级保留至多 +5（上限提升至 +'+nt.maxPlus+'）<br>消耗：'+catalog[ascCore][1]+' '+ascCoreHave+' / '+ascCoreNeed+' · 金币 '+campGold()+' / '+ascGold+'</div>'
  }
- let menu='<div class="smithMenu">'+workBtn('打造','craft',craft)+workBtn('强化','temper',temper)+workBtn('洗练','reforge',reforge)+workBtn('符文','socket',socket)+workBtn('升阶','ascend',ascend)+workBtn('拆解','salvage',salvage)+'</div>';
- let runeCraftBar='<div class="ops" style="margin-top:.25cqw;gap:.35cqw">'+
-  '<button class="btn" style="font-size:.86cqw;min-height:2.2cqw" title="消耗 2 件任意材料 + 1 淬火石 + 50 金合成随机符文" data-work="craftRune" '+(mats.reduce((s,o)=>s+o.count,0)<2||total<1||campGold()<50?'disabled':'')+'>合符文 · 50金</button>'+
-  '<button class="btn" style="font-size:.86cqw;min-height:2.2cqw" title="消耗 1 侵蚀/永夜晶核 + 99 金，必出金/红高阶符文" data-work="craftHiRune" '+((coreCount('erodeCore')+coreCount('nightCore'))<1||campGold()<99?'disabled':'')+'>晶核符文 · 99金</button></div>';
+ let railBtns=[['craft','🔨','打造'],['temper','🔥','强化'],['reforge','🎲','洗练'],['socket','💎','符文'],['ascend','⬆','升阶'],['salvage','♻','拆解']].map(([id,ic,nm])=>'<button type="button" data-work="'+id+'" class="'+(smithTab===id?'on':'')+'"><span>'+ic+'</span>'+nm+'</button>').join('');
+ let runeCraftBar='<div class="ops" style="margin-top:.22cqw;gap:.35cqw">'+
+  '<button class="btn" style="font-size:.82cqw;min-height:2cqw" title="消耗 2 件任意材料 + 1 淬火石 + 50 金合成随机符文" data-work="craftRune" '+(mats.reduce((s,o)=>s+o.count,0)<2||total<1||campGold()<50?'disabled':'')+'>合符文 · 50金</button>'+
+  '<button class="btn" style="font-size:.82cqw;min-height:2cqw" title="消耗 1 侵蚀/永夜晶核 + 99 金，必出金/红高阶符文" data-work="craftHiRune" '+((coreCount('erodeCore')+coreCount('nightCore'))<1||campGold()<99?'disabled':'')+'>晶核符文 · 99金</button></div>';
  let bulkBar=salvage?'<div class="bulkSalvageBar">'+bulkSalvageDefs.map(([m,txt,tip])=>{
   const cnt=bulkSalvageList(m).length;
   return '<button type="button" data-work="bulk-'+m+'" class="'+(bulkSalvageMode===m?'active':'')+'" title="'+tip+'" '+(!cnt?'disabled':'')+'>'+txt+' ('+cnt+')</button>'
  }).join('')+'</div>':'';
- let rows=craft?'<div class="col"><div class="colTitle">选择图纸<small>消耗 1 张 · 跨行囊与仓库</small></div>'+list(blueprints,chosenPlan,'暂无图纸。可在古物商墨尘处以藏品兑换，或在尸骸与精英中寻找。')+'</div><div class="col"><div class="colTitle">选择材料<small>消耗 2 件 · 跨行囊与仓库</small></div>'+list(mats,chosenMat,'暂无材料。击杀小怪、开启宝箱或在古物商处兑换均可获得。')+'</div>':
-  socket?'<div class="col"><div class="colTitle">选择带孔装备<small>史诗 1 孔 · 传说+6/神话 2 孔</small></div>'+list(socketable,chosenGear,'暂无带符文孔的装备（史诗及以上装备自带孔位）。')+'</div><div class="col"><div class="colTitle">选择符文<small>精英/首领/宝箱掉落或下方合成</small></div>'+list(runes,chosenRune,'暂无符文。可点击下方合成符文，或在远征击败精英/首领获取。')+runeCraftBar+'</div>':
-  '<div class="col wide"><div class="colTitle">'+(salvage?'选择要拆解的装备<small>未穿戴且未锁定 · 支持下方一键批量拆解</small>':reforge?'选择精良及以上装备<small>支持锁定心仪词缀 · 淬火石 ×'+total+'</small>':ascend?'选择可升阶装备<small>可升至当前已解锁世界阶位（'+worldTiers[unlockedWorldTier].label+'）</small>':'选择装备<small>已穿戴 / 行囊 / 仓库 · 淬火石 ×'+total+'</small>')+'</div>'+list(salvage?salvageable:reforge?reforgeable:ascend?ascendable:equipment,chosenGear,salvage?'暂无可拆解的闲置装备（已穿戴与已锁定装备已保护）。':reforge?'需要精良（蓝）及以上品质的装备才可洗练词缀。':ascend?(unlockedWorldTier===0?'击败 Ⅰ 阶四首领解锁 Ⅱ 阶后即可为装备升阶。':'所有装备均已达到当前最高世界阶位。'):'可打造装备，或在远征尸骸与古物商处获得。')+bulkBar+'</div>';
+ let trayHTML=craft?'<div class="anvilTray"><div class="colTitle">选择图纸<small>消耗 1 张</small></div>'+list(blueprints,chosenPlan,'暂无图纸，可在古物商或尸骸获取。')+'<div class="colTitle" style="margin-top:.25cqw">选择材料<small>消耗 2 件</small></div>'+list(mats,chosenMat,'暂无材料。')+'</div>':
+  socket?'<div class="anvilTray"><div class="colTitle">带孔装备<small>史诗1孔 · 传说+6/神话2孔</small></div>'+list(socketable,chosenGear,'暂无带孔装备。')+'<div class="colTitle" style="margin-top:.25cqw">选择符文<small>可免费插拔</small></div>'+list(runes,chosenRune,'暂无符文，可下方合成。')+runeCraftBar+'</div>':
+  '<div class="anvilTray"><div class="colTitle">'+(salvage?'选择拆解装备<small>未穿戴未锁</small>':reforge?'精良以上装备<small>淬火石 ×'+total+'</small>':ascend?'可升阶装备<small>上限 '+worldTiers[unlockedWorldTier].label+'</small>':'选择强化装备<small>淬火石 ×'+total+'</small>')+'</div>'+list(salvage?salvageable:reforge?reforgeable:ascend?ascendable:equipment,chosenGear,salvage?'暂无可拆解闲置装备。':reforge?'需要精良及以上装备才可洗练。':ascend?(unlockedWorldTier===0?'解锁 Ⅱ 阶世界后开放升阶。':'装备均已达当前最高阶位。'):'暂无可用装备。')+bulkBar+'</div>';
  let showResult=forgeResult&&craft;
- let btnLabel=craft&&forgeResult?'继续选材':reason||(craft?'打造 '+gt.label+' · '+cost+' 金':temper?'强化 · '+cost+' 金':salvage?(bulkSalvageMode?'确认批量拆解（'+bulkItems.length+' 件）':'确认拆解'):socket?'镶嵌符文（免费）':ascend?'升阶至 '+gearTiers[min(2,(chosenGear?.tier||0)+1)].label+' · '+cost+' 金':'洗练未锁词缀 · '+cost+' 金');
+ let btnLabel=craft&&forgeResult?'继 续 选 材':reason||(craft?'🔨 铸 造 '+gt.label+' · '+cost+' 金':temper?'🔥 淬 火 强 化 · '+cost+' 金':salvage?(bulkSalvageMode?'♻ 批 量 拆 解 ('+bulkItems.length+' 件)':'♻ 确 认 拆 解'):socket?'💎 镶 嵌 符 文':ascend?'⬆ 阶 位 升 阶 · '+cost+' 金':'🎲 洗 练 未 锁 词 缀 · '+cost+' 金');
+ let gemHTML=item&&item.kind==='gear'?'<div class="anvilGems"><span class="'+(item.m3?'lit':'')+'">◆ +3 词缀</span><span class="'+(item.m6?'lit':'')+'">◆ +6 孔位</span><span class="'+(item.m9?'lit':'')+'">◆ +9 觉醒</span></div>':'';
+ let haloCol=item?itemColor(item):'#ffaa54';
  pane.className='panel cargo workshop';
- pane.innerHTML='<button class="close" data-do="back">×</button>'+campNav()+'<div class="cargoHead"><h2>铁匠 · 铁山</h2>'+menu+purseHTML()+'</div><div class="cols">'+rows+'<div class="col"><div class="colTitle">'+(showResult?'打造完成':craft?'打造预览':temper?'强化与突破':salvage?'拆解预览':socket?'符文孔位':ascend?'阶位升阶':'锁定洗练')+'<small>'+(craft?'可选 Ⅰ/Ⅱ/Ⅲ 阶打造':temper?'+3/+6/+9 里程碑突破':salvage?'回收材料、晶核与符文':socket?'支持免费拆卸更换':ascend?'保留词缀与符文':'锁定后仅重随其余词缀')+'</small></div><div class="inspector result'+(forgeResult?' newFind':'')+'"><span data-sprite="'+key+'"></span><b style="color:'+(item?itemColor(item):'#f9dca7')+'">'+(item?(item.unique?'★ 暗金 · ':tiers[item.grade][0]+' · '):'')+label+'</b>'+detail+extraBox+'</div><div class="ops">'+workBtn(btnLabel,'apply',true,!!reason&&!showResult)+'</div></div></div><div class="statusLine"><span id="feedback">'+(note||(craft?'支持跨行囊与仓库使用图纸、材料、晶核与金币。':salvage?'拆解高阶传说/神话装备可返还晶核，已镶嵌符文会自动退回。':socket?'同一枚符文镶嵌在武器、护甲、饰品上会触发不同部位效果，可随时免费拔插。':ascend?'升阶可将心仪的 Ⅰ/Ⅱ 阶极品与暗金装备同步强化至高阶。':reforge?'点击词缀右侧按钮可锁定满意词条，神话装备还可单独重洗神话词条。':'强化至 +3 / +6 / +9 将分别触发词缀增幅、额外符文孔与大师铭刻觉醒！'))+'</span><span class="quiet">Esc 离开铁匠铺</span></div>';
+ pane.innerHTML='<button class="close" data-do="back">×</button>'+campNav()+'<div class="cargoHead"><h2>铁匠 · 铁山</h2><span class="where">淬火石 ×'+total+' · 侵蚀核 ×'+coreCount('erodeCore')+' · 永夜核 ×'+coreCount('nightCore')+'</span>'+purseHTML()+'</div>'+
+  '<div class="anvilGrid"><div class="craftRail">'+railBtns+'</div>'+
+  '<div class="anvilPedestal'+(forgeResult?' newFind':'')+'"><div class="anvilBody"><div class="colTitle" style="justify-content:center;border:none;padding:0;margin-bottom:.25cqw">'+(showResult?'✦ 铸 造 完 成 ✦':craft?'铸 造 铁 砧':temper?'淬 火 强 化':salvage?'熔 炉 拆 解':socket?'符 文 铭 刻':ascend?'阶 位 升 阶':'词 缀 洗 练')+'</div>'+
+  '<div class="anvilHalo" style="border-color:'+haloCol+'88;box-shadow:0 0 1.4cqw '+haloCol+'33"><span data-sprite="'+key+'"></span></div>'+
+  '<b style="display:block;font-size:1.12cqw;margin:.2cqw 0;color:'+haloCol+'">'+(item?(item.unique?'★ 暗金 · ':tiers[item.grade][0]+' · '):'')+label+'</b>'+gemHTML+detail+extraBox+'</div>'+
+  '<div class="ops" style="margin-top:.3cqw;flex:none">'+workBtn(btnLabel,'apply',true,!!reason&&!showResult)+'</div></div>'+
+  trayHTML+'</div>'+
+  '<div class="statusLine"><span id="feedback">'+(note||(craft?'支持跨行囊与仓库使用图纸、材料、晶核与金币。':salvage?'拆解高阶装备返还晶核，已镶嵌符文自动退回。':socket?'符文按武器/护甲/饰品槽位生效，随时免费拔插。':ascend?'升阶保留词缀、符文孔、神话词条与暗金特效。':reforge?'点击词缀右侧可锁定满意词条，神话装备可重洗神话词条。':'强化至 +3 / +6 / +9 依次觉醒词缀增幅、额外符文孔与大师铭刻！'))+'</span><span class="quiet">Esc 离开铁匠铺</span></div>';
  fillArt(pane);hud()
 }
 function useStack(o,n){
@@ -11890,27 +12175,59 @@ function talentTree(){
   return '先投入 1 点「'+J.talents[pn][0]+'」'
  };
  const hint=learned?(active?'核心 · 已激活':replace?'核心 · 点击上方槽位替换':'核心 · 已学习，待激活'):!canReach(i)?needMsg():full?'已满阶':!available()?'升级可获得天赋点':'可投入 1 点';
- const group=(bname,b)=>{
-  let hue=['#ffa67c','#83e0c0','#a4c8ff'][b];
-  return '<section class="'+(branch===b&&!isParagon?'chosen':'')+'" style="--hue:'+hue+'"><header>'+bname+'<em>'+branchTotals(b)+' / '+totals(J.ranks)+'</em></header><div class="nodes">'+
-   J.ranks.map((limit,j)=>{
-    let id=b*BRANCH_SIZE+j,[title,,sprite]=J.talents[id];
-    return '<button data-do="node-'+id+'" aria-pressed="'+(id===i)+'" class="'+(j===9?'capNode ':'')+(r[id]?(isCore(id)&&!career.cores.includes(id)?'dormant':'active'):canReach(id)?'open':'locked')+'">'+art(sprite)+title+'<small>'+(isCore(id)?(career.cores.includes(id)?'◆ 已激活':r[id]?'◇ 已学':'◇ 核心'):r[id]===limit?'◆':!canReach(id)?'◇ ':'' )+(isCore(id)?'':r[id]+'/'+limit)+'</small></button>'
-   }).join('')+'</div></section>'
- };
- const pBar='<div class="paragonBar">'+paragonDefs.map((pd,idx)=>{
-  const nid=J.talents.length+idx,cnt=pg[idx]||0;
-  return '<button data-do="node-'+nid+'" aria-pressed="'+(i===nid)+'" style="opacity:'+(pgUnlock?1:.55)+'"><span>'+pd.name+' · '+cnt+'</span><small>'+pd.short+(pgUnlock?'':' · 未解锁')+'</small></button>'
- }).join('')+'</div>';
- return '<div class="sub">守夜骑士　Lv. '+career.level+'　 / 　经验 '+xp+' / '+experienceGoal+'</div>'+
-  '<div class="growthTabs">'+button('天赋树 2.0','gtab-tree',true)+button('技能书 · 装配与研习','gtab-skills',false)+'</div>'+
-  '<div class="coreBar"><h2>天赋树</h2><b>核心 '+career.cores.length+' / '+cap+'</b>'+slots+'</div>'+
-  '<header>可用 '+available()+' 点　<em>已投入 '+used+' 点　·　每级获得 1 点</em></header><nav>'+J.branches.map((n,b)=>button(n,'node-'+(b*BRANCH_SIZE),b===branch&&!isParagon)).join('')+'</nav>'+
-  '<div class="growthBody"><div class="growTrees">'+J.branches.map(group).join('')+'</div>'+
-  pBar+
-  '<div class="growDetail"><div><strong>'+name+'　'+level+(isParagon?' 阶':' / '+rankLimit(i))+'</strong><small>'+hint+'</small>'+desc+'</div>'+
-  controls+button('重置　'+resetFee()+' 金','respec',false,!home||!used)+'</div></div>'+
-  '<div class="note">核心可全学，同时激活 '+cap+' 个（Lv.20 / Ⅱ阶开放第 3 槽）　·　满分支或 Lv.35 开放巅峰余烬　·　仅可在营地重置</div>'+growthBackButton()
+ const bIcons=['⚔','🛡','✦'],bHues=['#ffa67c','#83e0c0','#a4c8ff'];
+ const tabBar='<div class="campTabs" style="margin:.1cqw 0 .45cqw">'+
+  J.branches.map((bn,b)=>'<button type="button" data-do="node-'+(b*BRANCH_SIZE)+'" class="'+(!isParagon&&branch===b?'on':'')+'">'+bIcons[b]+' '+bn+' ('+branchTotals(b)+'/'+totals(J.ranks)+')</button>').join('')+
+  '<button type="button" data-do="node-'+J.talents.length+'" class="'+(isParagon?'on':'')+'">🔥 巅峰余烬'+(pgUnlock?' ('+totals(pg)+')':' 🔒')+'</button>'+
+  '<button type="button" data-do="gtab-skills">📘 技能书</button>'+
+  (!home||bonusIds.length?'<button type="button" data-do="bless">✨ 当局祝福</button>':'')+
+ '</div>';
+ const starsBg=Array.from({length:24},(_,k)=>'<circle cx="'+((k*97+31)%540+10)+'" cy="'+((k*61+19)%250+10)+'" r="'+(k%3===0?1.3:.8)+'" fill="#d8c8ff" opacity="'+(.18+(k%4)*.1)+'"/>').join('');
+ let svgInner=starsBg;
+ if(isParagon){
+  const pts=[[160,135],[280,62],[400,135],[280,208]];
+  const edges=[[0,1],[1,2],[2,3],[3,0]];
+  svgInner+='<circle cx="280" cy="135" r="76" fill="none" stroke="#ff966833" stroke-width="1.2" stroke-dasharray="4 4"/>';
+  for(const [a,b] of edges)svgInner+='<line x1="'+pts[a][0]+'" y1="'+pts[a][1]+'" x2="'+pts[b][0]+'" y2="'+pts[b][1]+'" stroke="'+(pgUnlock?'#ff9c68aa':'#4b3d59')+'" stroke-width="2"/>';
+  svgInner+='<text x="280" y="139" text-anchor="middle" fill="#ffd99e88" font-size="11" font-family="Georgia">EMBER</text>';
+  paragonDefs.forEach((pd,idx)=>{
+   const [x,y]=pts[idx],nid=J.talents.length+idx,cnt=pg[idx]||0,sel=i===nid,sz=22;
+   const fill=cnt>0?'#592528':pgUnlock?'#281c36':'#151122',stroke=sel?'#fff0b5':cnt>0?'#ff9c68':pgUnlock?'#b88860':'#524460';
+   svgInner+='<g class="starNode" data-do="node-'+nid+'">'+
+    (sel?'<polygon points="'+x+','+(y-sz-7)+' '+(x+sz+7)+','+y+' '+x+','+(y+sz+7)+' '+(x-sz-7)+','+y+'" fill="none" stroke="#ffe08a" stroke-width="1.6" opacity=".85"/>':'')+
+    '<polygon points="'+x+','+(y-sz)+' '+(x+sz)+','+y+' '+x+','+(y+sz)+' '+(x-sz)+','+y+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(sel?2.4:1.6)+'"/>'+
+    '<text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" fill="#ffe6b2" font-size="11" font-weight="bold">'+cnt+'</text>'+
+    '<text x="'+x+'" y="'+(y+sz+15)+'" text-anchor="middle" fill="'+(sel?'#fff2cc':'#d9c7bc')+'" font-size="11">'+pd.name+'</text></g>'
+  })
+ }else{
+  const hue=bHues[branch];
+  const pts=[[56,135],[146,72],[146,198],[238,58],[238,212],[332,74],[332,196],[424,84],[424,186],[508,135]];
+  const edges=[[0,1],[0,2],[1,3],[2,4],[3,5],[4,6],[5,7],[6,8],[7,9],[8,9]];
+  for(const [a,b] of edges){
+   const ida=branch*BRANCH_SIZE+a,idb=branch*BRANCH_SIZE+b,lit=r[ida]>0&&(r[idb]>0||canReach(idb));
+   svgInner+='<line x1="'+pts[a][0]+'" y1="'+pts[a][1]+'" x2="'+pts[b][0]+'" y2="'+pts[b][1]+'" stroke="'+(lit?hue:'#4a3c5c')+'" stroke-width="'+(lit?2.4:1.4)+'" opacity="'+(r[idb]>0?.95:lit?.55:.4)+'"/>'
+  }
+  J.ranks.forEach((limit,j)=>{
+   const id=branch*BRANCH_SIZE+j,[title]=J.talents[id],[x,y]=pts[j],core=isCore(id),capN=j===9;
+   const sz=capN?23:core?19:15,sel=id===i,rank=r[id]||0,act=core&&career.cores.includes(id),open=canReach(id);
+   const fill=act?'#5c2a32':rank>0?'#322346':open?'#201830':'#120e1c';
+   const stroke=sel?'#fff0b5':act?'#ffd678':rank>0?hue:open?'#a48a9c':'#4a3c58';
+   const badge=core?(act?'◆':rank?'◇':'★'):(rank+'/'+limit);
+   svgInner+='<g class="starNode" data-do="node-'+id+'">'+
+    (sel?'<polygon points="'+x+','+(y-sz-6)+' '+(x+sz+6)+','+y+' '+x+','+(y+sz+6)+' '+(x-sz-6)+','+y+'" fill="none" stroke="#ffe08a" stroke-width="1.6" opacity=".9"/>':'')+
+    (core?'<polygon points="'+x+','+(y-sz-3)+' '+(x+sz+3)+','+y+' '+x+','+(y+sz+3)+' '+(x-sz-3)+','+y+'" fill="none" stroke="'+stroke+'" stroke-width=".8" opacity=".55"/>':'')+
+    '<polygon points="'+x+','+(y-sz)+' '+(x+sz)+','+y+' '+x+','+(y+sz)+' '+(x-sz)+','+y+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(sel?2.4:1.6)+'"/>'+
+    '<text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" fill="'+(rank||act?'#fff0c2':'#bfb0c8')+'" font-size="'+(core?11:10)+'" font-weight="bold">'+badge+'</text>'+
+    '<text x="'+x+'" y="'+(y+sz+14)+'" text-anchor="middle" fill="'+(sel?'#fff3cc':rank?'#eddcc8':'#9c8da8')+'" font-size="10.5">'+title+'</text></g>'
+  })
+ }
+ return '<div class="sub">守夜星盘 · Lv.'+career.level+' · 经验 '+xp+'/'+experienceGoal+' · 可用 <b style="color:#ffd880">'+available()+'</b> 点（已投 '+used+' 点）</div>'+
+  tabBar+
+  '<div class="coreBar"><b>激活核心 '+career.cores.length+' / '+cap+'</b>'+slots+'</div>'+
+  '<div class="starBody"><div class="starMapBox"><svg class="starMapSvg" viewBox="0 0 560 270" aria-label="天赋星图">'+svgInner+'</svg></div>'+
+  '<div class="starLore"><div><h3>'+name+'　<small style="font-size:.95cqw;color:#c9b4a4">'+level+(isParagon?' 阶':' / '+rankLimit(i))+'</small></h3><div class="gOrnament" style="width:100%;margin:.45cqw 0 .6cqw"></div><div style="font-size:.86cqw;color:#8ee8c8;margin-bottom:.45cqw">'+hint+'</div><p>'+desc+'</p></div>'+
+  '<div><div class="starOps">'+controls+button('重置 · '+resetFee()+' 金','respec',false,!home||!used)+'</div><div class="note" style="margin:.45cqw 0 0;text-align:left">核心可全学，同时激活 '+cap+' 个（Lv.20/Ⅱ阶开第 3 槽）· 满分支或 Lv.35 开放巅峰余烬</div></div></div></div>'+
+  growthBackButton()
 }
 function attributeLabel(i,n){
  const key=cfg.perks[i][3];
@@ -11944,7 +12261,7 @@ function blessBook(){
 }
 function growthPanel(k){
  if(k==='tree'||k==='bless'){
-  el('panel').className='panel growth'+(k==='bless'?' blessingBook':'')+(stage.clientWidth<1030||mobile&&stage.clientWidth<1170?' compact':'');
+  el('panel').className='panel growth'+(k==='bless'?' blessingBook':growthTab==='tree'?' constellation':'')+(stage.clientWidth<1030||mobile&&stage.clientWidth<1170?' compact':'');
   return k==='tree'?talentTree():blessBook()
  }
  return '<div class="sub">天赋重置　/　第 '+(career.resets+1)+' 次</div><h2>返还全部 '+(totals(career.ranks)+totals(career.paragon||[0,0,0,0]))+' 点？</h2>'+
@@ -11975,6 +12292,7 @@ function panel(k){
    button('继续探索','back')+button(free?'从入口撤离回营':p.bag.some(o=>o.kind==='return')?'使用回城卷轴':'缺少卷轴 · 可从入口回营','retire',true,!free&&!p.bag.some(o=>o.kind==='return'))
  }else if(['tree','bless','respec'].includes(k))html=growthPanel(k);
  else if(k==='gate'){
+  el('panel').className='panel monolithAltar';
   html=gateHTML()
  }else if(k==='map'){html=mapHTML()}
  else if(k==='reward'){
@@ -12001,7 +12319,8 @@ function panel(k){
  }else if(k==='camp'){
   html=campPanelHTML();el('panel').className='panel gallery'
  }else if(k==='abyssMenu'){
-  html=abyssLaunchHTML();el('panel').className='panel gallery'
+  gateTab='abyss';el('panel').className='panel monolithAltar';
+  html=gateHTML()
  }else if(k==='abyssChoice'){
   close=false;html=abyssChoiceHTML();el('panel').className='panel summaryPanel'
  }else if(k==='abyssEnd'&&abyssResult){
@@ -12026,8 +12345,50 @@ function panel(k){
   const vi=window.sdcPlatform?.canUpdate?window.sdcPlatform.getVersionInfo():null;
   const verTag=vi?' · v'+vi.version+(vi.source==='hot'?' (已热更)':''):'';
   const updLabel=updateState.hasUpdate?'更新至 v'+updateState.remote.version:'检查更新';
-  html='<div class="sub">烬月城　 / 　守夜人'+verTag+'</div><h2>战斗暂停</h2>'+statBox([['首领',slain+' / 4'],['消灭敌人',kills],['获得物品',found],['用时',duration(elapsed)]])+
-  '<div class="growthEntry">'+button('天赋与技能　'+available()+' 点','tree',!!available())+button('当局祝福　'+(home?'—':boonMeter()),'bless')+(home?button('营地建设 · '+campRankTitle(),'camp'):abyss?button('退出深渊（保底 30%）','quitabyss',true):bossRush?button('退出首领连战（无损）','quitrush',true):finished?button('迎战下一夜','nextnight',true):button('退出远征','retreat',false,!!recall||winDelay>0))+'</div>'+soundMenu()+'<div class="saveLine"><span id="saveText">'+saveStatus()+'</span>'+button('立即保存','save')+button('导出存档','export')+button('导入存档','import')+button('云存档设置','cloud')+'</div>'+'<div class="pauseList">'+button('继续游戏','back',true)+button('键位设置','controls')+button('触控布局','pad')+button('查看背包','inventory')+button('珍藏馆','gallery')+button('守夜成就','achievements')+button('怪物图鉴','bestiary')+button('远征档案','chronicle')+button('操作指南','help')+'</div><div class="pauseFoot">'+button(fullActive()?'退出全屏':'进入全屏','full')+(window.sdcPlatform?.canUpdate?button(updLabel,'checkupdate',!!updateState.hasUpdate):'')+(window.sdcPlatform?.isDesktop?button('存档目录','savesdir')+button('退出游戏','quitapp'):'')+button('重置存档','confirm')+'</div>'+'<div class="archiveNote"><span id="archiveMessage">首次从本地版迁移，请先导入 JSON 存档。兼容 v0.6 至 v0.24 存档格式。</span>'+(backupExists()?button('恢复导入前的存档','undo'):'')+'</div>'
+  const pts=available();
+  if(pauseView==='codex'){
+   el('panel').className='panel gallery';
+   const achReady=achievements.unlocked.filter(id=>!achievements.claimed.includes(id)).length;
+   html='<div class="sub">守 夜 典 籍</div><h2>典籍与纪年</h2><div class="gOrnament"></div>'+
+    '<div class="codexCards">'+
+     '<button type="button" class="codexTile" data-do="gallery"><i>🏺</i><b>珍藏馆</b><small>已陈列 '+discoveredRelics.length+' / '+Object.keys(relicInfo).length+'</small></button>'+
+     '<button type="button" class="codexTile" data-do="achievements"><i>🏆</i><b>守夜成就</b><small>'+achievements.unlocked.length+' / '+achievementDefs.length+(achReady?' · 可领赏 '+achReady:'')+'</small></button>'+
+     '<button type="button" class="codexTile" data-do="bestiary"><i>👹</i><b>怪物图鉴</b><small>已记录 '+Object.values(bestiary).filter(v=>v>0).length+' 种</small></button>'+
+     '<button type="button" class="codexTile" data-do="chronicle"><i>📜</i><b>远征档案</b><small>深渊最高 第 '+(chronicle.abyssBest||0)+' 层</small></button>'+
+    '</div>'+button('← 返回暂停','pview-root',true)
+  }else if(pauseView==='settings'){
+   el('panel').className='panel restMenu';
+   html='<div class="sub">试 炼 设 置'+verTag+'</div><h2>音画、操控与卷宗</h2><div class="gOrnament"></div>'+
+    '<div class="settingsCols">'+
+     '<div class="settingsBlock"><h3>音律与画质</h3>'+soundMenu()+'<div class="settingsBtns">'+button(fullActive()?'退出全屏':'进入全屏','full')+button('操作指南','help')+'</div></div>'+
+     '<div class="settingsBlock"><h3>操控与存档管理</h3><div class="settingsBtns">'+
+      button('键位设置','controls')+button('触控布局','pad')+
+      button('导出存档','export')+button('导入存档','import')+
+      button('云存档设置','cloud')+(window.sdcPlatform?.canUpdate?button(updLabel,'checkupdate',!!updateState.hasUpdate):button('立即保存','save'))+
+      (window.sdcPlatform?.isDesktop?button('存档目录','savesdir')+button('退出游戏','quitapp'):'')+
+     '</div><div class="archiveNote" style="margin-top:.2cqw"><span id="archiveMessage">兼容 v0.6 至 v0.24 存档。</span>'+(backupExists()?button('恢复备份','undo'):'')+'</div><div style="text-align:right">'+button('重置存档','confirm')+'</div></div>'+
+    '</div>'+button('← 返回暂停','pview-root',true)
+  }else{
+   el('panel').className='panel pauseRibbon';
+   const lastAct=home
+    ?'<button type="button" class="gRibbon" data-do="camp">🔥　营 地 建 设<small>'+campRankTitle()+' · Lv.'+campTotalLevel()+'</small></button>'
+    :abyss?'<button type="button" class="gRibbon danger" data-do="quitabyss">✕　退 出 深 渊<small>装备完好 · 保底 30% 奖池</small></button>'
+    :bossRush?'<button type="button" class="gRibbon danger" data-do="quitrush">✕　退 出 擂 台<small>阵亡/退出均无损</small></button>'
+    :finished?'<button type="button" class="gRibbon" data-do="nextnight">⚔　迎 战 下 一 夜<small>保留当局祝福</small></button>'
+    :'<button type="button" class="gRibbon danger" data-do="retreat" '+(recall||winDelay>0?'disabled':'')+'>✕　撤 离 返 回 营 地</button>';
+   html='<div class="sub">烬 月 城　·　守 夜 人'+verTag+'</div><h2>暂 歇 守 夜</h2><div class="gOrnament"></div>'+
+    '<div class="pauseWhisper"><span>首领 <b>'+slain+' / 4</b></span><span>◆</span><span>斩敌 <b>'+kills+'</b></span><span>◆</span><span>耗时 <b>'+duration(elapsed)+'</b></span></div>'+
+    '<div class="ribbonStack">'+
+     '<button type="button" class="gRibbon primary" data-do="back">▶　继 续 守 夜</button>'+
+     '<button type="button" class="gRibbon" data-do="inventory">🎒　行 囊 整 备</button>'+
+     '<button type="button" class="gRibbon" data-do="tree">✦　星 盘 与 技 能'+(pts?'<small style="color:#ffd882">+'+pts+' 点</small>':!home?'<small>'+boonMeter()+'</small>':'')+'</button>'+
+     '<button type="button" class="gRibbon" data-do="pview-codex">📖　守 夜 典 籍<small>藏馆 · 成就 · 图鉴 · 战报</small></button>'+
+     '<button type="button" class="gRibbon" data-do="pview-settings">⚙　试 炼 设 置<small>音画 · 键位 · 触控 · 更新</small></button>'+
+     lastAct+
+    '</div>'+
+    '<div class="pauseFooterBar"><span id="saveText">'+saveStatus()+'</span>'+button('立即保存','save')+button('云存档','cloud')+(window.sdcPlatform?.canUpdate&&updateState.hasUpdate?button(updLabel,'checkupdate',true):'')+(window.sdcPlatform?.isDesktop?button('退出游戏','quitapp'):'')+'</div>'+
+    '<div class="archiveNote" style="margin-top:.35cqw;font-size:.82cqw"><span id="archiveMessage"></span></div>'
+  }
  }else if(k==='rushWin'&&rushResult){
   const r=rushResult;
   html='<div class="sub">首领连战　 / 　'+worldTiers[r.wt].name+' · '+modes[r.mode].name+'</div><h2>✦ 擂台制霸 ✦</h2>'+
@@ -12067,7 +12428,7 @@ function panel(k){
  }
  el('panel').scrollTop=0;
  el('panel').innerHTML=(close?'<button class="close" data-do="back" aria-label="关闭">×</button>':'')+html;
- if(k==='pause'){el('panel').classList.add('restMenu');updateSound();if(fittingWindow)$('#panel [data-do=full]').textContent='退出铺满窗口'}
+ if(k==='pause'){if(pauseView==='settings')updateSound();if(fittingWindow&&$('#panel [data-do=full]'))$('#panel [data-do=full]').textContent='退出铺满窗口'}
  if(k==='pause'||k==='cloud')window.sdcCloud?.draw();
  if(k==='github')window.sdcCloud.github.open();
  if(k==='gallery')fillArt(el('panel'));
@@ -12149,6 +12510,7 @@ el('panel').onclick=e=>{
   return
  }
  if(modal==='cloud'||modal==='github'){if(cmd==='back')panel('pause');return}
+ if(modal==='pause'&&cmd==='pview'&&['root','codex','settings'].includes(val)){pauseView=val;panel('pause');sound('pack');return}
  if(modal==='pause'&&cmd==='quitrush'&&bossRush){leavePanel();exitBossRush(false);return}
  if(modal==='pause'&&cmd==='quitabyss'&&abyss){leavePanel();exitAbyss(false);return}
  if(modal==='pause'&&cmd==='camp'&&home){pausedFromMenu=true;panel('camp');return}
@@ -12158,10 +12520,7 @@ el('panel').onclick=e=>{
   if(cmd==='back'){if(pausedFromMenu){pausedFromMenu=false;panel('pause')}else leavePanel();return}
  }
  if(modal==='abyssMenu'&&home){
-  if(cmd==='abyssCp'&&i>=1){abyssStartFloor=i;panel('abyssMenu');sound('arrange');return}
-  if(cmd==='abyssStart'){leavePanel();startAbyss(abyssStartFloor);return}
   if(cmd==='camp'){panel('camp');sound('pack');return}
-  if(cmd==='gate'){panel('gate');sound('pack');return}
   if(cmd==='back'){leavePanel();return}
  }
  if(modal==='abyssChoice'&&abyss){
@@ -12193,6 +12552,7 @@ el('panel').onclick=e=>{
  if(['tree','bless','respec'].includes(modal)){
   if(cmd==='back'||cmd==='pause')closeGrowthPanel();
   else if(modal==='tree'&&cmd==='gtab'){growthTab=val;skillNote='';panel('tree')}
+  else if(modal==='tree'&&cmd==='bless'){panel('bless')}
   else if(modal==='tree'&&cmd==='skPick'){focusedSkill=val;skillNote='';panel('tree')}
   else if(modal==='tree'&&cmd==='skEquip'){if(equipSkill(val))skillNote='已装配 '+skillDefs[val].name+' 至 '+A[skillDefs[val].slot][1]+' 槽';panel('tree')}
   else if(modal==='tree'&&cmd==='skUp'){const res=upgradeSkill(val);skillNote=res.msg;panel('tree')}
@@ -12249,13 +12609,16 @@ el('panel').onclick=e=>{
  }
  if(cmd==='dismiss'){finishCelebration();return}
  if(cmd==='back'){if(modal==='import')panel('pause');else leavePanel();return}
- if(home&&(modal==='gate'||modal==='replace')){
+ if(home&&(modal==='gate'||modal==='replace'||modal==='abyssMenu')){
+  if(cmd==='monolith'&&['expedition','abyss','rush'].includes(val)){if(gateTab!==val){gateTab=val;panel(val==='abyss'?'abyssMenu':'gate');sound('arrange')}return}
+  if(cmd==='abyssCp'&&i>=1){abyssStartFloor=i;panel(modal==='abyssMenu'?'abyssMenu':'gate');sound('arrange');return}
+  if(cmd==='abyssStart'){leavePanel();startAbyss(abyssStartFloor);return}
   if(cmd==='wt'&&worldTiers[i]&&i<=unlockedWorldTier){worldTierChoice=i;panel('gate');sound('arrange');return}
   if(cmd==='cov'&&covenantDefs.some(c=>c.id===val)){
    if(covenantChoice.includes(val))covenantChoice=covenantChoice.filter(x=>x!==val);else covenantChoice.push(val);
    panel('gate');sound('pack');return
   }
-  if(cmd==='abyssMenu'){panel('abyssMenu');sound('pack');return}
+  if(cmd==='abyssMenu'){gateTab='abyss';panel('abyssMenu');sound('pack');return}
   if(cmd==='bossrush'){leavePanel();startBossRush();return}
   if(cmd==='mode'&&modes[i]){modeChoice=i;panel('gate');sound('arrange');return}
   if(cmd==='depart')useGate();
@@ -12267,7 +12630,7 @@ el('panel').onclick=e=>{
  if(cmd==='import'&&modal==='pause'){const f=el('loadFile');f.value='';f.click();return}
  if(cmd==='undo'&&modal==='pause'){try{showImport(localStorage.getItem(BACKUP_KEY),'backup')}catch{archiveMessage('备份不可用，当前进度已保留。',true)}return}
  if(cmd==='applysave'&&modal==='import'){installSave();return}
- if(cmd==='save'&&modal==='pause'){saveGame();if(!saveError){el('saveText').textContent='进度已保存　'+new Date(saveTime).toLocaleTimeString('zh-CN',{hour12:false});sound('pack')}return}
+ if(cmd==='save'&&modal==='pause'){saveGame();if(!saveError){const st='进度已保存　'+new Date(saveTime).toLocaleTimeString('zh-CN',{hour12:false});if(el('saveText'))el('saveText').textContent=st;else archiveMessage(st);sound('pack')}return}
  if(cmd==='roam'&&modal==='win'){phase='play';leavePanel();saveSoon();return}
  if(cmd==='continue'&&modal==='win'){
   modeChoice=mode;worldTierChoice=worldTier;phase='play';
@@ -12436,14 +12799,15 @@ document.addEventListener('keydown',e=>{
   if(modal==='reward'&&['Digit1','Digit2','Digit3'].includes(code))choose(Number(code.slice(-1))-1);
   else if(modal==='win'&&code==='Enter'&&!e.target.closest('button')){e.preventDefault();el('panel').querySelector('[data-do=continue]').click()}
   else if(modal==='summary'&&(code==='Escape'||code==='Enter'||code==='Space')){e.preventDefault();leavePanel()}
-  else if(['inventory','pause','help','confirm','retreat'].includes(modal)&&(code==='Escape'||code==='KeyB'&&modal==='inventory'||code==='KeyH'&&modal==='help'||code==='KeyP'&&modal==='pause'))leavePanel();
+  else if(modal==='pause'&&(code==='Escape'||code==='KeyP')){if(pauseView!=='root'){pauseView='root';panel('pause')}else leavePanel()}
+  else if(['inventory','help','confirm','retreat'].includes(modal)&&(code==='Escape'||code==='KeyB'&&modal==='inventory'||code==='KeyH'&&modal==='help'))leavePanel();
   return
  }
  if(code==='Tab')panel(home?'gate':'map');
  else if(code==='KeyX')flashScroll();
  else if(code==='KeyV')readScroll();
  else if(code==='KeyG')useNearby();
- else if(code==='Escape'||code==='KeyP')panel('pause');
+ else if(code==='Escape'||code==='KeyP'){pauseView='root';panel('pause')}
  else if(code==='KeyZ'&&!home&&nearbyGroundDrops().length){selectedDrop=null;panel('ground');sound('pack')}
  else if(code==='KeyB')panel('inventory');
  else if(code==='KeyH')panel('help');
