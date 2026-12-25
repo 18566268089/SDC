@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>烬月城 · 守夜人 · 九境远征 ｜ v0.15.1</title>
+<title>烬月城 · 守夜人 · 九境远征 ｜ v0.15.2</title>
 <link rel="stylesheet" href="./cloud.css?v=13">
 <script defer src="./cloud.js?v=13"></script>
 <style>
@@ -506,7 +506,11 @@ html,body{overscroll-behavior:none}
 @container(min-aspect-ratio: 2/1){#panel.growth.compact>.sub,.compact .growTrees header{display:none}}
 
 /* 九境远征 · 角色成长 */
-#blessingMeter{position:absolute;left:6.4cqw;top:100%;margin-top:.24cqw;min-width:10.2cqw;letter-spacing:.07cqw;padding:.1cqw .5cqw .23cqw;font:bold 1.08cqw/1.5 Georgia,SimSun,serif;color:#abe9ff;text-shadow:0 1px #000;background:linear-gradient(90deg,#17101be6,transparent),linear-gradient(90deg,#73daee var(--portion),#302b43 0) left bottom/100% .16cqw no-repeat}
+#blessingLine{position:absolute;left:6.4cqw;top:100%;margin-top:.24cqw;display:flex;align-items:center;gap:.65cqw;white-space:nowrap;font:bold 1.08cqw/1.5 Georgia,SimSun,serif;color:#abe9ff}
+#blessingMeter{display:flex;align-items:center;justify-content:space-between;gap:.65cqw;min-width:10.2cqw;letter-spacing:.07cqw;padding:.15cqw .72cqw .32cqw .52cqw;text-shadow:0 1px #000;background:linear-gradient(90deg,#73daee var(--portion),#433957 0) left bottom/100% max(2px,.16cqw) no-repeat,linear-gradient(90deg,#17101bf2,#17263dde);box-shadow:inset 0 0 0 1px #608da25e}
+#blessingMeter::after{content:"";width:.44em;height:.44em;border:solid currentColor;border-width:0 .14em .14em 0;transform:rotate(-45deg)}
+@media(hover:hover){#blessingMeter:hover{color:#fff3cb;filter:brightness(1.3)}}
+#blessingMeter:active{filter:brightness(1.5)}
 #panel.growth{width:78cqw;padding:1.55cqw 2.4cqw 1.7cqw;background:radial-gradient(ellipse at 50% 65%,#322842,#181520 70%);font-size:1.22cqw}
 .growth h2{margin:.42cqw 0 .75cqw}
 .growth header{color:#ffdaa2;display:flex;align-items:center;justify-content:center;gap:1.5cqw;font:bold 1.55cqw/1.7 SimSun,serif}
@@ -533,6 +537,10 @@ html,body{overscroll-behavior:none}
 .growDetail .btn{margin:0}
 .growDetail strong,.blessGrid b{font-size:1.35cqw;color:#ffd593}
 .growDetail small,.blessGrid small{display:block;color:#c4bacb;font-size:1.1cqw}
+.blessingBook{display:flex;flex-direction:column}
+.blessingBook>:not(.blessGrid){flex-shrink:0}
+.blessingBook>.btn{align-self:center}
+.blessGrid{min-height:0;overflow-y:auto;grid-auto-rows:max-content;scrollbar-width:thin;scrollbar-color:#956442 #100c18}
 .blessGrid article{padding:.8cqw;display:flex;gap:.75cqw;text-align:left;background:#16121e;border:1px solid #514054;line-height:1.6}
 .blessGrid canvas{width:3cqw;height:3cqw}
 #panel.restMenu .growthEntry{display:flex;gap:.52cqw;margin:.65cqw 0}
@@ -551,10 +559,10 @@ html,body{overscroll-behavior:none}
 .compact .growDetail strong,.compact .blessGrid b{font-size:1.7cqw}
 .compact .blessGrid{grid-template-columns:repeat(2,1fr)}
 .compact .btn{min-height:3.6cqw}
-.touchPlay #blessingMeter{font-size:1.3cqw}
+.touchPlay #blessingLine{font-size:max(11px,1.3cqw)}
+.touchPlay #blessingMeter{min-height:clamp(30px,3.8cqw,44px);min-width:12cqw;padding-inline:.8cqw 1cqw}
 #panel .specimen small{white-space:normal}
 
-#blessingMeter{white-space:nowrap}
 .coreBar{display:flex;align-items:center;justify-content:center;gap:1cqw;margin:.66cqw 0}
 .coreBar h2{margin:0 1cqw 0 0}
 .coreBar b{color:#c4bbdc}
@@ -597,6 +605,7 @@ html,body{overscroll-behavior:none}
  .rewards .option small,.rewards .option strong{line-height:1.38}
  #panel.growth{padding-block:1.06cqw}
  .growth .growTrees{margin:.5cqw 0}
+ .compact .blessGrid{grid-template-columns:repeat(3,1fr)}
  .growth .growTrees section{padding-block:.2cqw .6cqw}
  .growth .nodes{row-gap:1.18cqw}
  .growth .note{margin:.3cqw 0}
@@ -612,7 +621,8 @@ html,body{overscroll-behavior:none}
  <div id="heroPanel"><button type="button" id="talentPortrait" title="天赋树" aria-label="天赋树" aria-haspopup="dialog"><canvas id="portrait" width="52" height="52"></canvas><span id="talentDot" aria-hidden="true" hidden></span></button>
  <div id="status"><div id="heroName">守夜骑士<span id="level"></span></div>
  <div class="meter"><i id="hp"></i><b id="hpText"></b></div>
- <div class="meter" id="energy" title="耐力"><i id="st"></i></div><div id="xpTrack"><div id="xpLine"></div></div><div id="blessingMeter" hidden></div></div></div>
+ <div class="meter" id="energy" title="耐力"><i id="st"></i></div><div id="xpTrack"><div id="xpLine"></div></div>
+ <div id="blessingLine"><button type="button" id="blessingMeter" title="查看当局祝福与下阶效果" aria-haspopup="dialog" hidden></button><span id="blessingStatus"></span></div></div></div>
  <div id="location"><h1><i class="wing"></i><span id="place">烬月城垣</span><i class="wing"></i></h1>
  <div id="wave"><span id="waveNum"></span><span id="pips"></span></div>
  <div id="boss" hidden><div class="meter"><i id="bhp"></i></div></div></div>
@@ -3661,7 +3671,7 @@ function updateZone(){
   status.combo&&(status.combo>=B.combo?'赤锋 '+Math.ceil(status.chainTime)+'s':'连击 '+status.combo+'/'+B.combo),
   status.wind&&'疾风 '+Math.ceil(status.wind)+'s',status.shield&&'盾 '+status.shield,status.extraRoll&&'再闪'
  ].filter(Boolean).join(' · ');
- if(active)el('blessingMeter').textContent+='　'+active;
+ el('blessingStatus').textContent=home?'':active;
  el('blessingMeter').style.setProperty('--portion',pct(trip.progress/blessingNeed(trip.triggered+1)));
 }
 function gainXP(e){
@@ -6254,7 +6264,8 @@ function makeHUD(){
   btn.onclick=e=>{if(e.detail===0){if(k==='bag')panel('inventory');else press(k)}}
  }
  el('hint').innerHTML=mobile?'拖动左侧摇杆移动，点击招式出击':'<kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>　移动　·　<kbd>Tab</kbd>　地图　·　<kbd>B</kbd>　背包';
- el('talentPortrait').onclick=()=>{if(!modal)openTalentTree()};
+ el('talentPortrait').onclick=()=>{if(!modal)openGrowthPanel('tree')};
+ el('blessingMeter').onclick=()=>{if(!modal&&!home)openGrowthPanel('bless')};
  el('help').onclick=()=>panel('help');el('pause').onclick=()=>panel('pause')
 }
 function toast(msg,d=1.5){notice=d;el('toast').textContent=msg;el('toast').hidden=false}
@@ -7226,14 +7237,17 @@ function relicGallery(){
  }).join('');
  return '<div class="sub">余烬营地　 / 　珍藏目录</div><h2>藏品图鉴</h2><div class="collection">'+data+'</div><div class="note">现有 '+owned.size+' / '+all.length+' 种　·　统计行囊与仓库中的藏品，标价为单件标准售价。</div>'+button('返回','pause')
 }
-let focusedTalent=0,treeFromPortrait=false;
-function openTalentTree(){
- treeFromPortrait=!modal;focusedTalent=0;
- el('talentPortrait').blur();panel('tree')
+let focusedTalent=0,growthFromHUD=false;
+function openGrowthPanel(k){
+ growthFromHUD=!modal;
+ if(k==='tree')focusedTalent=0;
+ if(growthFromHUD)el(k==='tree'?'talentPortrait':'blessingMeter').blur();
+ panel(k)
 }
+const growthBackButton=()=>button(growthFromHUD?'返回游戏':'返回暂停','pause');
 function closeGrowthPanel(){
  if(modal==='respec')panel('tree');
- else if(modal==='tree'&&treeFromPortrait)leavePanel();
+ else if(growthFromHUD)leavePanel();
  else panel('pause')
 }
 const canReach=(i,ranks=career.ranks)=>i===J.talents.length?totals(ranks)===maxRanks:parentNode(i)<0||ranks[parentNode(i)]>0;
@@ -7291,7 +7305,7 @@ function talentTree(){
   '<div class="growDetail"><div><strong>'+name+'　'+level+(deep?'':' / '+rankLimit(i))+'</strong><small>'+hint+'</small>'+desc+'</div>'+
   controls+button('重置　'+resetFee()+' 金','respec',false,!home||!used)+'</div></div>'+
   (totals(r)===maxRanks?button('守夜余烬　'+career.embers,'node-21',deep):'')+
-  '<div class="note">核心可全部学习，同时激活两个　·　自由切换　·　仅可在营地重置</div>'+button(treeFromPortrait?'返回游戏':'返回暂停','pause')
+  '<div class="note">核心可全部学习，同时激活两个　·　自由切换　·　仅可在营地重置</div>'+growthBackButton()
 }
 function attributeLabel(i,n){
  const key=cfg.perks[i][3];
@@ -7311,20 +7325,21 @@ function boonEntry(i){
  const [,desc,id,key]=cfg.perks[i],n=trip.stacks[i],spent=key==='wayfarer'&&trip.flags.potionUsed;
  const next=attribute(i)&&attributeLabel(i,n+1),current=attribute(i)&&attributeLabel(i,n);
  const summary=attribute(i)?B.labels[i]+' +'+current+(current===next?'　已达上限':'　→　'+next):
-  spent?'本次远征已使用':n===B.maxTier?'◆ 已进化至满阶':'下阶 · '+B.upgrades[key][n-1];
+  spent?'本次远征已使用':n===B.maxTier?'◆ 已进化至满阶':'下阶 '+B.tiers[n+1]+' · '+B.upgrades[key][n-1];
  const effects=attribute(i)?desc:[desc,...B.upgrades[key].slice(0,n-1)].map((s,j)=>B.tiers[j]+' '+s).join('<br>');
  return '<article>'+art(id)+'<div><b>'+boonLabel(i)+'</b><small>'+effects+'</small><strong>'+summary+'</strong></div></article>'
 }
 function blessBook(){
  const f=trip.flags;
+ const empty=trip.pending?'已有待选祝福，返回游戏后脱战即可选择。':'击杀 '+blessingNeed(1)+' 名敌人后，脱战选择首次祝福。';
  return '<div class="sub">第 '+cycle+' 夜　/　连续远征</div><h2>当局祝福</h2><header>'+(home?'出发后开始计数':'第 '+(trip.triggered+1)+' 次　·　击杀 '+boonMeter()+'　<em>待选 '+trip.pending+' 次</em>')+'</header>'+
   '<div class="note">直接迎战下一夜会保留祝福与进度。主动退出、回城或死亡后清空。</div>'+
-  (bonusIds.length?'<div class="blessGrid">'+bonusIds.map(boonEntry).join('')+'</div><div class="note">同一属性第 n 次获得的增量为首次数值 ÷ √n。机制祝福逐阶进化，最高 Ⅳ 阶。</div>':'<p>击杀 '+blessingNeed(1)+' 名敌人后，脱战选择首次祝福。</p>')+
-  (f.rescued?'<div class="note">送魂披甲 · 本次远征已触发</div>':'')+button('返回暂停','pause')
+  (bonusIds.length?'<div class="blessGrid">'+bonusIds.map(boonEntry).join('')+'</div><div class="note">同一属性第 n 次获得的增量为首次数值 ÷ √n。机制祝福逐阶进化，最高 Ⅳ 阶。</div>':'<p>'+empty+'</p>')+
+  (f.rescued?'<div class="note">送魂披甲 · 本次远征已触发</div>':'')+growthBackButton()
 }
 function growthPanel(k){
  if(k==='tree'||k==='bless'){
-  el('panel').className='panel growth'+(stage.clientWidth<1030||mobile&&stage.clientWidth<1170?' compact':'');
+  el('panel').className='panel growth'+(k==='bless'?' blessingBook':'')+(stage.clientWidth<1030||mobile&&stage.clientWidth<1170?' compact':'');
   return k==='tree'?talentTree():blessBook()
  }
  return '<div class="sub">天赋重置　/　第 '+(career.resets+1)+' 次</div><h2>返还全部 '+(totals(career.ranks)+career.embers)+' 点？</h2>'+
@@ -7488,8 +7503,7 @@ el('panel').onclick=e=>{
   return
  }
  if(modal==='pause'&&cmd==='nextnight'&&finished&&!home){phase='win';panel('win');return}
- if(modal==='pause'&&cmd==='tree'){openTalentTree();return}
- if(modal==='pause'&&cmd==='bless'){panel(cmd);return}
+ if(modal==='pause'&&['tree','bless'].includes(cmd)){openGrowthPanel(cmd);return}
  if(['tree','bless','respec'].includes(modal)){
   if(cmd==='back'||cmd==='pause')closeGrowthPanel();
   else if(modal==='tree'&&cmd==='node'){focusedTalent=i;panel('tree')}
