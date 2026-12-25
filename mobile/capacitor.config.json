@@ -1,0 +1,15 @@
+{
+  "appId": "com.emberwatch.sdc",
+  "appName": "烬月城·守夜人",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#06050c",
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "StatusBar": {
+      "overlaysWebView": true,
+      "style": "DARK"
+    }
+  }
+}

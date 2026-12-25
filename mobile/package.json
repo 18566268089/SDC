@@ -1,0 +1,20 @@
+{
+  "name": "ember-watch-mobile",
+  "version": "0.23.0",
+  "description": "烬月城 · 守夜人 · 九境远征 (Android 手机/平板客户端)",
+  "private": true,
+  "scripts": {
+    "sync": "node sync-web.mjs && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.2.0",
+    "@capacitor/app": "^7.0.1",
+    "@capacitor/core": "^7.2.0",
+    "@capacitor/filesystem": "^7.1.2",
+    "@capacitor/haptics": "^7.0.1",
+    "@capacitor/status-bar": "^7.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.2.0"
+  }
+}

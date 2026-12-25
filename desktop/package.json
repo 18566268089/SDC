@@ -1,0 +1,43 @@
+{
+  "name": "ember-watch-desktop",
+  "version": "0.23.0",
+  "description": "烬月城 · 守夜人 · 九境远征 (Windows 客户端)",
+  "main": "main.js",
+  "author": "EmberWatch",
+  "license": "UNLICENSED",
+  "scripts": {
+    "sync": "node sync-web.mjs",
+    "start": "node sync-web.mjs && electron .",
+    "pack:dir": "node sync-web.mjs && electron-builder --win dir",
+    "build:win": "node sync-web.mjs && electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.emberwatch.sdc",
+    "productName": "EmberWatch",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "www/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "EmberWatch-v${version}-win-x64-portable.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^35.2.0",
+    "electron-builder": "^26.0.12"
+  }
+}

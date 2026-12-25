@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>烬月城 · 守夜人 · 九境远征 ｜ v0.20</title>
+<title>烬月城 · 守夜人 · 九境远征 ｜ v0.23</title>
 <link rel="stylesheet" href="./cloud.css?v=13">
+<script src="./platform.js?v=1"></script>
 <script defer src="./cloud.js?v=13"></script>
 <style>
 *{box-sizing:border-box;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
@@ -5589,7 +5590,7 @@ function damage(e,mul,a,push,skill=false,dotHit=false,motion='parry',move=null,a
   e.vx=cos(a)*k;e.vy=sin(a)*k*depth;
   let spec=motionData[motion],force=(move?.kick||spec.kick)*(crit?1.16:1);
   sound(move?.sound||spec.contact,e.x,(move?.pitch||1)*(crit?.94:motion==='lift'?1.11:random(.96,1.04)),'contact');
-  if(crit)sound('critical',e.x);
+  if(crit){sound('critical',e.x);window.sdcPlatform?.haptic?.('medium')}
   hitstop=max(hitstop,(move?.stop||spec.hush)+(crit?.012:0));
   jolt(force,['heavy','star','wheel'].includes(motion)?PI/2:a);
   e.recoil={a,power:force,age:0};e.ghostHp=max(e.hp+n,e.ghostHp||0);
@@ -5714,7 +5715,7 @@ function hurt(n,a,source,projectile=false){
   if(bonus.armor)gainShield(stat('hp')*bonus.armor);
   reflect(true);
   label(p.x,p.y-56,'完美招架','#ffdf8f',12);burst(p.x,p.y-22,'#ffde68',24);
-  sound('parry');effect('parry',p,.38,{r:75});jolt(4);hitstop=.08;
+  sound('parry');window.sdcPlatform?.haptic?.('heavy');effect('parry',p,.38,{r:75});jolt(4);hitstop=.08;
   const parryAct={};
   for(let e of enemiesUp())if(range(p,e)<82||e===source){
    damage(e,1.85*(1+talent(13)),dir(p,e),178,false,false,"parry",null,parryAct);if(!e.boss)applyControl(e,'stun',1,parryAct,true)
@@ -5742,7 +5743,7 @@ function hurt(n,a,source,projectile=false){
  if(d>0&&enemies.some(e=>e.alive&&e.boss&&e.aggro))bossHitTaken=true;
  if(!(flags.bloodDomain>0)){p.vx=cos(a)*(block?38:116);p.vy=sin(a)*(block?38:116)*depth}
  if(d||block)label(p.x,p.y-47,(block?'格挡 ':'')+'−'+d,block?cream:'#ff7065',12);
- sound(block?'guard':'wound');
+ sound(block?'guard':'wound');window.sdcPlatform?.haptic?.(block?'light':'heavy');
  burst(p.x,p.y-20,block?gold:'#ff1c38',13);jolt(block?1.6:3.4);hitstop=.05;
  if(p.hp<=0&&wearing('soulPlate')&&p.pots>0&&!flags.rescued){
   flags.rescued=true;p.pots--;heal(stat('hp')*H.heal);sound('potion');label(p.x,p.y-63,'送魂披甲',gold,12);saveSoon()
@@ -10862,7 +10863,7 @@ function panel(k){
    button('邮箱云存档','cloud',k==='cloud',k==='cloud')+button('GitHub 云存档','github',k==='github',k==='github')+'</div><div id="cloudBody"></div>'
  }else if(k==='pause'){
   html='<div class="sub">烬月城　 / 　守夜人</div><h2>战斗暂停</h2>'+statBox([['首领',slain+' / 4'],['消灭敌人',kills],['获得物品',found],['用时',duration(elapsed)]])+
-  '<div class="growthEntry">'+button('天赋与技能　'+available()+' 点','tree',!!available())+button('当局祝福　'+(home?'—':boonMeter()),'bless')+(!home?(bossRush?button('退出首领连战（无损）','quitrush',true):finished?button('迎战下一夜','nextnight',true):button('退出远征','retreat',false,!!recall||winDelay>0)):'')+'</div>'+soundMenu()+'<div class="saveLine"><span id="saveText">'+saveStatus()+'</span>'+button('立即保存','save')+button('导出存档','export')+button('导入存档','import')+button('云存档设置','cloud')+'</div>'+'<div class="pauseList">'+button('继续游戏','back',true)+button('键位设置','controls')+button('触控布局','pad')+button('查看背包','inventory')+button('珍藏馆','gallery')+button('守夜成就','achievements')+button('怪物图鉴','bestiary')+button('远征档案','chronicle')+button('操作指南','help')+'</div><div class="pauseFoot">'+button(fullActive()?'退出全屏':'进入全屏','full')+button('重置存档','confirm')+'</div>'+'<div class="archiveNote"><span id="archiveMessage">首次从本地版迁移，请先导入 JSON 存档。兼容 v0.6 至 v0.23 存档格式。</span>'+(backupExists()?button('恢复导入前的存档','undo'):'')+'</div>'
+  '<div class="growthEntry">'+button('天赋与技能　'+available()+' 点','tree',!!available())+button('当局祝福　'+(home?'—':boonMeter()),'bless')+(!home?(bossRush?button('退出首领连战（无损）','quitrush',true):finished?button('迎战下一夜','nextnight',true):button('退出远征','retreat',false,!!recall||winDelay>0)):'')+'</div>'+soundMenu()+'<div class="saveLine"><span id="saveText">'+saveStatus()+'</span>'+button('立即保存','save')+button('导出存档','export')+button('导入存档','import')+button('云存档设置','cloud')+'</div>'+'<div class="pauseList">'+button('继续游戏','back',true)+button('键位设置','controls')+button('触控布局','pad')+button('查看背包','inventory')+button('珍藏馆','gallery')+button('守夜成就','achievements')+button('怪物图鉴','bestiary')+button('远征档案','chronicle')+button('操作指南','help')+'</div><div class="pauseFoot">'+button(fullActive()?'退出全屏':'进入全屏','full')+(window.sdcPlatform?.isDesktop?button('存档目录','savesdir')+button('退出游戏','quitapp'):'')+button('重置存档','confirm')+'</div>'+'<div class="archiveNote"><span id="archiveMessage">首次从本地版迁移，请先导入 JSON 存档。兼容 v0.6 至 v0.23 存档格式。</span>'+(backupExists()?button('恢复导入前的存档','undo'):'')+'</div>'
  }else if(k==='rushWin'&&rushResult){
   const r=rushResult;
   html='<div class="sub">首领连战　 / 　'+worldTiers[r.wt].name+' · '+modes[r.mode].name+'</div><h2>✦ 擂台制霸 ✦</h2>'+
@@ -10998,6 +10999,8 @@ el('panel').onclick=e=>{
   return
  }
  if(cmd==='full'&&modal==='pause'){toggleFull();return}
+ if(cmd==='savesdir'&&modal==='pause'){window.sdcPlatform?.openSavesDir?.();return}
+ if(cmd==='quitapp'&&modal==='pause'){saveGame();window.sdcPlatform?.quitApp?.();return}
  if(cmd==='pad'&&modal==='pause'){openPads();return}
  if(['gallery','bestiary','chronicle','achievements'].includes(cmd)&&modal==='pause'){pausedFromMenu=true;panel(cmd);return}
  if(modal==='achievements'){
@@ -11234,7 +11237,7 @@ stage.oncontextmenu=e=>{
 };
 // Enter on the document root so the canvas, HUD, inventory and file picker share a viewport.
 let fittingWindow=false,changingScreen=false;
-function nativeFull(){return !!(document.fullscreenElement||document.webkitFullscreenElement||document.webkitIsFullScreen)}
+function nativeFull(){return !!(window.sdcPlatform?.isDesktop?window.sdcPlatform.isFullscreen():(document.fullscreenElement||document.webkitFullscreenElement||document.webkitIsFullScreen))}
 function fullActive(){return nativeFull()||fittingWindow}
 function syncFull(){
  const active=fullActive(),label=active?(fittingWindow?'退出铺满窗口':'退出全屏'):'进入全屏';
@@ -11251,6 +11254,7 @@ async function toggleFull(){
  if(changingScreen)return;
  changingScreen=true;
  try{
+  if(window.sdcPlatform?.isDesktop){await window.sdcPlatform.toggleFullscreen();return}
   if(fittingWindow){fittingWindow=false;return}
   if(nativeFull()){
    const exit=document.exitFullscreen||document.webkitExitFullscreen||document.webkitCancelFullScreen;
@@ -11553,8 +11557,9 @@ function downloadProgress(){
 function saveGame(){
  if(!readyToSave||!p||bossRush)return;
  try{
-  let data=snapshot();
-  localStorage.setItem(activeSaveKey(),JSON.stringify(data));saveTime=data.time;saveNotice();
+  let data=snapshot(),raw=JSON.stringify(data);
+  localStorage.setItem(activeSaveKey(),raw);saveTime=data.time;saveNotice();
+  window.sdcPlatform?.saveFile?.(activeSaveKey(),raw);
   if(!gmMode)window.sdcCloud?.saved(data)
  }catch{saveNotice('本地存档失败，请检查浏览器存储权限或空间')}
  nextSave=performance.now()+2200
@@ -12130,6 +12135,7 @@ let loadedSnapshot=null,closingPage=false;
 function loadGame(){
  let raw,old=false;
  try{
+  window.sdcPlatform?.hydrateSave?.(SAVE_KEY);
   raw=localStorage.getItem(SAVE_KEY);loadedSnapshot=raw;
   if(!raw){raw=localStorage.getItem(LEGACY_KEY)||localStorage.getItem('emberWatch.camp.v20')||localStorage.getItem('emberWatch.camp.v19')||localStorage.getItem('emberWatch.camp.v18')||localStorage.getItem('emberWatch.camp.v17')||localStorage.getItem('emberWatch.camp.v16')||localStorage.getItem('emberWatch.camp.v15')||localStorage.getItem('emberWatch.camp.v14')||localStorage.getItem('emberWatch.camp.v10')||localStorage.getItem('emberWatch.camp.v9')||localStorage.getItem('emberWatch.camp.v8')||localStorage.getItem('emberWatch.camp.v7')||localStorage.getItem('emberWatch.camp.v6');old=!!raw}
  }catch{saveNotice('浏览器已禁用本地存储，无法保存进度');return}

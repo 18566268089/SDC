@@ -5,3 +5,13 @@
 node_modules/
 supabase/.temp/
 *.log
+desktop/dist/
+desktop/www/
+desktop/build/android-icons/
+mobile/www/
+mobile/android/.gradle/
+mobile/android/app/build/
+mobile/android/build/
+mobile/android/capacitor-cordova-android-plugins/
+mobile/android/local.properties
+mobile/android/app/src/main/assets/public/
