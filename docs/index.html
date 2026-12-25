@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>烬月城 · 守夜人 · 九境远征 ｜ v0.27.0</title>
+<title>烬月城 · 守夜人 · 九境远征 ｜ v0.27.1</title>
 <link rel="stylesheet" href="./cloud.css?v=13">
 <script src="./platform.js?v=3"></script>
 <script defer src="./cloud.js?v=13"></script>
@@ -1178,8 +1178,8 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
    "lord":["judgment","丧钟裁决","#ff535b",1.33,3,267]
   },
   "terrain":{"shallowSpeed":0.64,"crossingSpeed":1.14},
-  "vault":{"cols":8,"rows":6,"addRows":2,"prices":[60,110,170,240,320]},
-  "market":{"scroll":16,"expansion":[85,195],"craftCost":32,"temperCost":18,"castTime":3,"starterCoins":120,
+  "vault":{"cols":8,"rows":6,"addRows":2,"prices":[66,121,187,264,352]},
+  "market":{"scroll":18,"expansion":[94,215],"craftCost":35,"temperCost":20,"castTime":3,"starterCoins":120,
    "craftOdds":[[63,29,7,1,0],[23,51,21,4,1],[4,22,48,22,4],[0,4,23,55,18],[0,0,6,34,60]]},
   "tiers":[["普通","#c6c5c6",0.92],["精良","#6dccff",1.55],["史诗","#cf96ff",2.35],["传说","#ffc25c",3.35],["神话","#ff465d",4.35]],
   "boxes":{"3":["巡卫木箱",1,2,0.6,0.89,0.982,0.998],"4":["镶铁秘箱",2,3,0.46,0.815,0.96,0.994],"5":["王室宝匣",3,4,0.3,0.66,0.9,0.982]},
@@ -1274,7 +1274,7 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
     "flux":["冲击半径扩大至 146","冲击伤害提升至 220%","释放冲击后全部技能冷却缩短 1 秒"]
    }},
   "curve":{"id":1,"base":6,"rate":1.15,"pivot":10,"limit":36},
-  "xp":[1,3,6],"goal":[5,7,9,11,13,15,16],"reset":[30,25],"embers":[40,20],
+  "xp":[1,3,6],"goal":[5,7,9,11,13,15,16],"reset":[33,28],"embers":[40,20],
   "localWeight":3,"secondPhase":0.5,"branches":["锋刃","守誓","星火"],"ranks":[3,2,2,2,2,1,1,2,2,1],
   "parents":[-1,0,0,1,2,3,4,5,6,-2],"talents":[
    ["贯力","轻击与重击伤害每阶 +3%","light",0.03],["连势","轻击速度每阶 +4%","light",0.04],["凿甲","对精英与首领的重击伤害每阶 +6%","heavy",0.06],
@@ -1297,7 +1297,7 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
    "decoy":2,"refund":0.18,"sand":24,"arc":128,"arcWidth":21,"shardRadius":56,"shardPower":0.8,"immolate":1.15,"shieldWave":88,
    "flare":1.25,"flareRadius":48,"flux":1.6,"fluxRadius":112,"trailWidth":19,"trailPower":1.1,"frost":1.45,"reflection":0.55}
  },
- "cost":{"refresh":14},
+ "cost":{"refresh":15},
  "growth":{"hpWave":0.28,"damageWave":0.18,"dropPotion":0.048,"hpNight":1.52,"damageNight":1.38,"gearNight":0.26,"maxPots":5}
 }
 </script>
@@ -4121,8 +4121,8 @@ function consumeCampItem(key,need){
 function skillUpgradeCost(id){
  const sk=skillDefs[id],r=skillRank(id);
  if(!sk||r<=0||r>=3)return null;
- if(r===1)return {gold:120,dust:4,erode:0,night:0};
- return {gold:sk.slot==='star'?320:240,dust:sk.slot==='star'?10:8,erode:2,night:sk.slot==='star'?1:0}
+ if(r===1)return {gold:132,dust:4,erode:0,night:0};
+ return {gold:sk.slot==='star'?352:264,dust:sk.slot==='star'?10:8,erode:2,night:sk.slot==='star'?1:0}
 }
 function syncTalentSkills(notify=true){
  if(!career?.skills)return;
@@ -4234,9 +4234,9 @@ const gearSlotNames=['武器','护甲','饰品','头盔','战靴','护手'];
 const gearSlotIcons=['sword','mail','ring','helm','boots','gloves'];
 const isFlatGear=type=>type===0||type===3;
 const gearTiers=[
- {id:0,label:'Ⅰ阶',name:'Ⅰ 阶 · 初临',atkMul:1,defMul:1,hpMul:1,modMul:1,maxPlus:5,color:'#9edec7',core:null,craftGold:32},
- {id:1,label:'Ⅱ阶',name:'Ⅱ 阶 · 侵蚀',atkMul:1.28,defMul:1.16,hpMul:1.32,modMul:1.15,maxPlus:7,color:'#f7c46c',core:'erodeCore',craftGold:72},
- {id:2,label:'Ⅲ阶',name:'Ⅲ 阶 · 永夜',atkMul:1.62,defMul:1.32,hpMul:1.72,modMul:1.25,maxPlus:9,color:'#ff7c6e',core:'nightCore',craftGold:130}
+ {id:0,label:'Ⅰ阶',name:'Ⅰ 阶 · 初临',atkMul:1,defMul:1,hpMul:1,modMul:1,maxPlus:5,color:'#9edec7',core:null,craftGold:35},
+ {id:1,label:'Ⅱ阶',name:'Ⅱ 阶 · 侵蚀',atkMul:1.28,defMul:1.16,hpMul:1.32,modMul:1.15,maxPlus:7,color:'#f7c46c',core:'erodeCore',craftGold:79},
+ {id:2,label:'Ⅲ阶',name:'Ⅲ 阶 · 永夜',atkMul:1.62,defMul:1.32,hpMul:1.72,modMul:1.25,maxPlus:9,color:'#ff7c6e',core:'nightCore',craftGold:143}
 ];
 const extraTraits={
  ashVisor:'生命低于 50% 时，暴击率额外 +10%。',
@@ -4458,11 +4458,11 @@ const campDefs=[
   ]}
 ];
 const campCosts=[
- {gold:80,mats:3,dust:0,core:'',coreN:0},
- {gold:180,mats:5,dust:2,core:'',coreN:0},
- {gold:340,mats:8,dust:4,core:'',coreN:0},
- {gold:560,mats:12,dust:6,core:'erodeCore',coreN:1},
- {gold:900,mats:18,dust:10,core:'nightCore',coreN:2}
+ {gold:88,mats:3,dust:0,core:'',coreN:0},
+ {gold:198,mats:5,dust:2,core:'',coreN:0},
+ {gold:374,mats:8,dust:4,core:'',coreN:0},
+ {gold:616,mats:12,dust:6,core:'erodeCore',coreN:1},
+ {gold:990,mats:18,dust:10,core:'nightCore',coreN:2}
 ];
 function campTotalLevel(){
  return campDefs.reduce((s,d)=>s+(camp?.[d.id]||0),0)
@@ -4629,7 +4629,7 @@ function relicMilestones(){
  return {n,discount:n>=8,extraBounty:n>=18,heroBoost:n>=32,freeSafe:n>=48,curator:n>=65}
 }
 const shopDiscount=()=>relicMilestones().discount?.9:1;
-const safeUpgradeCost=()=>safe.level>=1?0:(relicMilestones().freeSafe?0:140);
+const safeUpgradeCost=()=>safe.level>=1?0:(relicMilestones().freeSafe?0:154);
 function stat(k){
  let [s,arm,ring,helm,boots,gloves]=p.gear,m=relicMilestones(),sets=activeSets(),ab=achBonus(),pg=paragonStats(),cb=campBonus(),f=trip?.flags||{};
  const abB=abyss?abyss.boons:null;
@@ -4676,7 +4676,7 @@ const eliteAffixes={
  fortified:{name:'坚韧',color:'#8cb4ff',speed:1,cd:1},
  swift:{name:'迅影',color:'#74f2d4',speed:1.12,cd:.85}
 };
-const tuning={life:[1.68,1.79,1.85],attack:[1.52,1.59,1.62],speed:1.19,interval:.83,chance:.22,mimicRun:2.65,flashTime:45,flashPrice:24};
+const tuning={life:[1.68,1.79,1.85],attack:[1.52,1.59,1.62],speed:1.19,interval:.83,chance:.22,mimicRun:2.65,flashTime:45,flashPrice:26};
 const covenantDefs=[
  {id:'eliteSwarm',name:'群魔精英化',desc:'小怪 35% 升格词缀精英',bonus:.35},
  {id:'dryFlask',name:'枯竭血契',desc:'血瓶回复减半且上限 −1',bonus:.35},
@@ -4727,7 +4727,7 @@ function enemyPrize(e){
 }
 function spoils(e){
  if(abyss)return;
- const rank=rankOf(e),z=e.zone??zoneAt(e.home.x,e.home.y),money=rndInt(...[[5,12],[24,42],[83,133]][rank]);
+ const rank=rankOf(e),z=e.zone??zoneAt(e.home.x,e.home.y),money=rndInt(...[[4,9],[18,32],[62,100]][rank]);
  for(let j=0;j<3;j++)drop(e,'coin',j?floor(money/3):money-2*floor(money/3));
  if(e.type==='mimic'){
   drop(e,'gear',enemyPrize(e));
@@ -4935,10 +4935,10 @@ function eventPanel(){
  const ev=activeEvent;
  if(!ev)return '<h2>神秘奇遇</h2>'+button('离开','back');
  if(ev.kind==='altar'){
-  const hpCost=max(1,floor(p.hp*.3)),canHp=p.hp>hpCost+5,canGold=p.gold>=45;
+  const hpCost=max(1,floor(p.hp*.3)),canHp=p.hp>hpCost+5,canGold=p.gold>=50;
   return '<div class="sub">荒野奇遇　 / 　高风险抉择</div><h2>血月祭坛</h2><div class="note">暗红石台上悬浮着微弱的血月残印。献上鲜血或黄金，换取远征祝福。</div><div class="eventChoices">'+
    button('血祭求福（扣除 '+hpCost+' 生命 → 获得 1 次祝福三选一）<small>当前生命 '+Math.ceil(p.hp)+' / '+stat('hp')+'</small>','ev-altarHp',true,!canHp)+
-   button('献金祈佑（花费 45 金币 → 随机进化 1 项祝福或获得三选一）<small>随身金币 '+p.gold+' 金</small>','ev-altarGold',false,!canGold)+
+   button('献金祈佑（花费 50 金币 → 随机进化 1 项祝福或获得三选一）<small>随身金币 '+p.gold+' 金</small>','ev-altarGold',false,!canGold)+
    button('暂不触碰，转身离开','back')+'</div>'
  }
  if(ev.kind==='cursed'){
@@ -4955,11 +4955,11 @@ function eventPanel(){
  const sellGold=sellable.reduce((s,o)=>s+max(1,round(price(o)*.85)),0);
  const warnRelics=undisplayedLastRelics(sellable);
  return '<div class="sub">荒野奇遇　 / 　野外补给</div><h2>迷雾黑市</h2><div class="note">提灯行商在迷雾深处支起了临时摊位。随身金币 '+p.gold+' 金。</div><div class="eventChoices">'+
-  button('购买浓缩血瓶 ×1（25 金）<small>紧急续航补给</small>','ev-peddlerPot',false,p.gold<25)+
-  button('购买回城卷轴 ×1（22 金）<small>随时安全撤离回营</small>','ev-peddlerScroll',false,p.gold<22)+
-  button('购买闪光卷轴 ×1（26 金）<small>地狱无光模式照明利器</small>','ev-peddlerFlash',false,p.gold<26)+
-  button('购买狂怒药剂 ×1（34 金）<small>30 秒内攻击力提升 25%</small>','ev-peddlerFury',false,p.gold<34)+
-  button('购买寻宝罗盘 ×1（28 金）<small>直接标出最近未搜寻物资点</small>','ev-peddlerCompass',false,p.gold<28)+
+  button('购买浓缩血瓶 ×1（28 金）<small>紧急续航补给</small>','ev-peddlerPot',false,p.gold<28)+
+  button('购买回城卷轴 ×1（24 金）<small>随时安全撤离回营</small>','ev-peddlerScroll',false,p.gold<24)+
+  button('购买闪光卷轴 ×1（29 金）<small>地狱无光模式照明利器</small>','ev-peddlerFlash',false,p.gold<29)+
+  button('购买狂怒药剂 ×1（37 金）<small>30 秒内攻击力提升 25%</small>','ev-peddlerFury',false,p.gold<37)+
+  button('购买寻宝罗盘 ×1（31 金）<small>直接标出最近未搜寻物资点</small>','ev-peddlerCompass',false,p.gold<31)+
   button('战利品现场折现（出售 '+sellable.length+' 组非锁定战利品 → +'+sellGold+' 金）<small>按 85% 价格即时折现，保留金币、血瓶、卷轴、药剂、晶核与已锁定物品'+(warnRelics.length?' · ⚠ 含未陈列最后一件藏品：'+warnRelics.map(k=>catalog[k][1]).join('、'):'')+'</small>','ev-peddlerSell',true,!sellable.length)+
   button('离开黑市','back')+'</div>'
 }
@@ -4971,7 +4971,7 @@ function eventCommand(act){
   sound('uncover3');leavePanel();toast('血月祭坛回应了祈愿 · 脱战后可选择祝福',2.4);saveSoon();return
  }
  if(act==='altarGold'){
-  if(!spend(45,false))return;
+  if(!spend(50,false))return;
   ev.used=true;
   const evolvable=bonusIds.filter(i=>!attribute(i)&&trip.stacks[i]<B.maxTier);
   if(evolvable.length){
@@ -5009,7 +5009,7 @@ function eventCommand(act){
   sound('portal');jolt(3);leavePanel();toast('撤离裂隙已激活！坚守 15 秒即可免费安全撤离',2.6);return
  }
  if(['peddlerPot','peddlerScroll','peddlerFlash','peddlerFury','peddlerCompass'].includes(act)){
-  const table={peddlerPot:['bottle',25],peddlerScroll:['home',22],peddlerFlash:['flash',26],peddlerFury:['furyPot',34],peddlerCompass:['compassScroll',28]};
+  const table={peddlerPot:['bottle',28],peddlerScroll:['home',24],peddlerFlash:['flash',29],peddlerFury:['furyPot',37],peddlerCompass:['compassScroll',31]};
   const [key,cost]=table[act];
   if(p.gold<cost)return;
   if(key==='bottle'&&p.pots<maxPots()){spend(cost,false);p.pots++;sound('potion');toast('已补充快捷血瓶 +1',1.6);panel('event');return}
@@ -6334,9 +6334,9 @@ function defeat(e,allowShards=true){
  if(e.freeze>0&&wearing('snowCoat'))restoreSt(guardCost());
  if(hasRuneProc('killHeal'))heal(stat('hp')*.04);
  if(abyss&&abyss.mutator?.id==='vampiric')heal(stat('hp')*.08);
- if(!abyss&&(hasRuneProc('killGold')||hasMythicMod('greedBlade')))drop(e,'coin',max(2,round((e.boss?24:e.elite?10:4)*(hasMythicMod('greedBlade')?1.2:1))));
+ if(!abyss&&(hasRuneProc('killGold')||hasMythicMod('greedBlade')))drop(e,'coin',max(2,round((e.boss?18:e.elite?8:3)*(hasMythicMod('greedBlade')?1.2:1))));
  if(setCount('raider')>=4&&e.killedByCrit){
-  if(!abyss)drop(e,'coin',e.boss?20:e.elite?10:5);
+  if(!abyss)drop(e,'coin',e.boss?15:e.elite?8:4);
   if(!bossRush&&!abyss&&Math.random()<.22)drop(e,'gear',loot(localPick(materials,e.zone??zoneAt(e.home.x,e.home.y)),tierForEnemy(e),1))
  }
  e.alive=false;kills++;bestiary[e.type]=(bestiary[e.type]||0)+1;
@@ -10148,7 +10148,7 @@ function discoveryCard(item){
 }
 function shopRoll(){
  let roll=()=>pick([0,1,1,2,2,3]),tonic=pick(['furyPot','ironBalm','whetstone','compassScroll']);
- return [loot('home'),loot('flash'),loot('dust',0,rndInt(2,4)),loot(pick(materials),roll(),rndInt(2,4)),loot(pick(gearKeys),roll(),1,0),loot(tonic,0,2),Math.random()<.5?loot('bottle',0,2):loot(pick(materials),roll(),2)].map((o,i)=>({o,cost:i===1?tuning.flashPrice:i?Math.ceil(price(o)*1.55):market.scroll,sold:false}))
+ return [loot('home'),loot('flash'),loot('dust',0,rndInt(2,4)),loot(pick(materials),roll(),rndInt(2,4)),loot(pick(gearKeys),roll(),1,0),loot(tonic,0,2),Math.random()<.5?loot('bottle',0,2):loot(pick(materials),roll(),2)].map((o,i)=>({o,cost:i===1?tuning.flashPrice:i?Math.ceil(price(o)*1.71):market.scroll,sold:false}))
 }
 function shopPrice(cost){return max(1,round(cost*(typeof shopDiscount==='function'?shopDiscount():1)))}
 function shopShelf(){
@@ -10772,12 +10772,12 @@ function workCost(){
  let reforgeCore=locks>=2?'erodeCore':null;
  let nextTier=min(2,(chosenGear?.tier||0)+1);
  let ascCore=nextTier===1?'erodeCore':'nightCore';
- let ascGold=nextTier===1?120:260;
+ let ascGold=nextTier===1?132:286;
  const disc=1-campBonus().forgeDisc;
  return {
-  gold:max(1,round((market.temperCost*(level+1)+(level>=5?25*(level-4):0))*disc)),
+  gold:max(1,round((market.temperCost*(level+1)+(level>=5?28*(level-4):0))*disc)),
   dust:level+1,coreKey,coreNeed:coreKey?1:0,
-  reforgeGold:max(1,round([24,52,90][min(2,locks)]*disc)),reforgeDust:[1,2,3][min(2,locks)],reforgeCore,reforgeCoreNeed:reforgeCore?1:0,
+  reforgeGold:max(1,round([26,57,99][min(2,locks)]*disc)),reforgeDust:[1,2,3][min(2,locks)],reforgeCore,reforgeCoreNeed:reforgeCore?1:0,
   ascCore,ascCoreNeed:2,ascGold:max(1,round(ascGold*disc))
  }
 }
@@ -10879,7 +10879,7 @@ function renderSmith(note=''){
    const on=reforgeLocks.has(i),dis=!on&&reforgeLocks.size>=maxLocks;
    return '<div class="modLockRow'+(on?' locked':'')+'"><span>'+modLine(m)+'</span><button data-work="lock-'+i+'" '+(dis?'disabled':'')+'>'+(on?'🔒 已锁':'🔓 锁定')+'</button></div>'
   }).join('');
-  const mythBtn=chosenGear.grade>=4?'<div class="ops" style="margin-top:.32cqw">'+workBtn('重洗神话词条 · 65 金 + 2 淬火石','rerollMythic',false,total<2||campGold()<65)+'</div>':'';
+  const mythBtn=chosenGear.grade>=4?'<div class="ops" style="margin-top:.32cqw">'+workBtn('重洗神话词条 · 72 金 + 2 淬火石','rerollMythic',false,total<2||campGold()<72)+'</div>':'';
   extraBox='<div class="modLockList">'+lockRows+'</div><div class="curioNeed"><b>锁定洗练：</b>锁定 '+reforgeLocks.size+' / '+maxLocks+' 条，重随其余词缀（14 词缀池不重复）。<br>消耗：淬火石 '+total+' / '+reforgeDust+' · 金币 '+campGold()+' / '+reforgeGold+(reforgeCore?' · '+catalog[reforgeCore][1]+' '+reforgeCoreHave+'/'+reforgeCoreNeed:'')+'</div>'+mythBtn
  }else if(socket&&chosenGear){
   const sk=runeSlotKind(chosenGear.type),rs=chosenGear.runes||[];
@@ -10896,8 +10896,8 @@ function renderSmith(note=''){
  }
  let menu='<div class="smithMenu">'+workBtn('打造','craft',craft)+workBtn('强化','temper',temper)+workBtn('洗练','reforge',reforge)+workBtn('符文','socket',socket)+workBtn('升阶','ascend',ascend)+workBtn('拆解','salvage',salvage)+'</div>';
  let runeCraftBar='<div class="ops" style="margin-top:.25cqw;gap:.35cqw">'+
-  '<button class="btn" style="font-size:.86cqw;min-height:2.2cqw" title="消耗 2 件任意材料 + 1 淬火石 + 45 金合成随机符文" data-work="craftRune" '+(mats.reduce((s,o)=>s+o.count,0)<2||total<1||campGold()<45?'disabled':'')+'>合符文 · 45金</button>'+
-  '<button class="btn" style="font-size:.86cqw;min-height:2.2cqw" title="消耗 1 侵蚀/永夜晶核 + 90 金，必出金/红高阶符文" data-work="craftHiRune" '+((coreCount('erodeCore')+coreCount('nightCore'))<1||campGold()<90?'disabled':'')+'>晶核符文 · 90金</button></div>';
+  '<button class="btn" style="font-size:.86cqw;min-height:2.2cqw" title="消耗 2 件任意材料 + 1 淬火石 + 50 金合成随机符文" data-work="craftRune" '+(mats.reduce((s,o)=>s+o.count,0)<2||total<1||campGold()<50?'disabled':'')+'>合符文 · 50金</button>'+
+  '<button class="btn" style="font-size:.86cqw;min-height:2.2cqw" title="消耗 1 侵蚀/永夜晶核 + 99 金，必出金/红高阶符文" data-work="craftHiRune" '+((coreCount('erodeCore')+coreCount('nightCore'))<1||campGold()<99?'disabled':'')+'>晶核符文 · 99金</button></div>';
  let bulkBar=salvage?'<div class="bulkSalvageBar">'+bulkSalvageDefs.map(([m,txt,tip])=>{
   const cnt=bulkSalvageList(m).length;
   return '<button type="button" data-work="bulk-'+m+'" class="'+(bulkSalvageMode===m?'active':'')+'" title="'+tip+'" '+(!cnt?'disabled':'')+'>'+txt+' ('+cnt+')</button>'
@@ -11070,7 +11070,7 @@ el('panel').addEventListener('click',e=>{
  }
  if(key==='rerollMythic'&&chosenGear&&chosenGear.grade>=4){
   const {stones,total}=workItems();
-  if(total<2||!spend(65))return;
+  if(total<2||!spend(72))return;
   let n=2;for(let o of stones){let take=min(o.count,n);useStack(o,take);n-=take;if(!n)break}
   const pool=Object.keys(mythicMods).filter(k=>k!==chosenGear.mythicMod);
   chosenGear.mythicMod=pick(pool);
@@ -11089,7 +11089,7 @@ el('panel').addEventListener('click',e=>{
  if(key==='craftRune'||key==='craftHiRune'){
   const {mats,stones,cores,coreCount,total}=workItems();
   if(key==='craftRune'){
-   if(mats.reduce((s,o)=>s+o.count,0)<2||total<1||!spend(45))return;
+   if(mats.reduce((s,o)=>s+o.count,0)<2||total<1||!spend(50))return;
    let need=2;for(const m of mats){let t=min(m.count,need);useStack(m,t);need-=t;if(!need)break}
    for(const s of stones){useStack(s,1);break}
    const rk=pick(Math.random()<.28?runeKeys.slice(4,7):runeKeys.slice(0,4));
@@ -11098,7 +11098,7 @@ el('panel').addEventListener('click',e=>{
    renderSmith('符文合成成功 · '+runeDefs[rk].name+(dest?' 已放入'+dest:''));return
   }else{
    const useNight=coreCount('nightCore')>0,ck=useNight?'nightCore':'erodeCore';
-   if(coreCount(ck)<1||!spend(90))return;
+   if(coreCount(ck)<1||!spend(99))return;
    consumeCores(cores,ck,1);
    const rk=useNight?(Math.random()<.45?'runeEclipse':pick(runeKeys.slice(4,7))):pick(runeKeys.slice(4,7));
    const it=loot(rk),dest=giveCampItem(it);chosenRune=it;
@@ -11122,16 +11122,16 @@ el('panel').addEventListener('click',e=>{
 
 const VAULT_MAX_LEVEL=10,BAG_MAX_ROWS=11;
 const vaultRelicReqs={
- 5:{gold:400,slots:[{grade:3,fixed:false},{grade:3,fixed:false}]},
- 6:{gold:550,slots:[{grade:3,fixed:true},{grade:3,fixed:false},{grade:3,fixed:false}]},
- 7:{gold:750,slots:[{grade:3,fixed:true},{grade:3,fixed:true},{grade:4,fixed:false}]},
- 8:{gold:1000,slots:[{grade:3,fixed:true},{grade:3,fixed:true},{grade:4,fixed:false},{grade:4,fixed:false}]},
- 9:{gold:1500,slots:[{grade:4,fixed:true},{grade:4,fixed:true},{grade:4,fixed:false}]}
+ 5:{gold:440,slots:[{grade:3,fixed:false},{grade:3,fixed:false}]},
+ 6:{gold:605,slots:[{grade:3,fixed:true},{grade:3,fixed:false},{grade:3,fixed:false}]},
+ 7:{gold:825,slots:[{grade:3,fixed:true},{grade:3,fixed:true},{grade:4,fixed:false}]},
+ 8:{gold:1100,slots:[{grade:3,fixed:true},{grade:3,fixed:true},{grade:4,fixed:false},{grade:4,fixed:false}]},
+ 9:{gold:1650,slots:[{grade:4,fixed:true},{grade:4,fixed:true},{grade:4,fixed:false}]}
 };
 const bagRelicReqs={
- 8:{gold:600,slots:[{grade:3,fixed:true},{grade:3,fixed:true},{grade:4,fixed:false}]},
- 9:{gold:1000,slots:[{grade:3,fixed:true},{grade:3,fixed:true},{grade:4,fixed:true},{grade:4,fixed:false}]},
- 10:{gold:1800,slots:[{grade:4,fixed:true},{grade:4,fixed:true},{grade:4,fixed:false},{grade:4,fixed:false}]}
+ 8:{gold:660,slots:[{grade:3,fixed:true},{grade:3,fixed:true},{grade:4,fixed:false}]},
+ 9:{gold:1100,slots:[{grade:3,fixed:true},{grade:3,fixed:true},{grade:4,fixed:true},{grade:4,fixed:false}]},
+ 10:{gold:1980,slots:[{grade:4,fixed:true},{grade:4,fixed:true},{grade:4,fixed:false},{grade:4,fixed:false}]}
 };
 function ensureExpandReq(kind){
  const isVault=kind==='vault',curLv=isVault?vault.level:BH;
@@ -11269,7 +11269,7 @@ el('panel').addEventListener('click',e=>{
 });
 function curioRefreshCost(){
  const idx=curioRefreshes-(relicMilestones().curator?1:0);
- return idx<0?0:[30,60,100][min(2,idx)]
+ return idx<0?0:[33,66,110][min(2,idx)]
 }
 function pickRecipe(gradeList){
  const held=[...(p?.bag||[]),...(vault?.items||[])].filter(o=>o.kind==='relic'&&!o.locked).map(o=>o.key);
