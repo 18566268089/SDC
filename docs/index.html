@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>烬月城 · 守夜人 · 九境远征 ｜ v0.15.2</title>
+<title>烬月城 · 守夜人 · 九境远征 ｜ v0.16</title>
 <link rel="stylesheet" href="./cloud.css?v=13">
 <script defer src="./cloud.js?v=13"></script>
 <style>
@@ -266,6 +266,12 @@ h2{font:bold 2.23cqw SimSun,serif;color:#ffe6b4;letter-spacing:.32cqw;margin:.6c
 .odds{display:flex;justify-content:space-evenly;border-top:1px solid #916d4b66;padding-top:.7cqw}
 .odds span{font:1cqw/1.65 Georgia,serif}
 .workshop .wide{grid-column:span 2}
+.curioTag{display:inline-block;padding:.12cqw .48cqw;border:1px solid #8a6d52;background:#1d1725;color:#f3cf8d;font-size:.9cqw;margin-left:.45cqw}
+.curioTag.bounty{border-color:#d88c52;color:#ffcb7d;background:#3a221c}
+.curioPick{border-color:#74c7ad!important;background:linear-gradient(115deg,#1d4542,#16242a)!important}
+.curioLoc{font-size:.86cqw;color:#8edec4;margin-left:.35cqw}
+.curioNeed{background:#12101a;border:1px solid #59443e;padding:.55cqw .7cqw;margin:.55cqw 0;text-align:left;font-size:.98cqw;line-height:1.55;color:#dfd0c2}
+.curioNeed b{color:#ffda8e;font-size:1.05cqw}
 .controls input[type=range]{width:9cqw}
 #panel.storage{width:94cqw}
 .storage .cols{grid-template-columns:1fr 1fr 20.6cqw;gap:1.08cqw}
@@ -368,6 +374,7 @@ h2{font:bold 2.23cqw SimSun,serif;color:#ffe6b4;letter-spacing:.32cqw;margin:.6c
 .specimen.owned{background:#3a2827;box-shadow:inset 0 0 0 1px #b48456}
 .specimen b{display:block;color:var(--quality);font-weight:500}
 .specimen i{color:#98e8c4;margin-left:auto;font:1.2cqw Georgia}
+.specimen i.seen{color:#c9b497;font-size:.92cqw;font-family:"Microsoft YaHei",sans-serif}
 .specimen small{color:#c3afa1;font-size:.89cqw}
 .gallery .note{margin:.88cqw 0 .25cqw}
 @container (min-aspect-ratio: 19 / 10){.specimen{height:3.08cqw}.gallery h2{margin:0}.gallery .sub{display:none}}
@@ -3126,6 +3133,33 @@ function campActor(o){
    for(let i=0;i<7;i++)dot(sin(t+i*17)*21,-36-(i*8+t*6)%18,jade)
   });return
  }
+ if(o.job==='antiquary'){
+  local(o.x,o.y,1,()=>{
+   let jade='#8decd2';
+   oval(0,0,38,8,'#090619b5');glow(0,-24,42,'#49d8be',.2);
+   // Lantern post on left side of stall
+   rect(-27,-58,4,58,ink);rect(-26,-57,2,55,'#875534');rect(-25,-56,12,2,gold);
+   rect(-16,-54,2,7,night);rect(-19,-47,8,10,ink);rect(-18,-46,6,7,'#5ff2d6');rect(-16,-45,2,5,white);glow(-15,-42,16,jade,.62);
+   // Scholar antiquary figure behind table
+   local(2,-25+round(sin(t*2.1)),1,()=>{
+    poly(ink,-12,6,-10,-12,10,-12,12,6);poly('#264552',-10,5,-8,-10,8,-10,10,5);
+    path('#4c858b',-7,-9,-7,4);path(gold,-2,-10,2,-10,1,4,-1,4);
+    oval(0,-17,9,9,ink);oval(0,-17,7,7,'#c99776');
+    poly('#1c3342',-10,-19,0,-27,10,-19,7,-16,-7,-16);rect(-9,-19,18,2,gold);
+    // Round brass spectacles & beard
+    rect(-5,-17,4,3,gold);rect(-4,-16,2,1,'#b8fff0');rect(1,-17,4,3,gold);rect(2,-16,2,1,'#b8fff0');
+    poly('#ddd5c7',-5,-12,0,-7,5,-12)
+   });
+   // Velvet-draped curio table
+   rect(-24,-21,49,21,ink);rect(-22,-19,45,17,'#5c2438');rect(-22,-19,45,2,'#9c3c55');
+   rect(-25,-22,51,4,ink);rect(-24,-21,49,2,'#9c643b');rect(-24,-21,49,1,cream);
+   rect(-18,-17,37,11,'#42182a');path(gold,-18,-17,18,-17,18,-7,-18,-7,-18,-17);
+   // Display curios on table: chalice, scroll, astrolabe orb
+   rect(-16,-27,7,5,gold);rect(-14,-23,3,2,cream);
+   rect(-4,-25,11,4,'#f0cf91');rect(1,-25,2,4,red);
+   oval(14,-26,5,5,gold);oval(14,-26,3,3,'#6ee9ff');glint(14,-26,2+sin(t*3.5),white)
+  });return
+ }
  if(o.job==='gate'||o.job==='back'){portalArt(o.x,o.y,o.job==='gate'?.84:.68);return}
  local(o.x,o.y,1,()=>{
   let shop=o.job==='merchant';
@@ -3196,13 +3230,39 @@ function campActor(o){
 }
 function drawProp(o){
  if(o.job){campActor(o);return}
- if(o.chest){if(abs(o.x-p.x)<29&&o.y>p.y&&o.y-p.y<40)c.globalAlpha=.51;drawChest(o);c.globalAlpha=1;return}
+ if(o.chest){if(abs(o.x-p.x)<29&&o.y>p.y&&o.y-p.y<40)c.globalAlpha=.51;if(o.kind==='corpse')drawCorpse(o);else drawChest(o);c.globalAlpha=1;return}
  let over=abs(p.x-o.x)<44&&p.y<o.y&&p.y>o.y-118;
  oval(o.x,o.y,17,5,'#0a07197a');
  if(over)c.globalAlpha=.34;
  c.drawImage(o.cv,o.x-56,o.y-123);
  if(o.kind==='brazier')flame(o.x,o.y-24,8,o.x);
  c.globalAlpha=1
+}
+function cacheTitle(o){
+ return o.kind==='corpse'?(o.rich?'精锐遗骸':'人类尸骸'):expedition.boxes[o.size][0]
+}
+function drawCorpse(o){
+ local(o.x,o.y,1,()=>{
+  let used=o.searched&&o.items.length===0,col=used?'#6f6b75':o.rich?'#8cf0d8':'#cfd8e8',cloak=o.rich?'#3b4e63':'#463848';
+  oval(0,1,27,7,'#090716b5');
+  if(!used){glow(0,-7,34,col,.28+.08*sin(t*3));ring(0,1,23,7,col+'7a')}
+  // Fallen adventurer cloak & torso
+  poly(ink,-19,2,-14,-11,6,-13,18,-4,15,4,-12,5);
+  poly(cloak,-17,1,-12,-9,5,-11,16,-3,13,3,-11,4);
+  poly('#2a2232',-14,1,-4,-6,11,-2,10,2,-9,3);
+  // Leather satchel / gear belt
+  rect(-4,-7,10,7,ink);rect(-3,-6,8,5,'#7e4a2b');rect(-2,-5,6,1,o.rich?gold:'#c99558');rect(0,-4,2,3,col);
+  // Shoulder pauldron & helmet/skull silhouette
+  oval(-11,-8,7,6,ink);oval(-11,-8,5,4,o.rich?'#8ca7bd':'#9e9391');rect(-13,-9,3,2,cream);
+  oval(12,-5,6,5,ink);oval(12,-5,4,4,'#d9cfb8');rect(10,-5,2,2,ink);rect(13,-5,2,2,ink);
+  // Dropped broken blade beside remains
+  line(-20,4,-8,-3,ink,4);line(-19,3,-9,-2,steel,2);line(-11,-1,-8,-4,gold,2);
+  if(!used){
+   glint(2,-13,2+1.2*sin(t*3.6),col);
+   for(let i=0;i<3;i++){let m=(t*.42+i/3)%1;rect(riStatic(i+5,o.x),-11-m*19,1,2,col)}
+   let h=round(-24+sin(t*3)*1.5);poly(ink,-5,h,0,h-5,5,h,0,h+5);poly(col,-3,h,0,h-3,3,h,0,h+3)
+  }
+ })
 }
 function drawChest(o){
  local(o.x,o.y,1,()=>{
@@ -3412,8 +3472,8 @@ function stat(k){
  })[k]
 }
 function init(){
- mode=modeChoice=0;pendingRelics=[];flashLeft=0;clearFog();
- serial=1;record=0;lastHit='';offers=[];
+ mode=modeChoice=0;pendingRelics=[];discoveredRelics=[];flashLeft=0;clearFog();
+ serial=1;record=0;lastHit='';offers=[];curios=[];curioIndex=0;curioPicks=[];curioResult=null;
  el('toast').hidden=true;pausedFromMenu=false;
  p={x:320,y:217,face:1,hp:H.hp,st:H.st,pots:H.potion,gold:0,gear:[null,null,null],bag:[],new:0,cd:{},act:null,guard:false,parryTime:0,running:false,step:0,walk:0,inv:0,flash:0,combo:0,link:0,wait:0,vx:0,vy:0,exhaust:false};
  career=newCareer();trip=newTrip();bonus=makeBonus(trip.stacks);bonusIds=[];
@@ -3450,15 +3510,41 @@ function tierForEnemy(e){
  let row=base.map((w,i)=>w*luck**(i*.66)),r=Math.random()*row.reduce((a,b)=>a+b);
  for(let i=0;i<5;i++)if((r-=row[i])<0)return i;return 4
 }
+function bossRelicGrade(e){
+ const mythic=min(.55,.22+mode*.1+.012*max(0,(e.level||1)-1));
+ return Math.random()<mythic?4:3
+}
 function enemyPrize(e){
- let z=e.zone??zoneAt(e.home.x,e.home.y),grade=tierForEnemy(e),q=Math.random(),key=localPick(q<.36?gearKeys:q<.60?materials:q<.84?relicPools[grade]:plans,z);
- return loot(key,grade)
+ let z=e.zone??zoneAt(e.home.x,e.home.y),grade=tierForEnemy(e);
+ if(e.type==='mimic')return loot(localPick(relicPools[max(1,grade)],z),max(1,grade));
+ if(e.boss){let g=bossRelicGrade(e);return loot(localPick(relicPools[g],z),g)}
+ return loot(localPick(materials,z),grade,e.elite?rndInt(1,2):1)
 }
 function spoils(e){
- const rank=rankOf(e),money=rndInt(...[[5,12],[24,42],[83,133]][rank]);
+ const rank=rankOf(e),z=e.zone??zoneAt(e.home.x,e.home.y),money=rndInt(...[[5,12],[24,42],[83,133]][rank]);
  for(let j=0;j<3;j++)drop(e,'coin',j?floor(money/3):money-2*floor(money/3));
- let count=e.boss?rndInt(2,5):e.elite?1:+(Math.random()<tuning.chance);
- for(let j=0;j<count;j++)drop(e,'gear',enemyPrize(e))
+ if(e.type==='mimic'){
+  drop(e,'gear',enemyPrize(e));
+  drop(e,'gear',loot(localPick(materials,z),max(1,tierForEnemy(e)),rndInt(1,2)));
+  return
+ }
+ if(e.boss){
+  let matGrade=max(1,tierForEnemy(e));
+  drop(e,'gear',loot(localPick(materials,z),matGrade,rndInt(1,2)));
+  drop(e,'gear',loot('dust',0,1));
+  const relicChance=[.65,.85,1][mode];
+  if(Math.random()<relicChance)drop(e,'gear',enemyPrize(e));
+  if(mode===2&&Math.random()<.25)drop(e,'gear',enemyPrize(e));
+  return
+ }
+ if(e.elite){
+  drop(e,'gear',enemyPrize(e));
+  let bonusRoll=Math.random();
+  if(bonusRoll<.25)drop(e,'gear',loot('dust',0,1));
+  else if(bonusRoll<.40)drop(e,'gear',loot(localPick(plans,z),tierForEnemy(e)));
+  return
+ }
+ if(Math.random()<tuning.chance)drop(e,'gear',enemyPrize(e))
 }
 function mimicStep(e,dt){
  e.flash-=dt;if(e.recoil)e.recoil.age+=dt;
@@ -3514,12 +3600,20 @@ function spawn(type,x,y,delay=0){
  confine(e);e.home={x:e.x,y:e.y};e.zone=zoneAt(e.x,e.y);tuneEnemy(e);enemies.push(e);return e
 }
 const residents=[
- {x:W/2-174,y:216,job:'merchant',name:'商人 · 绫',tone:'#ffd47f'},
- {x:W/2+174,y:216,job:'smith',name:'铁匠 · 铁山',tone:'#ffad6b'},
+ {x:W/2-268,y:218,job:'vault',name:'仓 库',tone:'#97efd6'},
+ {x:W/2-178,y:216,job:'merchant',name:'商人 · 绫',tone:'#ffd47f'},
+ {x:W/2-86,y:214,job:'antiquary',name:'古物商 · 墨尘',tone:'#9de8d5'},
  {x:W/2,y:169,job:'gate',name:'远征之门',tone:'#8cf7f2'},
- {x:W/2-267,y:216,job:'vault',name:'仓 库',tone:'#97efd6'},
+ {x:W/2+174,y:216,job:'smith',name:'铁匠 · 铁山',tone:'#ffad6b'},
  {x:W/2+267,y:216,job:'arsenal',name:'试武台',tone:'#ffcb7d'}];
-let stock=[],smithTab='craft',chosenPlan=null,chosenMat=null,chosenGear=null,shopIndex=0,forgeResult=null;
+let stock=[],curios=[],discoveredRelics=[],smithTab='craft',chosenPlan=null,chosenMat=null,chosenGear=null,shopIndex=0,curioIndex=0,curioPicks=[],curioResult=null,forgeResult=null;
+function recordRelic(o){
+ if(o?.kind==='relic'&&relicInfo[o.key]&&!discoveredRelics.includes(o.key))discoveredRelics.push(o.key)
+}
+function syncRelics(){
+ for(let o of [...(p?.bag||[]),...(vault?.items||[])])recordRelic(o);
+ for(let k of pendingRelics)if(relicInfo[k]&&!discoveredRelics.includes(k))discoveredRelics.push(k)
+}
 function resetHero(x,y){
  Object.assign(p,{x,y,foot:{x,y},act:null,st:stamina(),guard:false,running:false,exhaust:false,inv:home?0:1.6,parryTime:0,link:0,wait:0,walk:0,step:0,flash:0,vx:0,vy:0,stride:0,blend:0});
  resetInput();recall=null;shake=hitstop=0;labels=[];fx=[];particles=[];orbs=[];bossTarget=waypoint=selected=opened=visibleChest=guideTarget=null;region=-1;radarTime=0;hudState='';
@@ -3532,7 +3626,7 @@ function toCamp(keep=true){
   parked={enemies,chests,walls,sceneryProps,drops,stains,visited,glimmers,position:{x:p.x,y:p.y}};
   for(let e of enemies){e.aggro=false;e.flee=0;e.cast=e.lunge=null;e.burn=e.stun=e.freeze=e.vx=e.vy=0;e.x=e.home.x;e.y=e.home.y;confine(e)}
  }else parked=null;
- home=true;phase='ready';stock=shopRoll();shopIndex=0;
+ home=true;phase='ready';syncRelics();stock=shopRoll();curios=curioRoll();shopIndex=0;curioIndex=0;curioPicks=[];curioResult=null;
  enemies=[];chests=[];walls=[];sceneryProps=[];drops=[];stains=[];visited=new Set();glimmers=[];
  p.hp=stat('hp');p.cd={};resetHero(W/2,241);p.face=1;
  camera.x=320-W/2;camera.y=0;notice=0;el('toast').hidden=true;
@@ -3577,7 +3671,7 @@ function startExpedition(resume=false){
     enemies.pop();spawn(chooseKind(unit,kind),unit.x,unit.y)
    }
   };
-  const cache=(q,n,x=0,y=0)=>{
+  const cacheSite=(q,x=0,y=0)=>{
    let a=shorePoint(q.x+x,q.y+y,9);
    if(!clearChestSpot(a,chests)){
     let alt;
@@ -3585,28 +3679,31 @@ function startExpedition(resume=false){
      let v={x:a.x+d*cos(i*PI/6),y:a.y+d*sin(i*PI/6)*depth};
      if(clearChestSpot(v,chests)){alt=v;break}
     }
-    if(!alt)return;
+    if(!alt)return null;
     a=alt
    }
-   return makeChest(a.x,a.y,n)
+   return a
   };
+  const cache=(q,n,x=0,y=0)=>{let a=cacheSite(q,x,y);return a?makeChest(a.x,a.y,n):null};
+  const corpse=(q,rich=false,x=0,y=0)=>{let a=cacheSite(q,x,y);return a?makeCorpse(a.x,a.y,rich):null};
   for(let j=1;j<route.main.length;j++){
    let q=route.main[j];
    if(j===12){attacker(q,'lord');cache(q,5,70,45);continue}
    attacker(j===1?route.anchors.find(a=>a.outpost)||q:q,'regular');attacker(q,'regular',48,-18);
    if(j%3===0)attacker(q,'elite',-50,16);
-   cache(q,j%3?3:4,45,41)
+   if(j%2)cache(q,j%3?3:4,45,41);else corpse(q,j%4===0,45,41)
   }
   for(let [i,arm] of route.arms.entries()){
    let {end,knots}=arm,z=zoneAt(end.x,end.y),boss=route.anchors.slice(2,5).some(v=>v.x===end.x&&v.y===end.y)&&expedition.zones[z][4];
    if(boss)attacker(end,boss);
    else{attacker(end,'elite');attacker(end,'regular',54,12)}
-   cache(end,5,55,-37);
+   if(i%2===0)cache(end,5,55,-37);else corpse(end,true,55,-37);
    for(let j of [1,2]){attacker(knots[j],'regular');attacker(knots[j],'regular',-27,16)}
-   cache(knots[2],i%2?3:4,21,21)
+   if(i%2===0)corpse(knots[2],false,21,21);else cache(knots[2],i%4===1?3:4,21,21)
   }
-  for(let seg of route.links){
-   let q=seg.knots[1];attacker(q,'elite');cache(q,4,0,19)
+  for(let [i,seg] of route.links.entries()){
+   let q=seg.knots[1];attacker(q,'elite');
+   if(i%2===0)cache(q,4,0,19);else corpse(q,true,0,19)
   }
   let grunts=enemies.filter(e=>!e.elite&&!e.boss);
   for(let q of shuffle(grunts).slice(0,Math.ceil(enemies.length*modes[mode].extra))){
@@ -3614,7 +3711,12 @@ function startExpedition(resume=false){
   }
   attacker(route.main[2],'mimic',53,27);
   for(let arm of shuffle(route.arms.slice()).slice(0,2+mode))attacker(arm.knots[1],'mimic',-24,-28);
-  for(let attempts=0;chests.length<32&&attempts<500;attempts++){let q=pick(route.spine.samples);if(range(q,route.entry)>expedition.entryClearance&&chests.every(v=>range(v,q)>85))cache(q,3)}
+  const countKind=k=>chests.filter(b=>(b.kind||'chest')===k).length;
+  for(let attempts=0;chests.length<28&&attempts<500;attempts++){
+   let q=pick(route.spine.samples);
+   if(range(q,route.entry)<=expedition.entryClearance||!chests.every(v=>range(v,q)>85))continue;
+   if(countKind('corpse')<countKind('chest'))corpse(q,false);else cache(q,3)
+  }
  }
  parked=null;camera.x=clamp(320-p.x,640-W,0);camera.y=travelCameraY();
  el('pips').innerHTML=expedition.bosses.map(()=>'<i></i>').join('');
@@ -3627,7 +3729,7 @@ const atEntrance=()=>!home&&range(p,{x:route.entry.x-53,y:route.entry.y})<83;
 function callResident(actor){
  if(modal||!actor)return;
  if(!home){if(actor.job==='back'&&range(actor,p)<83&&winDelay<=0){if(trip.kills||trip.triggered)panel('retreat');else{toCamp();sound('portal')}}return}
- shopIndex=0;chosenPlan=chosenMat=chosenGear=forgeResult=null;smithTab='craft';
+ shopIndex=0;curioIndex=0;curioPicks=[];curioResult=null;chosenPlan=chosenMat=chosenGear=forgeResult=null;smithTab='craft';
  panel(actor.job);sound('pack')
 }
 function useNearby(){
@@ -4846,8 +4948,8 @@ function exchange(o,from,to,width,height,cell=null){
  }
  if(!insert(o,to,width,height,cell))return false;
  removeItem(from,o);
- if(from===vault.items||to===vault.items){sound('pack');return true}
- if(to===p.bag){if(!o.looted){found++;celebrateLater(o)}sound('treasure')}else sound('drop');
+ if(from===vault.items||to===vault.items){if(to===p.bag||to===vault.items)recordRelic(o);sound('pack');return true}
+ if(to===p.bag){recordRelic(o);if(!o.looted){found++;celebrateLater(o)}sound('treasure')}else sound('drop');
  o.looted=true;
  return true
 }
@@ -4918,21 +5020,17 @@ function chestSpace(box,o){
  }
  return best
 }
-// Keep the original category odds as the regional catalogue expands.
-const chestCategories=Object.keys(catalog).filter(k=>!province.has(k)).concat(['coin','coin','coin','sword','ring','bottle','dust','dust','gem','leaf','ingot','bottle']);
+// Chests hold relics, crafting materials, plus occasional temper stones or coins (never gear).
+const chestLootKinds=['relic','relic','relic','relic','material','material','material','temper','coin'];
 function makeChest(x,y,size){
  const z=zoneAt(x,y),[,lo,hi]=expedition.boxes[size],total=rndInt(lo,hi);
- const box={x,y,chest:true,prop:true,items:[],total,size,searched:false,revealed:0,id:chests.length};
- // Pick each footprint independently, with a 1-cell fallback for the remaining space.
+ const box={x,y,chest:true,kind:'chest',prop:true,items:[],total,size,searched:false,revealed:0,id:chests.length};
  for(let i=0;i<total;i++){
   let grade=rollTier(size),o=null,cell=null;
   for(let j=0;j<22;j++){
-   // First choose a category, then bias its pool toward the local district.
-   let key=j===21?pick(['coin','leaf','ring']):pick(i===0?['sword','knife','gem','ingot','scroll','chalice']:chestCategories);
-   const pool={relic:relicPools[grade],gear:gearKeys,material:materials,plan:plans}[catalog[key][4]];
-   if(pool&&j!==21)key=localPick(pool,z);
-
-   o=loot(key,['return','temper','flash'].includes(catalog[key][4])?0:grade,key==='coin'?rndInt(6,13)*(grade+1):catalog[key][4]==='material'?rndInt(1,3):1);
+   let cat=j===21?pick(['coin','temper','material']):i===0?pick(['relic','material']):pick(chestLootKinds);
+   let key=cat==='coin'?'coin':cat==='temper'?'dust':cat==='relic'?localPick(relicPools[grade],z):j===21?pick(['leaf','coreIron','wax','slag','ore','coal']):localPick(materials,z);
+   o=loot(key,cat==='temper'||cat==='coin'?0:grade,cat==='coin'?rndInt(6,13)*(grade+1):cat==='material'?rndInt(1,3):1);
    if(box.items.reduce((s,q)=>s+q.w*q.h,0)+o.w*o.h>size*size-(total-i-1))continue;
    cell=chestSpace(box,o);
    if(cell)break
@@ -4943,6 +5041,32 @@ function makeChest(x,y,size){
  box.items.sort((a,b)=>a.gy-b.gy||a.gx-b.gx);
  chests.push(box);return box
 }
+// Fallen adventurers (5x5): 1-3 random-quality gear pieces plus 0-2 compact supplies.
+function makeCorpse(x,y,rich=false){
+ const z=zoneAt(x,y),gearCount=rich?rndInt(2,3):rndInt(1,3),extraCount=rndInt(0,2);
+ const box={x,y,chest:true,kind:'corpse',rich:!!rich,prop:true,items:[],total:0,size:5,searched:false,revealed:0,id:chests.length};
+ const supplyPool=mode===2?['bottle','home','flash','flash','plan','coin']:['bottle','home','plan','coin','flash'];
+ for(let i=0;i<gearCount;i++){
+  let grade=rollTier(rich?5:4),o=null,cell=null;
+  for(let j=0;j<16;j++){
+   let key=j===15?pick(['ring','brace','pendant','orbitRing','prismDrop','muteBell']):localPick(gearKeys,z);
+   o=loot(key,grade);
+   cell=chestSpace(box,o);
+   if(cell)break
+  }
+  if(cell)box.items.push(Object.assign(o,cell,{known:false}))
+ }
+ for(let i=0;i<extraCount;i++){
+  let pickKind=pick(supplyPool),grade=rollTier(rich?4:3);
+  let key=pickKind==='plan'?localPick(plans,z):pickKind;
+  let o=loot(key,pickKind==='plan'?grade:0,pickKind==='coin'?rndInt(8,18)*(grade+1):1);
+  let cell=chestSpace(box,o);
+  if(cell)box.items.push(Object.assign(o,cell,{known:false}))
+ }
+ box.total=box.items.length;
+ box.items.sort((a,b)=>a.gy-b.gy||a.gx-b.gx);
+ chests.push(box);return box
+}
 function gather(g){
  let o=g.k==='gear'?g.value:g.k==='coin'?loot('coin',0,g.value):loot('bottle');
  if(g.k==='flask'&&p.pots<cfg.growth.maxPots){p.pots++;label(p.x,p.y-56,'血瓶 +1','#ff9c90')}
@@ -4950,7 +5074,7 @@ function gather(g){
   g.wait=1.4;if(notice<=0)toast(keyText('背包空间不足 · 按 B 整理'),1.18);return
  }
  if(g.k==='gear'){
-  found++;p.new++;celebrateLater(o);o.looted=true;label(p.x,p.y-63,o.name,itemColor(o));sound('treasure',g.x)
+  recordRelic(o);found++;p.new++;celebrateLater(o);o.looted=true;label(p.x,p.y-63,o.name,itemColor(o));sound('treasure',g.x)
  }else sound('drop',g.x);
  g.gone=true;burst(p.x,p.y-10,g.k==='gear'?itemColor(o):gold,3,.5)
 }
@@ -6178,8 +6302,13 @@ function paintMap(canvas,full){
   
   for(let box of chests){
    if(!discovered(box))continue;
-   let x=X(box),y=Y(box),col=box.items.length?'#ffcc62':'#6b656d';
+   let x=X(box),y=Y(box),isCorpse=box.kind==='corpse',col=box.items.length?(isCorpse?(box.rich?'#8cf0d8':'#cfd8e8'):'#ffcc62'):'#6b656d';
    if(!full){if(box.items.length)rect(x-1,y-1,2,2,col);continue}
+   if(isCorpse){
+    poly(ink,x-6,y,x,y-6,x+6,y,x,y+6);poly(col,x-5,y,x,y-5,x+5,y,x,y+5);
+    if(box.items.length)rect(x-1,y-1,3,3,box.searched?'#83d6ff':'#191422');
+    continue
+   }
    if(box.items.length)col=['#db9052','#8cdcff','#ffd36a'][box.size-3];
    rect(x-5,y-4,11,9,ink);rect(x-4,y-3,9,7,col);rect(x-4,y,9,1,rust);
    if(box.items.length)rect(x-1,y-1,3,3,box.searched?'#83d6ff':'#fffae4')
@@ -6201,9 +6330,10 @@ function paintMap(canvas,full){
  })
 }
 function mapHTML(){
+ const boxList=chests.filter(b=>discovered(b)&&b.kind!=='corpse'),corpseList=chests.filter(b=>discovered(b)&&b.kind==='corpse');
  return '<h2>荒野行图 · 第 '+route.number+' 次远征</h2><div id="mapPane"><canvas id="atlas" width="528" height="280"></canvas>'+
  route.anchors.filter(a=>discovered(a)&&expedition.zones[a.zone][4]).map(a=>'<span style="left:'+clamp(a.x/W*100,8,92)+'%;top:'+clamp((a.y-MINY)/(MAXY-MINY)*100-6,4,95)+'%">'+expedition.zones[a.zone][0]+'</span>').join('')+
- '</div><div id="legend"><span style="color:#8fffe7">● 骑士</span><span style="color:#ffd17c">宝箱 '+chests.filter(b=>discovered(b)&&b.searched).length+' / '+chests.filter(discovered).length+'</span><span style="color:#db9052">▣ 3×3</span><span style="color:#8cdcff">▣ 4×4</span><span style="color:#ffd36a">▣ 5×5</span><span style="color:#d9a2ff">◆ 精英</span><span style="color:#ff8580">● 首领 '+slain+' / 4</span><span>已探索 '+visited.size+' / 9</span></div><small>金线为主路，细线为支路。迷雾随探索消散。点击已探索区域标点，再点取消。</small>'
+ '</div><div id="legend"><span style="color:#8fffe7">● 骑士</span><span style="color:#ffd17c">▣ 宝箱 '+boxList.filter(b=>b.searched).length+' / '+boxList.length+'</span><span style="color:#cfd8e8">◆ 尸骸 '+corpseList.filter(b=>b.searched).length+' / '+corpseList.length+'</span><span style="color:#d9a2ff">◆ 精英</span><span style="color:#ff8580">● 首领 '+slain+' / 4</span><span>已探索 '+visited.size+' / 9</span></div><small>宝箱出藏品与材料，人类尸骸（5×5）出装备。点击已探索区域标点，再点取消。</small>'
 }
 function pinMap(e){
  let b=el('atlas').getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
@@ -6226,7 +6356,7 @@ function updateRadar(){
  if(box)guideTarget=null;
  trigger.hidden=(!box&&!guideTarget)||!!modal||notice>0||!!recall||(home&&phase==='ready');
  if(guideTarget)trigger.innerHTML=(mobile?'':'<kbd>'+keyName('KeyG')+'</kbd>')+guideTarget.name;
- if(box)trigger.innerHTML=(mobile?'':'<kbd>'+keyName('KeyG')+'</kbd>')+(box.searched?(box.items.length?'查看':'空箱'):box.revealed?'继续搜索':'搜索')+'　'+expedition.boxes[box.size][0]+' · '+box.size+'×'+box.size;
+ if(box)trigger.innerHTML=(mobile?'':'<kbd>'+keyName('KeyG')+'</kbd>')+(box.searched?(box.items.length?'查看':box.kind==='corpse'?'已搜空':'空箱'):box.revealed?'继续搜索':'搜索')+'　'+cacheTitle(box)+' · '+box.size+'×'+box.size;
  if(waypoint&&range(waypoint,p)<42){waypoint=null;toast('已抵达路标')}
  let kind=tileAt(p.x,p.y);
  let surfaceHint=kind===SHALLOW?'浅滩 · 减速':kind===CROSSING?'桥梯 · 加速':'';
@@ -6611,7 +6741,7 @@ function discoveryCard(item){
 }
 function shopRoll(){
  let roll=()=>pick([0,1,1,2,2,3]);
- return [loot('home'),loot('flash'),loot('dust',0,rndInt(2,4)),loot(pick(materials),roll(),rndInt(2,4)),loot(pick(gearKeys),roll()),loot(pick(plans),roll()),Math.random()<.5?loot('bottle',0,2):loot(pick(materials),roll(),2)].map((o,i)=>({o,cost:i===1?tuning.flashPrice:i?Math.ceil(price(o)*1.55):market.scroll,sold:false}))
+ return [loot('home'),loot('flash'),loot('dust',0,rndInt(2,4)),loot(pick(materials),roll(),rndInt(2,4)),loot(pick(gearKeys),roll()),Math.random()<.5?loot('dust',0,rndInt(2,3)):loot('bottle',0,2),Math.random()<.5?loot('bottle',0,2):loot(pick(materials),roll(),2)].map((o,i)=>({o,cost:i===1?tuning.flashPrice:i?Math.ceil(price(o)*1.55):market.scroll,sold:false}))
 }
 function shopShelf(){
  return '<div class="wares">'+stock.map(({o,cost,sold},i)=>'<button class="ware'+(!selected&&i===shopIndex?' active':'')+'" data-cmd="stock-'+i+'" '+(batch?'disabled':'')+'><span data-sprite="'+o.key+'"></span><span style="color:'+itemColor(o)+'">'+itemName(o)+(o.count>1?' ×'+o.count:'')+'</span><em>'+(sold?'售罄':cost+' 金')+'</em></button>').join('')+'</div>'
@@ -6639,9 +6769,9 @@ function shopCommand(cmd){
 }
 function describe(o){
  if(o.kind==='flash')return '在地狱远征中使用，扩大照明与探图范围。<br>每张持续 '+tuning.flashTime+' 秒，时长可叠加。';
- if(o.kind==='relic')return itemClass(o)+' · '+tiers[o.grade][0]+'收藏品<br>同名藏品品质固定，可保管或出售。';
+ if(o.kind==='relic')return itemClass(o)+' · '+tiers[o.grade][0]+'收藏品<br>同名藏品品质固定，可在古物商处兑换图纸与装备，或交给商人回收。';
  if(o.kind==='gear')return gearStat(o)+(o.mod?modInfo(o):'')+traitText(o.key);
- return ({currency:'占用一格，拾取后自动合并。',material:'交给营地铁匠打造装备。<br>需要同种同品质材料 2 件。<br>品质越高，出高阶装备概率越高。',temper:'交给营地铁匠，强化装备至多 +5。',plan:'铁匠打造'+(o.kind==='plan'?catalog[o.key.slice(3)][1]:'')+'时消耗 1 张。<br>可通过开箱或击杀敌人获得。',return:'远征中按 V 使用。<br>原地引导 '+market.castTime+' 秒回到营地。<br>移动、出招或受伤会中断。',potion:'使用后补充 1 瓶战斗血瓶。',relic:'遗落在烬月城的旧物。<br>可留作收藏，或交给商人回收。'})[o.kind]
+ return ({currency:'占用一格，拾取后自动合并。',material:'交给营地铁匠打造装备。<br>需要同种同品质材料 2 件。<br>击杀怪物、开启宝箱均可获得。',temper:'交给营地铁匠，强化装备至多 +5。',plan:'铁匠打造'+(o.kind==='plan'?catalog[o.key.slice(3)][1]:'')+'时消耗 1 张。<br>可在古物商墨尘处以藏品兑换，或在精英与尸骸中获得。',return:'远征中按 V 使用。<br>原地引导 '+market.castTime+' 秒回到营地。<br>移动、出招或受伤会中断。',potion:'使用后补充 1 瓶战斗血瓶。',relic:'遗落在烬月城的旧物。<br>可在古物商处兑换好货，或交给商人回收。'})[o.kind]
 }
 function inspection(o){
  if(!o&&modal==='merchant')return shopInfo();
@@ -6770,11 +6900,11 @@ function cargoHTML(){
   '<div class="scanner"><span id="scanText"></span><div class="scanBar"><div id="scanFill"></div></div></div></div>':rack();
  const leftOps=shop?cargoBtn(expand?'扩容 8 格 · '+expand+' 金':'行囊已达上限','expand',!expand||p.gold<expand):ch?cargoBtn(ch.searched?'全部拿取　T':'拿取已发现　T','all',!ch.items.some(o=>o.known),true)+cargoBtn('背包　B','bag'):cargoBtn('返回　Esc','leave');
  return '<button data-do="back" class="close" aria-label="关闭">×</button>'+
- '<div class="cargoHead"><h2>'+(shop?'商人 · 绫':ch?'宝箱搜索':'随行背包')+'</h2><span class="where">'+(home?'余烬营地':expedition.zones[region][0])+'　/　守夜骑士 Lv. '+career.level+'</span><span class="purse"><span data-sprite="coin"></span>'+p.gold+'</span></div>'+
- '<div class="cols"><div class="col"><div class="colTitle">'+(shop?'今日货架<small>回营刷新</small>':ch?expedition.boxes[ch.size][0]+'<em>'+ch.size+' × '+ch.size+'</em>':'穿戴装备<small>血瓶 × '+p.pots+'</small>')+'</div>'+shelf+'<div class="ops">'+(batch?'<span class="quiet">批量出售中，仅可勾选行囊物品</span>':leftOps)+'</div></div>'+
+ '<div class="cargoHead"><h2>'+(shop?'商人 · 绫':ch?(ch.kind==='corpse'?'尸骸搜寻':'宝箱搜索'):'随行背包')+'</h2><span class="where">'+(home?'余烬营地':expedition.zones[region][0])+'　/　守夜骑士 Lv. '+career.level+'</span><span class="purse"><span data-sprite="coin"></span>'+p.gold+'</span></div>'+
+ '<div class="cols"><div class="col"><div class="colTitle">'+(shop?'今日货架<small>回营刷新</small>':ch?cacheTitle(ch)+'<em>'+ch.size+' × '+ch.size+'</em>':'穿戴装备<small>血瓶 × '+p.pots+'</small>')+'</div>'+shelf+'<div class="ops">'+(batch?'<span class="quiet">批量出售中，仅可勾选行囊物品</span>':leftOps)+'</div></div>'+
  '<div class="col"><div class="colTitle">行囊 <small>已用 '+area+' / '+BW*BH+' 格</small></div>'+gridHTML(p.bag,BW,BH,'bagGrid')+
  '<div class="ops">'+(batch?cargoBtn('全选','mark-all',batch.review)+cargoBtn('取消全选','clearMarks',batch.review):cargoBtn('一键整理','sort')+cargoBtn('转向　R','turn',!selected||selected.w===selected.h||p.gear.includes(selected))+(shop?cargoBtn('批量出售','batch',!eligibleGoods().length):''))+'</div></div>'+
- '<div class="col"><div class="colTitle">'+(batch?(batch.review?'确认清单':'批量出售'):'物品详情')+' <small>'+(selected?selected.known?(p.gear.includes(selected)?'已穿戴':ch?.items.includes(selected)?'宝箱内':'行囊内'):'':'')+'</small></div>'+(batch?saleCard():inspection(selected))+'</div></div>'+
+ '<div class="col"><div class="colTitle">'+(batch?(batch.review?'确认清单':'批量出售'):'物品详情')+' <small>'+(selected?selected.known?(p.gear.includes(selected)?'已穿戴':ch?.items.includes(selected)?(ch.kind==='corpse'?'遗骸内':'宝箱内'):'行囊内'):'':'')+'</small></div>'+(batch?saleCard():inspection(selected))+'</div></div>'+
  '<div class="statusLine"><span id="feedback" class="'+(errorMsg?'bad':'')+'">'+(message||(shop?'点选行囊物品可出售，整叠回收':ch?'离开会保留搜索进度':'装备需手动穿戴，满包不会自动出售'))+'</span><span class="quiet">'+(batch?'Esc 返回上一步':mobile?'点选后点空格移动 · 双击快速操作':(ch?'F 单件拿取　':'')+'拖动时 R 转向　双击快速操作　Esc 关闭')+'</span></div>'
 }
 function renderCargo(){
@@ -6799,7 +6929,7 @@ function updateSearch(){
   el('scanFill').style.width=pct(v);
   $('#chestGrid [data-item="'+o.id+'"]')?.classList.add('scanning')
  }else{
-  id.textContent=opened.items.length?'搜索完成  ·  '+done+' / '+opened.total:'宝箱已空';
+  id.textContent=opened.items.length?'搜索完成  ·  '+done+' / '+opened.total:(opened.kind==='corpse'?'遗骸已空':'宝箱已空');
   el('scanFill').style.width='100%'
  }
 }
@@ -7034,10 +7164,10 @@ function renderSmith(note=''){
  }
  if(!craft&&chosenGear&&(chosenGear.plus||0)<5)detail+='<small>下一级　'+cfg.gear[chosenGear.type][1]+' +'+(chosenGear.type?'1%':'1')+'</small>';
  let menu='<div class="ops">'+workBtn('图纸打造','craft',craft)+workBtn('装备强化','temper',!craft)+'</div>';
- let rows=craft?'<div class="col"><div class="colTitle">选择图纸<small>消耗 1 张</small></div>'+list(blueprints,chosenPlan,'暂无图纸。可在宝箱、敌人掉落或商人货架中寻找。')+'</div><div class="col"><div class="colTitle">选择材料<small>消耗 2 件</small></div>'+list(mats,chosenMat,'暂无材料。可探索远征地图或找商人购买。')+'</div>':'<div class="col wide"><div class="colTitle">选择装备<small>行囊与已穿戴装备　·　淬火石 ×'+total+'</small></div>'+list(equipment,chosenGear,'可打造装备，或在远征途中获得。')+'</div>';
+ let rows=craft?'<div class="col"><div class="colTitle">选择图纸<small>消耗 1 张</small></div>'+list(blueprints,chosenPlan,'暂无图纸。可在古物商墨尘处以藏品兑换，或在尸骸与精英中寻找。')+'</div><div class="col"><div class="colTitle">选择材料<small>消耗 2 件</small></div>'+list(mats,chosenMat,'暂无材料。击杀小怪、开启宝箱或在古物商处兑换均可获得。')+'</div>':'<div class="col wide"><div class="colTitle">选择装备<small>行囊与已穿戴装备　·　淬火石 ×'+total+'</small></div>'+list(equipment,chosenGear,'可打造装备，或在远征尸骸与古物商处获得。')+'</div>';
  let showResult=forgeResult&&craft;
  pane.className='panel cargo workshop';
- pane.innerHTML='<button class="close" data-do="back">×</button><div class="cargoHead"><h2>铁匠 · 铁山</h2>'+menu+'<span class="purse"><span data-sprite="coin"></span>'+p.gold+'</span></div><div class="cols">'+rows+'<div class="col"><div class="colTitle">'+(showResult?'已放入行囊':craft?'打造预览':'强化预览')+'<small>'+(craft?'图纸决定装备种类':'最高 +5')+'</small></div><div class="inspector result'+(forgeResult?' newFind':'')+'"><span data-sprite="'+key+'"></span><b style="color:'+(item?itemColor(item):'#f9dca7')+'">'+(item?tiers[item.grade][0]+' · ':'')+label+'</b>'+detail+(craft?(forgeResult?'<div class="filigree"></div><small>可在行囊中穿戴，或切换至装备强化。</small>':chosenMat?'<small>投入材料　'+tiers[chosenMat.grade][0]+' · '+chosenMat.name+' ×2</small>'+odds:'<small>材料品质越高，获得高阶装备的概率越高。</small>'):'<div class="filigree"></div><div class="flavor">淬火石　'+total+' / '+dust+'　·　金币　'+p.gold+' / '+cost+'</div>')+'</div><div class="ops">'+workBtn(craft&&forgeResult?'继续选材':reason||(craft?'打造':'强化')+' · '+cost+' 金','apply',true,!!reason&&!showResult)+'</div></div></div><div class="statusLine"><span id="feedback">'+(note||(craft?'图纸来自宝箱和怪物。两份材料需种类和品质一致。':'每次强化提升装备主属性。'))+'</span><span class="quiet">Esc 离开铁匠铺</span></div>';
+ pane.innerHTML='<button class="close" data-do="back">×</button><div class="cargoHead"><h2>铁匠 · 铁山</h2>'+menu+'<span class="purse"><span data-sprite="coin"></span>'+p.gold+'</span></div><div class="cols">'+rows+'<div class="col"><div class="colTitle">'+(showResult?'已放入行囊':craft?'打造预览':'强化预览')+'<small>'+(craft?'图纸决定装备种类':'最高 +5')+'</small></div><div class="inspector result'+(forgeResult?' newFind':'')+'"><span data-sprite="'+key+'"></span><b style="color:'+(item?itemColor(item):'#f9dca7')+'">'+(item?tiers[item.grade][0]+' · ':'')+label+'</b>'+detail+(craft?(forgeResult?'<div class="filigree"></div><small>可在行囊中穿戴，或切换至装备强化。</small>':chosenMat?'<small>投入材料　'+tiers[chosenMat.grade][0]+' · '+chosenMat.name+' ×2</small>'+odds:'<small>材料品质越高，获得高阶装备的概率越高。</small>'):'<div class="filigree"></div><div class="flavor">淬火石　'+total+' / '+dust+'　·　金币　'+p.gold+' / '+cost+'</div>')+'</div><div class="ops">'+workBtn(craft&&forgeResult?'继续选材':reason||(craft?'打造':'强化')+' · '+cost+' 金','apply',true,!!reason&&!showResult)+'</div></div></div><div class="statusLine"><span id="feedback">'+(note||(craft?'图纸可在古物商墨尘处兑换。两份材料需种类和品质一致。':'每次强化提升装备主属性。'))+'</span><span class="quiet">Esc 离开铁匠铺</span></div>';
  fillArt(pane);hud()
 }
 function useStack(o,n){o.count-=n;if(!o.count)removeItem(p.bag,o)}
@@ -7077,6 +7207,108 @@ el('panel').addEventListener('click',e=>{
  }
  let offsets=[...document.querySelectorAll('.workList')].map(v=>v.scrollTop);
  renderSmith();document.querySelectorAll('.workList').forEach((v,i)=>v.scrollTop=offsets[i]||0)
+});
+
+function curioRoll(){
+ const dGear=districtLoot.map(r=>r[2][0]),dMat=districtLoot.map(r=>r[1][0]);
+ const p0=pick(plans),p1='bp_'+pick(dGear.filter(k=>'bp_'+k!==p0));
+ const m0=pick(materials),m1=pick(dMat);
+ const g0=pick(gearKeys);
+ // Bounty targets a specific relic (0..2), 50% chance to favor one the player currently holds.
+ const heldLow=[...(p?.bag||[]),...(vault?.items||[])].filter(o=>o.kind==='relic'&&o.grade<=2).map(o=>o.key);
+ const poolLow=[...relicPools[0],...relicPools[1],...relicPools[2]];
+ const bountyKey=heldLow.length&&Math.random()<.5?pick(heldLow):pick(poolLow);
+ const bg=relicInfo[bountyKey][0];
+ const bountyReward=bg===0?(Math.random()<.5?loot('bp_'+pick(dGear),2):loot(pick(gearKeys),2)):bg===1?loot(pick(dGear),2):loot(pick(dGear),3);
+ return [
+  {o:loot(p0,1),needKind:'grade',needGrade:0,needKey:'',needCount:2,sold:false},
+  {o:loot(p1,2),needKind:'grade',needGrade:1,needKey:'',needCount:1,sold:false},
+  {o:loot(m0,1,3),needKind:'grade',needGrade:0,needKey:'',needCount:1,sold:false},
+  {o:Math.random()<.5?loot(m1,2,3):loot('dust',0,3),needKind:'grade',needGrade:1,needKey:'',needCount:1,sold:false},
+  {o:loot(g0,Math.random()<.3?3:2),needKind:'grade',needGrade:2,needKey:'',needCount:1,sold:false},
+  {o:bountyReward,needKind:'key',needGrade:bg,needKey:bountyKey,needCount:1,sold:false}
+ ]
+}
+function curioNeedLabel(row){
+ return row.needKind==='key'?'悬赏 · '+catalog[row.needKey][1]:'任意'+tiers[row.needGrade][0]+'藏品 ×'+row.needCount
+}
+function curioMatches(row){
+ const all=[...p.bag.map(o=>({o,where:'bag'})),...vault.items.map(o=>({o,where:'vault'}))];
+ return all.filter(({o})=>o.kind==='relic'&&(row.needKind==='key'?o.key===row.needKey:o.grade===row.needGrade))
+}
+function renderAntiquary(note=''){
+ if(!curios.length)curios=curioRoll();
+ curioIndex=clamp(curioIndex,0,curios.length-1);
+ const offer=curios[curioIndex],matches=curioMatches(offer);
+ curioPicks=curioPicks.filter(id=>matches.some(m=>m.o.id===id)).slice(0,offer.needCount);
+ const pane=el('panel');
+ const offerList=curios.map((row,i)=>{
+  const ready=!row.sold&&curioMatches(row).length>=row.needCount;
+  return '<button data-curio="offer-'+i+'" class="ware'+(i===curioIndex?' active':'')+'"><span data-sprite="'+row.o.key+'"></span><span style="color:'+itemColor(row.o)+'">'+itemName(row.o)+(row.o.count>1?' ×'+row.o.count:'')+'<small style="color:'+(row.needKind==='key'?'#ffcb7d':'#cbbebe')+'">'+curioNeedLabel(row)+'</small></span><em>'+(row.sold?'已兑':ready?'可换':'缺藏品')+'</em></button>'
+ }).join('');
+ const relicCounts=new Map();
+ for(let o of [...p.bag,...vault.items])if(o.kind==='relic')relicCounts.set(o.key,(relicCounts.get(o.key)||0)+1);
+ const pickList=matches.length?matches.map(({o,where})=>{
+  const picked=curioPicks.includes(o.id),only=relicCounts.get(o.key)===1;
+  return '<button data-curio="pick-'+o.id+'" class="ware'+(picked?' curioPick':'')+'" '+(offer.sold?'disabled':'')+'><span data-sprite="'+o.key+'"></span><span style="color:'+itemColor(o)+'">'+o.name+'<small>'+itemClass(o)+' · '+price(o)+' 金'+(only?' · 仅1件':'')+'</small></span><em>'+(picked?'✓ 已选':where==='vault'?'仓库':'行囊')+'</em></button>'
+ }).join(''):'<small class="stockNote">行囊与仓库中暂无符合条件的收藏品。<br>需要：'+curioNeedLabel(offer)+'。<br>可在远征宝箱或首领掉落中收集。</small>';
+ const item=curioResult||offer.o;
+ const reason=offer.sold?'本次回营已兑换':curioPicks.length<offer.needCount?'还需选择 '+(offer.needCount-curioPicks.length)+' 件收藏品':'';
+ pane.className='panel cargo workshop';
+ pane.innerHTML='<button class="close" data-do="back">×</button>'+
+  '<div class="cargoHead"><h2>古物商 · 墨尘</h2><span class="where">以收藏品兑换图纸、材料与装备　·　每次回营刷新</span><span class="purse"><span data-sprite="coin"></span>'+p.gold+'</span></div>'+
+  '<div class="cols">'+
+   '<div class="col"><div class="colTitle">今日兑换单<small>每项限兑 1 次</small></div><div class="workList">'+offerList+'</div></div>'+
+   '<div class="col"><div class="colTitle">选择要交出的藏品<small>已选 '+curioPicks.length+' / '+offer.needCount+' · 跨行囊与仓库</small></div><div class="workList">'+pickList+'</div></div>'+
+   '<div class="col"><div class="colTitle">'+(curioResult?'已放入行囊':'兑换预览')+'<small>'+(offer.needKind==='key'?'定向悬赏 · 高溢价':'品质通兑')+'</small></div>'+
+    '<div class="inspector result'+(curioResult?' newFind':'')+'"><span data-sprite="'+item.key+'"></span><b style="color:'+itemColor(item)+'">'+tiers[item.grade][0]+' · '+itemName(item)+(item.count>1?' ×'+item.count:'')+'</b>'+
+    '<div class="flavor">'+describe(item)+'</div>'+
+    '<div class="curioNeed"><b>兑换条件：</b>'+curioNeedLabel(offer)+(offer.needKind==='key'?'<span class="curioTag bounty">悬赏</span>':'')+'<br><small>交出的收藏品仍会在藏品图鉴中保持永久点亮。</small></div></div>'+
+    '<div class="ops"><button class="btn primary" data-curio="trade" '+(reason?'disabled':'')+'>'+(reason||'确认兑换')+'</button></div></div>'+
+  '</div>'+
+  '<div class="statusLine"><span id="feedback">'+(note||'可从行囊或仓库手动勾选要交出的收藏品，绝不自动扣除未选物品。')+'</span><span class="quiet">Esc 离开古物摊</span></div>';
+ fillArt(pane);hud()
+}
+function curioAction(){
+ if(!home||modal!=='antiquary')return;
+ const offer=curios[curioIndex];
+ if(!offer||offer.sold||curioPicks.length!==offer.needCount)return;
+ const matches=curioMatches(offer);
+ const chosen=curioPicks.map(id=>matches.find(m=>m.o.id===id)).filter(Boolean);
+ if(chosen.length!==offer.needCount)return;
+ const reward={...offer.o,mod:offer.o.mod?{...offer.o.mod}:null,id:serial++};
+ const bagRemoved=new Set(chosen.filter(m=>m.where==='bag').map(m=>m.o));
+ const bagFree=p.bag.filter(o=>!bagRemoved.has(o));
+ const canStack=!!stackOf(bagFree,reward);
+ const cell=canStack?null:locate(bagFree,reward);
+ if(!canStack&&!cell){renderAntiquary('行囊空间不足，请先整理。未扣除任何收藏品。');return}
+ syncRelics();
+ for(const m of chosen){
+  recordRelic(m.o);
+  removeItem(m.where==='vault'?vault.items:p.bag,m.o)
+ }
+ insert(reward,p.bag,BW,BH,cell);
+ found++;offer.sold=true;curioResult=reward;curioPicks=[];
+ sound('trade');sound('uncover'+reward.grade);saveSoon();
+ renderAntiquary('兑换成功 · '+itemName(reward)+(reward.count>1?' ×'+reward.count:'')+' 已放入行囊')
+}
+el('panel').addEventListener('click',e=>{
+ let b=e.target.closest('[data-curio]');if(!b||b.disabled||modal!=='antiquary'||!home)return;
+ let [act,val]=b.dataset.curio.split('-');
+ if(act==='trade'){curioAction();return}
+ if(act==='offer'){curioIndex=Number(val);curioPicks=[];curioResult=null;renderAntiquary();return}
+ if(act==='pick'){
+  let id=Number(val),offer=curios[curioIndex];
+  if(!offer||offer.sold)return;
+  if(curioPicks.includes(id))curioPicks=curioPicks.filter(v=>v!==id);
+  else{
+   if(curioPicks.length>=offer.needCount)curioPicks.shift();
+   curioPicks.push(id)
+  }
+  curioResult=null;
+  let offsets=[...document.querySelectorAll('.workList')].map(v=>v.scrollTop);
+  renderAntiquary();document.querySelectorAll('.workList').forEach((v,i)=>v.scrollTop=offsets[i]||0)
+ }
 });
 function helpPanel(){
  let rows=[
@@ -7224,18 +7456,19 @@ function showDemo(now){
  $('#tempo span').style.width=pct(unit(age/m.duration))
 }
 function relicGallery(){
+ syncRelics();
  const groups=['边境旧物','王朝遗物','祭礼圣器','星界奇珍'],items=[...p.bag,...vault.items];
- let owned=new Set(items.filter(o=>o.kind==='relic').map(o=>o.key)),all=Object.keys(relicInfo);
+ let owned=new Set(discoveredRelics),all=Object.keys(relicInfo);
  let data=groups.map(g=>{
   let group=all.filter(k=>relicInfo[k][1]===g).sort((a,b)=>relicInfo[a][0]-relicInfo[b][0]);
   let list=group.map(k=>{
-   let grade=relicInfo[k][0],col=tiers[grade][1],count=items.filter(o=>o.key===k).length;
+   let grade=relicInfo[k][0],col=tiers[grade][1],count=items.filter(o=>o.key===k).length,seen=owned.has(k);
    let base=price({key:k,grade,count:1,kind:'relic'});
-   return '<div class="specimen '+(count?'owned':'')+'" style="--quality:'+col+'"><span data-sprite="'+k+'"></span><div><b>'+catalog[k][1]+'</b><small>'+tiers[grade][0]+' · '+base+' 金'+(originText(k)?' / '+originText(k):'')+'</small></div>'+(count?'<i>×'+count+'</i>':'')+'</div>'
+   return '<div class="specimen '+(seen?'owned':'')+'" style="--quality:'+col+'"><span data-sprite="'+k+'"></span><div><b>'+catalog[k][1]+'</b><small>'+tiers[grade][0]+' · '+base+' 金'+(originText(k)?' / '+originText(k):'')+'</small></div>'+(count?'<i>×'+count+'</i>':seen?'<i class="seen">已收录</i>':'')+'</div>'
   }).join('');
   return '<section><header>'+g+'<em>'+group.filter(k=>owned.has(k)).length+' / '+group.length+'</em></header>'+list+'</section>'
  }).join('');
- return '<div class="sub">余烬营地　 / 　珍藏目录</div><h2>藏品图鉴</h2><div class="collection">'+data+'</div><div class="note">现有 '+owned.size+' / '+all.length+' 种　·　统计行囊与仓库中的藏品，标价为单件标准售价。</div>'+button('返回','pause')
+ return '<div class="sub">余烬营地　 / 　珍藏目录</div><h2>藏品图鉴</h2><div class="collection">'+data+'</div><div class="note">已收录 '+owned.size+' / '+all.length+' 种　·　获得后即永久点亮图鉴，交予古物商兑换或出售后仍保留记录。</div>'+button('返回','pause')
 }
 let focusedTalent=0,growthFromHUD=false;
 function openGrowthPanel(k){
@@ -7360,6 +7593,7 @@ function panel(k){
  }
  if(k==='arsenal'){openArsenal();return}
  if(k==='smith'){renderSmith();return}
+ if(k==='antiquary'){renderAntiquary();return}
  if(k==='retreat'){
   const free=atEntrance();
   html='<div class="sub">第 '+cycle+' 夜　/　远征</div><h2>退出远征并回营？</h2><div class="note">'+lossNote()+'<br>保留当前地图、装备和天赋。'+(free?'已抵达入口，可直接返回。':'离开入口后需使用回城卷轴，移动或受击将打断读条。')+'</div>'+
@@ -7391,7 +7625,7 @@ function panel(k){
    button('邮箱云存档','cloud',k==='cloud',k==='cloud')+button('GitHub 云存档','github',k==='github',k==='github')+'</div><div id="cloudBody"></div>'
  }else if(k==='pause'){
   html='<div class="sub">烬月城　 / 　守夜人</div><h2>战斗暂停</h2>'+statBox([['首领',slain+' / 4'],['消灭敌人',kills],['获得物品',found],['用时',duration(elapsed)]])+
-  '<div class="growthEntry">'+button('天赋树　'+available()+' 点','tree',!!available())+button('当局祝福　'+(home?'—':boonMeter()),'bless')+(!home?(finished?button('迎战下一夜','nextnight',true):button('退出远征','retreat',false,!!recall||winDelay>0)):'')+'</div>'+soundMenu()+'<div class="saveLine"><span id="saveText">'+saveStatus()+'</span>'+button('立即保存','save')+button('导出存档','export')+button('导入存档','import')+button('云存档设置','cloud')+'</div>'+'<div class="pauseList">'+button('继续游戏','back',true)+button('键位设置','controls')+button('触控布局','pad')+button('查看背包','inventory')+button('藏品图鉴','gallery')+button('操作指南','help')+'</div><div class="pauseFoot">'+button(fullActive()?'退出全屏':'进入全屏','full')+button('重置存档','confirm')+'</div>'+'<div class="archiveNote"><span id="archiveMessage">首次从本地版迁移，请先导入 JSON 存档。兼容 v0.6 至 v0.15 存档格式。</span>'+(backupExists()?button('恢复导入前的存档','undo'):'')+'</div>'
+  '<div class="growthEntry">'+button('天赋树　'+available()+' 点','tree',!!available())+button('当局祝福　'+(home?'—':boonMeter()),'bless')+(!home?(finished?button('迎战下一夜','nextnight',true):button('退出远征','retreat',false,!!recall||winDelay>0)):'')+'</div>'+soundMenu()+'<div class="saveLine"><span id="saveText">'+saveStatus()+'</span>'+button('立即保存','save')+button('导出存档','export')+button('导入存档','import')+button('云存档设置','cloud')+'</div>'+'<div class="pauseList">'+button('继续游戏','back',true)+button('键位设置','controls')+button('触控布局','pad')+button('查看背包','inventory')+button('藏品图鉴','gallery')+button('操作指南','help')+'</div><div class="pauseFoot">'+button(fullActive()?'退出全屏':'进入全屏','full')+button('重置存档','confirm')+'</div>'+'<div class="archiveNote"><span id="archiveMessage">首次从本地版迁移，请先导入 JSON 存档。兼容 v0.6 至 v0.16 存档格式。</span>'+(backupExists()?button('恢复导入前的存档','undo'):'')+'</div>'
  }else if(k==='import'&&incoming){
   let s=incoming;
   html='<div class="sub">烬月城　 / 　存档迁移</div><h2>'+(saveSource==='backup'?'恢复上次备份？':'导入这份存档？')+'</h2><div class="note">v0.'+s.version+'　·　'+new Date(s.time).toLocaleString('zh-CN',{hour12:false})+'　·　'+(s.home?'余烬营地':'第 '+s.runNumber+' 次远征')+'</div>'+
@@ -7645,7 +7879,7 @@ document.addEventListener('keydown',e=>{
  if(e.repeat)return;
  if(modal){
   if(['import','gallery'].includes(modal)){if(code==='Escape')panel('pause');return}
-  if(['gate','replace','smith','arsenal'].includes(modal)){if(code==='Escape'||code==='KeyG'||code==='Tab')leavePanel();return}
+  if(['gate','replace','smith','arsenal','antiquary'].includes(modal)){if(code==='Escape'||code==='KeyG'||code==='Tab')leavePanel();return}
   if(isBag()){
    if(batch){if(['Escape','KeyB','KeyG'].includes(code))saleCommand('batchBack');return}
    if(drag&&code==='KeyT')return;
@@ -7935,7 +8169,7 @@ document.addEventListener('click',e=>{
 stage.onpointerdown=e=>{
  if(modal||e.target.closest('button')||e.target.closest('#stick')||e.button===1)return;
  e.preventDefault();Object.assign(mouse,pointerPos(e));
- let obj=(home?residents:[{...route.entry,x:route.entry.x-53,job:'back'}]).find(q=>abs(q.x+camera.x-mouse.x)<(['vault','arsenal'].includes(q.job)?37:home?59:26)&&mouse.y-camera.y>q.y-(['vault','arsenal'].includes(q.job)?65:home?108:80)&&mouse.y-camera.y<q.y+(home?28:12));
+ let obj=(home?residents:[{...route.entry,x:route.entry.x-53,job:'back'}]).find(q=>abs(q.x+camera.x-mouse.x)<(['vault','arsenal','antiquary'].includes(q.job)?37:home?59:26)&&mouse.y-camera.y>q.y-(['vault','arsenal','antiquary'].includes(q.job)?65:home?108:80)&&mouse.y-camera.y<q.y+(home?28:12));
  if(obj&&e.button===0){
   openingTap=true;
   if(!home&&range(obj,p)>=83)toast('靠近传送门后可回营');else callResident(obj);return
@@ -7964,8 +8198,8 @@ joy.onpointerdown=e=>{if(modal||touchId!=null)return;e.preventDefault();touchId=
 joy.onpointermove=joystick;
 joy.onlostpointercapture=e=>{if(touchId!==e.pointerId)return;touchId=null;stick.x=stick.y=0;joy.firstChild.style.transform=''};
 // Persist inventory identities and the route, then reconstruct the terrain canvas from its seed.
-const SAVE_KEY='emberWatch.camp.v15',LEGACY_KEY='emberWatch.camp.v14',BACKUP_KEY=SAVE_KEY+'.beforeImport';
-const SAVE_VERSION=15,MAX_SAVE_BYTES=3200000;
+const SAVE_KEY='emberWatch.camp.v16',LEGACY_KEY='emberWatch.camp.v15',BACKUP_KEY=SAVE_KEY+'.beforeImport';
+const SAVE_VERSION=16,MAX_SAVE_BYTES=3200000;
 let incoming=null,readingFile=false,saveSource='';
 let readyToSave=false,saveTime=0,saveError='',nextSave=0,saveQueued=false;
 function saveStatus(){
@@ -7982,7 +8216,8 @@ function snapshot(){
  const {gold,...hero}=p;
  if(p.act?.seen)hero.act={...p.act,seen:[...p.act.seen].map(o=>o.id)};
  const linkOwner=o=>({...o,owner:o.owner?.id});
- return {game:'ember-watch',version:SAVE_VERSION,time:Date.now(),mode,modeChoice,flashLeft,pendingRelics,chartedTiles:data?Array.from(fog.keys()).filter(i=>fog[i]):[],home,level,hero,stock,vault,BH,serial,runNumber,cycle,wave,xp,experienceGoal,slain,winDelay,finished,kills,elapsed,found,career,trip,bonus,bonusIds,offers,waypoint,record,t,
+ syncRelics();
+ return {game:'ember-watch',version:SAVE_VERSION,time:Date.now(),mode,modeChoice,flashLeft,pendingRelics,discoveredRelics,chartedTiles:data?Array.from(fog.keys()).filter(i=>fog[i]):[],home,level,hero,stock,curios,vault,BH,serial,runNumber,cycle,wave,xp,experienceGoal,slain,winDelay,finished,kills,elapsed,found,career,trip,bonus,bonusIds,offers,waypoint,record,t,
   screen:modal==='reward'||modal==='win'?modal:'',recall:recall&&{id:recall.item.id,left:recall.left},
   orbs:orbs.map(linkOwner),effects:fx.filter(v=>['pool','star','trailFire','emberEcho','lure','mud','essence','afterWave'].includes(v.k)).map(linkOwner)}
 }
@@ -8012,7 +8247,7 @@ function decodeProgress(raw){
  valid(typeof raw==='string'&&raw.length>0&&raw.length<=MAX_SAVE_BYTES,'存档为空或超出大小限制');
  let s;
  try{s=JSON.parse(raw.replace(/^\uFEFF/,''))}catch{throw Error('文件不是有效的 JSON 存档')}
- valid(s&&[6,7,8,9,10,14,SAVE_VERSION].includes(s.version)&&(s.version===6||s.game==='ember-watch'),'请选择《烬月城》v0.6 至 v0.15 存档');
+ valid(s&&[6,7,8,9,10,14,15,SAVE_VERSION].includes(s.version)&&(s.version===6||s.game==='ember-watch'),'请选择《烬月城》v0.6 至 v0.16 存档');
  let budget=180000;
  function scan(v,d=0){
   valid(d<22&&--budget>0);
@@ -8069,6 +8304,17 @@ function decodeProgress(raw){
  h.gear.forEach((o,i)=>{if(o){item(o);valid(o.kind==='gear'&&o.type===i)}});
  valid(arr(s.stock,7)&&s.stock.length===(s.version<8?6:7));
  for(let row of s.stock){item(row.o);valid(int(row.cost,1)&&typeof row.sold==='boolean')}
+ if(s.version>=16){
+  valid(arr(s.curios,8));
+  for(let row of s.curios){
+   item(row.o);
+   valid(['grade','key'].includes(row.needKind)&&int(row.needGrade,0,4)&&(row.needKind==='grade'?row.needKey==='':Object.hasOwn(relicInfo,row.needKey))&&int(row.needCount,1,4)&&typeof row.sold==='boolean')
+  }
+  valid(arr(s.discoveredRelics,Object.keys(relicInfo).length)&&new Set(s.discoveredRelics).size===s.discoveredRelics.length&&s.discoveredRelics.every(k=>Object.hasOwn(relicInfo,k)))
+ }else{
+  s.curios=[];
+  s.discoveredRelics=[...new Set([...h.bag,...s.vault.items].filter(o=>o.kind==='relic'&&Object.hasOwn(relicInfo,o.key)).map(o=>o.key).concat((s.pendingRelics||[]).filter(k=>Object.hasOwn(relicInfo,k))))]
+ }
  if(s.recall)valid(h.bag.some(o=>o.kind==='return'&&o.id===s.recall.id)&&num(s.recall.left,0,market.castTime));
  if(h.act){
   let a=h.act;
@@ -8090,7 +8336,7 @@ function decodeProgress(raw){
   for(let edge of [...r.all,...r.arms,...r.links,r.spine]){
    valid(num(edge.width,10,180)&&arr(edge.samples,1200)&&edge.samples.length&&edge.samples.every(pt))
   }
-  for(let box of l.chests){valid(pt(box)&&int(box.size,3,5));grid(box.items,box.size,box.size,false)}
+  for(let box of l.chests){valid(pt(box)&&int(box.size,3,5)&&(box.kind===undefined||['chest','corpse'].includes(box.kind))&&(box.kind!=='corpse'||box.size===5)&&(box.rich===undefined||typeof box.rich==='boolean'));grid(box.items,box.size,box.size,false)}
   l.enemies.forEach((e,i)=>{
    valid(pt(e)&&pt(e.home)&&e.id===i&&Object.hasOwn(F,e.type)&&num(e.hp,-1e14,1e14)&&num(e.max,1,1e14)&&num(e.r,1,100));
    if(s.version>=8)valid(int(e.level,1)&&num(e.flee||0,0,10));
@@ -8213,7 +8459,7 @@ function loadGame(){
  let raw,old=false;
  try{
   raw=localStorage.getItem(SAVE_KEY);loadedSnapshot=raw;
-  if(!raw){raw=localStorage.getItem(LEGACY_KEY)||localStorage.getItem('emberWatch.camp.v10')||localStorage.getItem('emberWatch.camp.v9')||localStorage.getItem('emberWatch.camp.v8')||localStorage.getItem('emberWatch.camp.v7')||localStorage.getItem('emberWatch.camp.v6');old=!!raw}
+  if(!raw){raw=localStorage.getItem(LEGACY_KEY)||localStorage.getItem('emberWatch.camp.v14')||localStorage.getItem('emberWatch.camp.v10')||localStorage.getItem('emberWatch.camp.v9')||localStorage.getItem('emberWatch.camp.v8')||localStorage.getItem('emberWatch.camp.v7')||localStorage.getItem('emberWatch.camp.v6');old=!!raw}
  }catch{saveNotice('浏览器已禁用本地存储，无法保存进度');return}
  if(!raw){readyToSave=true;saveGame();return}
  try{
@@ -8241,7 +8487,10 @@ function restoreProgress(s){
     el('radar').hidden=false;el('guide').hidden=false;el('pips').innerHTML=expedition.bosses.map(()=>'<i></i>').join('')
    }
   }
-  ({vault,serial,BH,stock,runNumber,cycle,wave,elapsed,kills,found,xp,experienceGoal,slain,finished,winDelay,career,trip,bonus,bonusIds,offers,waypoint,record,t}=s);
+  ({vault,serial,BH,stock,curios,discoveredRelics,runNumber,cycle,wave,elapsed,kills,found,xp,experienceGoal,slain,finished,winDelay,career,trip,bonus,bonusIds,offers,waypoint,record,t}=s);
+  if(!curios?.length)curios=curioRoll();
+  if(!Array.isArray(discoveredRelics))discoveredRelics=[];
+  syncRelics();
   Object.assign(p,s.hero);p.hp=min(p.hp,stat("hp"));p.st=min(p.st,stamina());
   if(s.version<8){
    stock.splice(1,0,{o:loot('flash'),cost:tuning.flashPrice,sold:false});
