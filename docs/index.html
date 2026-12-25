@@ -339,6 +339,32 @@ h2{font:bold 2.23cqw SimSun,serif;color:#ffe6b4;letter-spacing:.32cqw;margin:.6c
 .recipeSlot .slotPicks button.on{border-color:#78e4c5;background:#193e3a;color:#e6fff6}
 .recipeSlot .slotPicks canvas{width:1.45cqw;height:1.45cqw}
 .bagScroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;justify-content:center;align-items:flex-start;padding:.2cqw 0;scrollbar-width:thin;scrollbar-color:#956442 #0e0b16}
+#gmBadge{position:absolute;top:.45cqw;left:50%;transform:translateX(-50%);z-index:26;padding:.22cqw .85cqw;background:linear-gradient(90deg,#3a1120ee,#521828ee);border:1px solid #ff6b7d;color:#ffe6b8;font:bold .96cqw SimSun,serif;letter-spacing:.08cqw;cursor:pointer;box-shadow:0 0 1cqw #ff385066;pointer-events:auto}
+#gmBadge:hover{filter:brightness(1.22);border-color:#ffdf8c}
+#panel.gmPanel{width:80cqw;max-height:88%;display:flex;flex-direction:column;gap:.55cqw;padding:1.2cqw 1.8cqw 1.3cqw;background:radial-gradient(ellipse at 50% 0%,#2b172c,#120e1b 72%);text-align:left}
+.gmHead{display:flex;align-items:center;justify-content:space-between;gap:.8cqw;border-bottom:1px solid #6e4555;padding-bottom:.5cqw;padding-right:2.4cqw}
+.gmHead h2{margin:0;color:#ff949c;font-size:1.55cqw}
+.gmHead small{color:#d8c4c8;font-size:.92cqw}
+.gmCli{display:flex;gap:.45cqw;align-items:center}
+.gmCli input{flex:1;padding:.48cqw .75cqw;background:#0e0b16;border:1px solid #8a5b68;color:#fff3dc;font:1.05cqw Consolas,monospace;outline:none}
+.gmCli input:focus{border-color:#ffcf70;box-shadow:0 0 .5cqw #ffcf7044}
+.gmCli .btn{margin:0;padding:.45cqw 1.1cqw;white-space:nowrap}
+.gmBody{display:grid;grid-template-columns:1.25fr 1fr;gap:.85cqw;min-height:0;overflow:hidden}
+.gmCol{display:flex;flex-direction:column;gap:.5cqw;min-height:0;overflow-y:auto;padding-right:.25cqw;scrollbar-width:thin;scrollbar-color:#956442 #0e0b16}
+.gmSec{background:#161121d4;border:1px solid #523b4a;padding:.55cqw .7cqw}
+.gmSec h3{margin:0 0 .4cqw;font:bold 1.02cqw SimSun,serif;color:#ffcf78}
+.gmBtns{display:flex;flex-wrap:wrap;gap:.35cqw}
+.gmBtns button{padding:.32cqw .65cqw;background:#251c30;border:1px solid #6a5264;color:#efe0d2;font:.9cqw SimSun,serif;cursor:pointer}
+.gmBtns button:hover{border-color:#ffcf70;color:#fff8e6;background:#32243f}
+.gmBtns button.on{border-color:#68e0b8;background:#163933;color:#b8ffe6}
+.gmBtns button.danger{border-color:#c9565e;background:#381620;color:#ffb8be}
+.gmGiveRow{display:flex;flex-wrap:wrap;gap:.35cqw;align-items:center}
+.gmGiveRow select,.gmGiveRow input{padding:.3cqw .45cqw;background:#0e0b16;border:1px solid #6a5264;color:#f5e5d5;font:.9cqw SimSun,Georgia,serif}
+.gmLog{flex:1;min-height:11cqw;max-height:24cqw;overflow-y:auto;background:#0b0812;border:1px solid #4d3948;padding:.5cqw .65cqw;font:.9cqw/1.55 Consolas,"Microsoft YaHei",monospace;color:#d6ccd8;scrollbar-width:thin;scrollbar-color:#956442 #0b0812}
+.gmLog div{border-bottom:1px solid #ffffff0d;padding:.15cqw 0}
+.gmLog div.ok{color:#94f0cb}
+.gmLog div.err{color:#ff8b80}
+.gmLog div.cmd{color:#ffd88c}
 .bestiaryGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:.65cqw;text-align:left;margin:.6cqw 0}
 .bestiaryCard{background:#13101c;border:1px solid #4e3b38;padding:.55cqw .7cqw;line-height:1.48;font-size:.92cqw;color:#c9b8ac}
 .bestiaryCard.seen{border-color:#9e774e;background:#1e1726}
@@ -796,7 +822,7 @@ html,body{overscroll-behavior:none}
  <button class="util" id="pause" aria-label="暂停 Esc" title="暂停 Esc"><svg viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button></div>
  <div id="bar"></div><div id="stick" data-pad="stick" aria-label="移动摇杆"><i></i></div>
  <button id="radar" aria-label="区域地图 Tab"><canvas width="150" height="80"></canvas><span>Tab</span></button>
- <div id="guide"></div><button id="interact" data-pad="interact" hidden></button><button id="groundBtn" type="button" hidden></button><div id="hint"></div><div id="toast" hidden></div><div id="saveWarning" hidden></div><input id="loadFile" aria-label="选择 JSON 存档" type="file" accept=".json,application/json" hidden><div id="tip" hidden></div>
+ <div id="guide"></div><button id="gmBadge" type="button" hidden>⚙ GM 模式（独立存档）· X 指令台 · F8 退出</button><button id="interact" data-pad="interact" hidden></button><button id="groundBtn" type="button" hidden></button><div id="hint"></div><div id="toast" hidden></div><div id="saveWarning" hidden></div><input id="loadFile" aria-label="选择 JSON 存档" type="file" accept=".json,application/json" hidden><div id="tip" hidden></div>
 </div>
 <section id="layoutStudio" aria-label="触控布局编辑器" hidden>
  <div class="padTools">
@@ -4755,6 +4781,7 @@ function closest(q,aiming=false){
  return target
 }
 function cost(n){
+ if(gmMode&&gmFlags.god)return true;
  if(p.st+.01<n){toast('耐力不足',.63);return false}
  p.st=max(p.st-n,0);p.wait=.5;return true
 }
@@ -4813,7 +4840,7 @@ function setAttack(k,a){
    act.arcaneAmp=talent(27);cdCut=max(.5,1-career.ranks[27]*.08)
   }
   f.lastSkillSlot=k;
-  p.cd[k]=max(0,skillBaseCD(k)*stat('cd')*cdCut-(act.boost&&bonus.counter>=3?1:0));
+  p.cd[k]=gmMode&&gmFlags.god?0:max(0,skillBaseCD(k)*stat('cd')*cdCut-(act.boost&&bonus.counter>=3?1:0));
   if(k==='dash'){
    if(talent(8)){f.qSurge=3;f.qHeavyDisc=career.ranks[8]}
    if(talent(9)&&(f.swordIntent||0)>=10)swordIntentWave(a);
@@ -5317,6 +5344,7 @@ function damage(e,mul,a,push,skill=false,dotHit=false,motion='parry',move=null,a
   if(doll){const shared=floor(n*.35);n-=shared;doll.hp-=shared;doll.flash=.12;if(doll.hp<=0)defeat(doll)}
  }
  if(e.affix==='fortified')n=max(1,round(n*.82));
+ if(gmMode&&gmFlags.oneHit&&!dotHit)n=max(n,Math.ceil(e.hp));
  if(e.moonMark>0&&skill)e.moonMarkDmg=(e.moonMarkDmg||0)+n;
  if(crit&&n>(achievements.maxCrit||0)){achievements.maxCrit=n;checkAchievements()}
  if(!dotHit){
@@ -5411,6 +5439,7 @@ function defeat(e,allowShards=true){
 }
 function hurt(n,a,source,projectile=false){
  if(p.hp<=0||phase!=='play'||winDelay>0)return;
+ if(gmMode&&gmFlags.god)return;
  const flags=trip.flags;
  if(p.inv>0){
   if(p.act?.k==='roll'&&!p.act.evaded){
@@ -10000,6 +10029,7 @@ function panel(k){
  if(k==='smith'){renderSmith();return}
  if(k==='antiquary'){renderAntiquary();return}
  if(k==='expand'){renderExpandContract();return}
+ if(k==='gm'){renderGM();return}
  if(k==='retreat'){
   const free=atEntrance();
   html='<div class="sub">第 '+cycle+' 夜　/　远征</div><h2>退出远征并回营？</h2><div class="note">'+lossNote()+'<br>保留当前地图、装备和天赋。'+(free?'已抵达入口，可直接返回。':'离开入口后需使用回城卷轴，移动或受击将打断读条。')+'</div>'+
@@ -10304,6 +10334,15 @@ function bindInput(e){
 const bindings={Space:'roll',KeyC:'guard',KeyL:'guard',ShiftLeft:'run',ShiftRight:'run',KeyQ:'dash',KeyE:'wheel',KeyR:'star',KeyF:'potion',KeyJ:'light',KeyK:'heavy'};
 const motionKeys=['KeyW','KeyA','KeyS','KeyD','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'];
 document.addEventListener('keydown',e=>{
+ if(e.code==='F8'&&!e.repeat&&!waitingKey){e.preventDefault();toggleGMMode();return}
+ if(modal==='gm'){
+  if(e.code==='Escape'){e.preventDefault();leavePanel();return}
+  if(e.code==='KeyX'&&!e.repeat&&!e.target?.closest?.('input,textarea,select')){e.preventDefault();leavePanel();return}
+  return
+ }
+ if(gmMode&&e.code==='KeyX'&&!e.repeat&&!waitingKey&&!e.target?.closest?.('input,textarea,select')){
+  e.preventDefault();panel('gm');return
+ }
  if(modal==='cloud'||modal==='github'){if(e.code==='Escape')panel('pause');return}
  if(e.ctrlKey||e.metaKey||e.altKey)return;
  if(modal==='pads'){
@@ -10333,7 +10372,7 @@ document.addEventListener('keydown',e=>{
  if(e.repeat)return;
  if(modal){
   if(['import','gallery','bestiary','chronicle'].includes(modal)){if(code==='Escape')panel('pause');return}
-  if(['gate','replace','smith','arsenal','antiquary','board','event'].includes(modal)){if(code==='Escape'||code==='KeyG'||code==='Tab')leavePanel();return}
+  if(['gate','replace','smith','arsenal','antiquary','board','event','expand'].includes(modal)){if(code==='Escape'||code==='KeyG'||code==='Tab')leavePanel();return}
   if(isBag()){
    if(batch){if(['Escape','KeyB','KeyG'].includes(code))saleCommand('batchBack');return}
    if(drag&&code==='KeyT')return;
@@ -10655,12 +10694,14 @@ joy.onpointerdown=e=>{if(modal||touchId!=null)return;e.preventDefault();touchId=
 joy.onpointermove=joystick;
 joy.onlostpointercapture=e=>{if(touchId!==e.pointerId)return;touchId=null;stick.x=stick.y=0;joy.firstChild.style.transform=''};
 // Persist inventory identities and the route, then reconstruct the terrain canvas from its seed.
-const SAVE_KEY='emberWatch.camp.v22',LEGACY_KEY='emberWatch.camp.v21',BACKUP_KEY=SAVE_KEY+'.beforeImport';
+const SAVE_KEY='emberWatch.camp.v22',LEGACY_KEY='emberWatch.camp.v21',GM_SAVE_KEY='emberWatch.gm.v22',BACKUP_KEY=SAVE_KEY+'.beforeImport';
 const SAVE_VERSION=22,MAX_SAVE_BYTES=3200000;
+let gmMode=false,gmFlags={god:false,oneHit:false},gmLogs=[],gmPickKey='sword',gmPickGrade=4,gmPickTier=2,gmPickCount=1;
+const activeSaveKey=()=>gmMode?GM_SAVE_KEY:SAVE_KEY;
 let incoming=null,readingFile=false,saveSource='';
 let readyToSave=false,saveTime=0,saveError='',nextSave=0,saveQueued=false;
 function saveStatus(){
- return saveError||('本地自动存档　'+(saveTime?new Date(saveTime).toLocaleTimeString('zh-CN',{hour12:false}):'准备中'))
+ return saveError||((gmMode?'GM 独立存档　':'本地自动存档　')+(saveTime?new Date(saveTime).toLocaleTimeString('zh-CN',{hour12:false}):'准备中'))
 }
 function saveNotice(error=''){
  saveError=error;el('saveWarning').hidden=!error;el('saveWarning').textContent=error;
@@ -10691,10 +10732,269 @@ function saveGame(){
  if(!readyToSave||!p||bossRush)return;
  try{
   let data=snapshot();
-  localStorage.setItem(SAVE_KEY,JSON.stringify(data));saveTime=data.time;saveNotice();window.sdcCloud?.saved(data)
+  localStorage.setItem(activeSaveKey(),JSON.stringify(data));saveTime=data.time;saveNotice();
+  if(!gmMode)window.sdcCloud?.saved(data)
  }catch{saveNotice('本地存档失败，请检查浏览器存储权限或空间')}
  nextSave=performance.now()+2200
 }
+function gmLog(msg,cls='ok'){
+ gmLogs.push({msg,cls,time:new Date().toLocaleTimeString('zh-CN',{hour12:false})});
+ if(gmLogs.length>60)gmLogs.shift()
+}
+function updateGMBadge(){
+ const b=el('gmBadge');if(!b)return;
+ b.hidden=!gmMode;
+ if(gmMode)b.textContent='⚙ GM 模式（独立存档'+(gmFlags.god?' · 无敌':'')+(gmFlags.oneHit?' · 秒杀':'')+'）· X 指令台 · F8 退出'
+}
+el('gmBadge').onclick=()=>{if(gmMode){if(modal==='gm')leavePanel();else panel('gm')}};
+function toggleGMMode(){
+ if(!p)return;
+ if(bossRush){exitBossRush(false)}
+ saveGame();
+ if(modal)leavePanel();
+ gmMode=!gmMode;
+ gmFlags={god:false,oneHit:false};
+ updateGMBadge();
+ if(gmMode){
+  gmLogs=[{msg:'已进入 GM 测试模式（独立存档键：'+GM_SAVE_KEY+'，绝不影响正式档与云存档）。按 X 呼出/关闭指令台，F8 退出。',cls:'ok',time:new Date().toLocaleTimeString('zh-CN',{hour12:false})}];
+  let raw=null;
+  try{raw=localStorage.getItem(GM_SAVE_KEY)}catch{}
+  if(raw){
+   try{restoreProgress(decodeProgress(raw));readyToSave=true}
+   catch{init();readyToSave=true;saveGame()}
+  }else{
+   init();readyToSave=true;saveGame()
+  }
+  toast('⚙ 已进入 GM 模式（独立存档）· 按 X 打开指令台 · F8 退出',2.8)
+ }else{
+  let raw=null;
+  try{raw=localStorage.getItem(SAVE_KEY)}catch{}
+  if(raw){
+   try{restoreProgress(decodeProgress(raw));readyToSave=true}
+   catch{init();readyToSave=true}
+  }else{
+   init();readyToSave=true
+  }
+  toast('已退出 GM 模式 · 已恢复正式存档',2.2)
+ }
+}
+function gmGiveItem(key,count=1,grade=0,tier=0){
+ if(!Object.hasOwn(catalog,key))return '未找到物品：'+key;
+ const it=loot(key,clamp(grade,0,4),max(1,count),clamp(tier,0,2));
+ const dest=giveCampItem(it);
+ if(!dest)return '行囊与仓库空间均不足，无法放入 '+itemName(it);
+ hudState='';hud();saveSoon();
+ return '已发放 '+tiers[it.grade][0]+' · '+itemName(it)+(it.count>1?' ×'+it.count:'')+' → '+dest
+}
+function runGMCommand(raw){
+ const line=(raw||'').trim();if(!line)return;
+ gmLog('> '+line,'cmd');
+ const parts=line.split(/\s+/),cmd=parts[0].toLowerCase(),a1=parts[1],a2=parts[2],a3=parts[3],a4=parts[4];
+ const ok=m=>gmLog(m,'ok'),err=m=>gmLog(m,'err');
+ if(cmd==='help'||cmd==='?'){
+  ok('常用指令：gold <数量> | lv <等级> | give <物品key或中文名> [数量] [品质0-4] [阶位0-2] | wt <1|2|3> | skills | relics [all|0-4] | expand | god | onehit | heal | reveal | tp <boss|chest|rift|exit> | killall | spawn <怪key> | bless | win | resetgm');
+  return
+ }
+ if(cmd==='gold'||cmd==='g'){
+  const n=max(1,parseInt(a1,10)||10000);
+  ok(gmGiveItem('coin',n));return
+ }
+ if(cmd==='lv'||cmd==='level'){
+  const target=clamp(parseInt(a1,10)||(career.level+10),1,200);
+  career.level=target;experienceGoal=experienceFor(career.level);xp=0;
+  p.hp=stat('hp');p.st=stamina();syncTalentSkills(false);hudState='';hud();saveSoon();
+  ok('等级已设为 Lv.'+career.level+'（可用天赋点 '+available()+'）');return
+ }
+ if(cmd==='wt'||cmd==='tier'){
+  const t=clamp((parseInt(a1,10)||3)-1,0,2);
+  unlockedWorldTier=max(unlockedWorldTier,t);worldTierChoice=t;if(!home)worldTier=t;
+  saveSoon();ok('已解锁并选择世界 '+worldTiers[t].name);return
+ }
+ if(cmd==='skills'||cmd==='skill'){
+  for(const id of Object.keys(skillDefs))career.skills.owned[id]=3;
+  hudState='';hud();saveSoon();
+  ok('已习得全部 9 个主动技能并升至 Ⅲ 阶圆满');return
+ }
+ if(cmd==='god'){
+  gmFlags.god=!gmFlags.god;updateGMBadge();
+  if(gmFlags.god){p.hp=stat('hp');p.st=stamina();p.cd={}}
+  ok('无敌 + 无限耐力 + 零冷却：'+(gmFlags.god?'已开启':'已关闭'));return
+ }
+ if(cmd==='onehit'||cmd==='ohko'){
+  gmFlags.oneHit=!gmFlags.oneHit;updateGMBadge();
+  ok('一击秒杀模式：'+(gmFlags.oneHit?'已开启':'已关闭'));return
+ }
+ if(cmd==='heal'){
+  p.hp=stat('hp');p.st=stamina();p.pots=cfg.growth.maxPots;p.cd={};
+  hudState='';hud();ok('已回满生命、耐力、血瓶并重置全部技能冷却');return
+ }
+ if(cmd==='expand'){
+  vault.level=VAULT_MAX_LEVEL;vault.req=null;BH=BAG_MAX_ROWS;bagReq=null;safe.level=1;
+  saveSoon();ok('仓库已满级（'+VW*vaultRows()+'格）、背包已满级（'+BW*BH+'格）、保险匣已升至 2×2');return
+ }
+ if(cmd==='gearset'){
+  const t=clamp((parseInt(a1,10)||3)-1,0,2),g=clamp(parseInt(a2,10)||4,0,4);
+  const picks=['axe','soulPlate','orbitRing','frostCrown','emberTreads','runicGloves'];
+  for(const k of picks){const it=loot(k,g,1,t);p.gear[it.type]=it}
+  p.hp=stat('hp');hudState='';hud();saveSoon();
+  ok('已穿戴一套 '+gearTiers[t].label+' '+tiers[g][0]+' 6 槽毕业装（总评分 '+totalGearScore()+'）');return
+ }
+ if(cmd==='relics'||cmd==='relic'){
+  if(a1==='all'){
+   discoveredRelics=Object.keys(relicInfo);checkAchievements();saveSoon();
+   ok('已点亮全部 '+discoveredRelics.length+' 种珍藏馆藏品与 5 档里程碑');return
+  }
+  const g=a1!==undefined?clamp(parseInt(a1,10)||0,0,4):null;
+  const pool=g!==null?relicPools[g]:Object.keys(relicInfo);
+  let added=0;
+  for(let i=0;i<5;i++){
+   const k=pick(pool);if(giveCampItem(loot(k)))added++
+  }
+  saveSoon();ok('已发放 '+added+' 件'+(g!==null?tiers[g][0]:'随机')+'收藏品至行囊/仓库');return
+ }
+ if(cmd==='curiofill'){
+  if(!curios.length)curios=curioRoll();
+  const offer=curios[clamp(curioIndex,0,curios.length-1)];
+  let n=0;for(const k of offer.needs)if(giveCampItem(loot(k)))n++;
+  saveSoon();ok('已补齐古物商第 '+(curioIndex+1)+' 笔单所需藏品 '+n+' / '+offer.needs.length+' 件');return
+ }
+ if(cmd==='give'||cmd==='item'){
+  if(!a1){err('用法：give <物品key或中文名> [数量] [品质0-4] [阶位0-2]');return}
+  let key=Object.hasOwn(catalog,a1)?a1:Object.keys(catalog).find(k=>catalog[k][1]===a1||catalog[k][1].includes(a1));
+  if(!key){err('未找到匹配物品：'+a1);return}
+  const cnt=parseInt(a2,10)||1,gr=a3!==undefined?parseInt(a3,10):3,tr=a4!==undefined?parseInt(a4,10):unlockedWorldTier;
+  ok(gmGiveItem(key,cnt,gr,tr));return
+ }
+ if(cmd==='reveal'){
+  if(home){err('仅在野外远征中有效');return}
+  fog.fill(1);visited=new Set([0,1,2,3,4,5,6,7,8]);updateRadar();
+  ok('已揭开全图迷雾并点亮 9 大境域');return
+ }
+ if(cmd==='killall'||cmd==='killnear'){
+  if(home){err('仅在野外远征中有效');return}
+  let n=0;
+  for(const e of enemiesUp()){
+   if(cmd==='killnear'&&range(p,e)>340)continue;
+   e.hp=0;defeat(e,false);n++
+  }
+  ok('已清除 '+n+' 名敌人');return
+ }
+ if(cmd==='tp'){
+  if(home){err('仅在野外远征中有效');return}
+  let dest=null,labelTxt='';
+  if(a1==='exit'){dest=route.entry;labelTxt='远征入口'}
+  else if(a1==='boss'){dest=enemies.find(e=>e.alive&&e.boss);labelTxt=dest?'首领 '+dest.name:''}
+  else if(a1==='chest'){dest=chests.filter(b=>!b.searched&&b.items.length).sort((x,y)=>range(p,x)-range(p,y))[0];labelTxt=dest?cacheTitle(dest):''}
+  else if(a1==='rift'){dest=events.find(v=>v.kind==='rift'&&!v.used);labelTxt='撤离裂隙'}
+  if(!dest){err('未找到目标：'+(a1||'boss/chest/rift/exit'));return}
+  p.x=clamp(dest.x-28,20,W-20);p.y=clamp(dest.y,MINY+10,MAXY-10);uncover(p,120);updateRadar();render();
+  ok('已传送至 '+labelTxt);return
+ }
+ if(cmd==='spawn'){
+  if(home){err('仅在野外远征中有效');return}
+  const k=Object.hasOwn(F,a1)?a1:Object.keys(F).find(x=>F[x][0].includes(a1||'mimic'))||'mimic';
+  const e=spawn(k,clamp(p.x+95,30,W-30),p.y);e.aggro=true;
+  ok('已在身旁生成 '+e.name+'（'+k+'）');return
+ }
+ if(cmd==='bless'){
+  if(home){err('仅在野外远征中有效');return}
+  trip.triggered++;trip.pending++;rollChoices();
+  ok('已增加 1 次待选当局祝福（脱战自动弹出或关闭指令台即可选择）');return
+ }
+ if(cmd==='win'){
+  if(home){err('仅在野外远征中有效');return}
+  slain=4;finished=true;winDelay=0;leavePanel();endRun(true);return
+ }
+ if(cmd==='resetgm'){
+  try{localStorage.removeItem(GM_SAVE_KEY)}catch{}
+  init();readyToSave=true;saveGame();gmLog('已重置 GM 独立存档为初始状态','ok');return
+ }
+ err('未知指令：'+cmd+'（输入 help 查看全部指令）')
+}
+function renderGM(){
+ const pane=el('panel');
+ pane.className='panel gmPanel';
+ const itemOpts=Object.entries(catalog).map(([k,row])=>'<option value="'+k+'"'+(k===gmPickKey?' selected':'')+'>['+kinds[row[4]]+'] '+row[1]+' ('+k+')</option>').join('');
+ const logHTML=gmLogs.slice().reverse().map(l=>'<div class="'+l.cls+'">['+l.time+'] '+l.msg+'</div>').join('')||'<div class="ok">输入 help 查看全部可用测试指令。</div>';
+ pane.innerHTML='<button class="close" data-do="back" aria-label="关闭">×</button>'+
+  '<div class="gmHead"><div><h2>⚙ GM 指令台</h2><small>当前使用独立 GM 存档（'+GM_SAVE_KEY+'）· 不影响正式存档与云存档 · 按 X 关闭 · F8 退出 GM 模式</small></div><button class="btn danger" data-gm="exitgm">退出 GM（F8）</button></div>'+
+  '<div class="gmCli"><input id="gmCmdInput" type="text" placeholder="输入指令回车执行，如：gold 50000 / lv 50 / give moonCrown 1 / wt 3 / tp boss / help" autocomplete="off"><button class="btn primary" data-gm="run">执行</button></div>'+
+  '<div class="gmBody">'+
+   '<div class="gmCol">'+
+    '<div class="gmSec"><h3>角色与全局开关</h3><div class="gmBtns">'+
+     '<button data-gm="cmd:god" class="'+(gmFlags.god?'on':'')+'">无敌+零CD：'+(gmFlags.god?'开':'关')+'</button>'+
+     '<button data-gm="cmd:onehit" class="'+(gmFlags.oneHit?'on':'')+'">一击秒杀：'+(gmFlags.oneHit?'开':'关')+'</button>'+
+     '<button data-gm="cmd:heal">全状态回满</button>'+
+     '<button data-gm="cmd:gold 10000">金币 +10000</button>'+
+     '<button data-gm="cmd:lv '+(career.level+10)+'">等级 +10</button>'+
+     '<button data-gm="cmd:wt 3">解锁世界 Ⅲ 阶</button>'+
+     '<button data-gm="cmd:skills">9 技能 Ⅲ 阶满</button>'+
+     '<button data-gm="cmd:expand">仓库208+背包88满级</button>'+
+     '<button data-gm="cmd:gearset 3 4">穿一套 Ⅲ 阶红装</button>'+
+    '</div></div>'+
+    '<div class="gmSec"><h3>物资与收藏品快捷发放</h3><div class="gmBtns">'+
+     '<button data-gm="cmd:give dust 30 0">淬火石 ×30</button>'+
+     '<button data-gm="cmd:give erodeCore 10 2">侵蚀晶核 ×10</button>'+
+     '<button data-gm="cmd:give nightCore 10 3">永夜晶核 ×10</button>'+
+     '<button data-gm="cmd:give tomeShield 3 2">铁壁残卷 ×3</button>'+
+     '<button data-gm="cmd:give tomeAstral 3 3">星陨残卷 ×3</button>'+
+     '<button data-gm="cmd:give tomeBlood 3 3">狂血残卷 ×3</button>'+
+     '<button data-gm="cmd:relics 0">白藏品 ×5</button>'+
+     '<button data-gm="cmd:relics 1">蓝藏品 ×5</button>'+
+     '<button data-gm="cmd:relics 2">紫藏品 ×5</button>'+
+     '<button data-gm="cmd:relics 3">金藏品 ×5</button>'+
+     '<button data-gm="cmd:relics 4">红藏品 ×5</button>'+
+     '<button data-gm="cmd:curiofill">补齐古物商当前单</button>'+
+     '<button data-gm="cmd:relics all">点亮全 75 珍藏馆</button>'+
+    '</div></div>'+
+    '<div class="gmSec"><h3>自定义物品发放</h3><div class="gmGiveRow">'+
+     '<select id="gmItemSel" style="flex:1;min-width:11cqw">'+itemOpts+'</select>'+
+     '<select id="gmGradeSel">'+tiers.map((t,i)=>'<option value="'+i+'"'+(i===gmPickGrade?' selected':'')+'>'+t[0]+'</option>').join('')+'</select>'+
+     '<select id="gmTierSel"><option value="0"'+(gmPickTier===0?' selected':'')+'>Ⅰ阶</option><option value="1"'+(gmPickTier===1?' selected':'')+'>Ⅱ阶</option><option value="2"'+(gmPickTier===2?' selected':'')+'>Ⅲ阶</option></select>'+
+     '<input id="gmCntInp" type="number" min="1" max="99999" value="'+gmPickCount+'" style="width:4.5cqw">'+
+     '<button class="btn primary" data-gm="givepick" style="margin:0;padding:.3cqw .8cqw">发放</button>'+
+    '</div></div>'+
+    '<div class="gmSec"><h3>野外战场与存档控制</h3><div class="gmBtns">'+
+     '<button data-gm="cmd:reveal"'+(home?' disabled':'')+'>全图去雾</button>'+
+     '<button data-gm="cmd:tp boss"'+(home?' disabled':'')+'>传至首领</button>'+
+     '<button data-gm="cmd:tp chest"'+(home?' disabled':'')+'>传至未开物资</button>'+
+     '<button data-gm="cmd:tp rift"'+(home?' disabled':'')+'>传至撤离裂隙</button>'+
+     '<button data-gm="cmd:killnear"'+(home?' disabled':'')+'>秒杀附近怪</button>'+
+     '<button data-gm="cmd:spawn mimic"'+(home?' disabled':'')+'>生成宝箱怪</button>'+
+     '<button data-gm="cmd:bless"'+(home?' disabled':'')+'>触发祝福选择</button>'+
+     '<button data-gm="cmd:resetgm" class="danger">重置 GM 独立存档</button>'+
+    '</div></div>'+
+   '</div>'+
+   '<div class="gmCol"><div class="gmSec" style="flex:1;display:flex;flex-direction:column"><h3>执行日志</h3><div class="gmLog" id="gmLogBox">'+logHTML+'</div></div></div>'+
+  '</div>';
+ const inp=el('gmCmdInput');
+ if(inp){
+  inp.onkeydown=ev=>{
+   if(ev.key==='Enter'){ev.preventDefault();const v=inp.value;inp.value='';runGMCommand(v);if(modal==='gm')renderGM()}
+  }
+ }
+}
+el('panel').addEventListener('click',e=>{
+ let b=e.target.closest('[data-gm]');if(!b||b.disabled||modal!=='gm')return;
+ const act=b.dataset.gm;
+ if(act==='exitgm'){toggleGMMode();return}
+ if(act==='run'){
+  const inp=el('gmCmdInput');if(inp&&inp.value.trim()){runGMCommand(inp.value);inp.value=''}
+  if(modal==='gm')renderGM();return
+ }
+ if(act==='givepick'){
+  gmPickKey=el('gmItemSel')?.value||'sword';
+  gmPickGrade=Number(el('gmGradeSel')?.value||0);
+  gmPickTier=Number(el('gmTierSel')?.value||0);
+  gmPickCount=max(1,Number(el('gmCntInp')?.value||1));
+  runGMCommand('give '+gmPickKey+' '+gmPickCount+' '+gmPickGrade+' '+gmPickTier);
+  if(modal==='gm')renderGM();return
+ }
+ if(act.startsWith('cmd:')){
+  runGMCommand(act.slice(4));
+  if(modal==='gm')renderGM()
+ }
+});
 function saveSoon(){
  if(saveQueued||!readyToSave)return;
  saveQueued=true;queueMicrotask(()=>{saveQueued=false;saveGame()})
@@ -10967,7 +11267,7 @@ function installSave(){
  try{
   localStorage.setItem(BACKUP_KEY,previous);
   init();restoreProgress(target);
-  localStorage.setItem(SAVE_KEY,JSON.stringify(snapshot()));
+  localStorage.setItem(activeSaveKey(),JSON.stringify(snapshot()));
   incoming=null;saveTime=Date.now();readyToSave=true;saveNotice();
   if(saveSource!=='github')window.sdcCloud?.github?.pause();
   if(saveSource!=='cloud')window.sdcCloud?.detach();
@@ -11049,7 +11349,7 @@ function restoreProgress(s){
 window.addEventListener('pagehide',()=>{closingPage=true;saveGame()});
 window.addEventListener('pageshow',()=>{closingPage=false});
 window.addEventListener('storage',e=>{
- if(e.key===SAVE_KEY&&e.newValue){
+ if(!gmMode&&e.key===SAVE_KEY&&e.newValue){
   // A reload may deliver the previous document's final save after this one has already read it.
   if(loadedSnapshot){
    try{if(localStorage.getItem(SAVE_KEY)===loadedSnapshot)return}catch{}
