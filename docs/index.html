@@ -238,6 +238,17 @@ h2{font:bold 2.23cqw SimSun,serif;color:#ffe6b4;letter-spacing:.32cqw;margin:.6c
 #carry canvas{max-width:96%;max-height:96%;width:80%}
 .cell.valid{background:#2a7456}.cell.invalid{background:#9e3737}
 #panel .board .tile.holding{opacity:.29}
+@keyframes kbPulse{0%,100%{box-shadow:inset 0 0 0 .14cqw #ffe49c,0 0 .7cqw #ffb94788}50%{box-shadow:inset 0 0 0 .18cqw #fff6d2,0 0 1.1cqw #ffd875cc}}
+.kbCursor{position:relative;pointer-events:none;z-index:6;margin:.04cqw;border:.16cqw solid #ffe294;background:radial-gradient(ellipse at 50% 50%,#ffe19616,transparent 74%);animation:kbPulse 1.35s ease-in-out infinite}
+.kbCursor:before,.kbCursor:after{content:"";position:absolute;width:.56cqw;height:.56cqw;border-color:#fff8dc;border-style:solid;pointer-events:none}
+.kbCursor:before{top:-.08cqw;left:-.08cqw;border-width:.16cqw 0 0 .16cqw}
+.kbCursor:after{bottom:-.08cqw;right:-.08cqw;border-width:0 .16cqw .16cqw 0}
+.kbCursor.carry{display:grid;place-items:center;z-index:8;animation:none;background:#181322cc}
+.kbCursor.carry.valid{border-color:#7bfcc1;box-shadow:inset 0 0 .9cqw #4be6a066,0 0 1cqw #7bfcc188}
+.kbCursor.carry.invalid{border-color:#ff7e6e;box-shadow:inset 0 0 .9cqw #ff504466,0 0 1cqw #ff7e6e88}
+.kbCursor.carry canvas{position:absolute;width:min(82%,calc(var(--cell) * 1.65));height:min(82%,calc(var(--cell) * 1.65));object-fit:contain;transform:rotate(var(--spin,0deg));filter:drop-shadow(0 .14cqw .14cqw #000b);pointer-events:none}
+.kbCursor.carry i{position:absolute;bottom:.08cqw;left:50%;transform:translateX(-50%);white-space:nowrap;padding:.05cqw .3cqw;background:#0e0b16dc;border:1px solid #ffffff33;font:bold .72cqw/1.2 "Microsoft YaHei",sans-serif;color:#fff4d8;font-style:normal}
+.gearEntry.kbFocus,.ware.kbFocus{outline:.16cqw solid #ffe294!important;outline-offset:-.08cqw;box-shadow:inset 0 0 .8cqw #ffcf7044,0 0 .75cqw #ffbd5266!important;background:#3a2832!important}
 @media(pointer:coarse){
  #interact{bottom:25cqh}
  #hud #interact:not([hidden])~#hint{bottom:20cqh}
@@ -8313,13 +8324,313 @@ function treasureIcon(key,hidden=false){
 }
 function itemName(o){return (o.kind==='gear'&&o.tier?'['+gearTiers[o.tier].label+'] ':'')+o.name+(o.plus?' +'+o.plus:'')}
 function gearStat(o){return cfg.gear[o.type][1]+' +'+(isFlatGear(o.type)?o.val:pct(o.val))}
+let bagCursor={area:'bag',x:0,y:0,idx:0,carry:null,scrollPending:false};
+function sortedGroundDrops(){
+ return nearbyGroundDrops().sort((a,b)=>((b.k==='gear'?b.value.grade:0)-(a.k==='gear'?a.value.grade:0))||((b.k==='gear'?price(b.value):b.value)-(a.k==='gear'?price(a.value):a.value)))
+}
+function gridAreaOf(id){
+ return id==='chestGrid'?'chest':id==='vaultGrid'?'vault':id==='safeGrid'?'safe':'bag'
+}
+function gridMeta(area){
+ if(area==='chest'&&opened)return {id:'chestGrid',items:opened.items,w:opened.size,h:opened.size};
+ if(area==='vault'&&modal==='vault')return {id:'vaultGrid',items:vault.items,w:VW,h:vaultRows()};
+ if(area==='safe'&&modal==='inventory')return {id:'safeGrid',items:safe.items,w:SAFE_W,h:safeRows()};
+ if(area==='bag')return {id:'bagGrid',items:p.bag,w:BW,h:BH};
+ return null
+}
+function itemAtCell(items,x,y){
+ return items.find(o=>x>=o.gx&&x<o.gx+o.w&&y>=o.gy&&y<o.gy+o.h)||null
+}
+function cursorCarryCell(m){
+ if(!bagCursor.carry||!m)return null;
+ const {o,turn}=bagCursor.carry,{w,h,turned}=shape(o,turn);
+ const gx=clamp(bagCursor.x,0,max(0,m.w-w)),gy=clamp(bagCursor.y,0,max(0,m.h-h));
+ const stack=stackOf(m.items,o);
+ const merge=stack&&!m.items.includes(o)&&(m.items===p.bag||m.items===vault.items||m.items===safe.items||(stack.gx===gx&&stack.gy===gy));
+ const valid=w<=m.w&&h<=m.h&&(merge||fits(m.items,o,gx,gy,m.w,m.h,turn));
+ return {gx,gy,w,h,turned,valid}
+}
+function kbCursorHTML(id){
+ if(!isBag()||batch||drag)return '';
+ const m=gridMeta(bagCursor.area);
+ if(!m||m.id!==id)return '';
+ if(bagCursor.carry){
+  const c=cursorCarryCell(m);
+  if(!c)return '';
+  const o=bagCursor.carry.o;
+  const sw=min(c.w,m.w-c.gx),sh=min(c.h,m.h-c.gy);
+  return '<div class="kbCursor carry '+(c.valid?'valid':'invalid')+'" style="grid-area:'+(c.gy+1)+'/'+(c.gx+1)+'/span '+sh+'/span '+sw+';--spin:'+(c.turned?'90deg':'0deg')+'"><span data-sprite="'+o.key+'"></span><i>'+(c.valid?'放置':'不可放')+'</i></div>'
+ }
+ const hit=itemAtCell(m.items,bagCursor.x,bagCursor.y);
+ const gx=hit?hit.gx:clamp(bagCursor.x,0,m.w-1),gy=hit?hit.gy:clamp(bagCursor.y,0,m.h-1);
+ const w=hit?hit.w:1,h=hit?hit.h:1;
+ return '<div class="kbCursor" style="grid-area:'+(gy+1)+'/'+(gx+1)+'/span '+h+'/span '+w+'"></div>'
+}
+function focusItemInCursor(o){
+ if(!o)return;
+ bagCursor.carry=null;
+ const gi=p.gear.indexOf(o);
+ if(gi>=0&&modal==='inventory'){bagCursor.area='gear';bagCursor.idx=gi;return}
+ if(opened?.items.includes(o)){bagCursor.area='chest';bagCursor.x=o.gx;bagCursor.y=o.gy;return}
+ if(modal==='vault'&&vault.items.includes(o)){bagCursor.area='vault';bagCursor.x=o.gx;bagCursor.y=o.gy;return}
+ if(modal==='inventory'&&safe.items.includes(o)){bagCursor.area='safe';bagCursor.x=o.gx;bagCursor.y=o.gy;return}
+ if(p.bag.includes(o)){bagCursor.area='bag';bagCursor.x=o.gx;bagCursor.y=o.gy}
+}
+function initBagCursor(k){
+ bagCursor.carry=null;bagCursor.scrollPending=false;
+ if(k==='chest'&&opened){
+  bagCursor.area='chest';
+  const first=opened.items.find(o=>o.known)||opened.items[0];
+  bagCursor.x=first?first.gx:0;bagCursor.y=first?first.gy:0
+ }else if(k==='vault'){
+  bagCursor.area='vault';
+  const first=vault.items[0];
+  bagCursor.x=first?first.gx:0;bagCursor.y=first?first.gy:0
+ }else if(k==='merchant'){
+  bagCursor.area='shop';bagCursor.idx=clamp(shopIndex,0,max(0,stock.length-1))
+ }else if(k==='ground'){
+  const list=sortedGroundDrops();
+  bagCursor.area=list.length?'ground':'bag';bagCursor.idx=0;bagCursor.x=0;bagCursor.y=0
+ }else{
+  bagCursor.area='bag';
+  const first=p.bag[0];
+  bagCursor.x=first?first.gx:0;bagCursor.y=first?first.gy:0
+ }
+ syncCursorSelection()
+}
+function syncCursorSelection(){
+ if(!isBag()||batch)return;
+ if(bagCursor.carry){
+  const o=bagCursor.carry.o;
+  const alive=p.bag.includes(o)||p.gear.includes(o)||safe.items.includes(o)||vault.items.includes(o)||opened?.items.includes(o);
+  if(!alive)bagCursor.carry=null;
+  else{
+   if(!gridMeta(bagCursor.area))bagCursor.area='bag';
+   const m=gridMeta(bagCursor.area),sh=shape(o,bagCursor.carry.turn);
+   bagCursor.x=clamp(bagCursor.x,0,max(0,m.w-sh.w));
+   bagCursor.y=clamp(bagCursor.y,0,max(0,m.h-sh.h));
+   selected=o;selectedDrop=null;return
+  }
+ }
+ if(bagCursor.area==='chest'&&!opened)bagCursor.area='bag';
+ if(bagCursor.area==='vault'&&modal!=='vault')bagCursor.area='bag';
+ if((bagCursor.area==='gear'||bagCursor.area==='safe')&&modal!=='inventory')bagCursor.area='bag';
+ if(bagCursor.area==='shop'&&modal!=='merchant')bagCursor.area='bag';
+ if(bagCursor.area==='ground'&&modal!=='ground')bagCursor.area='bag';
+ const m=gridMeta(bagCursor.area);
+ if(m){
+  bagCursor.x=clamp(bagCursor.x,0,m.w-1);
+  bagCursor.y=clamp(bagCursor.y,0,m.h-1);
+  const hit=itemAtCell(m.items,bagCursor.x,bagCursor.y);
+  selected=hit&&hit.known?hit:null;selectedDrop=null
+ }else if(bagCursor.area==='gear'){
+  bagCursor.idx=clamp(bagCursor.idx,0,GEAR_SLOTS-1);
+  selected=p.gear[bagCursor.idx]||null;selectedDrop=null
+ }else if(bagCursor.area==='shop'){
+  bagCursor.idx=clamp(bagCursor.idx,0,max(0,stock.length-1));
+  shopIndex=bagCursor.idx;selected=null;selectedDrop=null
+ }else if(bagCursor.area==='ground'){
+  const list=sortedGroundDrops();
+  if(list.length){
+   bagCursor.idx=clamp(bagCursor.idx,0,list.length-1);
+   selectedDrop=list[bagCursor.idx];selected=null
+  }else{
+   bagCursor.area='bag';bagCursor.x=0;bagCursor.y=0;
+   const hit=itemAtCell(p.bag,0,0);
+   selected=hit&&hit.known?hit:null;selectedDrop=null
+  }
+ }
+}
+function scrollCursorIntoView(){
+ const node=$('#panel .kbCursor, #panel .kbFocus');
+ if(node&&typeof node.scrollIntoView==='function')node.scrollIntoView({block:'nearest',inline:'nearest'})
+}
+function canCarryInSafe(o){
+ return o&&min(o.w,o.h)<=SAFE_W&&max(o.w,o.h)<=max(SAFE_W,safeRows())
+}
+function switchBagPanel(){
+ if(!isBag()||batch||drag)return;
+ if(bagCursor.carry){
+  const o=bagCursor.carry.o;
+  if(bagCursor.area==='bag'){
+   if(modal==='chest'&&opened){bagCursor.area='chest';bagCursor.x=0;bagCursor.y=0}
+   else if(modal==='vault'){bagCursor.area='vault';bagCursor.x=0;bagCursor.y=0}
+   else if(modal==='inventory'&&canCarryInSafe(o)){
+    bagCursor.area='safe';bagCursor.x=0;bagCursor.y=0;
+    const sh=shape(o,bagCursor.carry.turn);if(sh.w>SAFE_W||sh.h>safeRows())bagCursor.carry.turn=!bagCursor.carry.turn
+   }
+   else return
+  }else{
+   bagCursor.area='bag';bagCursor.x=0;bagCursor.y=0
+  }
+  bagCursor.scrollPending=true;syncCursorSelection();renderCargo();return
+ }
+ if(modal==='chest'&&opened){
+  bagCursor.area=bagCursor.area==='chest'?'bag':'chest';
+  const m=gridMeta(bagCursor.area),first=m.items.find(o=>o.known)||m.items[0];
+  bagCursor.x=first?first.gx:0;bagCursor.y=first?first.gy:0
+ }else if(modal==='vault'){
+  bagCursor.area=bagCursor.area==='vault'?'bag':'vault';
+  const m=gridMeta(bagCursor.area),first=m.items[0];
+  bagCursor.x=first?first.gx:0;bagCursor.y=first?first.gy:0
+ }else if(modal==='merchant'){
+  bagCursor.area=bagCursor.area==='shop'?'bag':'shop';
+  if(bagCursor.area==='bag'){const first=p.bag[0];bagCursor.x=first?first.gx:0;bagCursor.y=first?first.gy:0}
+  else bagCursor.idx=clamp(shopIndex,0,max(0,stock.length-1))
+ }else if(modal==='ground'){
+  const list=sortedGroundDrops();
+  bagCursor.area=bagCursor.area==='ground'||!list.length?'bag':'ground';
+  if(bagCursor.area==='bag'){const first=p.bag[0];bagCursor.x=first?first.gx:0;bagCursor.y=first?first.gy:0}
+  else bagCursor.idx=clamp(bagCursor.idx,0,list.length-1)
+ }else{
+  const order=['bag','gear','safe'];
+  bagCursor.area=order[(order.indexOf(bagCursor.area)+1)%order.length];
+  if(bagCursor.area==='bag'){const first=p.bag[0];bagCursor.x=first?first.gx:0;bagCursor.y=first?first.gy:0}
+  else if(bagCursor.area==='safe'){bagCursor.x=0;bagCursor.y=0}
+  else bagCursor.idx=clamp(bagCursor.idx,0,GEAR_SLOTS-1)
+ }
+ bagCursor.scrollPending=true;syncCursorSelection();renderCargo()
+}
+function moveBagCursor(dx,dy){
+ if(!isBag()||batch||drag)return;
+ const m=gridMeta(bagCursor.area);
+ if(m){
+  if(bagCursor.carry){
+   const sh=shape(bagCursor.carry.o,bagCursor.carry.turn);
+   const maxX=max(0,m.w-sh.w),maxY=max(0,m.h-sh.h);
+   let nx=bagCursor.x+dx,ny=bagCursor.y+dy;
+   if(bagCursor.area!=='bag'&&dx>0&&nx>maxX){
+    bagCursor.area='bag';bagCursor.x=0;bagCursor.y=clamp(bagCursor.y,0,max(0,BH-sh.h))
+   }else if(bagCursor.area==='bag'&&dx<0&&nx<0){
+    if(modal==='chest'&&opened&&sh.w<=opened.size&&sh.h<=opened.size){
+     bagCursor.area='chest';bagCursor.x=max(0,opened.size-sh.w);bagCursor.y=clamp(bagCursor.y,0,max(0,opened.size-sh.h))
+    }else if(modal==='vault'){
+     bagCursor.area='vault';bagCursor.x=max(0,VW-sh.w);bagCursor.y=clamp(bagCursor.y,0,max(0,vaultRows()-sh.h))
+    }else if(modal==='inventory'&&canCarryInSafe(bagCursor.carry.o)){
+     bagCursor.area='safe';bagCursor.x=0;bagCursor.y=0;
+     if(sh.w>SAFE_W||sh.h>safeRows())bagCursor.carry.turn=!bagCursor.carry.turn
+    }else bagCursor.x=0
+   }else{
+    bagCursor.x=clamp(nx,0,maxX);bagCursor.y=clamp(ny,0,maxY)
+   }
+  }else{
+   const hit=itemAtCell(m.items,bagCursor.x,bagCursor.y);
+   let nx=hit?(dx>0?hit.gx+hit.w:dx<0?hit.gx-1:bagCursor.x):bagCursor.x+dx;
+   let ny=hit?(dy>0?hit.gy+hit.h:dy<0?hit.gy-1:bagCursor.y):bagCursor.y+dy;
+   if(bagCursor.area==='safe'&&dy<0&&ny<0){
+    bagCursor.area='gear';bagCursor.idx=min(4+bagCursor.x,GEAR_SLOTS-1)
+   }else if(bagCursor.area!=='bag'&&dx>0&&nx>=m.w){
+    bagCursor.area='bag';bagCursor.x=0;bagCursor.y=clamp(bagCursor.area==='safe'?bagCursor.y+4:bagCursor.y,0,BH-1)
+   }else if(bagCursor.area==='bag'&&dx<0&&nx<0){
+    if(modal==='chest'&&opened){bagCursor.area='chest';bagCursor.x=opened.size-1;bagCursor.y=clamp(bagCursor.y,0,opened.size-1)}
+    else if(modal==='vault'){bagCursor.area='vault';bagCursor.x=VW-1;bagCursor.y=clamp(bagCursor.y,0,vaultRows()-1)}
+    else if(modal==='merchant'){bagCursor.area='shop';bagCursor.idx=clamp(bagCursor.y,0,max(0,stock.length-1))}
+    else if(modal==='ground'){
+     const list=sortedGroundDrops();
+     if(list.length){bagCursor.area='ground';bagCursor.idx=clamp(bagCursor.y,0,list.length-1)}
+    }else{
+     if(bagCursor.y>=4){bagCursor.area='safe';bagCursor.x=SAFE_W-1;bagCursor.y=clamp(bagCursor.y-4,0,safeRows()-1)}
+     else{bagCursor.area='gear';bagCursor.idx=clamp(bagCursor.y*2+1,0,GEAR_SLOTS-1)}
+    }
+   }else{
+    bagCursor.x=clamp(nx,0,m.w-1);bagCursor.y=clamp(ny,0,m.h-1)
+   }
+  }
+ }else if(bagCursor.area==='gear'){
+  if(dx>0){
+   if(bagCursor.idx%2===0&&bagCursor.idx+1<GEAR_SLOTS)bagCursor.idx++;
+   else{bagCursor.area='bag';bagCursor.x=0;bagCursor.y=clamp(floor(bagCursor.idx/2),0,BH-1)}
+  }else if(dx<0){
+   if(bagCursor.idx%2===1)bagCursor.idx--
+  }else if(dy>0){
+   if(bagCursor.idx+2<GEAR_SLOTS)bagCursor.idx+=2;
+   else{bagCursor.area='safe';bagCursor.x=min(bagCursor.idx%2,SAFE_W-1);bagCursor.y=0}
+  }else if(dy<0){
+   if(bagCursor.idx-2>=0)bagCursor.idx-=2
+  }
+ }else if(bagCursor.area==='shop'){
+  if(dy!==0)bagCursor.idx=clamp(bagCursor.idx+dy,0,max(0,stock.length-1));
+  else if(dx>0){bagCursor.area='bag';bagCursor.x=0;bagCursor.y=clamp(bagCursor.idx,0,BH-1)}
+ }else if(bagCursor.area==='ground'){
+  const list=sortedGroundDrops();
+  if(dy!==0&&list.length)bagCursor.idx=clamp(bagCursor.idx+dy,0,list.length-1);
+  else if(dx>0){bagCursor.area='bag';bagCursor.x=0;bagCursor.y=clamp(bagCursor.idx,0,BH-1)}
+ }
+ confirmDropId=0;bagCursor.scrollPending=true;syncCursorSelection();renderCargo()
+}
+function bagPrimaryAction(){
+ if(!isBag()||batch||drag)return;
+ const m=gridMeta(bagCursor.area);
+ if(bagCursor.carry){
+  if(!m)return;
+  const o=bagCursor.carry.o,c=cursorCarryCell(m);
+  if(!c||!c.valid){status('该位置无法放置，请移动或按 R 转向',true);return}
+  const ok=moveTo(o,{items:m.items,w:m.w,h:m.h,cell:{gx:c.gx,gy:c.gy,w:c.w,h:c.h,turned:c.turned}});
+  if(ok){
+   bagCursor.carry=null;bagCursor.x=c.gx;bagCursor.y=c.gy;
+   sound('arrange');status('已放置 '+itemName(o));syncCursorSelection();renderCargo()
+  }else status('该位置无法放置',true);
+  return
+ }
+ if(bagCursor.area==='shop'){shopCommand('purchase');return}
+ if(bagCursor.area==='ground'){if(selectedDrop)command('pickGround');return}
+ if(bagCursor.area==='gear'){
+  if(!selected){status('该装备槽为空');return}
+  bagCursor.carry={o:selected,turn:false};bagCursor.area='bag';bagCursor.x=0;bagCursor.y=0;bagCursor.scrollPending=true;
+  sound('pack');status('已卸下抓取 '+itemName(selected)+' · WASD 选格 · 空格放置 · Esc 取消');renderCargo();return
+ }
+ if(!m)return;
+ const hit=itemAtCell(m.items,bagCursor.x,bagCursor.y);
+ if(!hit){status('当前格子为空');return}
+ if(!hit.known){status('该物品正在搜索中，请稍候');return}
+ bagCursor.carry={o:hit,turn:false};bagCursor.x=hit.gx;bagCursor.y=hit.gy;selected=hit;
+ sound('pack');status('已抓取 '+itemName(hit)+' · WASD 移动 · R 转向 · Tab 切栏 · 空格放置 · Esc 取消');renderCargo()
+}
+function bagQuickAction(){
+ if(!isBag()||batch||drag)return;
+ if(bagCursor.carry){status('请先按空格放置或按 Esc 取消抓取');return}
+ if(modal==='vault'){
+  let hover=$('#panel [data-item]:hover');
+  if(hover){const ho=findById(hover.dataset.item);if(ho){selected=ho;focusItemInCursor(ho)}}
+  if(selected)command('transfer');else status('请先将选中框移至一件物品再按 F');
+  return
+ }
+ if(modal==='chest'&&opened){
+  if(bagCursor.area==='chest'){
+   const hit=itemAtCell(opened.items,bagCursor.x,bagCursor.y);
+   if(!hit){quickTake();return}
+   if(!hit.known){status('这件物品还在搜索中');return}
+   selected=hit;lastPick=0;command('take');return
+  }
+  if(selected&&p.bag.includes(selected)){command('store');return}
+  quickTake();return
+ }
+ if(modal==='merchant'){
+  if(bagCursor.area==='shop'){shopCommand('purchase');return}
+  if(selected&&p.bag.includes(selected)){command('sell');return}
+  status('选中商品可购买，选中行囊物品可按 F 出售');return
+ }
+ if(modal==='ground'){
+  if(bagCursor.area==='ground'&&selectedDrop){command('pickGround');return}
+  if(selected&&p.bag.includes(selected)){command('dropItem');return}
+  return
+ }
+ if(!selected){status('请先将选中框移至物品再操作');return}
+ if(p.gear.includes(selected))command('remove');
+ else if(safe.items.includes(selected))command('fromSafe');
+ else if(selected.kind==='gear')command('equip');
+ else if(['potion','tonic','tome'].includes(selected.kind))command('consume');
+ else if(selected.kind==='return'&&!home)command('recall');
+ else if(selected.kind==='flash'&&!home)command('flash');
+ else status('按空格抓取整理，U 存入保险匣，L 锁定，Delete 丢弃')
+}
 function gridHTML(list,w,h,id){
  let bhCap=min(8,h);
  let scale=id==='vaultGrid'?6.58:modal==='vault'?max(6.58,bhCap):bhCap;
  let boardStyle=id==='vaultGrid'?';align-self:flex-start;--cell:min('+(26.7/6.58)+'cqw,'+(49.5/6.58)+'cqh)':id==='bagGrid'?';align-self:'+(h>8?'flex-start':'center')+';--cell:min('+(26.7/scale)+'cqw,'+(49.5/scale)+'cqh)':'';
  let s='<div id="'+id+'" class="board" style="--n:'+w+';--h:'+h+boardStyle+'">';
  for(let i=0;i<w*h;i++)s+='<div class="cell" style="grid-area:'+(floor(i/w)+1)+'/'+(i%w+1)+'"></div>';
- return s+list.map(o=>tileHTML(o,true)).join('')+'</div>'
+ return s+list.map(o=>tileHTML(o,true)).join('')+kbCursorHTML(id)+'</div>'
 }
 const affixBaseMap=Object.fromEntries(cfg.affixes.map(([,k,v])=>[k,v]));
 function itemAffixVal(o,key){
@@ -8388,7 +8699,7 @@ function tileHTML(o,grid){
  let better=isBetterGear(o);
  let tBadge=o.kind==='gear'&&o.tier>=1?'<i class="tierMark t'+o.tier+'">'+['Ⅰ','Ⅱ','Ⅲ'][o.tier]+'</i>':'';
  let scTip=o.kind==='gear'?' · 评分 '+gearScore(o):'';
- return '<span role="button" aria-label="'+itemName(o)+'" title="'+itemName(o)+scTip+' · '+salePrice(o)+(o.locked?' · 已锁定':'')+'" data-item="'+o.id+'" class="tile'+(selected===o?' picked':'')+(batch?.ids.has(o.id)?' chosen':'')+(batch&&(o.kind==='currency'||o.locked)?' protected':'')+'" style="'+pos+'--stroke:'+col+';--shine:'+col+'37;--spin:'+(o.turned?'90deg':'0deg')+';--icon:calc(var(--cell)*'+big+')">'+
+ return '<span role="button" aria-label="'+itemName(o)+'" title="'+itemName(o)+scTip+' · '+salePrice(o)+(o.locked?' · 已锁定':'')+'" data-item="'+o.id+'" class="tile'+(selected===o?' picked':'')+(bagCursor.carry?.o===o?' holding':'')+(batch?.ids.has(o.id)?' chosen':'')+(batch&&(o.kind==='currency'||o.locked)?' protected':'')+'" style="'+pos+'--stroke:'+col+';--shine:'+col+'37;--spin:'+(o.turned?'90deg':'0deg')+';--icon:calc(var(--cell)*'+big+')">'+
  '<span data-sprite="'+o.key+'"></span>'+
  (o.locked?'<i class="lockMark">🔒</i>':'')+tBadge+
  (o.count>1||o.kind==='currency'?'<i>'+o.count+'</i>':'')+(better&&grid?'<i class="better">↑</i>':'')+'</span>'
@@ -8405,7 +8716,7 @@ function safePaneHTML(){
  return '<div class="safePane"><div class="safeHead"><span>◆ 守夜保险匣 '+SAFE_W+'×'+rows+'</span><small>阵亡不丢失</small></div><div class="safeRow">'+gridHTML(safe.items,SAFE_W,rows,'safeGrid')+upBtn+'</div></div>'
 }
 function rack(){
- const row=p.gear.map((o,i)=>'<div class="gearEntry'+(o&&selected===o?' selected':'')+'" '+(o?'data-item="'+o.id+'"':'')+'>'+
+ const row=p.gear.map((o,i)=>'<div class="gearEntry'+(o&&selected===o?' selected':'')+(!batch&&modal==='inventory'&&bagCursor.area==='gear'&&bagCursor.idx===i?' kbFocus':'')+'" data-slot="'+i+'" '+(o?'data-item="'+o.id+'"':'')+'>'+
   (o?tileHTML(o,false):'<span class="tile locked" style="--stroke:#574135;--icon:2.1cqw"><span data-sprite="'+gearSlotIcons[i]+'" data-hidden="true"></span></span>')+
   '<div>'+(o?'<span style="color:'+itemColor(o)+'">'+itemName(o)+'</span><small>'+gearStat(o)+' · '+gearScore(o)+'分</small>':'<span>'+gearSlotNames[i]+'</span><small>空</small>')+'</div></div>').join('');
  const sets=activeSets();
@@ -8428,7 +8739,7 @@ function shopRoll(){
 }
 function shopPrice(cost){return max(1,round(cost*(typeof shopDiscount==='function'?shopDiscount():1)))}
 function shopShelf(){
- return '<div class="wares">'+stock.map(({o,cost,sold},i)=>{let c=shopPrice(cost);return '<button class="ware'+(!selected&&i===shopIndex?' active':'')+'" data-cmd="stock-'+i+'" '+(batch?'disabled':'')+'><span data-sprite="'+o.key+'"></span><span style="color:'+itemColor(o)+'">'+itemName(o)+(o.count>1?' ×'+o.count:'')+(o.kind==='gear'?'<small>评分 '+gearScore(o)+(isBetterGear(o)?' · ▲提升':'')+'</small>':'')+'</span><em>'+(sold?'售罄':c+' 金')+'</em></button>'}).join('')+'</div>'
+ return '<div class="wares">'+stock.map(({o,cost,sold},i)=>{let c=shopPrice(cost);return '<button class="ware'+(!selected&&i===shopIndex?' active':'')+(!batch&&modal==='merchant'&&bagCursor.area==='shop'&&bagCursor.idx===i?' kbFocus':'')+'" data-cmd="stock-'+i+'" '+(batch?'disabled':'')+'><span data-sprite="'+o.key+'"></span><span style="color:'+itemColor(o)+'">'+itemName(o)+(o.count>1?' ×'+o.count:'')+(o.kind==='gear'?'<small>评分 '+gearScore(o)+(isBetterGear(o)?' · ▲提升':'')+'</small>':'')+'</span><em>'+(sold?'售罄':c+' 金')+'</em></button>'}).join('')+'</div>'
 }
 function shopInfo(){
  let {o,cost,sold}=stock[shopIndex],c=shopPrice(cost),need=c>campGold();
@@ -8448,7 +8759,7 @@ function shopCommand(cmd){
   if(!insert(item)){status('背包空间不足，未扣款',true);return}
   spend(c);if(shopIndex>1)row.sold=true;
   sound('trade');status('已购买 '+item.name+' ×'+item.count+'　−'+c+' 金')
- }else{shopIndex=Number(cmd.slice(6));status('选中商品可购买，选中行囊物品可出售')}
+ }else{shopIndex=Number(cmd.slice(6));bagCursor.area='shop';bagCursor.idx=shopIndex;bagCursor.carry=null;status('选中商品可购买，选中行囊物品可出售')}
  renderCargo()
 }
 function describe(o){
@@ -8563,7 +8874,7 @@ function vaultHTML(){
  let summary=o?'<div class="inspector"><span data-sprite="'+o.key+'"></span><b style="color:'+itemColor(o)+'">'+itemName(o)+(o.count>1?' ×'+o.count:'')+(o.locked?' 🔒':'')+'</b><div class="caption">'+tiers[o.grade][0]+' · '+itemClass(o)+'　'+o.w+' × '+o.h+'　'+salePrice(o)+unitPriceText(o)+'</div><div class="filigree"></div><div class="flavor">'+(o.kind==='gear'?describe(o)+gearCompareHTML(o):o.kind==='currency'?'营地消费时将自动优先使用随身金币，不足时补扣仓库金币。':describe(o))+'</div>'+(o.count>1?'<div class="ops">'+cargoBtn((stored?'取出':'存入')+'一半 · '+floor(o.count/2),'half')+'</div>':'')+'</div><div class="ops">'+(o.kind!=='currency'?cargoBtn(o.locked?'解锁':'锁定','toggleLock'):'')+cargoBtn('转向　R','turn',o.w===o.h)+cargoBtn((stored?'取出':'存入')+'　F','transfer',false,true)+'</div>':
  '<div class="inspector"><span data-sprite="seal"></span><b class="secure">营地保管</b><div class="filigree"></div><div class="flavor">仓库物品与金币会在阵亡后保留。<br>营地铁匠与古物商均可直接使用仓库中的材料、图纸与藏品。</div><div class="quiet">点选物品可查看、锁定和转移。<br>金币可整叠或分半存取。</div></div><div class="ops">'+cargoBtn('返回营地','leave')+'</div>';
  let cash=vaultGold();
- return '<button class="close" data-do="back" aria-label="关闭">×</button>'+campNav()+'<div class="cargoHead"><h2>营地仓库</h2><span class="where secure">仓库保管　'+cash+' 金</span>'+purseHTML()+'</div><div class="cols">'+board(true,vault.items,VW,rows)+board(false,p.bag,BW,BH)+'<div class="col"><div class="colTitle">物品详情<small>'+(o?stored?'仓库内':'背包内':'')+'</small></div>'+summary+'</div></div><div class="statusLine"><span id="feedback" class="'+(errorMsg?'bad':'')+'">'+(message||'仓库仅在营地开放，扩容自动合并随身与仓库金币。')+'</span><span class="quiet">'+(mobile?'双击转移 · 点选后点空格移动':'拖动时 R 转向　双击或 F 转移　Esc 关闭')+'</span></div>'
+ return '<button class="close" data-do="back" aria-label="关闭">×</button>'+campNav()+'<div class="cargoHead"><h2>营地仓库</h2><span class="where secure">仓库保管　'+cash+' 金</span>'+purseHTML()+'</div><div class="cols">'+board(true,vault.items,VW,rows)+board(false,p.bag,BW,BH)+'<div class="col"><div class="colTitle">物品详情<small>'+(o?stored?'仓库内':'背包内':'')+'</small></div>'+summary+'</div></div><div class="statusLine"><span id="feedback" class="'+(errorMsg?'bad':'')+'">'+(message||'仓库仅在营地开放，扩容自动合并随身与仓库金币。')+'</span><span class="quiet">'+(mobile?'双击转移 · 点选后点空格移动':'WASD 选格 · 空格抓取 · R 转向 · F 存取 · Tab 切栏 · Esc 关闭')+'</span></div>'
 }
 function vaultTransfer(o,half=false){
  let bank=vault.items.includes(o),from=bank?vault.items:p.bag,to=bank?p.bag:vault.items,w=bank?BW:VW,h=bank?BH:vaultRows();
@@ -8609,7 +8920,7 @@ function unitPriceText(o){
  return '　·　'+round(price(o)/(o.w*o.h))+' 金/格'
 }
 function groundListHTML(){
- const list=nearbyGroundDrops().sort((a,b)=>((b.k==='gear'?b.value.grade:0)-(a.k==='gear'?a.value.grade:0))||((b.k==='gear'?price(b.value):b.value)-(a.k==='gear'?price(a.value):a.value)));
+ const list=sortedGroundDrops();
  if(!list.length)return '<div class="groundList"><small class="stockNote">附近地面已无散落战利品。</small></div>';
  if(selectedDrop&&!list.includes(selectedDrop))selectedDrop=null;
  return '<div class="groundList">'+list.map((g,idx)=>{
@@ -8619,7 +8930,8 @@ function groundListHTML(){
   const col=isGear?itemColor(o):gold;
   const sub=isGear?(o.kind==='gear'?'评分 '+gearScore(o)+(isBetterGear(o)?' ▲':'')+' · '+o.w+'×'+o.h+' · '+price(o)+'金':o.w+'×'+o.h+' · '+price(o)+'金 · '+round(price(o)/(o.w*o.h))+'金/格'):'1×1';
   const active=selectedDrop===g;
-  return '<button class="ware'+(active?' active':'')+'" data-cmd="ground-'+drops.indexOf(g)+'"><span data-sprite="'+key+'"></span><span style="color:'+col+'">'+title+'<small>'+sub+'</small></span><em>'+(isGear&&canFitInBag(o)?'可拾':'待腾格')+'</em></button>'
+  const kb=!batch&&modal==='ground'&&bagCursor.area==='ground'&&bagCursor.idx===idx;
+  return '<button class="ware'+(active?' active':'')+(kb?' kbFocus':'')+'" data-cmd="ground-'+drops.indexOf(g)+'"><span data-sprite="'+key+'"></span><span style="color:'+col+'">'+title+'<small>'+sub+'</small></span><em>'+(isGear&&canFitInBag(o)?'可拾':'待腾格')+'</em></button>'
  }).join('')+'</div>'
 }
 function groundInspector(g){
@@ -8642,16 +8954,19 @@ function cargoHTML(){
  '<div class="col"><div class="colTitle">行囊 <small>已用 '+area+' / '+BW*BH+' 格'+(BH>8?' · 可上下滚动':'')+'</small></div>'+(BH>8?'<div class="bagScroll">'+gridHTML(p.bag,BW,BH,'bagGrid')+'</div>':gridHTML(p.bag,BW,BH,'bagGrid'))+
  '<div class="ops">'+(batch?cargoBtn('全选','mark-all',batch.review)+cargoBtn('取消全选','clearMarks',batch.review):cargoBtn('一键整理','sort')+cargoBtn('转向　R','turn',!selected||selected.w===selected.h||p.gear.includes(selected))+(shop?cargoBtn('批量出售','batch',!eligibleGoods().length):''))+'</div></div>'+
  '<div class="col"><div class="colTitle">'+(batch?(batch.review?'确认清单':'批量出售'):'物品详情')+' <small>'+(gMode&&selectedDrop?'地面散落':selected?selected.known?(p.gear.includes(selected)?'已穿戴':safe.items.includes(selected)?'保险匣内':ch?.items.includes(selected)?(ch.kind==='corpse'?'遗骸内':'宝箱内'):'行囊内'):'':'')+'</small></div>'+(batch?saleCard():(gMode&&selectedDrop?groundInspector(selectedDrop):inspection(selected)))+'</div></div>'+
- '<div class="statusLine"><span id="feedback" class="'+(errorMsg?'bad':'')+'">'+(message||(shop?'点选行囊物品可出售，整叠回收':gMode?'可选中行囊物品点「丢弃」腾出空间，再拾取地面高价值战利品':ch?'离开会保留搜索进度':'装备需手动穿戴，支持丢弃与锁定保护'))+'</span><span class="quiet">'+(batch?'Esc 返回上一步':mobile?'点选后点空格移动 · 双击快速操作':(ch?'F 单件拿取　':'')+'拖动时 R 转向　双击快速操作　Esc 关闭')+'</span></div>'
+ '<div class="statusLine"><span id="feedback" class="'+(errorMsg?'bad':'')+'">'+(message||(shop?'点选行囊物品可出售，整叠回收':gMode?'可选中行囊物品点「丢弃」腾出空间，再拾取地面高价值战利品':ch?'离开会保留搜索进度':'装备需手动穿戴，支持丢弃与锁定保护'))+'</span><span class="quiet">'+(batch?'Esc 返回上一步':mobile?'点选后点空格移动 · 双击快速操作':(ch?'WASD 选格 · 空格抓取 · F 拿取 · T 全拿 · R 转向 · Tab 切栏':'WASD 选格 · 空格抓取 · F 快捷 · R 转向 · T 整理 · Tab 切栏 · Esc 关闭'))+'</span></div>'
 }
 function renderCargo(){
  if(!isBag())return;
+ syncCursorSelection();
  let pane=el('panel'),vScroll=$('.vaultScroll')?.scrollTop||0,bScroll=$('.bagScroll')?.scrollTop||0;
  pane.innerHTML=modal==='vault'?vaultHTML():cargoHTML();
  let nextScroll=$('.vaultScroll');if(nextScroll&&vScroll)nextScroll.scrollTop=vScroll;
  let nextBagScroll=$('.bagScroll');if(nextBagScroll&&bScroll)nextBagScroll.scrollTop=bScroll;
  let it=document.createTreeWalker(pane,NodeFilter.SHOW_TEXT),node;while(node=it.nextNode())if(!node.parentElement.closest('[data-cmd="flash"]'))node.data=keyText(node.data);
- fillArt(pane);fitItem(selected);updateSearch();hud()
+ fillArt(pane);fitItem(selected);updateSearch();
+ if(bagCursor.scrollPending){bagCursor.scrollPending=false;scrollCursorIntoView()}
+ hud()
 }
 function status(s,bad=false){
  message=s;errorMsg=bad;
@@ -8694,6 +9009,9 @@ function searchStep(dt){
   if(slot){
    slot.outerHTML=tileHTML(o,true);let tile=$('#chestGrid [data-item="'+o.id+'"]');
    fillArt(tile);tile.classList.add('pop')
+  }
+  if(!batch&&!drag&&!bagCursor.carry&&bagCursor.area==='chest'&&itemAtCell(opened.items,bagCursor.x,bagCursor.y)===o){
+   selected=o;renderCargo()
   }
   let takeAll=$('#panel [data-cmd="all"]');
   if(takeAll)takeAll.disabled=false;
@@ -8773,7 +9091,7 @@ function command(cmd){
  if(cmd==='recall'&&o?.kind==='return'){readScroll(o);return}
  if(cmd.startsWith('ground-')){
   let idx=Number(cmd.slice(7)),g=drops[idx];
-  if(g&&!g.gone){selectedDrop=g;selected=null;confirmDropId=0;status('已选中地面散落物')}
+  if(g&&!g.gone){selectedDrop=g;selected=null;confirmDropId=0;bagCursor.area='ground';bagCursor.idx=max(0,sortedGroundDrops().indexOf(g));bagCursor.carry=null;status('已选中地面散落物')}
   renderCargo();return
  }
  if(cmd==='pickGround'&&selectedDrop&&!selectedDrop.gone){
@@ -8935,12 +9253,17 @@ el('panel').addEventListener('pointerdown',e=>{
   status('已勾选 '+batch.ids.size+' 组，可点选调整');renderCargo();return
  }
  if(!tile){
-  if(!grid||!selected)return;
+  const gSlot=e.target.closest('.gearEntry[data-slot]');
+  if(gSlot&&modal==='inventory'){bagCursor.area='gear';bagCursor.idx=Number(gSlot.dataset.slot);bagCursor.carry=null;renderCargo();return}
+  if(!grid)return;
+  bagCursor.area=gridAreaOf(grid.node.id);bagCursor.x=grid.x;bagCursor.y=grid.y;bagCursor.carry=null;
+  if(!selected){renderCargo();return}
   let cell={gx:grid.x,gy:grid.y};
   let ok=moveTo(selected,{...grid,cell});
   status(ok?'已移动 '+selected.name:'该位置无法放下',!ok);if(ok){sound('arrange');selected=null}renderCargo();return
  }
  let o=findById(tile.dataset.item);if(!o?.known){status('正在依次搜索，请等待物品显现');return}
+ bagCursor.carry=null;
  drag={o,ax:grid?grid.x-o.gx:0,ay:grid?grid.y-o.gy:0,x:e.clientX,y:e.clientY,id:e.pointerId,turn:false,moved:false,last:e};
  el('panel').setPointerCapture(e.pointerId);e.preventDefault()
 });
@@ -8955,9 +9278,10 @@ document.addEventListener('pointerup',e=>{
  if(moved){
   let target=destination(e),ok=target&&moveTo(o,target);
   status(ok?'已移动 '+o.name:'无法放置，已保留原位',!ok);
-  if(ok){sound('arrange');selected=null}lastPick=0;cancelDrag();renderCargo();return
+  if(ok){sound('arrange');bagCursor.area=gridAreaOf(target.node.id);bagCursor.x=target.cell.gx;bagCursor.y=target.cell.gy;selected=null}
+  lastPick=0;cancelDrag();renderCargo();return
  }
- cancelDrag();let now=performance.now();
+ cancelDrag();focusItemInCursor(o);let now=performance.now();
  if(lastPick===o.id&&now-lastPickAt<360){
   lastPick=0;
   if(modal==='vault')command('transfer');
@@ -10023,7 +10347,7 @@ function panel(k){
  if(k!=='gallery')galleryPickKey=null;
  el('panel').className='panel'+(isBag()?k==='vault'?' cargo storage':' cargo':k==='map'?' atlas':'');
  if(isBag()){
-  p.new=0;el('panel').scrollTop=0;renderCargo();return
+  p.new=0;el('panel').scrollTop=0;initBagCursor(k);renderCargo();return
  }
  if(k==='arsenal'){openArsenal();return}
  if(k==='smith'){renderSmith();return}
@@ -10164,7 +10488,7 @@ function prizeFrame(now){
 }
 function leavePanel(){
  if(isBag()&&pendingRelics.length){trophyMoment();return}
- cancelDrag();batch=null;opened=null;selected=null;galleryPickKey=null;radarTime=0;
+ cancelDrag();bagCursor.carry=null;batch=null;opened=null;selected=null;galleryPickKey=null;radarTime=0;
  el('panel').className='panel';
  if(['inventory','help'].includes(modal)&&pausedFromMenu){pausedFromMenu=false;panel('pause');return}
  modal='';tracked=null;resetInput();el('veil').hidden=true;el('panel').innerHTML='';last=performance.now();hudState=''
@@ -10369,6 +10693,11 @@ document.addEventListener('keydown',e=>{
  if(code==='KeyM'){if(!e.repeat)toggleSound();return}
  if(e.target.type==='range'&&code.startsWith('Arrow'))return;
  if(['Space',...motionKeys].includes(code))e.preventDefault();
+ if(isBag()&&!batch&&!drag&&motionKeys.includes(code)){
+  const dx=code==='KeyA'||code==='ArrowLeft'?-1:code==='KeyD'||code==='ArrowRight'?1:0;
+  const dy=code==='KeyW'||code==='ArrowUp'?-1:code==='KeyS'||code==='ArrowDown'?1:0;
+  moveBagCursor(dx,dy);return
+ }
  if(e.repeat)return;
  if(modal){
   if(['import','gallery','bestiary','chronicle'].includes(modal)){if(code==='Escape')panel('pause');return}
@@ -10376,17 +10705,43 @@ document.addEventListener('keydown',e=>{
   if(isBag()){
    if(batch){if(['Escape','KeyB','KeyG'].includes(code))saleCommand('batchBack');return}
    if(drag&&code==='KeyT')return;
-   if(code==='KeyF'&&modal==='vault'&&!drag){let hover=$('#panel [data-item]:hover');if(hover)selected=findById(hover.dataset.item);command('transfer');return}
-   if(code==='KeyF'&&opened){e.preventDefault();quickTake();return}
+   if(code==='Tab'||e.code==='Tab'){e.preventDefault();switchBagPanel();return}
+   if(code==='Space'||e.code==='Enter'){e.preventDefault();bagPrimaryAction();return}
+   if(code==='KeyF'){e.preventDefault();bagQuickAction();return}
    if(code==='KeyR'){
+    if(bagCursor.carry){
+     if(bagCursor.carry.o.w===bagCursor.carry.o.h){status('该物品为正方形');return}
+     bagCursor.carry.turn=!bagCursor.carry.turn;sound('arrange');syncCursorSelection();renderCargo();return
+    }
     if(drag){
      if(drag.o.w===drag.o.h){status('该物品为正方形');return}
      drag.moved=true;drag.turn=!drag.turn;drawDrag(drag.last);sound('arrange')
     }
     else command('turn')
-   }else if(code==='KeyT'&&opened)command('all');
-   else if(code==='KeyB'&&opened)command('bag');
-   else if(['KeyB','Escape','KeyG'].includes(code))leavePanel();
+   }else if(code==='KeyT'){
+    if(bagCursor.carry)return;
+    if(opened)command('all');
+    else if(modal==='ground')command('pickAllGround');
+    else if(modal==='vault')command(bagCursor.area==='vault'?'arrangeVault':'sort');
+    else command('sort')
+   }else if(e.code==='KeyL'){
+    if(!bagCursor.carry&&selected&&selected.kind!=='currency')command('toggleLock')
+   }else if(e.code==='KeyU'){
+    if(!bagCursor.carry&&modal!=='vault'){
+     if(modal==='ground'&&selectedDrop&&selectedDrop.k==='gear')command('pickGroundSafe');
+     else if(selected&&p.bag.includes(selected))command('toSafe');
+     else if(selected&&safe.items.includes(selected))command('fromSafe')
+    }
+   }else if((e.code==='Delete'||e.code==='Backspace')&&!e.target?.closest?.('input,textarea')){
+    e.preventDefault();
+    if(!bagCursor.carry&&modal!=='vault'&&selected&&p.bag.includes(selected)&&!selected.locked)command('dropItem')
+   }else if(code==='KeyB'&&opened){bagCursor.carry=null;command('bag')}
+   else if(code==='Escape'){
+    if(bagCursor.carry){bagCursor.carry=null;status('已取消抓取');syncCursorSelection();renderCargo()}
+    else leavePanel()
+   }else if(['KeyB','KeyG'].includes(code)){
+    bagCursor.carry=null;leavePanel()
+   }
    return
   }
   if(modal==='map'&&(code==='Tab'||code==='Escape')){leavePanel();return}
