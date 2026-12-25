@@ -11973,7 +11973,7 @@ function placeFree(pos,occupied,v){
  return pos
 }
 function stylePad(q){
- let node=padNode(q.k);
+ let node=padNode(q.k);if(!node)return;
  for(let [key,num] of Object.entries({px:q.x,py:q.y,pw:q.w,ph:q.h}))node.style.setProperty('--'+key,num.toFixed(2)+'px')
 }
 // Check projected screen positions, never world coordinates, when dimming touch targets.
@@ -11993,7 +11993,7 @@ function clearCombatView(){
  }
  for(let k of padIds){
   let q=boxes[k],node=padNode(k);
-  if(!q||node.hidden)continue;
+  if(!q||!node||node.hidden)continue;
   let dim=covered(q,p)?'hero':targets.some(e=>covered(q,e))?'foe':'';
   if((node.dataset.dim||'')!==dim)node.dataset.dim=dim
  }
@@ -13168,7 +13168,7 @@ function openUpdatePanel(){
  panel('update');
  if(updateState.status==='idle'||updateState.status==='error')runUpdateCheck(false)
 }
-updateSound();applyGfx();scenery();makeHUD();resize();init();loadGame();render();hud();requestAnimationFrame(frame);
+updateSound();scenery();makeHUD();applyGfx();resize();init();loadGame();render();hud();requestAnimationFrame(frame);
 if(window.sdcPlatform?.canUpdate)setTimeout(()=>runUpdateCheck(true),3500);
 </script>
 <!-- Audio bank served via ./recordings.json for independent browser caching -->
