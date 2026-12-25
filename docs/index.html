@@ -292,6 +292,10 @@ h2{font:bold 2.23cqw SimSun,serif;color:#ffe6b4;letter-spacing:.32cqw;margin:.6c
 .smithTiers button:disabled{opacity:.42;cursor:not-allowed}
 .cmpBox{margin:.42cqw 0 0;padding:.42cqw .55cqw;background:#100d18;border:1px solid #54413c;text-align:left;font-size:.92cqw;line-height:1.5;color:#d0c0b5}
 .cmpBox b.up{color:#8df2b8}.cmpBox b.dn{color:#ff8a7a}.cmpBox b.eq{color:#d8c7a6}
+.scoreBadge{display:flex;width:fit-content;align-items:center;justify-content:center;gap:.5cqw;margin:.18cqw auto .28cqw;padding:.16cqw .62cqw;background:#1a1526;border:1px solid #8a6c45;color:#ffe4a0;font-size:.92cqw;letter-spacing:.04cqw}
+.scoreBadge b{font:bold 1.06cqw Georgia,serif;color:#ffd578}
+.scoreBadge em,.scoreTag{font-style:normal;font-weight:bold;font-size:.88cqw}
+.scoreBadge em.up,.scoreTag.up{color:#8df2b8}.scoreBadge em.dn,.scoreTag.dn{color:#ff8a7a}.scoreBadge em.eq,.scoreTag.eq{color:#cbb99f}
 .safePane{margin-top:.22cqw;padding-top:.28cqw;border-top:1px solid #75594077}
 .safeHead{display:flex;align-items:center;justify-content:space-between;font-size:.9cqw;color:#8ee8ce;margin-bottom:.22cqw}
 .safeHead small{color:#bca99a;font-size:.82cqw}
@@ -299,8 +303,8 @@ h2{font:bold 2.23cqw SimSun,serif;color:#ffe6b4;letter-spacing:.32cqw;margin:.6c
 #safeGrid{--cell:2.3cqw;border-color:#68b39e}
 #safeGrid .cell{background:linear-gradient(135deg,#102226,#153136);border-color:#2e5a5c}
 .gearRack{overflow-y:auto;gap:.32cqw!important}
-.inspector{overflow-y:auto;scrollbar-color:#7d5e45 #120f19}
-#panel.cargo .inspector>canvas:not(#tryOn){max-height:4.3cqw;object-fit:contain}
+.inspector{overflow-y:auto;justify-content:flex-start!important;gap:.35cqw!important;padding:.65cqw .85cqw!important;scrollbar-color:#7d5e45 #120f19}
+#panel.cargo .inspector>canvas:not(#tryOn){max-height:4.2cqw;object-fit:contain;flex-shrink:0}
 .gearRack .gearEntry{padding:.22cqw .42cqw!important}
 .gearRack .attr{padding:.2cqw 0!important;line-height:1.45!important}
 .milestoneBar{display:grid;grid-template-columns:repeat(4,1fr);gap:.6cqw;margin:.6cqw 0 .9cqw;text-align:left}
@@ -7131,7 +7135,7 @@ function modInfo(g){
 }
 function gearInfo(g){
  let info=cfg.gear[g.type],grade=tiers[g.grade];
- return art(info[2])+'<b style="color:'+grade[1]+'">'+itemName(g)+'</b><small>'+info[1]+' +'+(isFlatGear(g.type)?g.val:pct(g.val))+'</small>'+modInfo(g)
+ return art(info[2])+'<b style="color:'+grade[1]+'">'+itemName(g)+'</b><small>'+info[1]+' +'+(isFlatGear(g.type)?g.val:pct(g.val))+' · 评分 '+gearScore(g)+'</small>'+modInfo(g)
 }
 // Hand-drawn inventory silhouettes, painted in the local district's metal and light.
 function provinceIcon(k){
@@ -7370,8 +7374,38 @@ function gridHTML(list,w,h,id){
  for(let i=0;i<w*h;i++)s+='<div class="cell" style="grid-area:'+(floor(i/w)+1)+'/'+(i%w+1)+'"></div>';
  return s+list.map(o=>tileHTML(o,true)).join('')+'</div>'
 }
+const affixBaseMap=Object.fromEntries(cfg.affixes.map(([,k,v])=>[k,v]));
 function itemAffixVal(o,key){
  return (o?.mod?.key===key?o.mod.value:0)+(o?.mod2?.key===key?o.mod2.value:0)
+}
+function gearScore(o){
+ if(!o||o.kind!=='gear')return 0;
+ const base=cfg.gear[o.type][3];
+ let main=(o.val/base)*100;
+ if(o.type===0){
+  const rBase=Number(weaponRate(weaponSpec('sword'),1));
+  const rNow=Number(weaponRate(weaponSpec(o.key),1));
+  main*=Math.pow(rNow/rBase,.72)
+ }
+ let modPts=0;
+ for(const m of [o.mod,o.mod2])if(m&&affixBaseMap[m.key])modPts+=(m.value/affixBaseMap[m.key])*38;
+ const traitPts=(heritage.has(o.key)||extraTraits[o.key])?45:0;
+ const tierPts=clamp(o.tier||0,0,2)*15;
+ return max(1,round(main+modPts+traitPts+tierPts))
+}
+const totalGearScore=()=>p.gear.reduce((s,g)=>s+(g?gearScore(g):0),0);
+function scoreDeltaHTML(o,compact=false){
+ if(!o||o.kind!=='gear'||p.gear.includes(o))return '';
+ const cur=p.gear[o.type],sc=gearScore(o);
+ if(!cur)return '<em class="up">'+(compact?'▲新':'▲ 空槽直穿')+'</em>';
+ const d=sc-gearScore(cur);
+ if(d>0)return '<em class="up">▲ +'+d+'</em>';
+ if(d<0)return '<em class="dn">▼ '+d+'</em>';
+ return '<em class="eq">持平</em>'
+}
+function scoreBadgeHTML(o){
+ if(!o||o.kind!=='gear')return '';
+ return '<div class="scoreBadge"><span>✦ 评分 <b>'+gearScore(o)+'</b></span>'+scoreDeltaHTML(o)+'</div>'
 }
 function weaponDps(o){
  if(!o||o.type!==0)return o?.val||0;
@@ -7382,11 +7416,12 @@ function isBetterGear(o){
  if(!o||o.kind!=='gear')return false;
  const cur=p.gear[o.type];
  if(!cur)return true;
- return o.type===0?weaponDps(o)>weaponDps(cur)+.2:o.val>cur.val+1e-4
+ return gearScore(o)>gearScore(cur)
 }
 function gearCompareHTML(o){
- const cur=p.gear[o.type];
- if(!cur)return '<div class="cmpBox">对比当前：<b class="up">该装备栏为空，穿戴直接提升</b></div>';
+ const cur=p.gear[o.type],sc=gearScore(o);
+ if(!cur)return '<div class="cmpBox">对比当前：<b class="up">该装备栏为空（评分 '+sc+'，穿戴直接提升）</b></div>';
+ const curSc=gearScore(cur),ds=sc-curSc,sCls=ds>0?'up':ds<0?'dn':'eq';
  const flat=isFlatGear(o.type),dv=o.val-cur.val,fmt=x=>flat?(x>=0?'+':'')+round(x):(x>=0?'+':'')+pct(x);
  const cls=dv>1e-4?'up':dv<-1e-4?'dn':'eq';
  let extra='';
@@ -7397,7 +7432,7 @@ function gearCompareHTML(o){
  const fmtMods=x=>[x.mod,x.mod2].filter(Boolean).map(modLine).join(' / ')||'无';
  const modNew=fmtMods(o),modOld=fmtMods(cur);
  if(modNew!==modOld)extra+='<br>词缀：'+modNew+' <small style="color:#9e8d84">（原 '+modOld+'）</small>';
- return '<div class="cmpBox">对比 '+itemName(cur)+'：'+cfg.gear[o.type][1]+' <b class="'+cls+'">'+fmt(dv)+'</b>'+extra+'</div>'
+ return '<div class="cmpBox">对比 '+itemName(cur)+'：评分 <b class="'+sCls+'">'+(ds>=0?'+':'')+ds+'</b>（'+sc+' vs '+curSc+'）<br>'+cfg.gear[o.type][1]+' <b class="'+cls+'">'+fmt(dv)+'</b>'+extra+'</div>'
 }
 function tileHTML(o,grid){
  let hidden=!o.known,col=hidden?'#4b4654':itemColor(o),pos=grid?'grid-area:'+(o.gy+1)+'/'+(o.gx+1)+'/span '+o.h+'/span '+o.w+';':'';
@@ -7405,7 +7440,8 @@ function tileHTML(o,grid){
  let big=grid?min(1.86,max(o.w,o.h)*.84,({gem:1.43,ingot:1.48,chalice:1.33,scroll:1.48})[o.key]||2):.8;
  let better=isBetterGear(o);
  let tBadge=o.kind==='gear'&&o.tier>=1?'<i class="tierMark t'+o.tier+'">'+['Ⅰ','Ⅱ','Ⅲ'][o.tier]+'</i>':'';
- return '<span role="button" aria-label="'+itemName(o)+'" title="'+itemName(o)+' · '+salePrice(o)+(o.locked?' · 已锁定':'')+'" data-item="'+o.id+'" class="tile'+(selected===o?' picked':'')+(batch?.ids.has(o.id)?' chosen':'')+(batch&&(o.kind==='currency'||o.locked)?' protected':'')+'" style="'+pos+'--stroke:'+col+';--shine:'+col+'37;--spin:'+(o.turned?'90deg':'0deg')+';--icon:calc(var(--cell)*'+big+')">'+
+ let scTip=o.kind==='gear'?' · 评分 '+gearScore(o):'';
+ return '<span role="button" aria-label="'+itemName(o)+'" title="'+itemName(o)+scTip+' · '+salePrice(o)+(o.locked?' · 已锁定':'')+'" data-item="'+o.id+'" class="tile'+(selected===o?' picked':'')+(batch?.ids.has(o.id)?' chosen':'')+(batch&&(o.kind==='currency'||o.locked)?' protected':'')+'" style="'+pos+'--stroke:'+col+';--shine:'+col+'37;--spin:'+(o.turned?'90deg':'0deg')+';--icon:calc(var(--cell)*'+big+')">'+
  '<span data-sprite="'+o.key+'"></span>'+
  (o.locked?'<i class="lockMark">🔒</i>':'')+tBadge+
  (o.count>1||o.kind==='currency'?'<i>'+o.count+'</i>':'')+(better&&grid?'<i class="better">↑</i>':'')+'</span>'
@@ -7424,14 +7460,14 @@ function safePaneHTML(){
 function rack(){
  const row=p.gear.map((o,i)=>'<div class="gearEntry'+(o&&selected===o?' selected':'')+'" '+(o?'data-item="'+o.id+'"':'')+'>'+
   (o?tileHTML(o,false):'<span class="tile locked" style="--stroke:#574135;--icon:2.1cqw"><span data-sprite="'+gearSlotIcons[i]+'" data-hidden="true"></span></span>')+
-  '<div>'+(o?'<span style="color:'+itemColor(o)+'">'+itemName(o)+'</span><small>'+gearStat(o)+'</small>':'<span>'+gearSlotNames[i]+'</span><small>空</small>')+'</div></div>').join('');
+  '<div>'+(o?'<span style="color:'+itemColor(o)+'">'+itemName(o)+'</span><small>'+gearStat(o)+' · '+gearScore(o)+'分</small>':'<span>'+gearSlotNames[i]+'</span><small>空</small>')+'</div></div>').join('');
  return '<div class="gearRack"><div class="gearGrid">'+row+'</div><div class="filigree"></div><div class="attr">'+
  [['攻击',text(stat('power'))],['生命',text(stat('hp'))],['减伤',pct(stat('armor'))],['暴击',pct(stat('crit'))],['暴伤',pct(stat('critDmg'))],['移速',pct(stat('move'))],['技伤',pct(stat('magic'))],['冷却','−'+pct(1-stat('cd'))]].map(([name,v])=>'<div>'+name+'<span>'+v+'</span></div>').join('')+'</div>'+
  safePaneHTML()+'<div class="quiet">祝福　'+(bonusIds.map(boonLabel).join(' · ')||'尚未获得')+'</div></div>'
 }
 function discoveryCard(item){
   let quality=itemColor(item);
-  return '<div class="inspector" style="--glow:'+quality+'"><div class="caption">刚刚发现</div><span data-sprite="'+item.key+'"></span><b style="color:'+quality+'">'+itemName(item)+(item.count>1?' ×'+item.count:'')+'</b><div class="caption">'+tiers[item.grade][0]+' · '+itemClass(item)+'　'+item.w+' × '+item.h+'　'+salePrice(item)+'</div><div class="filigree"></div><div class="flavor">'+(item.kind==='gear'?gearStat(item)+modInfo(item):'点选物品可查看详情')+'</div></div>'
+  return '<div class="inspector" style="--glow:'+quality+'"><div class="caption">刚刚发现</div><span data-sprite="'+item.key+'"></span><b style="color:'+quality+'">'+itemName(item)+(item.count>1?' ×'+item.count:'')+'</b><div class="caption">'+tiers[item.grade][0]+' · '+itemClass(item)+'　'+item.w+' × '+item.h+'　'+salePrice(item)+'</div><div class="filigree"></div><div class="flavor">'+(item.kind==='gear'?scoreBadgeHTML(item)+gearStat(item)+modInfo(item):'点选物品可查看详情')+'</div></div>'
 }
 function shopRoll(){
  let roll=()=>pick([0,1,1,2,2,3]);
@@ -7439,7 +7475,7 @@ function shopRoll(){
 }
 function shopPrice(cost){return max(1,round(cost*(typeof shopDiscount==='function'?shopDiscount():1)))}
 function shopShelf(){
- return '<div class="wares">'+stock.map(({o,cost,sold},i)=>{let c=shopPrice(cost);return '<button class="ware'+(!selected&&i===shopIndex?' active':'')+'" data-cmd="stock-'+i+'" '+(batch?'disabled':'')+'><span data-sprite="'+o.key+'"></span><span style="color:'+itemColor(o)+'">'+itemName(o)+(o.count>1?' ×'+o.count:'')+'</span><em>'+(sold?'售罄':c+' 金')+'</em></button>'}).join('')+'</div>'
+ return '<div class="wares">'+stock.map(({o,cost,sold},i)=>{let c=shopPrice(cost);return '<button class="ware'+(!selected&&i===shopIndex?' active':'')+'" data-cmd="stock-'+i+'" '+(batch?'disabled':'')+'><span data-sprite="'+o.key+'"></span><span style="color:'+itemColor(o)+'">'+itemName(o)+(o.count>1?' ×'+o.count:'')+(o.kind==='gear'?'<small>评分 '+gearScore(o)+(isBetterGear(o)?' · ▲提升':'')+'</small>':'')+'</span><em>'+(sold?'售罄':c+' 金')+'</em></button>'}).join('')+'</div>'
 }
 function shopInfo(){
  let {o,cost,sold}=stock[shopIndex],c=shopPrice(cost),need=c>campGold();
@@ -7467,7 +7503,7 @@ function describe(o){
  if(o.kind==='relic')return itemClass(o)+' · '+tiers[o.grade][0]+'收藏品<br>同名藏品品质固定，可在古物商处兑换图纸与装备，或交给商人回收。';
  if(o.kind==='gear'){
   const gt=gearTiers[clamp(o.tier||0,0,2)];
-  return '<small style="color:'+gt.color+'">'+gt.name+' · '+gearSlotNames[o.type]+' · 强化上限 +'+gt.maxPlus+'</small>'+gearStat(o)+modInfo(o)+traitText(o.key)
+  return scoreBadgeHTML(o)+'<small style="color:'+gt.color+'">'+gt.name+' · '+gearSlotNames[o.type]+' · 强化上限 +'+gt.maxPlus+'</small>'+gearStat(o)+modInfo(o)+traitText(o.key)
  }
  if(o.kind==='core')return '高阶锻造晶核（1×1 可堆叠）。<br>'+(o.key==='erodeCore'?'在 Ⅱ 阶及以上击败精英或首领掉落。<br>用于铁匠打造 Ⅱ 阶装备或强化至 +6/+7。':'在 Ⅲ 阶击败精英或首领掉落。<br>用于铁匠打造 Ⅲ 阶双词缀装备或强化至 +8/+9。');
  return ({currency:'占用一格，拾取后自动合并。',material:'交给营地铁匠打造装备。<br>需要同种同品质材料 2 件。<br>击杀怪物、开启宝箱均可获得。',temper:'交给营地铁匠强化装备（Ⅰ阶 +5 / Ⅱ阶 +7 / Ⅲ阶 +9），或用于词缀重铸。',plan:'铁匠打造'+(o.kind==='plan'?catalog[o.key.slice(3)][1]:'')+'时消耗 1 张。<br>可在古物商墨尘处以藏品兑换，或在精英与尸骸中获得。',return:'远征中按 V 使用。<br>原地引导 '+market.castTime+' 秒回到营地。<br>移动、出招或受伤会中断。',potion:'使用后补充 1 瓶战斗血瓶。',relic:'遗落在烬月城的旧物。<br>可在古物商处兑换好货，或交给商人回收。'})[o.kind]
@@ -7617,7 +7653,7 @@ function groundListHTML(){
   const key=isGear?o.key:g.k==='coin'?'coin':'bottle';
   const title=isGear?itemName(o)+(o.count>1?' ×'+o.count:''):g.k==='coin'?'金币 ×'+g.value:'血瓶';
   const col=isGear?itemColor(o):gold;
-  const sub=isGear?(o.w+'×'+o.h+' · '+price(o)+'金 · '+round(price(o)/(o.w*o.h))+'金/格'):'1×1';
+  const sub=isGear?(o.kind==='gear'?'评分 '+gearScore(o)+(isBetterGear(o)?' ▲':'')+' · '+o.w+'×'+o.h+' · '+price(o)+'金':o.w+'×'+o.h+' · '+price(o)+'金 · '+round(price(o)/(o.w*o.h))+'金/格'):'1×1';
   const active=selectedDrop===g;
   return '<button class="ware'+(active?' active':'')+'" data-cmd="ground-'+drops.indexOf(g)+'"><span data-sprite="'+key+'"></span><span style="color:'+col+'">'+title+'<small>'+sub+'</small></span><em>'+(isGear&&canFitInBag(o)?'可拾':'待腾格')+'</em></button>'
  }).join('')+'</div>'
@@ -7637,7 +7673,7 @@ function cargoHTML(){
  const leftOps=shop?cargoBtn(expand?'扩容 8 格 · '+expand+' 金':'行囊已达上限','expand',!expand||campGold()<expand):gMode?cargoBtn('尝试全拾','pickAllGround',!nearbyGroundDrops().length,true)+cargoBtn('返回探索　Esc','leave'):ch?cargoBtn(ch.searched?'全部拿取　T':'拿取已发现　T','all',!ch.items.some(o=>o.known),true)+cargoBtn('背包　B','bag'):cargoBtn('返回　Esc','leave');
  return '<button data-do="back" class="close" aria-label="关闭">×</button>'+(shop?campNav():'')+
  '<div class="cargoHead"><h2>'+(shop?'商人 · 绫':gMode?'地面战利品':ch?(ch.kind==='corpse'?'尸骸搜寻':'宝箱搜索'):'随行背包')+'</h2><span class="where">'+(home?'余烬营地':expedition.zones[region][0])+'　/　守夜骑士 Lv. '+career.level+'</span>'+purseHTML()+'</div>'+
- '<div class="cols"><div class="col"><div class="colTitle">'+(shop?'今日货架<small>回营刷新</small>':gMode?'地面散落物<small>共 '+nearbyGroundDrops().length+' 件 · 战斗已暂停</small>':ch?cacheTitle(ch)+'<em>'+ch.size+' × '+ch.size+'</em>':'穿戴装备<small>血瓶 × '+p.pots+'</small>')+'</div>'+shelf+'<div class="ops">'+(batch?'<span class="quiet">批量出售中，仅可勾选行囊物品</span>':leftOps)+'</div></div>'+
+ '<div class="cols"><div class="col"><div class="colTitle">'+(shop?'今日货架<small>回营刷新</small>':gMode?'地面散落物<small>共 '+nearbyGroundDrops().length+' 件 · 战斗已暂停</small>':ch?cacheTitle(ch)+'<em>'+ch.size+' × '+ch.size+'</em>':'穿戴装备<small>总评分 '+totalGearScore()+' · 血瓶 × '+p.pots+'</small>')+'</div>'+shelf+'<div class="ops">'+(batch?'<span class="quiet">批量出售中，仅可勾选行囊物品</span>':leftOps)+'</div></div>'+
  '<div class="col"><div class="colTitle">行囊 <small>已用 '+area+' / '+BW*BH+' 格</small></div>'+gridHTML(p.bag,BW,BH,'bagGrid')+
  '<div class="ops">'+(batch?cargoBtn('全选','mark-all',batch.review)+cargoBtn('取消全选','clearMarks',batch.review):cargoBtn('一键整理','sort')+cargoBtn('转向　R','turn',!selected||selected.w===selected.h||p.gear.includes(selected))+(shop?cargoBtn('批量出售','batch',!eligibleGoods().length):''))+'</div></div>'+
  '<div class="col"><div class="colTitle">'+(batch?(batch.review?'确认清单':'批量出售'):'物品详情')+' <small>'+(gMode&&selectedDrop?'地面散落':selected?selected.known?(p.gear.includes(selected)?'已穿戴':safe.items.includes(selected)?'保险匣内':ch?.items.includes(selected)?(ch.kind==='corpse'?'遗骸内':'宝箱内'):'行囊内'):'':'')+'</small></div>'+(batch?saleCard():(gMode&&selectedDrop?groundInspector(selectedDrop):inspection(selected)))+'</div></div>'+
@@ -7973,7 +8009,7 @@ function renderSmith(note=''){
  smithTier=clamp(smithTier,0,unlockedWorldTier);
  let {blueprints,mats,equipment,salvageable,reforgeable,stones,coreCount,total}=workItems(),pane=el('panel');
  let craft=smithTab==='craft',temper=smithTab==='temper',salvage=smithTab==='salvage',reforge=smithTab==='reforge';
- let list=(arr,sel,empty)=>'<div class="workList">'+(arr.length?arr.map(o=>'<button data-work="'+o.id+'" class="ware'+(o===sel?' active':'')+'"><span data-sprite="'+o.key+'"></span><span style="color:'+itemColor(o)+'">'+itemName(o)+(o.kind==='gear'?'<small>'+gearStat(o)+(o.mod?' · '+o.mod.name:'')+(o.mod2?'/'+o.mod2.name:'')+'</small>':'<small>'+itemWhere(o)+'</small>')+'</span><em>'+(o.kind==='gear'?itemWhere(o):'× '+o.count)+'</em></button>').join(''):'<small class="stockNote">'+empty+'</small>')+'</div>';
+ let list=(arr,sel,empty)=>'<div class="workList">'+(arr.length?arr.map(o=>'<button data-work="'+o.id+'" class="ware'+(o===sel?' active':'')+'"><span data-sprite="'+o.key+'"></span><span style="color:'+itemColor(o)+'">'+itemName(o)+(o.kind==='gear'?'<small>评分 '+gearScore(o)+' · '+gearStat(o)+(o.mod?' · '+o.mod.name:'')+(o.mod2?'/'+o.mod2.name:'')+'</small>':'<small>'+itemWhere(o)+'</small>')+'</span><em>'+(o.kind==='gear'?itemWhere(o):'× '+o.count)+'</em></button>').join(''):'<small class="stockNote">'+empty+'</small>')+'</div>';
  let gt=gearTiers[smithTier],{gold,dust,coreKey,coreNeed,reforgeGold,reforgeDust}=workCost();
  let cost=craft?gt.craftGold:temper?gold:reforge?reforgeGold:0;
  let craftCoreNeed=craft&&gt.core?1:0,craftCoreHave=gt.core?coreCount(gt.core):0;
@@ -7987,15 +8023,17 @@ function renderSmith(note=''){
  let label=item?itemName(item):craft?(chosenPlan?'['+gt.label+'] '+catalog[key][1]:'请选择图纸'):'请选择装备';
  let oddsArr=craft&&chosenMat&&!forgeResult?craftOddsFor(chosenMat.grade,smithTier):null;
  let odds=oddsArr?'<div class="odds">'+tiers.map(([t,col],i)=>'<span style="color:'+col+'">'+t+'<br>'+oddsArr[i]+'%</span>').join('')+'</div>':'';
- let detail=item?'<div class="flavor">'+gearStat(item)+modInfo(item)+'</div>':'';
+ let detail=item?'<div class="flavor">'+scoreBadgeHTML(item)+gearStat(item)+modInfo(item)+'</div>':'';
  detail+=traitText(key);
  if(craft&&!item&&heritage.has(key)){
   let row=heritage.get(key);
   detail+='<small>'+(affinity(key,chosenMat)?'◆ 已匹配':'搭配 '+row[1][1])+' · 史诗以上锁定'+cfg.affixes[row[4]][0]+'</small>'
  }
  if(temper&&chosenGear&&(chosenGear.plus||0)<maxP){
-  let st=temperStep(chosenGear);
-  detail+='<small>下一级（+'+((chosenGear.plus||0)+1)+' / +'+maxP+'）　'+cfg.gear[chosenGear.type][1]+' +'+(isFlatGear(chosenGear.type)?st:pct(st))+'</small>'
+  let st=temperStep(chosenGear),curSc=gearScore(chosenGear);
+  let nextVal=isFlatGear(chosenGear.type)?round(chosenGear.val+st):round((chosenGear.val+st)*100)/100;
+  let nextSc=gearScore({...chosenGear,val:nextVal});
+  detail+='<small>下一级（+'+((chosenGear.plus||0)+1)+' / +'+maxP+'）　'+cfg.gear[chosenGear.type][1]+' +'+(isFlatGear(chosenGear.type)?st:pct(st))+'　·　评分 '+curSc+' → '+nextSc+' (+'+(nextSc-curSc)+')</small>'
  }
  let tierBar=craft?'<div class="smithTiers">'+gearTiers.map((w,i)=>{
   const locked=i>unlockedWorldTier;
@@ -8169,7 +8207,7 @@ function renderAntiquary(note=''){
  const pane=el('panel');
  const offerList=curios.map((row,i)=>{
   const ready=!row.sold&&curioMatches(row).length>=row.needCount;
-  return '<button data-curio="offer-'+i+'" class="ware'+(i===curioIndex?' active':'')+'"><span data-sprite="'+row.o.key+'"></span><span style="color:'+itemColor(row.o)+'">'+itemName(row.o)+(row.o.count>1?' ×'+row.o.count:'')+'<small style="color:'+(row.needKind==='key'?'#ffcb7d':'#cbbebe')+'">'+curioNeedLabel(row)+'</small></span><em>'+(row.sold?'已兑':ready?'可换':'缺藏品')+'</em></button>'
+  return '<button data-curio="offer-'+i+'" class="ware'+(i===curioIndex?' active':'')+'"><span data-sprite="'+row.o.key+'"></span><span style="color:'+itemColor(row.o)+'">'+itemName(row.o)+(row.o.count>1?' ×'+row.o.count:'')+'<small style="color:'+(row.needKind==='key'?'#ffcb7d':'#cbbebe')+'">'+(row.o.kind==='gear'?'评分 '+gearScore(row.o)+' · ':'')+curioNeedLabel(row)+'</small></span><em>'+(row.sold?'已兑':ready?'可换':'缺藏品')+'</em></button>'
  }).join('');
  const relicCounts=new Map();
  for(let o of [...p.bag,...vault.items])if(o.kind==='relic')relicCounts.set(o.key,(relicCounts.get(o.key)||0)+1);
