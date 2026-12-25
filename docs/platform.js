@@ -43,8 +43,10 @@
       try {
         const diskRaw = desk.readSaveSync(key);
         if (!diskRaw) return;
+        const diskTime = parseTime(diskRaw);
+        if (!diskTime) return;
         const lsRaw = localStorage.getItem(key);
-        if (!lsRaw || parseTime(diskRaw) > parseTime(lsRaw)) {
+        if (!lsRaw || diskTime > parseTime(lsRaw)) {
           localStorage.setItem(key, diskRaw);
         }
       } catch (e) {
@@ -70,13 +72,13 @@
     }).catch(() => {});
   }
 
-  function saveFile(key, raw) {
+  function saveFile(key, raw, force = false) {
     if (!raw) return;
     if (isDesktop && typeof desk.writeSave === 'function') {
       try { desk.writeSave(key, raw); } catch (e) { console.warn('[platform] writeSave failed:', e); }
     } else if (isAndroid && cap?.Plugins?.Filesystem) {
       pendingAndroidSave = { key, raw };
-      flushAndroidSave(false);
+      flushAndroidSave(force);
     }
   }
 

@@ -8,6 +8,16 @@
  let message='正在检查云存档配置…', warn=false;
  const rawSave=()=>localStorage.getItem(SAVE_KEY);
  const stateOf = data => JSON.stringify({...data,time:0,t:0});
+ const isFreshProgress = d => !d || (
+  (d.career?.level||1)<=1 &&
+  (d.runNumber||0)===0 &&
+  (d.kills||0)===0 &&
+  (d.chronicle?.runs||0)===0 &&
+  (d.vault?.items?.length||0)===0 &&
+  (d.discoveredRelics?.length||0)===0 &&
+  !Object.values(d.camp||{}).some(v=>v>0) &&
+  !Object.values(d.story?.rebuilt||{}).some(Boolean)
+ );
  const current=()=>user && linked?.user===user.id && readyToSave && !blocked;
  const onCloud=()=>modal==='cloud' && el('cloudBody');
  function persist(){
@@ -149,12 +159,18 @@
    conflict=!!row;
    say(row?'请比较本机与云端存档，选择要继续的进度。':'云端暂无存档，确认上传后将开启自动同步。');return
   }
+  const localData=(()=>{try{return JSON.parse(rawSave()||'null')}catch{return null}})();
+  const localFresh=isFreshProgress(localData),remoteProgressed=!!row&&!isFreshProgress(row.data);
   if(row?.revision!==linked.revision){
-   if(row&&!linked.dirty&&(onCloud()||(!modal&&phase==='ready')||modal==='pause')){
-    if(!onCloud()&&!manual&&!opening){conflict=true;say('云端有新进度。请在云存档中选择。',true);return}
+   if(row&&(!linked.dirty||localFresh)&&(onCloud()||(!modal&&phase==='ready')||modal==='pause')){
+    if(!onCloud()&&!manual&&!opening&&!localFresh){conflict=true;say('云端有新进度。请在云存档中选择。',true);return}
     apply(row,true);return
    }
    conflict=true;say('云端版本已变化，自动上传已暂停。请选择要保留的进度。',true);return
+  }
+  if(localFresh&&remoteProgressed){
+   if(onCloud()||(!modal&&phase==='ready')||modal==='pause'){apply(row,true);return}
+   conflict=true;say('检测到本机为初始存档而云端已有进度，已暂停自动上传。请核对后选择读取云端。',true);return
   }
   conflict=false;
   if(linked.dirty)await upload(linked.revision);else say('已同步　'+date(row.updated_at))
@@ -270,7 +286,7 @@
  try{
   const data=JSON.parse(rawSave());lastState=stateOf(data);
   linked=JSON.parse(localStorage.getItem(LINK));
-  if(linked&&(!data||linked.time!==data.time))linked.dirty=true
+  if(linked&&data&&!isFreshProgress(data)&&linked.time!==data.time)linked.dirty=true
  }catch{linked=null}
  // Direct saves are opt-in. Only the fixed private repository may receive this session credential.
  function createGitHubPanel(){
@@ -373,7 +389,11 @@
     const a=prefs?.anchor;
     if(a&&shaOK(a.sha)&&typeof a.dirty==='boolean'){
      const local=JSON.parse(rawSave()||'null');
-     if(local){anchor={sha:a.sha,dirty:a.dirty||local.time!==a.time,time:local.time};signature=stateOf(local)}
+     if(local){
+      const fresh=isFreshProgress(local);
+      anchor={sha:a.sha,dirty:fresh?false:(a.dirty||local.time!==a.time),time:local.time};
+      signature=stateOf(local)
+     }
     }
     automatic=wantAuto=prefs?.automatic===true&&!linked;
    }catch{
@@ -608,11 +628,18 @@
     try{data=decodeProgress(raw)}catch{fail('storage')}
     const localState=stateOf(data),cloudState=latest&&stateOf(latest.data);
     if(!manual){
+     const localFresh=isFreshProgress(data),remoteProgressed=!!latest&&!isFreshProgress(latest.data);
      if(latest&&localState===cloudState){
       bindGit(latest.sha);status('已同步 · '+date(latest.data.time));return
      }
      if(latest&&pendingSig&&pendingSig===cloudState)bindGit(latest.sha,pendingSig);
-     if(!anchor){
+     if(localFresh&&remoteProgressed){
+      if(anchor&&background&&(!modal&&phase==='ready'||modal==='pause')&&!busy&&!linked&&!document.hidden){
+       action='download'
+      }else{
+       requireChoice('检测到本机为全新初始存档，而 GitHub 已有进度。已暂停自动上传，请点击「读取 GitHub」恢复。');return
+      }
+     }else if(!anchor){
       if(latest||action==='resume'||action==='read'){
        requireChoice('首次关联，请选择上传本机进度或读取 GitHub。');return
       }

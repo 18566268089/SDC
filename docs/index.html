@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>烬月城 · 守夜人 · 九境远征 ｜ v0.29.1</title>
+<title>烬月城 · 守夜人 · 九境远征 ｜ v0.29.2</title>
 <link rel="stylesheet" href="./cloud.css?v=13">
-<script src="./platform.js?v=3"></script>
-<script defer src="./cloud.js?v=13"></script>
+<script src="./platform.js?v=4"></script>
+<script defer src="./cloud.js?v=14"></script>
 <style>
 *{box-sizing:border-box;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;background:#06050c;color:#fff1ce;font-family:"Microsoft YaHei",sans-serif}
@@ -1556,14 +1556,18 @@ const DB={
  get(sheet,id){return this._byId[sheet]?.[id]||null},
  byCode(sheet,code){return this._byCode[sheet]?.[code]||null},
  all(sheet){return this.tables[sheet]||[]},
- async load(){
+ loadSync(){
   if(window.__SDC_DATA__&&typeof window.__SDC_DATA__==='object'){
    for(const wb of Object.values(window.__SDC_DATA__))this.ingest(wb)
   }
   for(const s of document.querySelectorAll('script[type="application/json"][id^="data-"]')){
    try{this.ingest(JSON.parse(s.textContent))}catch{}
   }
-  if(location.protocol!=='file:'){
+  this.ready=Object.keys(this.tables).length>0;return this
+ },
+ async load(){
+  this.loadSync();
+  if(location.protocol!=='file:'&&!this.ready){
    try{
     const mf=await fetch('./data/manifest.json',{cache:'no-cache'});
     if(mf.ok){
@@ -13998,7 +14002,8 @@ function snapshot(){
   hero.act=actCopy.seen?{...actCopy,seen:[...actCopy.seen].map(o=>o.id)}:actCopy
  }
  const linkOwner=o=>{const {ctrlHits,leech,...rest}=o;return {...rest,owner:o.owner?.id}};
- return {game:'ember-watch',version:SAVE_VERSION,time:Date.now(),mode,modeChoice,worldTier,worldTierChoice,unlockedWorldTier,covenantChoice,activeCovenants,loadouts,achievements,camp,story,services,flashLeft,pendingRelics,discoveredRelics,chartedTiles:data?Array.from(fog.keys()).filter(i=>fog[i]):[],home,level,hero,stock,curios,curioRefreshes,vault,bagReq,safe,bestiary,contracts,chronicle,BH,serial,runNumber,cycle,wave,xp,experienceGoal,slain,winDelay,finished,kills,elapsed,found,career,trip,bonus,bonusIds,offers,waypoint,record,t,
+ const tripOut=home?{...trip,triggered:0,progress:0,kills:0,flags:{},sequence:[]}:trip;
+ return {game:'ember-watch',version:SAVE_VERSION,time:Date.now(),mode,modeChoice,worldTier,worldTierChoice,unlockedWorldTier,covenantChoice,activeCovenants,loadouts,achievements,camp,story,services,flashLeft,pendingRelics,discoveredRelics,chartedTiles:data?Array.from(fog.keys()).filter(i=>fog[i]):[],home,level,hero,stock,curios,curioRefreshes,vault,bagReq,safe,bestiary,contracts,chronicle,BH,serial,runNumber,cycle,wave,xp,experienceGoal,slain,winDelay,finished,kills,elapsed,found,career,trip:tripOut,bonus,bonusIds,offers,waypoint,record,t,
   screen:!home&&(modal==='reward'||modal==='win')?modal:'',recall:recall&&{id:recall.item.id,left:recall.left},
   orbs:orbs.map(linkOwner),effects:fx.filter(v=>['pool','star','trailFire','emberEcho','lure','mud','essence','afterWave','lavaRing','frostZone','miniStar','astralField'].includes(v.k)).map(linkOwner)}
 }
@@ -14009,13 +14014,14 @@ function downloadProgress(){
  link.href=url;document.body.appendChild(link);link.click();link.remove();
  setTimeout(()=>URL.revokeObjectURL(url),30000)
 }
-function saveGame(){
+function saveGame(opts){
  if(!readyToSave||!p||bossRush||abyss)return;
+ const silentCloud=!!opts?.silentCloud,forceDisk=!!opts?.forceDisk;
  try{
   let data=snapshot(),raw=JSON.stringify(data);
   localStorage.setItem(activeSaveKey(),raw);saveTime=data.time;saveNotice();
-  window.sdcPlatform?.saveFile?.(activeSaveKey(),raw);
-  if(!gmMode)window.sdcCloud?.saved(data)
+  window.sdcPlatform?.saveFile?.(activeSaveKey(),raw,forceDisk);
+  if(!gmMode&&!silentCloud)window.sdcCloud?.saved(data)
  }catch{saveNotice('本地存档失败，请检查浏览器存储权限或空间')}
  nextSave=performance.now()+(mobile?8000:2200)
 }
@@ -14054,7 +14060,7 @@ function toggleGMMode(){
   try{raw=localStorage.getItem(SAVE_KEY)}catch{}
   if(raw){
    try{restoreProgress(decodeProgress(raw));readyToSave=true}
-   catch{init();readyToSave=true}
+   catch(e){console.warn('正式存档读取失败',e);readyToSave=false;init();saveNotice('无法读取正式存档，已暂停写入以防覆盖。')}
   }else{
    init();readyToSave=true
   }
@@ -14595,7 +14601,7 @@ function decodeProgress(raw){
  valid(arr(r.sequence,2)&&r.sequence.every(k=>skills.includes(k))&&new Set(r.sequence).size===r.sequence.length);
  valid(r.stacks.every((n,i)=>int(n,0,attribute(i)?1e10:s.version<15?1:B.maxTier))&&totals(r.stacks)+r.pending===r.triggered&&
   new Set(s.bonusIds).size===s.bonusIds.length&&s.bonusIds.length===r.stacks.filter(Boolean).length&&s.bonusIds.every(i=>r.stacks[i]));
- valid(!s.home||(!r.triggered&&!r.progress&&!r.kills&&!Object.keys(r.flags).length&&!r.sequence.length));
+ if(s.home){r.triggered=0;r.progress=0;r.kills=0;r.pending=0;r.flags={};r.sequence=[];r.stacks.fill(0);s.bonusIds=[];s.offers=[];s.bonus=makeBonus(r.stacks)}
  valid(arr(s.offers,3)&&(!s.offers.length||r.pending&&s.offers.length===3&&new Set(s.offers).size===3&&
   s.offers.every(i=>int(i,0,cfg.perks.length-1)&&(attribute(i)||r.stacks[i]<(s.version<15?1:B.maxTier)&&!(cfg.perks[i][3]==='wayfarer'&&r.flags.potionUsed)))));
  const rebuilt=makeBonus(r.stacks);
@@ -14607,8 +14613,9 @@ function decodeProgress(raw){
  s.bonus=rebuilt;
  if(s.version>=15){
   const f=r.flags;
+  if(f.shield)f.shield=round(f.shield);
   valid((!f.combo||int(f.combo,1,B.combo)&&num(f.chainTime,0,B.comboTime)&&rebuilt.power)&&
-   (!f.wind||num(f.wind,0,B.windTime)&&rebuilt.speed)&&(!f.shield||int(f.shield)&&num(f.wardTime,0,45))&&
+   (!f.wind||num(f.wind,0,B.windTime)&&rebuilt.speed)&&(!f.shield||int(f.shield)&&num(f.wardTime,0,60))&&
    (!f.extraRoll||num(f.extraRoll,0,H.dodgeCD)&&rebuilt.ghost),'祝福状态无效');
   if(h.act?.k==='roll'&&h.act.paid!=null)valid(num(h.act.paid,0,H.dodgeCost))
  }
@@ -14644,7 +14651,9 @@ function installSave(){
  try{
   localStorage.setItem(BACKUP_KEY,previous);
   init();restoreProgress(target);
-  localStorage.setItem(activeSaveKey(),JSON.stringify(snapshot()));
+  const installedRaw=JSON.stringify(snapshot());
+  localStorage.setItem(activeSaveKey(),installedRaw);
+  window.sdcPlatform?.saveFile?.(activeSaveKey(),installedRaw,true);
   incoming=null;saveTime=Date.now();readyToSave=true;saveNotice();
   if(saveSource!=='github')window.sdcCloud?.github?.pause();
   if(saveSource!=='cloud')window.sdcCloud?.detach();
@@ -14664,11 +14673,11 @@ function loadGame(){
   raw=localStorage.getItem(SAVE_KEY);loadedSnapshot=raw;
   if(!raw){raw=localStorage.getItem(LEGACY_KEY)||localStorage.getItem('emberWatch.camp.v20')||localStorage.getItem('emberWatch.camp.v19')||localStorage.getItem('emberWatch.camp.v18')||localStorage.getItem('emberWatch.camp.v17')||localStorage.getItem('emberWatch.camp.v16')||localStorage.getItem('emberWatch.camp.v15')||localStorage.getItem('emberWatch.camp.v14')||localStorage.getItem('emberWatch.camp.v10')||localStorage.getItem('emberWatch.camp.v9')||localStorage.getItem('emberWatch.camp.v8')||localStorage.getItem('emberWatch.camp.v7')||localStorage.getItem('emberWatch.camp.v6');old=!!raw}
  }catch{saveNotice('浏览器已禁用本地存储，无法保存进度');return}
- if(!raw){readyToSave=true;saveGame();return}
+ if(!raw){readyToSave=true;saveGame({silentCloud:true});return}
  try{
   restoreProgress(decodeProgress(raw));readyToSave=true;
   if(old){
-   saveGame();if(home)toast('已继承 v0.'+JSON.parse(raw).version+' 进度 · 旧存档仍保留',2.5)
+   saveGame({silentCloud:true,forceDisk:true});if(home)toast('已继承 v0.'+JSON.parse(raw).version+' 进度 · 旧存档仍保留',2.5)
   }
  }catch(e){
   console.warn('存档读取失败',e);readyToSave=false;init();
@@ -14724,7 +14733,7 @@ function restoreProgress(s){
   else toast('已读取本地存档 · '+vault.items.length+' 组物品保管中',1.8);
   nextSave=performance.now()+(mobile?8000:2200)
 }
-window.addEventListener('pagehide',()=>{closingPage=true;saveGame()});
+window.addEventListener('pagehide',()=>{closingPage=true;if(!home||phase!=='ready')saveGame({forceDisk:true})});
 window.addEventListener('pageshow',()=>{closingPage=false});
 window.addEventListener('storage',e=>{
  if(!gmMode&&e.key===SAVE_KEY&&e.newValue){
@@ -14738,12 +14747,16 @@ window.addEventListener('storage',e=>{
   if(!modal)panel('pause')
  }
 });
-window.addEventListener('click',e=>{if(!e.target.closest('[data-do="save"],[data-do="export"],[data-do="import"],[data-do="undo"],[data-do="applysave"]')&&(modal||home))saveSoon()});
+window.addEventListener('click',e=>{
+ if(['cloud','github','pause','import','confirm','update'].includes(modal))return;
+ if(e.target.closest('#pause,[data-do="save"],[data-do="export"],[data-do="import"],[data-do="undo"],[data-do="applysave"],[data-do="cloud"],[data-do="github"],[data-do="update"]'))return;
+ if(modal||(home&&phase==='play'))saveSoon()
+});
 window.addEventListener('pointerup',()=>{if(isBag())saveSoon()});
-window.addEventListener('keydown',e=>{if(modal!=='cloud'&&modal!=='github'&&!e.repeat&&(modal||['KeyB','KeyG','KeyF','Escape','Tab','KeyV','Digit1','Digit2','Digit3'].includes(e.code)))saveSoon()});
+window.addEventListener('keydown',e=>{if(!['cloud','github','pause','import','confirm','update'].includes(modal)&&!e.repeat&&(modal||['KeyB','KeyG','KeyF','Escape','Tab','KeyV','Digit1','Digit2','Digit3'].includes(e.code)))saveSoon()});
 function autoPause(){resetInput();if(!modal&&phase==='play')panel('pause')}
 window.addEventListener('blur',autoPause);
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&!closingPage){autoPause();saveGame()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!closingPage){autoPause();if(!home||phase!=='ready')saveGame({forceDisk:true})}});
 function resize(){
  const dprCap=gfxSettings.quality==='low'?1:gfxSettings.quality==='medium'?(mobile?1.1:1.5):(mobile?1.25:2);
  let ratio=min(devicePixelRatio,dprCap),w=round(stage.clientWidth*ratio),h=round(stage.clientHeight*ratio);
@@ -15079,13 +15092,14 @@ function applyLoadedTables(){
   if(t)Object.assign(t,{name:ac.name,desc:ac.desc,gold:ac.gold,title:ac.title||''})
  }
 }
-async function boot(){
- await DB.load();
+function bootSync(){
+ DB.loadSync();
  if(typeof applyLoadedTables==='function')applyLoadedTables();
  updateSound();scenery();makeHUD();applyGfx();resize();init();loadGame();render();hud();requestAnimationFrame(frame);
+ if(!DB.ready)DB.load().then(()=>{if(typeof applyLoadedTables==='function')applyLoadedTables()});
  if(window.sdcPlatform?.canUpdate)setTimeout(()=>runUpdateCheck(true),3500);
 }
-boot();
+bootSync();
 </script>
 <!-- Audio bank served via ./recordings.json for independent browser caching -->
 </body>

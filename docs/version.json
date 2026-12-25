@@ -1,24 +1,24 @@
 {
-  "version": "0.29.1",
-  "build": 2901,
-  "time": "2026-12-25T18:20:37.486Z",
-  "notes": "修复移动端营地隐藏摇杆无法移动及底部栏与交互按钮重叠问题",
+  "version": "0.29.2",
+  "build": 2902,
+  "time": "2026-12-25T18:51:41.346Z",
+  "notes": "修复启动异步读表导致云存档同步竞态误读本地存档、营地临时buff导致读档失败及导入/云端读档未立即落盘问题",
   "baseUrl": "https://18566268089.github.io/SDC/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "e14c10357bf494b512daf0fa2a0b8420c2d47c222d1d9c29f2c331dd5b442f28",
-      "size": 891741
+      "sha256": "8be5cc915761984156df8bb72f347df7237f326ce80c3b3186a5b765aa14d322",
+      "size": 892802
     },
     {
       "path": "platform.js",
-      "sha256": "d30b84edea3b3df0a17271745adaf9490553001fd9276f4573323b7f89be71e0",
-      "size": 7092
+      "sha256": "017bdb2791ad077d7c4152c356c6ce226ff85034b62be0c9613980629f9c99a3",
+      "size": 7173
     },
     {
       "path": "cloud.js",
-      "sha256": "7f15f40b3665ee910a37b761c3081cda974ce71d4c728c86f7da6d44a8a92abb",
-      "size": 36342
+      "sha256": "092cbd5cc600131ee898aaa21217fae37faabd37aeb514d5dd106562a18c6f74",
+      "size": 37712
     },
     {
       "path": "cloud.css",
