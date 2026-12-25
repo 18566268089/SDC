@@ -1,14 +1,14 @@
 {
-  "version": "0.23.2",
-  "build": 2302,
-  "time": "2026-12-25T12:08:32.764Z",
-  "notes": "支持双端在线热更新（Windows / Android 一键检查并拉取最新游戏内容，免重装）",
+  "version": "0.23.3",
+  "build": 2303,
+  "time": "2026-12-25T12:23:35.604Z",
+  "notes": "新增全套手柄适配（战斗/技能/震动、开箱背包整理、全菜单方向焦点导航，支持 Xbox/PS/通用手柄）",
   "baseUrl": "https://18566268089.github.io/SDC/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "73a2d07d46791eea408f3cf53679f92085456dc488ddb2e45caf599b7043d91d",
-      "size": 711473
+      "sha256": "7821d56b048a6ceb69fe7ef48da9acc5f6e44729151d7dc019cdc804a907dfaf",
+      "size": 720292
     },
     {
       "path": "platform.js",

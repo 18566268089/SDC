@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>烬月城 · 守夜人 · 九境远征 ｜ v0.23.2</title>
+<title>烬月城 · 守夜人 · 九境远征 ｜ v0.23.3</title>
 <link rel="stylesheet" href="./cloud.css?v=13">
 <script src="./platform.js?v=2"></script>
 <script defer src="./cloud.js?v=13"></script>
@@ -250,6 +250,8 @@ h2{font:bold 2.23cqw SimSun,serif;color:#ffe6b4;letter-spacing:.32cqw;margin:.6c
 .kbCursor.carry canvas{position:absolute;width:min(82%,calc(var(--cell) * 1.65));height:min(82%,calc(var(--cell) * 1.65));object-fit:contain;transform:rotate(var(--spin,0deg));filter:drop-shadow(0 .14cqw .14cqw #000b);pointer-events:none}
 .kbCursor.carry i{position:absolute;bottom:.08cqw;left:50%;transform:translateX(-50%);white-space:nowrap;padding:.05cqw .3cqw;background:#0e0b16dc;border:1px solid #ffffff33;font:bold .72cqw/1.2 "Microsoft YaHei",sans-serif;color:#fff4d8;font-style:normal}
 .gearEntry.kbFocus,.ware.kbFocus{outline:.16cqw solid #ffe294!important;outline-offset:-.08cqw;box-shadow:inset 0 0 .8cqw #ffcf7044,0 0 .75cqw #ffbd5266!important;background:#3a2832!important}
+.gpFocus{outline:.17cqw solid #ffe294!important;outline-offset:.06cqw;box-shadow:0 0 .9cqw #ffbe4a99,inset 0 0 .6cqw #ffe49c44!important;filter:brightness(1.16)}
+#game.gpUsing #padLayer{display:none!important}
 @media(pointer:coarse){
  #interact{bottom:25cqh}
  #hud #interact:not([hidden])~#hint{bottom:20cqh}
@@ -4886,11 +4888,12 @@ function levelCheck(){
 function shuffle(a){for(let j=a.length-1;j>0;j--){let k=floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a}
 function resetInput(){
  keys.clear();held.clear();buffer=null;stick.x=stick.y=0;touchId=null;$('#stick i').style.transform='';
+ if(typeof gpState!=='undefined'){gpState.x=gpState.y=0;gpState.hold.light=gpState.hold.heavy=gpState.hold.guard=gpState.hold.run=false}
  if(p){p.guard=false;p.parryTime=0;p.running=false}
 }
 function walkVector(){
- let x=Number(keys.has('KeyD')||keys.has('ArrowRight'))-Number(keys.has('KeyA')||keys.has('ArrowLeft'))+stick.x;
- let y=Number(keys.has('KeyS')||keys.has('ArrowDown'))-Number(keys.has('KeyW')||keys.has('ArrowUp'))+stick.y;
+ let x=Number(keys.has('KeyD')||keys.has('ArrowRight'))-Number(keys.has('KeyA')||keys.has('ArrowLeft'))+stick.x+(typeof gpState!=='undefined'?gpState.x:0);
+ let y=Number(keys.has('KeyS')||keys.has('ArrowDown'))-Number(keys.has('KeyW')||keys.has('ArrowUp'))+stick.y+(typeof gpState!=='undefined'?gpState.y:0);
  return {x,y,angle:atan2(y,x),len:hypot(x,y)}
 }
 function begin(){if(phase==='ready'&&!modal){phase='play';el('hint').hidden=true}}
@@ -5456,16 +5459,16 @@ function heroStep(dt){
   if(canStart(buffer.k)&&action(buffer.k,buffer.pointer,m))buffer=null;
   else if((buffer.time-=dt)<=0)buffer=null
  }
- let guard=held.has('guard')||keys.has('KeyC')||keys.has('KeyL');
- if(p.act?.k==='star'&&p.act.age>=.36&&(guard||held.has('light')||keys.has('KeyJ')||held.has('heavy')||keys.has('KeyK')))p.act=null;
+ let guard=held.has('guard')||keys.has('KeyC')||keys.has('KeyL')||gpState.hold.guard;
+ if(p.act?.k==='star'&&p.act.age>=.36&&(guard||held.has('light')||keys.has('KeyJ')||gpState.hold.light||held.has('heavy')||keys.has('KeyK')||gpState.hold.heavy))p.act=null;
  if(!p.act&&!buffer&&!guard){
-  if(held.has('light')||keys.has('KeyJ'))action('light',held.has('mouse'),m);
-  else if(held.has('heavy')||keys.has('KeyK'))action('heavy',held.has('right'),m)
+  if(held.has('light')||keys.has('KeyJ')||gpState.hold.light)action('light',held.has('mouse'),m);
+  else if(held.has('heavy')||keys.has('KeyK')||gpState.hold.heavy)action('heavy',held.has('right'),m)
  }
  if(guard&&p.act?.k==='light'&&p.act.hit&&p.act.age>p.act.total*.58)p.act=null;
  p.guard=!p.act&&guard&&!p.exhaust&&p.st>0;
  p.parryTime=max(0,p.parryTime-dt);
- let sprint=keys.has('ShiftLeft')||keys.has('ShiftRight')||held.has('run')||m.len>1.58;
+ let sprint=keys.has('ShiftLeft')||keys.has('ShiftRight')||held.has('run')||gpState.hold.run||m.len>1.58;
  p.running=moving&&sprint&&!p.act&&!p.guard&&!p.exhaust&&p.st>0;
  if(p.running){if(!home&&(bonus.march||wearing('sandSabre')))trip.flags.sprint=min(H.dodgeCost/combat.half,(trip.flags.sprint||0)+min(p.st,dt*H.sprintCost));p.st=max(0,p.st-dt*H.sprintCost);p.wait=.32}
  if(p.st<.1)p.exhaust=true;
@@ -5590,7 +5593,7 @@ function damage(e,mul,a,push,skill=false,dotHit=false,motion='parry',move=null,a
   e.vx=cos(a)*k;e.vy=sin(a)*k*depth;
   let spec=motionData[motion],force=(move?.kick||spec.kick)*(crit?1.16:1);
   sound(move?.sound||spec.contact,e.x,(move?.pitch||1)*(crit?.94:motion==='lift'?1.11:random(.96,1.04)),'contact');
-  if(crit){sound('critical',e.x);window.sdcPlatform?.haptic?.('medium')}
+  if(crit){sound('critical',e.x);window.sdcPlatform?.haptic?.('medium');gpRumble('medium')}
   hitstop=max(hitstop,(move?.stop||spec.hush)+(crit?.012:0));
   jolt(force,['heavy','star','wheel'].includes(motion)?PI/2:a);
   e.recoil={a,power:force,age:0};e.ghostHp=max(e.hp+n,e.ghostHp||0);
@@ -5715,7 +5718,7 @@ function hurt(n,a,source,projectile=false){
   if(bonus.armor)gainShield(stat('hp')*bonus.armor);
   reflect(true);
   label(p.x,p.y-56,'完美招架','#ffdf8f',12);burst(p.x,p.y-22,'#ffde68',24);
-  sound('parry');window.sdcPlatform?.haptic?.('heavy');effect('parry',p,.38,{r:75});jolt(4);hitstop=.08;
+  sound('parry');window.sdcPlatform?.haptic?.('heavy');gpRumble('heavy');effect('parry',p,.38,{r:75});jolt(4);hitstop=.08;
   const parryAct={};
   for(let e of enemiesUp())if(range(p,e)<82||e===source){
    damage(e,1.85*(1+talent(13)),dir(p,e),178,false,false,"parry",null,parryAct);if(!e.boss)applyControl(e,'stun',1,parryAct,true)
@@ -5743,7 +5746,7 @@ function hurt(n,a,source,projectile=false){
  if(d>0&&enemies.some(e=>e.alive&&e.boss&&e.aggro))bossHitTaken=true;
  if(!(flags.bloodDomain>0)){p.vx=cos(a)*(block?38:116);p.vy=sin(a)*(block?38:116)*depth}
  if(d||block)label(p.x,p.y-47,(block?'格挡 ':'')+'−'+d,block?cream:'#ff7065',12);
- sound(block?'guard':'wound');window.sdcPlatform?.haptic?.(block?'light':'heavy');
+ sound(block?'guard':'wound');window.sdcPlatform?.haptic?.(block?'light':'heavy');gpRumble(block?'light':'heavy');
  burst(p.x,p.y-20,block?gold:'#ff1c38',13);jolt(block?1.6:3.4);hitstop=.05;
  if(p.hp<=0&&wearing('soulPlate')&&p.pots>0&&!flags.rescued){
   flags.rescued=true;p.pots--;heal(stat('hp')*H.heal);sound('potion');label(p.x,p.y-63,'送魂披甲',gold,12);saveSoon()
@@ -10303,7 +10306,8 @@ function helpPanel(){
   ['E 槽技能','E','核心输出/战术技能（可在营地技能书切换与升阶）。'],
   ['R 槽技能','R','终结大招技能（可在营地技能书切换与升阶）。'],
   ['血瓶 / 背包','F / B','喝药回血，在背包换装或使用回城卷轴。'],
-  ['暂停 / 指南','Esc / H','暂停可投入天赋点、查看当局祝福。直接跨夜保留祝福，回营清空。']
+  ['暂停 / 指南','Esc / H','暂停可投入天赋点、查看当局祝福。直接跨夜保留祝福，回营清空。'],
+  ['手柄支持','Xbox / PS / 通用','左摇杆移动 · X轻击 Y重击 A闪避 B防御 · RB/LT/RT技能 · 十字键↓交互 ↑血瓶 ←回城 →地面/闪光 · R3背包 · Back地图 · Start暂停；开箱背包中 A抓取/放置 X快捷 Y转向 LB/RB切栏 RT全拿/整理 B返回。']
  ];
  if(mobile){rows[0]=['移动','摇杆','向外推到底即可疾跑。'];rows[1]=['出招','右下角','按住攻击连续出招，技能自动瞄准。'];rows[3]=['闪避','闪避按钮','移动中翻滚，短暂无敌。']}
  return '<div class="sub">烬月城　 / 　守夜手册</div><h2>操作指南</h2><div class="grid">'+rows.map(([k,v,s])=>'<div><em>'+v+'</em>'+k+'<small>'+s+'</small></div>').join('')+'</div><small>G 交互 · Tab 地图 · V 回营 · X 闪光 · R 转向 · F 拿取 · T 全拿 · M 静音</small>'+button('返回战场','back',true)
@@ -12247,8 +12251,202 @@ touchQuery.addEventListener?.('change',()=>{
 });
 window.addEventListener('resize',resize);
 window.addEventListener('resize',()=>{if(modal==='tree'||modal==='bless')panel(modal)});
+const gpState={connected:false,index:-1,x:0,y:0,prev:Array(18).fill(false),hold:{light:false,heavy:false,guard:false,run:false},dirKey:'',dirNextAt:0,focusEl:null,lastRumble:0};
+function getActiveGamepad(){
+ if(!navigator.getGamepads)return null;
+ const list=navigator.getGamepads();
+ if(gpState.index>=0&&list[gpState.index]?.connected)return list[gpState.index];
+ for(const g of list)if(g&&g.connected){gpState.index=g.index;return g}
+ return null
+}
+function gpRumble(kind='light'){
+ const now=performance.now();
+ if(now-gpState.lastRumble<55)return;
+ const g=getActiveGamepad();
+ const act=g?.vibrationActuator;
+ if(!act||typeof act.playEffect!=='function')return;
+ gpState.lastRumble=now;
+ const cfgMap={light:[45,.18,.06],medium:[85,.42,.28],heavy:[145,.75,.58]};
+ const [duration,weakMagnitude,strongMagnitude]=cfgMap[kind]||cfgMap.light;
+ act.playEffect('dual-rumble',{startDelay:0,duration,weakMagnitude,strongMagnitude}).catch?.(()=>{})
+}
+function gpClearModalFocus(){
+ document.querySelectorAll('#panel .gpFocus').forEach(n=>n.classList.remove('gpFocus'));
+ gpState.focusEl=null
+}
+function gpModalButtons(){
+ const pane=el('panel');if(!pane)return [];
+ let list=[...pane.querySelectorAll('button:not(:disabled):not(.close)')].filter(b=>{
+  const r=b.getBoundingClientRect();return r.width>0&&r.height>0
+ });
+ if(!list.length)list=[...pane.querySelectorAll('button:not(:disabled)')].filter(b=>{
+  const r=b.getBoundingClientRect();return r.width>0&&r.height>0
+ });
+ return list
+}
+function gpSetFocus(btn){
+ document.querySelectorAll('#panel .gpFocus').forEach(n=>n.classList.remove('gpFocus'));
+ gpState.focusEl=btn||null;
+ if(btn){btn.classList.add('gpFocus');btn.scrollIntoView?.({block:'nearest',inline:'nearest'})}
+}
+function gpEnsureFocus(){
+ const list=gpModalButtons();
+ if(!list.length){gpState.focusEl=null;return null}
+ if(gpState.focusEl&&document.contains(gpState.focusEl)&&list.includes(gpState.focusEl))return gpState.focusEl;
+ const pref=list.find(b=>b.classList.contains('primary'))||list.find(b=>b.getAttribute('aria-pressed')==='true')||list[0];
+ gpSetFocus(pref);return pref
+}
+function gpMoveModalFocus(dx,dy){
+ const list=gpModalButtons();if(!list.length)return;
+ const cur=gpEnsureFocus();if(!cur)return;
+ const cr=cur.getBoundingClientRect(),cx=cr.left+cr.width/2,cy=cr.top+cr.height/2;
+ let best=null,bestScore=Infinity;
+ for(const b of list){
+  if(b===cur)continue;
+  const r=b.getBoundingClientRect(),bx=r.left+r.width/2,by=r.top+r.height/2;
+  const vx=bx-cx,vy=by-cy;
+  const primary=dx?vx*dx:vy*dy;
+  if(primary<=4)continue;
+  const perp=abs(dx?vy:vx);
+  const score=primary+perp*2.6;
+  if(score<bestScore){bestScore=score;best=b}
+ }
+ if(!best){
+  const idx=list.indexOf(cur);
+  best=list[(idx+(dx+dy>0?1:list.length-1))%list.length]
+ }
+ if(best)gpSetFocus(best)
+}
+function gpCycleTabs(step){
+ const pane=el('panel');if(!pane)return false;
+ for(const sel of ['.smithMenu button:not(:disabled)','.growthTabs button:not(:disabled)','.campTabs button:not(:disabled)']){
+  const tabs=[...pane.querySelectorAll(sel)];
+  if(tabs.length<2)continue;
+  const i=max(0,tabs.findIndex(b=>b.classList.contains('on')||b.classList.contains('primary')));
+  tabs[(i+step+tabs.length)%tabs.length].click();
+  gpClearModalFocus();
+  return true
+ }
+ return false
+}
+function pollGamepad(now){
+ const g=getActiveGamepad();
+ if(!g){
+  if(gpState.connected){gpState.connected=false;gpState.x=gpState.y=0;gpState.hold.light=gpState.hold.heavy=gpState.hold.guard=gpState.hold.run=false;stage.classList.remove('gpUsing')}
+  return
+ }
+ if(!gpState.connected){gpState.connected=true}
+ const cur=Array.from({length:18},(_,i)=>!!(g.buttons[i]&&(g.buttons[i].pressed||g.buttons[i].value>.45)));
+ const just=i=>cur[i]&&!gpState.prev[i];
+ let ax=g.axes[0]||0,ay=g.axes[1]||0;
+ const mag=hypot(ax,ay);
+ if(mag<.18){ax=0;ay=0}else{const sc=min(1,(mag-.18)/.82);ax=ax/mag*sc;ay=ay/mag*sc}
+ if(mag>.2||cur.some(Boolean)){
+  if(mobile&&!stage.classList.contains('gpUsing'))stage.classList.add('gpUsing')
+ }
+ if(!modal){
+  gpClearModalFocus();
+  gpState.x=ax;gpState.y=ay;
+  if(mag>.2)begin();
+  gpState.hold.light=cur[2];
+  gpState.hold.heavy=cur[3];
+  gpState.hold.guard=cur[1];
+  gpState.hold.run=cur[4]||cur[10];
+  if(just(1))press('guard',false);
+  if(just(2))press('light',false);
+  if(just(3))press('heavy',false);
+  if(just(0)){
+   if(home&&guideTarget)useNearby();
+   else press('roll',false)
+  }
+  if(just(5))press('dash',false);
+  if(just(6))press('wheel',false);
+  if(just(7))press('star',false);
+  if(just(12))press('potion',false);
+  if(just(13))useNearby();
+  if(just(14))readScroll();
+  if(just(15)){
+   if(!home&&nearbyGroundDrops().length){selectedDrop=null;panel('ground');sound('pack')}
+   else if(dark())flashScroll();
+   else if(!home)toast('附近暂无散落战利品',1.1)
+  }
+  if(just(11))panel('inventory');
+  if(just(8))panel(home?'gate':'map');
+  if(just(9))panel('pause');
+  gpState.dirKey=''
+ }else{
+  gpState.x=gpState.y=0;
+  gpState.hold.light=gpState.hold.heavy=gpState.hold.guard=gpState.hold.run=false;
+  const dx=(cur[15]||ax>.52)?1:(cur[14]||ax<-.52)?-1:0;
+  const dy=(cur[13]||ay>.52)?1:(cur[12]||ay<-.52)?-1:0;
+  const dKey=dx+','+dy;
+  let fireDir=false;
+  if(dx||dy){
+   if(dKey!==gpState.dirKey){gpState.dirKey=dKey;gpState.dirNextAt=now+260;fireDir=true}
+   else if(now>=gpState.dirNextAt){gpState.dirNextAt=now+(isBag()?110:145);fireDir=true}
+  }else gpState.dirKey='';
+  if(isBag()){
+   gpClearModalFocus();
+   if(batch){
+    if(just(1)||just(9))saleCommand('batchBack')
+   }else{
+    if(fireDir)moveBagCursor(dx,dy);
+    if(just(0))bagPrimaryAction();
+    if(just(2))bagQuickAction();
+    if(just(3)){
+     if(bagCursor.carry){
+      if(bagCursor.carry.o.w===bagCursor.carry.o.h)status('该物品为正方形');
+      else{bagCursor.carry.turn=!bagCursor.carry.turn;sound('arrange');syncCursorSelection();renderCargo()}
+     }else command('turn')
+    }
+    if(just(4)||just(5))switchBagPanel();
+    if(just(7)&&!bagCursor.carry){
+     if(opened)command('all');
+     else if(modal==='ground')command('pickAllGround');
+     else if(modal==='vault')command(bagCursor.area==='vault'?'arrangeVault':'sort');
+     else command('sort')
+    }
+    if(just(6)&&!bagCursor.carry&&modal!=='vault'){
+     if(modal==='ground'&&selectedDrop&&selectedDrop.k==='gear')command('pickGroundSafe');
+     else if(selected&&p.bag.includes(selected))command('toSafe');
+     else if(selected&&safe.items.includes(selected))command('fromSafe')
+    }
+    if(just(10)&&!bagCursor.carry&&selected&&selected.kind!=='currency')command('toggleLock');
+    if(just(8)&&!bagCursor.carry&&modal!=='vault'&&selected&&p.bag.includes(selected)&&!selected.locked)command('dropItem');
+    if(just(1)||just(9)||just(11)){
+     if(bagCursor.carry){bagCursor.carry=null;status('已取消抓取');syncCursorSelection();renderCargo()}
+     else leavePanel()
+    }
+   }
+  }else if(modal==='trophy'){
+   if(just(0)||just(1)||just(9))finishCelebration()
+  }else if(modal==='map'){
+   if(just(1)||just(8)||just(9))leavePanel()
+  }else{
+   if(fireDir)gpMoveModalFocus(dx,dy);
+   if(just(4))gpCycleTabs(-1);
+   if(just(5))gpCycleTabs(1);
+   if(just(0)){const btn=gpEnsureFocus();if(btn)btn.click()}
+   if(just(1)||just(9))document.dispatchEvent(new KeyboardEvent('keydown',{code:'Escape',key:'Escape',bubbles:true}))
+  }
+ }
+ gpState.prev=cur
+}
+window.addEventListener('gamepadconnected',e=>{
+ gpState.connected=true;gpState.index=e.gamepad.index;
+ toast('🎮 已连接手柄 · X轻击 Y重击 A闪避 B防御 · RB/LT/RT技能 · Start暂停',3.2)
+});
+window.addEventListener('gamepaddisconnected',e=>{
+ if(gpState.index===e.gamepad.index)gpState.index=-1;
+ stage.classList.remove('gpUsing');toast('手柄已断开连接',1.8)
+});
+window.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='touch')stage.classList.remove('gpUsing');
+ if(gpState.focusEl)gpClearModalFocus()
+},true);
 function frame(now){
  let dt=clamp((now-last)/1000,0,.075);last=now;
+ pollGamepad(now);
  if(modal==='trophy')prizeFrame(now);
  if(modal==='arsenal')showDemo(now);
  if(modal==='chest')searchStep(dt);
