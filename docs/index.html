@@ -716,7 +716,7 @@ html,body{overscroll-behavior:none}
   "lord":["丧钟领主",2050,31,38,65,1.08,1.05,20,76]
  },
  "expedition":{
-  "width":880,"height":466,"chestRange":91,"bag":[8,6],
+  "width":880,"height":466,"chestRange":91,"entryClearance":230,"bag":[8,6],
   "elites":["warden","wraith","oracle"],"bosses":["matron","alpha","colossus","lord"],
   "zones":[
    ["霜白松林","#263448","#475575","#7beaff","matron","bat","archer","wraith"],
@@ -3428,6 +3428,20 @@ function toCamp(keep=true){
  ambient=Array.from({length:96},(_,i)=>[noise(i,1)*700,noise(i,43)*389,noise(i,72)]);
  el('radar').hidden=true;el('guide').hidden=true;el('pips').innerHTML='';updateZone();updateRadar();saveSoon()
 }
+function clearChestSpot(v,boxes){
+ return range(v,route.entry)>expedition.entryClearance&&safeFoot(v.x,v.y,10)&&
+  walls.every(b=>range(b,v)>b.r+22)&&boxes.every(b=>range(b,v)>56)
+}
+function moveLegacyEntryChests(boxes){
+ // Keep item identities, stored loot and search progress on pre-update maps.
+ for(const box of boxes){
+  if(range(box,route.entry)>expedition.entryClearance)continue;
+  for(const road of route.all){
+   const site=road.samples.find(q=>clearChestSpot(q,boxes));
+   if(site){box.x=site.x;box.y=site.y;break}
+  }
+ }
+}
 function startExpedition(resume=false){
  if(home)clearBlessings(Date.now());
  home=false;phase='play';el('radar').hidden=false;el('guide').hidden=false;
@@ -3443,7 +3457,7 @@ function startExpedition(resume=false){
   const chooseKind=nightRoster();
   const attacker=(q,kind,x=0,y=0)=>{
    let pos={x:q.x+x,y:q.y+y};
-   if(range(pos,p)<230)pos=route.spine.samples.find(a=>range(a,p)>=232+abs(x))||route.main[2];
+   if(range(pos,p)<expedition.entryClearance)pos=route.spine.samples.find(a=>range(a,p)>=232+abs(x))||route.main[2];
    pos=shorePoint(pos.x,pos.y,11);
    let kindAt=chooseKind(pos,kind);
    const unit=spawn(kindAt,pos.x,pos.y);
@@ -3453,18 +3467,17 @@ function startExpedition(resume=false){
   };
   const cache=(q,n,x=0,y=0)=>{
    let a=shorePoint(q.x+x,q.y+y,9);
-   let clear=v=>safeFoot(v.x,v.y,10)&&walls.every(b=>range(b,v)>b.r+22)&&chests.every(b=>range(b,v)>56);
-   if(!clear(a)){
+   if(!clearChestSpot(a,chests)){
     let alt;
     for(let d=14;d<=102&&!alt;d+=12)for(let i=0;i<12;i++){
      let v={x:a.x+d*cos(i*PI/6),y:a.y+d*sin(i*PI/6)*depth};
-     if(clear(v)){alt=v;break}
+     if(clearChestSpot(v,chests)){alt=v;break}
     }
-    a=alt||a
+    if(!alt)return;
+    a=alt
    }
    return makeChest(a.x,a.y,n)
   };
-  cache(p,4,66,16);
   for(let j=1;j<route.main.length;j++){
    let q=route.main[j];
    if(j===12){attacker(q,'lord');cache(q,5,70,45);continue}
@@ -3489,7 +3502,7 @@ function startExpedition(resume=false){
   }
   attacker(route.main[2],'mimic',53,27);
   for(let arm of shuffle(route.arms.slice()).slice(0,2+mode))attacker(arm.knots[1],'mimic',-24,-28);
-  for(let attempts=0;chests.length<32&&attempts<500;attempts++){let q=pick(route.spine.samples);if(range(q,p)>180&&chests.every(v=>range(v,q)>85))cache(q,3)}
+  for(let attempts=0;chests.length<32&&attempts<500;attempts++){let q=pick(route.spine.samples);if(range(q,route.entry)>expedition.entryClearance&&chests.every(v=>range(v,q)>85))cache(q,3)}
  }
  parked=null;camera.x=clamp(320-p.x,640-W,0);camera.y=travelCameraY();
  el('pips').innerHTML=expedition.bosses.map(()=>'<i></i>').join('');
@@ -7875,6 +7888,7 @@ function restoreProgress(s){
   mode=s.mode;modeChoice=s.modeChoice;flashLeft=s.flashLeft;pendingRelics=s.pendingRelics;clearFog(s.chartedTiles);
   if(level){
    home=false;terrain(level.route);
+   moveLegacyEntryChests(level.chests);
    for(let box of level.chests){box.recent=box.items.find(v=>v.id===box.recentId);delete box.recentId}
    parked={...level,visited:new Set(level.visited),glimmers,walls,sceneryProps};
    if(s.home){home=true;walls=[];sceneryProps=[];glimmers=[]}
