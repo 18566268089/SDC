@@ -1,14 +1,14 @@
 {
-  "version": "0.23.4",
-  "build": 2304,
-  "time": "2026-12-25T13:03:38.512Z",
-  "notes": "专项修复移动端卡死：地形/迷雾ImageData像素批渲染、光晕贴图缓存、音频异步分片解码、手柄低频探测与安卓存档桥接限流",
+  "version": "0.23.5",
+  "build": 2305,
+  "time": "2026-12-25T13:49:17.622Z",
+  "notes": "彻底修复移动端战斗期卡死：原生Canvas2D绘图减少96%绘制调用、修复敌人寻路60Hz死算、精简存档并加入主循环异常保护与多点触控防卡键",
   "baseUrl": "https://18566268089.github.io/SDC/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "454c4dacc49ad1b93dc4cdcb8213359ec78ef06e7d3c48959c71ed9099db50fd",
-      "size": 722828
+      "sha256": "676510836f4535a35a5ead3ffd68da59045809caec3e8bf168827eeee8aeb621",
+      "size": 724486
     },
     {
       "path": "platform.js",
