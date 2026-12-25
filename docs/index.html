@@ -960,7 +960,7 @@ html,body{overscroll-behavior:none}
   "market":{"scroll":16,"expansion":[85,195],"craftCost":32,"temperCost":18,"castTime":3,"starterCoins":120,
    "craftOdds":[[63,29,7,1,0],[23,51,21,4,1],[4,22,48,22,4],[0,4,23,55,18],[0,0,6,34,60]]},
   "tiers":[["普通","#c6c5c6",0.92],["精良","#6dccff",1.55],["史诗","#cf96ff",2.35],["传说","#ffc25c",3.35],["神话","#ff465d",4.35]],
-  "boxes":{"3":["巡卫木箱",2,4,0.46,0.82,0.97,0.996],"4":["镶铁秘箱",3,6,0.32,0.73,0.94,0.982],"5":["王室宝匣",4,8,0.2,0.55,0.85,0.948]},
+  "boxes":{"3":["巡卫木箱",1,2,0.6,0.89,0.982,0.998],"4":["镶铁秘箱",2,3,0.46,0.815,0.96,0.994],"5":["王室宝匣",3,4,0.3,0.66,0.9,0.982]},
   "items":[
    ["coin","金币",1,1,"currency",1],["sword","长剑",1,3,"gear",0],["mail","胸甲",2,2,"gear",1],["ring","指环",1,1,"gear",2],
    ["knife","短剑",1,2,"gear",0],["gem","月辉晶簇",1,2,"material",6],["ingot","陨铁锭",2,1,"material",7],
@@ -3992,20 +3992,20 @@ function init(){
 // Trial balance is kept in one data table. Mode is locked to a generated expedition.
 const modes=[
  {name:'普通',life:1,attack:1,extra:0,luck:1,color:'#94edd1'},
- {name:'困难',life:1.35,attack:1.22,extra:.32,luck:1.52,color:'#ffcc73'},
- {name:'地狱',life:1.72,attack:1.46,extra:.62,luck:2.12,color:'#ff795b'}
+ {name:'困难',life:1.35,attack:1.22,extra:.32,luck:1.32,color:'#ffcc73'},
+ {name:'地狱',life:1.72,attack:1.46,extra:.62,luck:1.68,color:'#ff795b'}
 ];
 const worldTiers=[
  {id:0,roman:'Ⅰ',name:'Ⅰ 阶 · 初临',short:'Ⅰ 初临',life:1,dmg:1,luck:1,minGradeBoost:0,color:'#8ce8ca',unlockTip:'默认开放'},
- {id:1,roman:'Ⅱ',name:'Ⅱ 阶 · 侵蚀',short:'Ⅱ 侵蚀',life:1.45,dmg:1.25,luck:1.45,minGradeBoost:1,color:'#f7c46c',unlockTip:'在 Ⅰ 阶击败四首领解锁'},
- {id:2,roman:'Ⅲ',name:'Ⅲ 阶 · 永夜',short:'Ⅲ 永夜',life:2.15,dmg:1.55,luck:2.05,minGradeBoost:2,color:'#ff7c6e',unlockTip:'在 Ⅱ 阶击败四首领解锁'}
+ {id:1,roman:'Ⅱ',name:'Ⅱ 阶 · 侵蚀',short:'Ⅱ 侵蚀',life:1.45,dmg:1.25,luck:1.3,minGradeBoost:1,color:'#f7c46c',unlockTip:'在 Ⅰ 阶击败四首领解锁'},
+ {id:2,roman:'Ⅲ',name:'Ⅲ 阶 · 永夜',short:'Ⅲ 永夜',life:2.15,dmg:1.55,luck:1.65,minGradeBoost:2,color:'#ff7c6e',unlockTip:'在 Ⅱ 阶击败四首领解锁'}
 ];
 const eliteAffixes={
  frenzied:{name:'狂怒',color:'#ff7a59',speed:1.18,cd:.88},
  fortified:{name:'坚韧',color:'#8cb4ff',speed:1,cd:1},
  swift:{name:'迅影',color:'#74f2d4',speed:1.12,cd:.85}
 };
-const tuning={life:[1.68,1.79,1.85],attack:[1.52,1.59,1.62],speed:1.19,interval:.83,chance:.36,mimicRun:2.65,flashTime:45,flashPrice:24};
+const tuning={life:[1.68,1.79,1.85],attack:[1.52,1.59,1.62],speed:1.19,interval:.83,chance:.22,mimicRun:2.65,flashTime:45,flashPrice:24};
 const covenantDefs=[
  {id:'eliteSwarm',name:'群魔精英化',desc:'小怪 35% 升格词缀精英',bonus:.35},
  {id:'dryFlask',name:'枯竭血契',desc:'血瓶回复减半且上限 −1',bonus:.35},
@@ -4036,23 +4036,23 @@ function tuneEnemy(e,legacy=false){
 }
 function tierForEnemy(e){
  const wt=!home?(worldTiers[worldTier]||worldTiers[0]):worldTiers[0];
- let rank=rankOf(e),luck=modes[mode].luck*wt.luck*covenantLuck()*paragonStats().luck*(1+.115*(e.level-1));
+ let rank=rankOf(e),luck=modes[mode].luck*wt.luck*covenantLuck()*paragonStats().luck*(1+.075*(e.level-1));
  // Each tier has its own weight. Tilting toward the top leaves every tier possible.
- const base=[[490,315,147,43,5],[180,357,306,137,20],[34,143,376,370,77]][rank];
- let row=base.map((w,i)=>w*luck**(i*.66)),r=Math.random()*row.reduce((a,b)=>a+b);
+ const base=[[560,300,112,24,4],[240,380,260,102,18],[65,205,390,285,55]][rank];
+ let row=base.map((w,i)=>w*luck**(i*.5)),r=Math.random()*row.reduce((a,b)=>a+b);
  let g=4;for(let i=0;i<5;i++)if((r-=row[i])<0){g=i;break}
  if(!home&&e.elite&&wt.minGradeBoost>0)g=max(g,min(1,wt.minGradeBoost));
  return g
 }
 function bossRelicGrade(e){
- const mythic=min(.62,.22+mode*.1+worldTier*.08+.012*max(0,(e.level||1)-1));
+ const mythic=min(.45,.08+mode*.07+worldTier*.07+.008*max(0,(e.level||1)-1));
  return Math.random()<mythic?4:3
 }
 function enemyPrize(e){
  let z=e.zone??zoneAt(e.home.x,e.home.y),grade=tierForEnemy(e);
  if(e.type==='mimic')return loot(localPick(relicPools[max(1,grade)],z),max(1,grade));
  if(e.boss){let g=bossRelicGrade(e);return loot(localPick(relicPools[g],z),g)}
- return loot(localPick(materials,z),grade,e.elite?rndInt(1,2):1)
+ return loot(localPick(materials,z),grade,1)
 }
 function spoils(e){
  const rank=rankOf(e),z=e.zone??zoneAt(e.home.x,e.home.y),money=rndInt(...[[5,12],[24,42],[83,133]][rank]);
@@ -4070,13 +4070,12 @@ function spoils(e){
   const covCores=floor(activeCovenants.length/2);
   if(worldTier>=2)drop(e,'gear',loot('nightCore',3,rndInt(1,2)+covCores));
   else if(worldTier===1)drop(e,'gear',loot('erodeCore',2,rndInt(1,2)));
-  const relicChance=[.65,.85,1][mode];
+  const relicChance=[.45,.65,.85][mode];
   if(Math.random()<relicChance)drop(e,'gear',enemyPrize(e));
-  if(mode===2&&Math.random()<.25)drop(e,'gear',enemyPrize(e));
   if(worldTier>=1){
    const tomePool=['tomeAstral','tomeBlood'];
    const missing=tomePool.filter(tk=>skillRank(tomeToSkill[tk])<3);
-   if(Math.random()<(missing.length?.55:.35))drop(e,'gear',loot(pick(missing.length?missing:tomePool),3,1))
+   if(Math.random()<(missing.length?.35:.18))drop(e,'gear',loot(pick(missing.length?missing:tomePool),3,1))
   }
   return
  }
@@ -4477,30 +4476,29 @@ function startExpedition(resume=false){
    if(j===12){attacker(q,'lord');cache(q,5,70,45);continue}
    attacker(j===1?route.anchors.find(a=>a.outpost)||q:q,'regular');attacker(q,'regular',48,-18);
    if(j%3===0)attacker(q,'elite',-50,16);
-   if(j%2)cache(q,j%3?3:4,45,41);else corpse(q,j%4===0,45,41)
+   if(j===3||j===9)cache(q,j===9?4:3,45,41);
+   else if(j===6)corpse(q,false,45,41)
   }
   for(let [i,arm] of route.arms.entries()){
    let {end,knots}=arm,z=zoneAt(end.x,end.y),boss=route.anchors.slice(2,5).some(v=>v.x===end.x&&v.y===end.y)&&expedition.zones[z][4];
    if(boss)attacker(end,boss);
    else{attacker(end,'elite');attacker(end,'regular',54,12)}
-   if(i%2===0)cache(end,5,55,-37);else corpse(end,true,55,-37);
+   if(i%2===0)cache(end,boss?5:4,55,-37);else corpse(end,boss||i%4===1,55,-37);
    for(let j of [1,2]){attacker(knots[j],'regular');attacker(knots[j],'regular',-27,16)}
-   if(i%2===0)corpse(knots[2],false,21,21);else cache(knots[2],i%4===1?3:4,21,21)
   }
   for(let [i,seg] of route.links.entries()){
    let q=seg.knots[1];attacker(q,'elite');
-   if(i%2===0)cache(q,4,0,19);else corpse(q,true,0,19)
+   if(i===0)cache(q,4,0,19);else if(i===2)corpse(q,false,0,19)
   }
   let grunts=enemies.filter(e=>!e.elite&&!e.boss);
   for(let q of shuffle(grunts).slice(0,Math.ceil(enemies.length*modes[mode].extra))){
    attacker(q,Math.random()<.16?'elite':'regular',rndInt(-44,44),rndInt(-28,28))
   }
-  attacker(route.main[2],'mimic',53,27);
-  for(let arm of shuffle(route.arms.slice()).slice(0,2+mode))attacker(arm.knots[1],'mimic',-24,-28);
+  for(let arm of shuffle(route.arms.slice()).slice(0,mode>=1?2:1))attacker(arm.knots[1],'mimic',-24,-28);
   const countKind=k=>chests.filter(b=>(b.kind||'chest')===k).length;
-  for(let attempts=0;chests.length<28&&attempts<500;attempts++){
+  for(let attempts=0;chests.length<14&&attempts<400;attempts++){
    let q=pick(route.spine.samples);
-   if(range(q,route.entry)<=expedition.entryClearance||!chests.every(v=>range(v,q)>85))continue;
+   if(range(q,route.entry)<=expedition.entryClearance||!chests.every(v=>range(v,q)>150))continue;
    if(countKind('corpse')<countKind('chest'))corpse(q,false);else cache(q,3)
   }
   const evKinds=shuffle(['altar','cursed','peddler']).slice(0,2);
@@ -6099,10 +6097,14 @@ function rollGearGrade(size){
 function makeItem(grade){
  return loot(pick(gearKeys),grade??rollGearGrade(3),1,home?0:worldTier)
 }
+const boxWeights={3:[600,290,92,16,2],4:[460,355,145,34,6],5:[300,360,240,82,18]};
 function rollTier(size){
  const wt=!home?(worldTiers[worldTier]||worldTiers[0]):worldTiers[0];
- let row=expedition.boxes[size],v=1-(1-Math.random())**(!home?modes[mode].luck*wt.luck*covenantLuck()*paragonStats().luck:1);
- let g=v<row[3]?0:v<row[4]?1:v<row[5]?2:v<row[6]?3:4;
+ const luck=!home?modes[mode].luck*wt.luck*covenantLuck()*paragonStats().luck:1;
+ const base=boxWeights[size]||boxWeights[4];
+ const row=base.map((w,i)=>w*luck**(i*.58));
+ let r=Math.random()*row.reduce((a,b)=>a+b),g=4;
+ for(let i=0;i<5;i++)if((r-=row[i])<0){g=i;break}
  if(!home&&wt.minGradeBoost>0&&size>=4)g=max(g,size>=5?wt.minGradeBoost:1);
  return g
 }
@@ -6294,16 +6296,16 @@ function chestSpace(box,o){
  return best
 }
 // Chests hold relics, crafting materials, plus occasional temper stones or coins (never gear).
-const chestLootKinds=['relic','relic','relic','relic','material','material','material','temper','coin'];
+const chestLootKinds=['relic','relic','relic','material','material','material','material','temper','coin'];
 function makeChest(x,y,size){
  const z=zoneAt(x,y),[,lo,hi]=expedition.boxes[size],total=rndInt(lo,hi);
  const box={x,y,chest:true,kind:'chest',prop:true,items:[],total,size,searched:false,revealed:0,id:chests.length};
  for(let i=0;i<total;i++){
   let grade=rollTier(size),o=null,cell=null;
   for(let j=0;j<22;j++){
-   let cat=j===21?pick(['coin','temper','material']):i===0?pick(['relic','material']):pick(chestLootKinds);
+   let cat=j===21?pick(['coin','temper','material']):pick(chestLootKinds);
    let key=cat==='coin'?'coin':cat==='temper'?'dust':cat==='relic'?localPick(relicPools[grade],z):j===21?pick(['leaf','coreIron','wax','slag','ore','coal']):localPick(materials,z);
-   o=loot(key,cat==='temper'||cat==='coin'?0:grade,cat==='coin'?rndInt(6,13)*(grade+1):cat==='material'?rndInt(1,3):1);
+   o=loot(key,cat==='temper'||cat==='coin'?0:grade,cat==='coin'?rndInt(6,13)*(grade+1):cat==='material'?rndInt(1,2):1);
    if(box.items.reduce((s,q)=>s+q.w*q.h,0)+o.w*o.h>size*size-(total-i-1))continue;
    cell=chestSpace(box,o);
    if(cell)break
@@ -6314,9 +6316,9 @@ function makeChest(x,y,size){
  box.items.sort((a,b)=>a.gy-b.gy||a.gx-b.gx);
  chests.push(box);return box
 }
-// Fallen adventurers (5x5): 1-3 random-quality gear pieces plus 0-2 compact supplies.
+// Fallen adventurers (5x5): 1-2 random-quality gear pieces plus 0-1 compact supply.
 function makeCorpse(x,y,rich=false){
- const z=zoneAt(x,y),gearCount=rich?rndInt(2,3):rndInt(1,3),extraCount=rndInt(0,2);
+ const z=zoneAt(x,y),gearCount=rich?2:rndInt(1,2),extraCount=rndInt(0,1);
  const box={x,y,chest:true,kind:'corpse',rich:!!rich,prop:true,items:[],total:0,size:5,searched:false,revealed:0,id:chests.length};
  const supplyPool=mode===2?['bottle','home','flash','flash','plan','coin']:['bottle','home','plan','coin','flash'];
  for(let i=0;i<gearCount;i++){
