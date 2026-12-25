@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>烬月城 · 守夜人 · 九境远征 ｜ v0.29.0</title>
+<title>烬月城 · 守夜人 · 九境远征 ｜ v0.29.1</title>
 <link rel="stylesheet" href="./cloud.css?v=13">
 <script src="./platform.js?v=3"></script>
 <script defer src="./cloud.js?v=13"></script>
@@ -994,27 +994,35 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
 #hud #interact:not([hidden])~#hint{bottom:10.4cqh}
 .touchPlay #interact{bottom:18.5cqh}
 .touchPlay #groundBtn{bottom:calc(var(--sb) + 18cqh)}
-#campDock{display:none;position:absolute;bottom:2.6cqh;left:50%;transform:translateX(-50%);z-index:4;align-items:flex-end;gap:2.6cqw;pointer-events:none}
+#campDock{display:none;position:absolute;bottom:2.2cqh;left:50%;transform:translateX(-50%);z-index:4;align-items:flex-end;gap:2.6cqw;pointer-events:none}
 #game.inCamp:not(.padsOpen) #campDock{display:flex}
-#game.inCamp:not(.padsOpen) #hint,#game.inCamp:not(.padsOpen) #toast{bottom:19.4cqh}
-#game.inCamp:not(.padsOpen) #interact{bottom:20.4cqh}
-#game.inCamp:not(.padsOpen) #bar,#game.inCamp:not(.padsOpen) #potion,#game.inCamp:not(.padsOpen) #bag,#game.inCamp:not(.padsOpen) #stick{display:none!important}
-.dockCrest{pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:.45cqw;cursor:pointer;transition:transform .14s ease,filter .14s ease}
+#game.inCamp:not(.padsOpen) #hint{bottom:21.5cqh}
+#game.inCamp:not(.padsOpen) #toast{bottom:28.5cqh}
+#game.inCamp:not(.padsOpen) #interact{bottom:21.5cqh}
+#game.inCamp:not(.padsOpen) #bar,#game.inCamp:not(.padsOpen) #potion,#game.inCamp:not(.padsOpen) #bag{display:none!important}
+.dockCrest{pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:.35cqh;cursor:pointer;transition:transform .14s ease,filter .14s ease}
 .dockCrest:hover{transform:translateY(-.28cqw);filter:brightness(1.22)}
 .dockCrest:active{transform:translateY(.06cqw)}
-.dockDiamond{position:relative;width:3.85cqw;height:3.85cqw;transform:rotate(45deg);background:linear-gradient(145deg,#2c2038,#140f1e);border:.13cqw solid #bf9257;box-shadow:0 0 0 .14cqw #0c0812,0 .35cqw .85cqw #000b,inset 0 0 .6cqw #ffe4a826;display:grid;place-items:center}
-.dockCrest.primary .dockDiamond{width:4.35cqw;height:4.35cqw;background:radial-gradient(circle at 35% 30%,#c84b3c,#781d27 62%,#3f0d16);border-color:#ffd788;box-shadow:0 0 0 .16cqw #12080d,0 0 1.2cqw #e8684277}
-.dockDiamond>span{transform:rotate(-45deg);font-size:1.45cqw;line-height:1}
-.dockCrest.primary .dockDiamond>span{font-size:1.68cqw}
+.dockDiamond{position:relative;width:min(3.85cqw,6.8cqh);height:min(3.85cqw,6.8cqh);margin:1.5cqh 0 1.65cqh;transform:rotate(45deg);background:linear-gradient(145deg,#2c2038,#140f1e);border:.13cqw solid #bf9257;box-shadow:0 0 0 .14cqw #0c0812,0 .35cqw .85cqw #000b,inset 0 0 .6cqw #ffe4a826;display:grid;place-items:center}
+.dockCrest.primary .dockDiamond{width:min(4.35cqw,7.6cqh);height:min(4.35cqw,7.6cqh);margin:1.65cqh 0 1.8cqh;background:radial-gradient(circle at 35% 30%,#c84b3c,#781d27 62%,#3f0d16);border-color:#ffd788;box-shadow:0 0 0 .16cqw #12080d,0 0 1.2cqw #e8684277}
+.dockDiamond>span{transform:rotate(-45deg);font-size:min(1.45cqw,2.6cqh);line-height:1}
+.dockCrest.primary .dockDiamond>span{font-size:min(1.68cqw,3.0cqh)}
 .dockDot{position:absolute;top:-.32cqw;right:-.32cqw;transform:rotate(-45deg);min-width:1.25cqw;height:1.25cqw;padding:0 .22cqw;border-radius:99px;background:#cf2d2a;border:1px solid #ffe09a;color:#fff7dc;font:bold .76cqw/1.15cqw Arial;display:grid;place-items:center}
-.dockLabel{font:bold .96cqw/1.15 Georgia,"SimSun",serif;letter-spacing:.12em;color:#f3dfc0;text-shadow:0 .12cqw .24cqw #07040d}
+.dockLabel{font:bold min(.96cqw,1.85cqh)/1.15 Georgia,"SimSun",serif;letter-spacing:.12em;color:#f3dfc0;text-shadow:0 .12cqw .24cqw #07040d;white-space:nowrap}
 .dockCrest.primary .dockLabel{color:#ffe4a0}
-.dockSub{font-size:.76cqw;color:#b8a396;margin-top:-.25cqw}
-.touchPlay #campDock{bottom:calc(var(--sb) + 3.2cqh);gap:3.6cqw}
-.touchPlay .dockDiamond{width:5.2cqw;height:5.2cqw}
-.touchPlay .dockCrest.primary .dockDiamond{width:5.7cqw;height:5.7cqw}
-.touchPlay .dockDiamond>span{font-size:2cqw}
-.touchPlay .dockLabel{font-size:1.2cqw}
+.dockSub{font-size:min(.76cqw,1.45cqh);color:#b8a396;margin-top:-.15cqh;white-space:nowrap}
+#game.touchPlay.inCamp:not(.padsOpen) #campDock{left:auto;right:calc(var(--sr) + 2.4cqw);bottom:calc(var(--sb) + 2.0cqh);transform:none;gap:2.2cqw}
+#game.touchPlay.inCamp.padMirror:not(.padsOpen) #campDock{left:calc(var(--sl) + 2.4cqw);right:auto}
+.touchPlay .dockCrest{gap:.45cqh}
+.touchPlay .dockDiamond{width:min(4.1cqw,7.8cqh);height:min(4.1cqw,7.8cqh);margin:1.7cqh 0 1.9cqh}
+.touchPlay .dockCrest.primary .dockDiamond{width:min(4.55cqw,8.6cqh);height:min(4.55cqw,8.6cqh);margin:1.85cqh 0 2.05cqh}
+.touchPlay .dockDiamond>span{font-size:min(1.85cqw,3.5cqh)}
+.touchPlay .dockCrest.primary .dockDiamond>span{font-size:min(2.05cqw,3.9cqh)}
+.touchPlay .dockLabel{font-size:clamp(10px,min(1.18cqw,2.5cqh),14px);letter-spacing:.06em}
+.touchPlay .dockSub{font-size:clamp(9px,min(.88cqw,1.9cqh),11px);margin-top:-.1cqh}
+#game.touchPlay.inCamp:not(.padsOpen) #hud #interact{top:auto;right:auto;left:50%;bottom:calc(var(--sb) + 24.5cqh);width:auto;min-width:clamp(124px,18cqw,185px);height:auto;min-height:clamp(30px,8.2cqh,40px);padding:.45cqh 1.6cqw;transform:translateX(-50%);font-size:clamp(11px,min(1.45cqw,3.1cqh),16px);white-space:nowrap}
+#game.touchPlay.inCamp:not(.padsOpen) #hint{bottom:calc(var(--sb) + 24.5cqh);width:auto;max-width:46cqw;padding:.5cqh 1.3cqw}
+#game.touchPlay.inCamp:not(.padsOpen) #toast{bottom:calc(var(--sb) + 36cqh);max-width:46cqw}
 /* Sculpted Gothic Plates & Ribbons */
 .gOrnament{height:1px;width:58%;margin:.45cqw auto .75cqw;background:linear-gradient(90deg,transparent,#c7985a 25%,#ffe6ad 50%,#c7985a 75%,transparent);position:relative}
 .gOrnament:after{content:"";position:absolute;left:50%;top:50%;width:.48cqw;height:.48cqw;background:#ffda8e;border:1px solid #4d2f18;transform:translate(-50%,-50%) rotate(45deg)}
@@ -5696,7 +5704,7 @@ function resetHero(x,y){
  resetInput();recall=null;shake=hitstop=0;camZoom=1;screenFlash={a:0,col:'#fff4cc'};comboStreak=comboTimer=bossBannerTimer=0;
  el('comboHud')?.classList.remove('show','pop','tier2','tier3');el('bossBanner')?.classList.remove('show','angry','clear');
  labels=[];fx=[];particles=[];orbs=[];bossTarget=waypoint=selected=opened=visibleChest=guideTarget=null;region=-1;radarTime=0;hudState='';syncMusicState();
- el('hint').innerHTML=home?(mobile?'点选摊位或传送门':'<kbd>WASD</kbd> 移动　·　点击摊位或靠近按 <kbd>G</kbd> 交互'):'<kbd>Tab</kbd> 查看行图　·　<kbd>B</kbd> 背包　·　<kbd>V</kbd> 回城';
+ el('hint').innerHTML=home?(mobile?'拖动左侧摇杆沿长街漫步，点选摊位或传送门':'<kbd>WASD</kbd> 移动　·　点击摊位或靠近按 <kbd>G</kbd> 交互'):'<kbd>Tab</kbd> 查看行图　·　<kbd>B</kbd> 背包　·　<kbd>V</kbd> 回城';
  updateKeys();el('hint').hidden=phase!=='ready'
 }
 function toCamp(extracted=true){
@@ -13815,7 +13823,7 @@ function clearCombatView(){
 function redrawPads(){
  if(!mobile&&!draftPads)return;
  let prefs=draftPads||padPrefs,v=padView();if(v.w<30||v.h<20)return;
- lastPadView=v;boxes={};stage.style.setProperty('--alpha',prefs.alpha/100);
+ lastPadView=v;boxes={};stage.style.setProperty('--alpha',prefs.alpha/100);stage.classList.toggle('padMirror',!!prefs.mirror);
  for(let k of padIds){
   let q=placeFree(padBox(k,prefs,v),Object.values(boxes),v);
   boxes[k]=q;stylePad(q)
@@ -13870,7 +13878,7 @@ function closePads(save){
  stage.classList.remove('padsOpen');stage.classList.toggle('touchPlay',mobile);
  for(let k of padIds)padNode(k).classList.remove('chosenPad');
  el('layoutStudio').hidden=true;el('interact').hidden=true;
- redrawPads();updateKeys();if(mobile&&home)el('hint').textContent='点选摊位或传送门';panel('pause');if(msg)archiveMessage(msg)
+ redrawPads();updateKeys();if(mobile&&home)el('hint').textContent='拖动左侧摇杆沿长街漫步，点选摊位或传送门';panel('pause');if(msg)archiveMessage(msg)
 }
 function padPoint(e){
  let q=pointerPos(e);
