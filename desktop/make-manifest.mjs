@@ -1,10 +1,10 @@
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const docsDir = resolve('d:/zhouh/SDC/SDC-pages/docs');
 const manifestPath = resolve(docsDir, 'version.json');
-const tracked = [
+const rootTracked = [
   'index.html',
   'platform.js',
   'cloud.js',
@@ -14,13 +14,27 @@ const tracked = [
   'supabase-2.121.0.js'
 ];
 
-let prev = { version: '0.23.2', build: 2302, notes: '支持客户端在线检查并拉取热更新（Windows / Android 免重装更新）' };
+function collectDataFiles(baseDir, prefix = 'data') {
+  const dir = resolve(baseDir, prefix);
+  if (!existsSync(dir)) return [];
+  const out = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    const rel = `${prefix}/${entry.name}`;
+    if (entry.isDirectory()) out.push(...collectDataFiles(baseDir, rel));
+    else if (entry.name.endsWith('.json') || entry.name.endsWith('.js')) out.push(rel);
+  }
+  return out;
+}
+
+const tracked = [...rootTracked, ...collectDataFiles(docsDir)];
+
+let prev = { version: '0.28.1', build: 2801, notes: '版本更新' };
 if (existsSync(manifestPath)) {
   try { prev = { ...prev, ...JSON.parse(readFileSync(manifestPath, 'utf8')) }; } catch {}
 }
 
-const version = process.argv[2] || prev.version || '0.23.2';
-const build = Number(process.argv[3] || prev.build || 2302);
+const version = process.argv[2] || prev.version || '0.28.1';
+const build = Number(process.argv[3] || prev.build || 2801);
 const notes = process.argv[4] || prev.notes || '版本更新';
 
 const files = [];

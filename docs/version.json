@@ -1,14 +1,14 @@
 {
-  "version": "0.28.1",
-  "build": 2801,
-  "time": "2026-12-25T16:54:37.711Z",
-  "notes": "修复高分辨率（1080p/2K/4K）下面板固定像素宽度上限导致背包与弹窗网格向右溢出的布局异常",
+  "version": "0.29.0",
+  "build": 2900,
+  "time": "2026-12-25T18:12:31.058Z",
+  "notes": "五大里程碑全量落地：Excel配置化管线与DB加载器、横向可滚动烬月城长街与序章重建闭环(Save v25)、核心NPC解耦(铁匠减负+刻纹师/炼金师/宗师)、特色NPC增量(投保打捞/史官生态研读/鸦羽盲盒/占星求签)、4大单主角职业誓约实装与存量表外迁",
   "baseUrl": "https://18566268089.github.io/SDC/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "605064c7d031277340c477265fa3069a25a63474601cd03fd579083b41ae3e95",
-      "size": 833576
+      "sha256": "8c555f41ad1a0b3fe51f8af4907500a244de076dc9a5d0f36d95508e81ef4be5",
+      "size": 890366
     },
     {
       "path": "platform.js",
@@ -39,6 +39,46 @@
       "path": "supabase-2.121.0.js",
       "sha256": "4ec3b7e87b1e41c3b11e62ff3a5a066bb8f35cc18a9f06ea97e03ed58952b782",
       "size": 223499
+    },
+    {
+      "path": "data/bundle.js",
+      "sha256": "9dac7083a26cdc4dfdc04db0b39f72960f943243a9487bedf866e18f0b1b984f",
+      "size": 33988
+    },
+    {
+      "path": "data/camp.json",
+      "sha256": "3b6eb9c86cd9facc4181a33f6966f850fabb3d2fbd27dd4020a1960119ac3656",
+      "size": 7207
+    },
+    {
+      "path": "data/growth.json",
+      "sha256": "b266c52c15491c03843db52fc7ad96f5d831c9f0b56001d9e8bf09c88b714e70",
+      "size": 4989
+    },
+    {
+      "path": "data/locale.json",
+      "sha256": "4afd56ae136c69cb2166e8ef8bf2be77c476f6acd8f332e79605328399d298a1",
+      "size": 373
+    },
+    {
+      "path": "data/manifest.json",
+      "sha256": "662928a59eb532c39fc9abcb1a46978878638e8ea599c5b16c5b84d02e9a2520",
+      "size": 59
+    },
+    {
+      "path": "data/npc.json",
+      "sha256": "ad9c165f9be4a5103f60f58b9458b7537d8ed502ed0419453a08bed98323e484",
+      "size": 7136
+    },
+    {
+      "path": "data/story.json",
+      "sha256": "2668618c5ccde39fadd2781acf1af658c85db976aa8fdf378e3aeb93f994e1ae",
+      "size": 10783
+    },
+    {
+      "path": "data/world.json",
+      "sha256": "906b7c2d50a5eeea4d10d4184a13983f0d4d7cc16271223c02b9d8fd5c9e9759",
+      "size": 3424
     }
   ]
 }

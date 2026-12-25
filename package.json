@@ -1,0 +1,13 @@
+{
+  "name": "ember-watch-workspace",
+  "version": "0.29.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "init-table": "node scripts/init-table.mjs",
+    "export-tables": "node scripts/export-tables.mjs"
+  },
+  "devDependencies": {
+    "exceljs": "^4.4.0"
+  }
+}

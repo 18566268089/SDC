@@ -1,0 +1,320 @@
+import ExcelJS from 'exceljs';
+import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
+import { basename, dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const TABLES_DIR = resolve(ROOT, 'design/tables');
+const DATA_DIR = resolve(ROOT, 'docs/data');
+
+const VALID_TYPE_RE = /^(int|float|string|bool|enum(?:<[A-Za-z0-9_]+>)?|int\[\]|float\[\]|string\[\]|pair\[\]|ref<[a-z][a-z0-9_]*>(?:\[\])?|json)\*?$/;
+const CAMEL_RE = /^[a-z][A-Za-z0-9_]*$/;
+
+function cellText(cell) {
+  if (!cell || cell.value === null || cell.value === undefined) return '';
+  const v = cell.value;
+  if (typeof v === 'object') {
+    if (Array.isArray(v.richText)) return v.richText.map(t => t.text || '').join('');
+    if ('result' in v && v.result !== undefined && v.result !== null) return String(v.result);
+    if ('text' in v && v.text !== undefined) return String(v.text);
+    return '';
+  }
+  return String(v);
+}
+
+function noteText(cell) {
+  if (!cell || !cell.note) return '';
+  if (typeof cell.note === 'string') return cell.note.trim();
+  if (Array.isArray(cell.note.texts)) return cell.note.texts.map(t => t.text || '').join('').trim();
+  return '';
+}
+
+function parseEnumAllowed(comment) {
+  const allowed = new Set();
+  const lines = String(comment || '').split(/\r?\n/);
+  for (const line of lines) {
+    const m = line.match(/^\s*(-?\d+)\s*[=＝:：]/);
+    if (m) allowed.add(Number(m[1]));
+  }
+  return allowed;
+}
+
+function parseCellValue(raw, typeSpec, enumAllowed, ctx) {
+  const required = typeSpec.endsWith('*');
+  const base = required ? typeSpec.slice(0, -1) : typeSpec;
+  const trimmed = raw.trim();
+
+  if (trimmed === '') {
+    if (required) throw new Error(`${ctx} 必填字段为空 (类型 ${typeSpec})`);
+    if (base === 'int' || base === 'float' || base.startsWith('enum') || (base.startsWith('ref<') && !base.endsWith('[]'))) return 0;
+    if (base === 'bool') return false;
+    if (base === 'string') return '';
+    if (base.endsWith('[]')) return [];
+    if (base === 'json') return null;
+  }
+
+  if (base === 'int' || (base.startsWith('ref<') && !base.endsWith('[]'))) {
+    if (!/^-?\d+$/.test(trimmed)) throw new Error(`${ctx} 期望整数，实际为 "${trimmed}"`);
+    return Number(trimmed);
+  }
+  if (base === 'float') {
+    const n = Number(trimmed);
+    if (!Number.isFinite(n)) throw new Error(`${ctx} 期望浮点数，实际为 "${trimmed}"`);
+    return n;
+  }
+  if (base === 'string') {
+    return raw.replace(/\\n/g, '\n');
+  }
+  if (base === 'bool') {
+    const lo = trimmed.toLowerCase();
+    if (lo === '1' || lo === 'true' || lo === 'yes') return true;
+    if (lo === '0' || lo === 'false' || lo === 'no') return false;
+    throw new Error(`${ctx} 期望布尔值(1/0/true/false)，实际为 "${trimmed}"`);
+  }
+  if (base.startsWith('enum')) {
+    if (!/^-?\d+$/.test(trimmed)) throw new Error(`${ctx} 期望枚举整数码，实际为 "${trimmed}"`);
+    const n = Number(trimmed);
+    if (enumAllowed && enumAllowed.size > 0 && !enumAllowed.has(n)) {
+      throw new Error(`${ctx} 非法枚举值 ${n}，允许值: [${[...enumAllowed].join(', ')}]`);
+    }
+    return n;
+  }
+  if (base === 'int[]' || (base.startsWith('ref<') && base.endsWith('[]'))) {
+    return trimmed.split(',').map(s => s.trim()).filter(Boolean).map(tok => {
+      if (!/^-?\d+$/.test(tok)) throw new Error(`${ctx} 数组元素 "${tok}" 不是整数`);
+      return Number(tok);
+    });
+  }
+  if (base === 'float[]') {
+    return trimmed.split(',').map(s => s.trim()).filter(Boolean).map(tok => {
+      const n = Number(tok);
+      if (!Number.isFinite(n)) throw new Error(`${ctx} 数组元素 "${tok}" 不是浮点数`);
+      return n;
+    });
+  }
+  if (base === 'string[]') {
+    return raw.split('|').map(s => s.replace(/\\n/g, '\n').trim()).filter(Boolean);
+  }
+  if (base === 'pair[]') {
+    return trimmed.split('|').map(s => s.trim()).filter(Boolean).map(tok => {
+      const parts = tok.split(':').map(x => x.trim());
+      if (parts.length !== 2 || !/^-?\d+$/.test(parts[0]) || !Number.isFinite(Number(parts[1]))) {
+        throw new Error(`${ctx} pair[] 格式非法 "${tok}"，期望 id:count`);
+      }
+      return { id: Number(parts[0]), count: Number(parts[1]) };
+    });
+  }
+  if (base === 'json') {
+    try { return JSON.parse(trimmed); } catch (e) {
+      throw new Error(`${ctx} JSON 解析失败: ${e.message}`);
+    }
+  }
+  throw new Error(`${ctx} 未知类型 ${typeSpec}`);
+}
+
+export async function exportAllTables() {
+  if (!existsSync(TABLES_DIR)) {
+    mkdirSync(TABLES_DIR, { recursive: true });
+    console.log(`[export-tables] 目录为空: ${TABLES_DIR}`);
+    return { workbooks: [], totalRows: 0 };
+  }
+
+  const files = readdirSync(TABLES_DIR)
+    .filter(f => f.endsWith('.xlsx') && !f.startsWith('~$') && !f.startsWith('_'))
+    .sort();
+
+  const errors = [];
+  const allSheets = new Map();       // sheetName -> { file, rows, idSet, cols }
+  const workbookOutputs = new Map(); // wbName -> { sheetName: rows }
+  const fkChecks = [];               // { targetTable, value, ctx }
+
+  for (const file of files) {
+    const wbName = basename(file, '.xlsx');
+    const wb = new ExcelJS.Workbook();
+    await wb.xlsx.readFile(resolve(TABLES_DIR, file));
+    const wbData = {};
+
+    for (const ws of wb.worksheets) {
+      const sheetName = ws.name.trim();
+      if (sheetName.startsWith('#') || sheetName.startsWith('_')) continue;
+      if (!/^[a-z][a-z0-9_]*$/.test(sheetName)) {
+        errors.push(`[${file} / ${sheetName}] 导出子表名必须为 snake_case 英文名（忽略辅助表请以 # 或 _ 开头）`);
+        continue;
+      }
+      if (allSheets.has(sheetName)) {
+        errors.push(`[${file} / ${sheetName}] 与 ${allSheets.get(sheetName).file} 中子表重名`);
+        continue;
+      }
+
+      const r1 = ws.getRow(1);
+      const r2 = ws.getRow(2);
+      const r3 = ws.getRow(3);
+      const colCount = Math.max(r1.cellCount, r2.cellCount, r3.cellCount);
+
+      const cols = [];
+      const seenEn = new Set();
+
+      for (let c = 1; c <= colCount; c++) {
+        const zh = cellText(r1.getCell(c)).trim();
+        const en = cellText(r2.getCell(c)).trim();
+        const type = cellText(r3.getCell(c)).trim();
+        if (!zh && !en && !type) continue;
+        if (en.startsWith('#')) continue;
+
+        const ctx = `[${file} / ${sheetName} / Row 1-3 / Col ${c}(${en || zh})]`;
+        if (!zh) errors.push(`${ctx} 第 1 行中文表头为空`);
+        if (!en || !CAMEL_RE.test(en)) errors.push(`${ctx} 第 2 行英文表头 "${en}" 非法（需 camelCase）`);
+        if (seenEn.has(en)) errors.push(`${ctx} 英文表头 "${en}" 重复`);
+        seenEn.add(en);
+
+        const note = noteText(r1.getCell(c));
+        if (!note) errors.push(`${ctx} 第 1 行中文表头 "${zh}" 缺失批注(Comment)`);
+
+        if (!type || !VALID_TYPE_RE.test(type)) {
+          errors.push(`${ctx} 第 3 行数据类型 "${type}" 不在标准类型词典中`);
+        }
+
+        const baseType = type.replace(/\*$/, '');
+        const enumAllowed = baseType.startsWith('enum') ? parseEnumAllowed(note) : null;
+        if (baseType.startsWith('enum') && (!enumAllowed || enumAllowed.size === 0)) {
+          errors.push(`${ctx} 枚举列批注未列出 "整数 = 含义" 清单`);
+        }
+
+        const refMatch = baseType.match(/^ref<([a-z][a-z0-9_]*)>(\[\])?$/);
+        cols.push({
+          c, zh, en, type, baseType, enumAllowed,
+          refTarget: refMatch ? refMatch[1] : null,
+          refArray: Boolean(refMatch && refMatch[2])
+        });
+      }
+
+      if (!cols.length) {
+        errors.push(`[${file} / ${sheetName}] 未找到有效导出列`);
+        continue;
+      }
+      if (cols[0].en !== 'id' || cols[0].type !== 'int*') {
+        errors.push(`[${file} / ${sheetName}] 第 1 列主键必须为 id (int*)，当前为 ${cols[0].en} (${cols[0].type})`);
+      }
+
+      const rows = [];
+      const idSet = new Set();
+      const codeSet = new Set();
+
+      for (let r = 4; r <= ws.rowCount; r++) {
+        const row = ws.getRow(r);
+        // Skip fully blank rows
+        const hasAny = cols.some(col => cellText(row.getCell(col.c)).trim() !== '');
+        if (!hasAny) continue;
+
+        const obj = {};
+        for (const col of cols) {
+          const raw = cellText(row.getCell(col.c));
+          const ctx = `[${file} / ${sheetName} / Row ${r} / ${col.en}]`;
+          try {
+            const val = parseCellValue(raw, col.type, col.enumAllowed, ctx);
+            obj[col.en] = val;
+            if (col.refTarget) {
+              if (col.refArray) {
+                for (const idVal of val) {
+                  if (idVal !== 0) fkChecks.push({ targetTable: col.refTarget, value: idVal, ctx });
+                }
+              } else if (val !== 0) {
+                fkChecks.push({ targetTable: col.refTarget, value: val, ctx });
+              }
+            }
+          } catch (e) {
+            errors.push(e.message);
+          }
+        }
+
+        if (typeof obj.id === 'number') {
+          if (obj.id <= 0) errors.push(`[${file} / ${sheetName} / Row ${r} / id] 主键必须为正整数，当前为 ${obj.id}`);
+          if (idSet.has(obj.id)) errors.push(`[${file} / ${sheetName} / Row ${r} / id] 主键重复: ${obj.id}`);
+          idSet.add(obj.id);
+        }
+        if (typeof obj.code === 'string' && obj.code) {
+          if (codeSet.has(obj.code)) errors.push(`[${file} / ${sheetName} / Row ${r} / code] 句柄重复: "${obj.code}"`);
+          codeSet.add(obj.code);
+        }
+        rows.push(obj);
+      }
+
+      allSheets.set(sheetName, { file, rows, idSet, cols });
+      wbData[sheetName] = rows;
+    }
+
+    if (Object.keys(wbData).length > 0) {
+      workbookOutputs.set(wbName, wbData);
+    }
+  }
+
+  // Cross-table foreign key validation
+  for (const fk of fkChecks) {
+    const target = allSheets.get(fk.targetTable);
+    if (!target) {
+      errors.push(`${fk.ctx} 外键引用目标表 "${fk.targetTable}" 不存在`);
+    } else if (!target.idSet.has(fk.value)) {
+      errors.push(`${fk.ctx} 外键 ${fk.targetTable}.id = ${fk.value} 不存在`);
+    }
+  }
+
+  // DAG cycle validation on npc_unlock (if present)
+  if (allSheets.has('npc_unlock')) {
+    const unlockRows = allSheets.get('npc_unlock').rows;
+    const adj = new Map();
+    for (const row of unlockRows) {
+      const nodeId = row.npcId || row.id;
+      const deps = Array.isArray(row.prereqNpcIds) ? row.prereqNpcIds : [];
+      adj.set(nodeId, deps.filter(d => d > 0));
+    }
+    const state = new Map(); // 0=unvisited, 1=visiting, 2=done
+    const dfs = (u, path) => {
+      state.set(u, 1);
+      for (const v of (adj.get(u) || [])) {
+        if (state.get(v) === 1) {
+          errors.push(`[npc_unlock DAG] 检测到循环依赖: ${[...path, v].join(' -> ')}`);
+          return;
+        }
+        if (!state.get(v) && adj.has(v)) dfs(v, [...path, v]);
+      }
+      state.set(u, 2);
+    };
+    for (const node of adj.keys()) {
+      if (!state.get(node)) dfs(node, [node]);
+    }
+  }
+
+  if (errors.length > 0) {
+    console.error(`\n❌ 导表校验失败，共 ${errors.length} 处错误：`);
+    for (const err of errors) console.error('  - ' + err);
+    process.exit(1);
+  }
+
+  mkdirSync(DATA_DIR, { recursive: true });
+  const exportedNames = [];
+  const bundleObj = {};
+  let totalRows = 0;
+
+  for (const [wbName, wbData] of workbookOutputs.entries()) {
+    const outJson = resolve(DATA_DIR, `${wbName}.json`);
+    writeFileSync(outJson, JSON.stringify(wbData), 'utf8');
+    exportedNames.push(wbName);
+    bundleObj[wbName] = wbData;
+    for (const arr of Object.values(wbData)) totalRows += arr.length;
+  }
+
+  writeFileSync(resolve(DATA_DIR, 'manifest.json'), JSON.stringify({ tables: exportedNames }), 'utf8');
+  writeFileSync(
+    resolve(DATA_DIR, 'bundle.js'),
+    `window.__SDC_DATA__=${JSON.stringify(bundleObj)};\n`,
+    'utf8'
+  );
+
+  console.log(`✅ 导表校验通过：${exportedNames.length} 个工作簿（${allSheets.size} 张子表，共 ${totalRows} 行）-> docs/data/`);
+  return { workbooks: exportedNames, totalRows };
+}
+
+const isMain = process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url));
+if (isMain) {
+  await exportAllTables();
+}
