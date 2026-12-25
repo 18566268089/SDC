@@ -291,6 +291,31 @@ h2{font:bold 2.23cqw SimSun,serif;color:#ffe6b4;letter-spacing:.32cqw;margin:.6c
 .tile .tierMark{position:absolute;left:.14cqw;bottom:.08cqw;font:bold .72cqw/1 Georgia,"Microsoft YaHei";padding:0 .16cqw;background:#120d1acc;border-radius:.12cqw;pointer-events:none}
 .tile .tierMark.t1{color:#ffd073;border:1px solid #d49b46}
 .tile .tierMark.t2{color:#ff8478;border:1px solid #e05a5a}
+.tile.uniqueTile{border-color:#ff944d!important;background:radial-gradient(ellipse at 50% 60%,#ff7e3a42,#28121eee 82%)!important;box-shadow:inset 0 0 0 .14cqw #ffd275,0 0 .75cqw #ff6b3a77!important}
+.tile.masterwork{box-shadow:inset 0 0 0 .14cqw #fff0a8,0 0 .95cqw #ffce54aa!important}
+.tile .uniqMark{position:absolute;right:.14cqw;top:.06cqw;font:bold .82cqw/1 Georgia;color:#ffe28a;text-shadow:0 0 .3cqw #ff4d24,0 0 .15cqw #000;pointer-events:none}
+.tile .sockDots{position:absolute;left:.16cqw;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:.12cqw;pointer-events:none}
+.tile .sockDots span{width:.38cqw;height:.38cqw;border-radius:50%;border:1px solid #d6c5ae;background:#120e1a}
+.tile .sockDots span.filled{border-color:#fff5cf;box-shadow:0 0 .3cqw currentColor}
+.smithMenu{display:flex;flex-wrap:wrap;gap:.3cqw;margin-left:auto;margin-right:.4cqw}
+.smithMenu .btn{flex:0 0 auto;min-height:2.15cqw;padding:.22cqw .62cqw;font-size:.9cqw}
+.milestoneTrack{display:grid;grid-template-columns:repeat(3,1fr);gap:.32cqw;margin:.32cqw 0;text-align:left}
+.milestoneTrack div{background:#120f1c;border:1px solid #4c3b46;padding:.28cqw .4cqw;font-size:.78cqw;line-height:1.35;color:#9e8e98}
+.milestoneTrack div.lit{background:#2a1f24;border-color:#f2be68;color:#ffecc4}
+.milestoneTrack b{display:block;font-size:.84cqw;color:#ffd278}
+.modLockList{display:flex;flex-direction:column;gap:.28cqw;margin:.35cqw 0;text-align:left}
+.modLockRow{display:flex;align-items:center;justify-content:space-between;gap:.4cqw;padding:.28cqw .5cqw;background:#14101d;border:1px solid #56424a;font-size:.88cqw;color:#dce8df}
+.modLockRow.locked{border-color:#ffca6b;background:#2b2024;color:#ffeeb8}
+.modLockRow button{margin:0;padding:.14cqw .48cqw;font-size:.8cqw;background:#231b2e;border:1px solid #6c5460;color:#efe0cf;cursor:pointer}
+.modLockRow.locked button{border-color:#ffd073;background:#593828;color:#fff2cc}
+.runeSlotBar{display:flex;flex-direction:column;gap:.32cqw;margin:.38cqw 0;text-align:left}
+.runeSlot{display:flex;align-items:center;justify-content:space-between;gap:.45cqw;padding:.3cqw .5cqw;background:#13101d;border:1px solid #5b4860;font-size:.86cqw;color:#d6cae0}
+.runeSlot.filled{border-color:#8fe2c4;background:#15282c}
+#panel .runeSlot canvas,.runeSlot canvas{width:1.85cqw!important;height:1.85cqw!important;max-height:none!important;margin:0!important;flex:none}
+.runeSlot button{margin:0;padding:.16cqw .48cqw;font-size:.8cqw;background:#281e34;border:1px solid #755b6c;color:#f4e3d0;cursor:pointer}
+.impLine{color:#c9d6ff;font-size:.88cqw;display:block;margin:.08cqw 0}
+.mythLine{color:#ff9478;font-size:.88cqw;display:block;margin:.12cqw 0;font-weight:bold}
+.uniqTag{display:inline-block;padding:.08cqw .42cqw;margin:.12cqw 0;background:#3a1922;border:1px solid #ff944d;color:#ffdca0;font-size:.82cqw;letter-spacing:.06cqw}
 .gearGrid{display:grid;grid-template-columns:1fr 1fr;gap:.26cqw}
 .gearGrid .gearEntry{padding:.18cqw .28cqw!important;gap:.34cqw;font-size:.82cqw;line-height:1.28;min-width:0;border:1px solid #40303a;background:#14101c}
 .gearGrid .gearEntry .tile{width:2.35cqw;height:2.35cqw;flex-shrink:0}
@@ -1020,6 +1045,12 @@ html,body{overscroll-behavior:none}
    ["helm","守夜头盔",2,2,"gear",3],["hood","影织兜帽",2,1,"gear",3],["crownHelm","铁冠面甲",2,2,"gear",3],["ashVisor","烬月铁面",2,2,"gear",3],["frostCrown","霜纹战盔",2,2,"gear",3],
    ["boots","行旅皮靴",1,2,"gear",4],["greaves","重钢战靴",2,2,"gear",4],["striders","疾风轻靴",1,2,"gear",4],["galeBoots","踏风长靴",1,2,"gear",4],["emberTreads","余烬铁靴",2,2,"gear",4],
    ["gloves","猎手护手",1,2,"gear",5],["gauntlets","碎岩重拳套",2,2,"gear",5],["wraps","星纹缠手",1,1,"gear",5],["bloodGrips","血契手甲",2,1,"gear",5],["runicGloves","符文护腕",1,2,"gear",5],
+   ["emberSword","烬焰长剑",1,3,"gear",0],["cinderMail","灰烬锁甲",2,2,"gear",1],["cinderHelm","余烬战盔",2,2,"gear",3],["ashBoots","灼痕战靴",1,2,"gear",4],["cinderGrips","熔火护手",2,1,"gear",5],
+   ["raiderMask","夜行面罩",2,1,"gear",3],["raiderGloves","巧手轻套",1,1,"gear",5],
+   ["uGreedRing","贪婪者的鎏金戒",1,1,"gear",2],["uChronoCharm","逆时怀表坠",1,1,"gear",2],["uBloodCleaver","血誓断罪斧",2,3,"gear",0],["uCrowMantle","永夜鸦羽披风",2,2,"gear",1],
+   ["uEmberBlade","焚天烬刃",1,3,"gear",0],["uAegisCrown","守夜王冕",2,2,"gear",3],["uPhantomBoots","幽影掠行靴",1,2,"gear",4],["uAstralGauntlets","星陨秘术手套",2,2,"gear",5],
+   ["runeEmber","赤焰符文",1,1,"rune",16],["runeFrost","寒霜符文",1,1,"rune",16],["runeTempest","疾雷符文",1,1,"rune",16],["runeVamp","血契符文",1,1,"rune",16],
+   ["runeArcane","秘法符文",1,1,"rune",24],["runeTitan","泰坦符文",1,1,"rune",24],["runeGreed","贪婪符文",1,1,"rune",24],["runeEclipse","蚀月符文",1,1,"rune",38],
    ["home","回城卷轴",1,1,"return",6],["dust","淬火石",1,1,"temper",7],["erodeCore","侵蚀晶核",1,1,"core",28],["nightCore","永夜晶核",1,1,"core",48],
    ["tomeShield","铁壁残卷",1,1,"tome",26],["tomeAstral","星陨残卷",1,1,"tome",24],["tomeBlood","狂血残卷",1,1,"tome",24],
    ["furyPot","狂怒药剂",1,1,"tonic",22],["ironBalm","铁壁药膏",1,1,"tonic",22],["whetstone","元素磨刀石",1,1,"tonic",25],["compassScroll","寻宝罗盘",1,1,"tonic",18]
@@ -1058,7 +1089,7 @@ html,body{overscroll-behavior:none}
  ["星流","依次命中 Q / E / R 三种不同槽位技能后，释放环形冲击。","bolt","flux",1]
  ],
  "gear":[["长剑","攻击","light",4],["胸甲","减伤","guard",0.06],["指环","暴击","ring",0.06],["头盔","生命","heart",18],["战靴","移速","run",0.05],["护手","暴伤","heavy",0.1]],
- "affixes":[["攻速","speed",0.08],["冷却","haste",0.06],["技伤","magic",0.14],["吸血","leech",0.015]],
+ "affixes":[["攻速","speed",0.07],["冷却","haste",0.05],["技伤","magic",0.12],["吸血","leech",0.015],["暴击","crit",0.04],["暴伤","critDmg",0.12],["首领增伤","bossDmg",0.10],["破甲","pierce",0.08],["异常增伤","statusDmg",0.12],["闪避减耗","dodgeSave",0.08],["招架回耐","parrySt",6],["最大生命","maxHp",14],["移速","moveSpd",0.03],["寻宝率","luck",0.08]],
  "prefix":[["苍钢","雾隐","星辉","坚铁","疾步","锋指"],["夜誓","幽冥","黯月","守夜","影行","破军"],["逐日","圣焰","龙魂","苍穹","御风","裂空"],["弑神","赤霄","永劫","星冕","踏霄","断界"]],
  "journey":{
   "coreSlots":3,"cores":[5,6,9,15,16,19,25,26,29],
@@ -3761,7 +3792,7 @@ const available=()=>career.level-1-totals(career.ranks)-totals(career.paragon||[
 const ashes=n=>floor(J.embers[0]*n/(n+J.embers[1])),resetFee=()=>J.reset[0]+J.reset[1]*career.resets;
 const experienceFor=level=>J.goal[min(level,J.goal.length)-1];
 const stamina=()=>H.st+talent(10),guardCost=()=>max(0,(H.blockCost-talent(11))*(trip?.flags?.bloodDomain>0&&skillRank('bloodDomain')>=2?.5:1));
-const dodgeCost=()=>max(0,(H.dodgeCost-talent(12)-(trip.flags.agile?talent(4):0))*(wearing('galeBoots')?.8:1)*(trip?.flags?.bloodDomain>0&&skillRank('bloodDomain')>=2?.5:1));
+const dodgeCost=()=>max(0,(H.dodgeCost-talent(12)-(trip.flags.agile?talent(4):0))*(wearing('galeBoots')?.8:1)*max(.35,1-affix('dodgeSave'))*(trip?.flags?.bloodDomain>0&&skillRank('bloodDomain')>=2?.5:1));
 const restoreSt=n=>p.st=min(stamina(),p.st+n);
 const skillRadius=k=>equippedSkill(k).radius*(1+talent(k==='wheel'?21:k==='star'?22:0));
 const wearing=key=>p.gear.some(g=>g?.key===key);
@@ -3905,16 +3936,69 @@ const extraTraits={
  bloodGrips:'重击命中敌人回复 3 点生命（每次重击限一次）。',
  runicGloves:'释放技能后 3 秒内，攻击力提升 12%。'
 };
+const flatAffixes=new Set(['parrySt','maxHp']);
+const negAffixes=new Set(['haste','dodgeSave']);
+const slotAffixPool=[
+ ['speed','crit','critDmg','bossDmg','pierce','statusDmg','leech','magic'],
+ ['maxHp','haste','parrySt','leech','dodgeSave','magic','statusDmg','bossDmg'],
+ ['crit','critDmg','magic','haste','luck','bossDmg','statusDmg','leech'],
+ ['maxHp','haste','magic','crit','parrySt','luck','leech','pierce'],
+ ['moveSpd','dodgeSave','speed','luck','crit','haste','maxHp'],
+ ['speed','crit','critDmg','pierce','bossDmg','leech','statusDmg','magic']
+];
+const mythicMods={
+ execute:{name:'处决',desc:'对生命低于 25% 的敌人伤害 +35%（首领 +18%）'},
+ echoCast:{name:'法术回响',desc:'释放 Q/E/R 技能有 22% 概率立即返还 40% 冷却'},
+ critCd:{name:'暴击急流',desc:'暴击命中使全部技能冷却 −0.3 秒（0.5s 触发间隔）'},
+ bloodShield:{name:'血盾庇护',desc:'每累计造成 180 伤害自动获得 4% 最大生命护盾'},
+ greedBlade:{name:'横财之锋',desc:'击杀额外掉落 20% 金币，且寻宝率 +12%'},
+ unstoppableHeavy:{name:'势不可挡',desc:'重击伤害 +20% 并强化破防与打断效果'}
+};
+const gearImplicits={
+ knife:{key:'crit',val:.06},sword:{key:'parrySt',val:8},sabre:{key:'speed',val:.08},spear:{key:'pierce',val:.1},axe:{key:'bossDmg',val:.12},
+ wallSword:{key:'parrySt',val:10},sandSabre:{key:'speed',val:.1},spinePike:{key:'pierce',val:.12},emberSword:{key:'statusDmg',val:.14},
+ mail:{key:'maxHp',val:18},plate:{key:'maxHp',val:32},robe:{key:'magic',val:.12},soulPlate:{key:'maxHp',val:28},snowCoat:{key:'haste',val:.06},mossGreaves:{key:'moveSpd',val:.04},cinderMail:{key:'statusDmg',val:.12},
+ ring:{key:'critDmg',val:.1},pendant:{key:'haste',val:.06},brace:{key:'leech',val:.015},orbitRing:{key:'magic',val:.12},prismDrop:{key:'crit',val:.05},muteBell:{key:'parrySt',val:10},
+ helm:{key:'maxHp',val:12},hood:{key:'moveSpd',val:.05},crownHelm:{key:'parrySt',val:10},ashVisor:{key:'critDmg',val:.12},frostCrown:{key:'haste',val:.06},cinderHelm:{key:'statusDmg',val:.14},raiderMask:{key:'luck',val:.12},
+ boots:{key:'luck',val:.08},greaves:{key:'maxHp',val:22},striders:{key:'dodgeSave',val:.12},galeBoots:{key:'moveSpd',val:.05},emberTreads:{key:'statusDmg',val:.12},ashBoots:{key:'speed',val:.07},
+ gloves:{key:'crit',val:.05},gauntlets:{key:'pierce',val:.1},wraps:{key:'magic',val:.1},bloodGrips:{key:'leech',val:.02},runicGloves:{key:'haste',val:.05},cinderGrips:{key:'statusDmg',val:.12},raiderGloves:{key:'luck',val:.1},
+ uGreedRing:{key:'luck',val:.15},uChronoCharm:{key:'haste',val:.1},uBloodCleaver:{key:'bossDmg',val:.18},uCrowMantle:{key:'dodgeSave',val:.18},
+ uEmberBlade:{key:'statusDmg',val:.22},uAegisCrown:{key:'maxHp',val:45},uPhantomBoots:{key:'moveSpd',val:.08},uAstralGauntlets:{key:'magic',val:.2}
+};
+const uniqueDefs={
+ uGreedRing:{fam:'ring',desc:'背包每占用 8 格，攻击力 +4%、寻宝率 +6%（最高 8 层，当前可随背包负荷动态生效）。'},
+ uChronoCharm:{fam:'pendant',desc:'完美闪避或完美招架后，所有技能剩余冷却立即缩短 1.5 秒。'},
+ uBloodCleaver:{fam:'axe',desc:'重击消耗 6% 当前生命，必定暴击并引发 200% 范围血爆。'},
+ uCrowMantle:{fam:'robe',desc:'闪避后 2.5 秒内移速 +20%，下一次攻击必定暴击并额外 +25% 伤害。'},
+ uEmberBlade:{fam:'sword',desc:'轻重击必定点燃敌人；命中燃烧目标时触发 75% 范围余烬溅射。'},
+ uAegisCrown:{fam:'crownHelm',desc:'每 8 秒自动获得 10% 最大生命护盾；持有护盾期间攻击力 +18%。'},
+ uPhantomBoots:{fam:'striders',desc:'搜寻宝箱与尸骸速度 +45%，闪避无敌延长，闪避穿过敌人造成 120% 影斩伤害。'},
+ uAstralGauntlets:{fam:'runicGloves',desc:'释放 Q/E/R 技能有 30% 概率追加一次 150% 范围星陨震波并回复 15 耐力。'}
+};
+const runeDefs={
+ runeEmber:{name:'赤焰符文',grade:2,color:'#ff7b47',weapon:{txt:'攻击 35% 概率点燃目标',proc:'burn'},armor:{txt:'受击释放反伤火环',proc:'fireThorns'},acc:{txt:'异常增伤 +15%',stat:{statusDmg:.15}}},
+ runeFrost:{name:'寒霜符文',grade:2,color:'#7ce4ff',weapon:{txt:'重击附加寒霜减速',proc:'chill'},armor:{txt:'护甲减伤 +5%',stat:{armor:.05}},acc:{txt:'暴击率 +6%',stat:{crit:.06}}},
+ runeTempest:{name:'疾雷符文',grade:2,color:'#ffe066',weapon:{txt:'攻速 +10%',stat:{speed:.1}},armor:{txt:'闪避耐耗 −12%',stat:{dodgeSave:.12}},acc:{txt:'移速 +6%',stat:{moveSpd:.06}}},
+ runeVamp:{name:'血契符文',grade:2,color:'#ff637d',weapon:{txt:'吸血 +2.2%',stat:{leech:.022}},armor:{txt:'最大生命 +28',stat:{maxHp:28}},acc:{txt:'击杀回复 4% 生命',proc:'killHeal'}},
+ runeArcane:{name:'秘法符文',grade:3,color:'#c796ff',weapon:{txt:'技伤 +18%',stat:{magic:.18}},armor:{txt:'冷却 −7%',stat:{haste:.07}},acc:{txt:'技伤 +14% · 冷却 −4%',stat:{magic:.14,haste:.04}}},
+ runeTitan:{name:'泰坦符文',grade:3,color:'#f7c46c',weapon:{txt:'首领增伤 +16%',stat:{bossDmg:.16}},armor:{txt:'完美招架获 8% 护盾',proc:'parryShield'},acc:{txt:'破甲 +14%',stat:{pierce:.14}}},
+ runeGreed:{name:'贪婪符文',grade:3,color:'#ffd55a',weapon:{txt:'击杀额外掉落金币',proc:'killGold'},armor:{txt:'搜箱速度 +25%',proc:'fastSearch'},acc:{txt:'寻宝率 +14%',stat:{luck:.14}}},
+ runeEclipse:{name:'蚀月符文',grade:4,color:'#ff5868',weapon:{txt:'暴击伤害 +28%',stat:{critDmg:.28}},armor:{txt:'减伤 +5% · 生命 +30',stat:{armor:.05,maxHp:30}},acc:{txt:'暴击 +8% · 暴伤 +18%',stat:{crit:.08,critDmg:.18}}}
+};
+const runeKeys=Object.keys(runeDefs);
+const runeSlotKind=type=>type===0?'weapon':(type===1||type===3)?'armor':'acc';
 const gearSets={
- watch:{id:'watch',name:'守夜铁壁',color:'#f4c977',items:['wallSword','soulPlate','muteBell','crownHelm','greaves','gauntlets'],b2:'招架额外回耐 +25，格挡减伤额外 +15%',b4:'完美招架释放守夜震波（220% 范围反击 + 12% 生命护盾）'},
+ watch:{id:'watch',name:'守夜铁壁',color:'#f4c977',items:['wallSword','soulPlate','muteBell','crownHelm','greaves','gauntlets','uAegisCrown'],b2:'招架额外回耐 +25，格挡减伤额外 +15%',b4:'完美招架释放守夜震波（220% 范围反击 + 12% 生命护盾）'},
  frost:{id:'frost',name:'霜林游侠',color:'#7ce4ff',items:['spear','spinePike','snowCoat','prismDrop','frostCrown','galeBoots','gloves'],b2:'对冰冻目标暴击 +15%，移速 +6%',b4:'暴击命中非首领 30% 概率冻结 1.2 秒并爆发冰刺溅射'},
- blood:{id:'blood',name:'血契狂战',color:'#ff7a84',items:['axe','sandSabre','plate','ashVisor','emberTreads','bloodGrips'],b2:'重击伤害 +18%，装备吸血效率 +30%',b4:'生命低于 55% 时攻击 +22%，重击命中获得 8% 生命护盾'},
- astral:{id:'astral',name:'星界秘法',color:'#c796ff',items:['sabre','robe','orbitRing','hood','striders','runicGloves','wraps'],b2:'技能伤害 +18%，冷却下限放宽至 28% 并额外 −8%',b4:'释放技能后向最近敌人发射追踪星矢（135% 技伤）'}
+ blood:{id:'blood',name:'血契狂战',color:'#ff7a84',items:['axe','sandSabre','plate','ashVisor','emberTreads','bloodGrips','uBloodCleaver'],b2:'重击伤害 +18%，装备吸血效率 +30%',b4:'生命低于 55% 时攻击 +22%，重击命中获得 8% 生命护盾'},
+ astral:{id:'astral',name:'星界秘法',color:'#c796ff',items:['sabre','robe','orbitRing','hood','striders','runicGloves','wraps','uAstralGauntlets'],b2:'技能伤害 +18%，冷却下限放宽至 28% 并额外 −8%',b4:'释放技能后向最近敌人发射追踪星矢（135% 技伤）'},
+ ember:{id:'ember',name:'烬焰审判',color:'#ff8e47',items:['emberSword','cinderMail','pendant','cinderHelm','ashBoots','cinderGrips','uEmberBlade'],b2:'重击与技能命中附带 3 秒灼烧，灼烧伤害 +35%',b4:'命中燃烧目标每累计 3 次触发「烬焰审判」范围焰爆（210% 技伤并引燃周围）'},
+ raider:{id:'raider',name:'夜行掠夺者',color:'#5cf0b8',items:['knife','mossGreaves','brace','raiderMask','boots','raiderGloves','uPhantomBoots'],b2:'移速 +10%、搜箱速度 +30%、寻宝率 +15%',b4:'闪避后 2.5 秒内暴击 +25%，暴击击杀额外掉落金币并有概率追加材料'}
 };
 const itemSetMap={};
 for(const s of Object.values(gearSets))for(const k of s.items)itemSetMap[k]=s.id;
 function activeSets(){
- const counts={watch:0,frost:0,blood:0,astral:0};
+ const counts={watch:0,frost:0,blood:0,astral:0,ember:0,raider:0};
  for(const g of p?.gear||[])if(g&&itemSetMap[g.key])counts[itemSetMap[g.key]]++;
  return counts
 }
@@ -3933,13 +4017,91 @@ function temperStep(o){
  if(o.type===5)return .02;
  return .01
 }
-function affix(key){
+function gearMods(o){
+ if(!o||o.kind!=='gear')return [];
+ if(Array.isArray(o.mods))return o.mods;
+ return [o.mod,o.mod2].filter(Boolean)
+}
+function syncLegacyMods(o){
+ if(!o||o.kind!=='gear')return;
+ const ms=gearMods(o);
+ o.mods=ms;o.mod=ms[0]||null;o.mod2=ms[1]||null
+}
+function affixRow(key){return cfg.affixes.find(r=>r[1]===key)}
+function makeAffixObj(key,grade,tierId,slotIdx=0,m3=false){
+ const row=affixRow(key)||cfg.affixes[0],gt=gearTiers[clamp(tierId||0,0,2)];
+ const mult=(0.72+grade*0.36)*(slotIdx===0?1:slotIdx===1?0.88:0.78)*gt.modMul*(m3?1.12:1)*random(.88,1.14);
+ const raw=row[2]*mult;
+ const val=flatAffixes.has(key)?max(1,round(raw)):round(raw*1000)/1000;
+ return {name:row[0],key,value:val}
+}
+function rollGearMods(o,lockedIdx=[]){
+ const targetCnt=[0,1,2,3,3][clamp(o.grade,0,4)];
+ const old=gearMods(o),kept=new Map();
+ for(const i of lockedIdx)if(old[i])kept.set(i,{...old[i]});
+ const used=new Set([...kept.values()].map(m=>m.key));
+ const pool=(slotAffixPool[o.type]||cfg.affixes.map(r=>r[1])).concat(cfg.affixes.map(r=>r[1]));
+ const out=[];
+ for(let i=0;i<targetCnt;i++){
+  if(kept.has(i)){out.push(kept.get(i));continue}
+  const avail=pool.filter(k=>!used.has(k));
+  const pickKey=avail.length?pick(avail):cfg.affixes[i%cfg.affixes.length][1];
+  used.add(pickKey);
+  out.push(makeAffixObj(pickKey,o.grade,o.tier||0,i,!!o.m3))
+ }
+ return out
+}
+function itemRuneStat(o,key){
  let n=0;
- for(let g of p.gear){
-  if(g?.mod?.key===key)n+=g.mod.value;
-  if(g?.mod2?.key===key)n+=g.mod2.value
+ if(!o?.runes?.length)return 0;
+ const sk=runeSlotKind(o.type);
+ for(const rk of o.runes){
+  const ef=runeDefs[rk]?.[sk];
+  if(ef?.stat?.[key])n+=ef.stat[key]
  }
  return n
+}
+function itemAffixVal(o,key){
+ if(!o||o.kind!=='gear')return 0;
+ let n=0;
+ for(const m of gearMods(o))if(m.key===key)n+=m.value;
+ const imp=gearImplicits[o.key];
+ if(imp&&imp.key===key)n+=imp.val;
+ n+=itemRuneStat(o,key);
+ return n
+}
+function affix(key){
+ let n=0;
+ for(let g of p?.gear||[])if(g)n+=itemAffixVal(g,key);
+ return n
+}
+function hasMythicMod(id){return (p?.gear||[]).some(g=>g?.mythicMod===id)}
+function hasRuneProc(proc){
+ for(let g of p?.gear||[]){
+  if(!g?.runes?.length)continue;
+  const sk=runeSlotKind(g.type);
+  for(const rk of g.runes)if(runeDefs[rk]?.[sk]?.proc===proc)return true
+ }
+ return false
+}
+function greedRingStacks(){
+ if(!wearing('uGreedRing'))return 0;
+ const used=(p?.bag||[]).reduce((s,o)=>s+o.w*o.h,0);
+ return min(8,floor(used/8))
+}
+function searchSpeedMul(){
+ let m=1;
+ if(setCount('raider')>=2)m+=.3;
+ if(wearing('uPhantomBoots'))m+=.45;
+ if(hasRuneProc('fastSearch'))m+=.25;
+ return m
+}
+function gearLuckBonus(){
+ let l=affix('luck');
+ if(setCount('raider')>=2)l+=.15;
+ if(hasMythicMod('greedBlade'))l+=.12;
+ l+=greedRingStacks()*.06;
+ return l
 }
 const SAFE_W=2;
 let safe={level:0,items:[]},bestiary={},loadouts=[null,null,null];
@@ -4010,14 +4172,14 @@ const safeUpgradeCost=()=>safe.level>=1?0:(relicMilestones().freeSafe?0:140);
 function stat(k){
  let [s,arm,ring,helm,boots,gloves]=p.gear,m=relicMilestones(),sets=activeSets(),ab=achBonus(),pg=paragonStats(),f=trip?.flags||{};
  const shielded=(f.shield||0)>0,dom=(f.bloodDomain||0)>0,intent=talent(9)?(f.swordIntent||0):0;
- const maxHp=H.hp+(helm?.val||0)+bonus.hp+pg.hp+(m.heroBoost?15:0)+ab.hp;
+ const maxHp=H.hp+(helm?.val||0)+round(affix('maxHp'))+bonus.hp+pg.hp+(m.heroBoost?15:0)+ab.hp;
  return ({
-  power:(H.power+(s?.val||0))*pg.power*(m.curator?1.06:1)*(1+(f.combo>=B.combo?bonus.power:0)+(shielded?talent(17):0)+intent*.025+(dom?.22:0))*(f.runic>0?1.12:1)*(sets.blood>=4&&p.hp<maxHp*.55?1.22:1)*(f.furyTonic>0?1.25:1),
-  armor:min(.75,H.armor+(arm?.val||0)+pg.armor+(shielded?career.ranks[17]*.04:0)+(f.ironTonic>0?.15:0)),
-  crit:min(.92,H.crit+(ring?.val||0)+bonus.crit+(m.heroBoost?.03:0)+(wearing('ashVisor')&&p.hp<maxHp*.5?.1:0)+intent*.02),
+  power:(H.power+(s?.val||0))*pg.power*(m.curator?1.06:1)*(1+(f.combo>=B.combo?bonus.power:0)+(shielded?talent(17):0)+intent*.025+(dom?.22:0)+greedRingStacks()*.04)*(f.runic>0?1.12:1)*(wearing('uAegisCrown')&&shielded?1.18:1)*(sets.blood>=4&&p.hp<maxHp*.55?1.22:1)*(f.furyTonic>0?1.25:1),
+  armor:min(.75,H.armor+(arm?.val||0)+affix('armor')+pg.armor+(shielded?career.ranks[17]*.04:0)+(f.ironTonic>0?.15:0)),
+  crit:min(.95,H.crit+(ring?.val||0)+affix('crit')+bonus.crit+(m.heroBoost?.03:0)+(wearing('ashVisor')&&p.hp<maxHp*.5?.1:0)+(f.raiderCrit>0?.25:0)+intent*.02),
   hp:maxHp,
-  move:min(1.52,1+(boots?.val||0)+(sets.frost>=2?.06:0)+(f.shadowHaste>0?.18:0)),
-  critDmg:H.critDmg+(gloves?.val||0),
+  move:min(1.62,1+(boots?.val||0)+affix('moveSpd')+(sets.frost>=2?.06:0)+(sets.raider>=2?.1:0)+(f.shadowHaste>0?.18:0)+(f.crowHaste>0?.2:0)),
+  critDmg:H.critDmg+(gloves?.val||0)+affix('critDmg'),
   speed:1+(f.wind?bonus.speed:0)+affix('speed')+(f.shadowHaste>0?.15:0)+(dom?.28:0),
   leech:(affix('leech')*(sets.blood>=2?1.3:1)+(dom?.08:0))*(f.unyielding>0?1+career.ranks[18]*.35:1),
   cd:max(sets.astral>=2?.28:.36,1-bonus.haste-affix('haste')-pg.cd-(sets.astral>=2?.08:0)),
@@ -4119,6 +4281,9 @@ function spoils(e){
   else if(worldTier===1)drop(e,'gear',loot('erodeCore',2,rndInt(1,2)));
   const relicChance=[.45,.65,.85][mode];
   if(Math.random()<relicChance)drop(e,'gear',enemyPrize(e));
+  const rPool=worldTier>=2?runeKeys:worldTier===1?runeKeys.slice(0,7):runeKeys.slice(0,4);
+  drop(e,'gear',loot(pick(rPool)));
+  if(Math.random()<[.08,.12,.18][worldTier])drop(e,'gear',loot(pick(uniqueKeys),4,1,worldTier));
   if(worldTier>=1){
    const tomePool=['tomeAstral','tomeBlood'];
    const missing=tomePool.filter(tk=>skillRank(tomeToSkill[tk])<3);
@@ -4130,6 +4295,10 @@ function spoils(e){
   drop(e,'gear',enemyPrize(e));
   if(worldTier>=2&&Math.random()<.5)drop(e,'gear',loot('nightCore',3,1));
   else if(worldTier===1&&Math.random()<.45)drop(e,'gear',loot('erodeCore',2,1));
+  if(Math.random()<.22){
+   const rPool=worldTier>=2?runeKeys:worldTier===1?runeKeys.slice(0,7):runeKeys.slice(0,4);
+   drop(e,'gear',loot(pick(rPool)))
+  }
   let bonusRoll=Math.random();
   if(bonusRoll<.25)drop(e,'gear',loot('dust',0,1));
   else if(bonusRoll<.40)drop(e,'gear',loot(localPick(plans,z),tierForEnemy(e)));
@@ -4358,7 +4527,9 @@ function eventCommand(act){
   }
   const box={x:ev.x,y:ev.y,chest:true,kind:'chest',prop:true,items:[],total:0,size:5,searched:false,revealed:0,id:chests.length};
   const gRelic=Math.random()<.2?4:Math.random()<.55?3:2;
-  const forced=[loot(localPick(relicPools[gRelic],z),gRelic),loot(localPick(materials,z),max(2,gRelic-1),2),loot('dust',0,2),loot('coin',0,rndInt(35,65))];
+  const rPool=worldTier>=2?runeKeys:worldTier===1?runeKeys.slice(0,7):runeKeys.slice(0,4);
+  const forced=[loot(localPick(relicPools[gRelic],z),gRelic),loot(pick(rPool)),loot(localPick(materials,z),max(2,gRelic-1),2),loot('dust',0,2),loot('coin',0,rndInt(35,65))];
+  if(Math.random()<.15)forced.unshift(loot(pick(uniqueKeys),4,1,worldTier));
   for(const it of forced){let cell=chestSpace(box,it);if(cell)box.items.push(Object.assign(it,cell,{known:false}))}
   box.total=box.items.length;chests.push(box);
   sound('boss',ev.x,.95);jolt(4);leavePanel();toast('诅咒已破！击退伏击者开启 5×5 秘匣',2.8);saveSoon();return
@@ -4755,7 +4926,7 @@ function swordIntentWave(a){
 }
 function tickBoons(dt){
  const f=trip.flags;
- for(let k of ['wind','chainTime','wardTime','extraRoll','slow','runic','furyTonic','ironTonic','flameTonic','qSurge','shadowHaste','bloodHeavy','bloodDomain','unyielding','oathCd','swordIntentTime'])if(f[k]&&(f[k]-=dt)<=0){
+ for(let k of ['wind','chainTime','wardTime','extraRoll','slow','runic','furyTonic','ironTonic','flameTonic','qSurge','shadowHaste','bloodHeavy','bloodDomain','unyielding','oathCd','swordIntentTime','crowHaste','raiderCrit','critCdLock'])if(f[k]&&(f[k]-=dt)<=0){
   delete f[k];
   if(k==='chainTime')delete f.combo;
   if(k==='wardTime'){const had=f.shield>0;delete f.shield;if(had)triggerOathWave()}
@@ -4797,7 +4968,9 @@ function action(k,pointer,m){
   if(paid&&!cost(paid))return true;
   delete trip.flags.extraRoll;
   let a=m.len>.05?m.angle:(p.face===1?0:PI);
-  p.act={k,a,paid,extra,origin:{x:p.x,y:p.y},age:0,total:H.dodge};p.inv=H.dodge+.08;p.cd.roll=H.dodgeCD;
+  p.act={k,a,paid,extra,origin:{x:p.x,y:p.y},age:0,total:H.dodge,phantomSeen:new Set};p.inv=H.dodge+(wearing('uPhantomBoots')?.2:.08);p.cd.roll=H.dodgeCD;
+  if(wearing('uCrowMantle')){trip.flags.crowHaste=2.5;trip.flags.crowStrike=true}
+  if(setCount('raider')>=4)trip.flags.raiderCrit=2.5;
   delete trip.flags.agile;
   p.vx=p.vy=0;p.guard=false;sound('dodge');return true
  }
@@ -4832,6 +5005,11 @@ function setAttack(k,a){
    combo:p.combo,advance:0,nextGhost:0,lastTrail:null,whoosh:false,face:p.face,skId:sk?.id||k,skRank:rk};
  if(skill&&f.counter){act.boost=bonus.counter>=2?.45:combat.counter;delete f.counter}
  if(k==='light'&&f.blood){act.sureCrit=true;if(f.blood>1)f.blood--;else delete f.blood}
+ if((k==='light'||k==='heavy')&&f.crowStrike){act.sureCrit=true;act.crowAmp=.25;delete f.crowStrike}
+ if(k==='heavy'&&wearing('uBloodCleaver')&&!home){
+  const drain=max(1,round(p.hp*.06));
+  if(p.hp>drain){p.hp-=drain;act.sureCrit=true;act.bloodCleaver=true;label(p.x,p.y-58,'血誓 −'+drain,'#ff6b7d',9)}
+ }
  if(f.sprint&&bonus.march)act.refund=min(H.dodgeCost,f.sprint*B.march[bonus.march-1]);
  if(k==='light'&&wearing('sandSabre')&&(p.running||f.sprint)){
   for(let j=0;j<combat.sand;j+=2){let old={x:p.x,y:p.y};move(p,a,2);if(range(old,p)<1)break}
@@ -4852,6 +5030,12 @@ function setAttack(k,a){
    if(sk.id==='shieldCharge')gainShield(stat('hp')*(rk>=2?.18:.12),4)
   }
   if(wearing('runicGloves'))f.runic=3;
+  if(!home&&hasMythicMod('echoCast')&&p.cd[k]>0&&Math.random()<.22){
+   p.cd[k]*=.6;label(p.x,p.y-68,'✦ 法术回响 · 冷却 −40%','#d2b2ff',10)
+  }
+  if(!home&&wearing('uAstralGauntlets')&&Math.random()<.3){
+   restoreSt(15);pulse(p,112,1.5,'#c796ff',true);label(p.x,p.y-74,'★ 星陨双发','#e2c4ff',10)
+  }
   if(!home&&setCount('astral')>=4){
    const tE=closest(p);
    if(tE){
@@ -5166,6 +5350,7 @@ function strike(act){
    if(e.frostSlow>0)extra+=.18;
    if(flags.bloodHeavy>0){extra+=.22;delete flags.bloodHeavy}
    if(e.hp<e.max*combat.lastQuarter)extra+=talent(6);
+   if(hasMythicMod('unstoppableHeavy')){extra+=.2;if(['shell','centurion','bastion'].includes(e.cast?.k))e.cast=null}
    if(bonus.crack&&['shell','centurion','bastion'].includes(e.cast?.k))e.cast=null;
    if(casting&&!e.boss&&wearing('muteBell'))flags.freeBlock=true
   }
@@ -5176,6 +5361,7 @@ function strike(act){
   }
   if(!hits++){
    repaySprint(act);
+   if(act.bloodCleaver){pulse(e,92,2,'#ff4558',false);effect('crest',e,.42,{r:92,inner:0,col:'#ff4558'});label(e.x,e.y-e.h-18,'★ 血誓断罪','#ff7a84',11)}
    if(heavy&&wearing('bloodGrips'))heal(3);
    if(heavy&&setCount('blood')>=4)gainShield(stat('hp')*.08);
    if(fin)restoreSt(talent(3));
@@ -5220,6 +5406,11 @@ function playAction(act,dt){
  if(k==='dash')surge(act);
  else if(k==='roll'){
   move(p,a,H.rollSpeed*step);
+  if(!home&&wearing('uPhantomBoots')){
+   for(let q of enemiesUp())if(!act.phantomSeen?.has(q)&&range(p,q)<=34+q.r){
+    act.phantomSeen?.add(q);damage(q,1.2,a,28,false,false,'light')
+   }
+  }
   if(rand()<.48)burst(p.x,p.y-5,'#bfbada',2)
  }else if(k!=='star'&&!act.hit){
   if(k==='heavy'&&!act.whoosh&&act.age>=act.hitAt*.68){
@@ -5254,6 +5445,10 @@ function canStart(next){
 }
 function heroStep(dt){
  p.inv=max(0,p.inv-dt);p.wait-=dt;p.link-=dt;p.flash-=dt;
+ if(!home&&wearing('uAegisCrown')){
+  trip.flags.aegisCd=(trip.flags.aegisCd||0)-dt;
+  if(trip.flags.aegisCd<=0){trip.flags.aegisCd=8;gainShield(stat('hp')*.1,6)}
+ }
  for(let k in p.cd)p.cd[k]=max(0,p.cd[k]-dt);
  let m=walkVector(),moving=m.len>.05;
  if(buffer){
@@ -5328,7 +5523,17 @@ function damage(e,mul,a,push,skill=false,dotHit=false,motion='parry',move=null,a
   f.combo=min(B.combo,(f.combo||0)+1);f.chainTime=B.comboTime
  }
  if(!dotHit&&motion==='heavy'&&setCount('blood')>=2)mul*=1.18;
+ if(!dotHit&&(e.boss||e.elite))mul*=1+affix('bossDmg');
+ if(!dotHit&&(e.boss||e.elite||e.affix==='fortified'))mul*=1+affix('pierce');
+ if(!dotHit&&(e.burn>0||e.freeze>0||e.shock>0||e.bleed>0))mul*=1+affix('statusDmg');
+ if(!dotHit&&act?.crowAmp)mul*=1+act.crowAmp;
+ if(!dotHit&&hasMythicMod('execute')&&e.hp<e.max*.25)mul*=e.boss?1.18:1.35;
  if(!dotHit&&!skill&&trip.flags.flameTonic>0){mul*=1.15;e.burn=max(e.burn||0,3);e.tick=.35}
+ if(!dotHit&&((motion==='heavy'||skill)&&setCount('ember')>=2||(!skill&&wearing('uEmberBlade'))||(!skill&&hasRuneProc('burn')&&Math.random()<.35))){
+  e.burn=max(e.burn||0,3);e.tick=min(e.tick||.35,.35);
+  if(setCount('ember')>=2)e.burnMul=max(e.burnMul||1,1.35)
+ }
+ if(!dotHit&&motion==='heavy'&&hasRuneProc('chill'))e.frostSlow=max(e.frostSlow||0,2.5);
  if(e.vuln>0)mul*=1.12;
  if(talent(28)){
   const statusCnt=(e.burn>0?1:0)+(e.freeze>0?1:0)+(e.shock>0?1:0)+(e.bleed>0?1:0);
@@ -5342,7 +5547,7 @@ function damage(e,mul,a,push,skill=false,dotHit=false,motion='parry',move=null,a
  let n=round(stat('power')*mul*(crit?stat('critDmg')+bleedCrit+(act?.sureCrit&&bonus.blood>=2?.3:0):1)*(skill?stat('magic'):1));
  if(act?.sureCrit&&bonus.blood>=3&&!act.bloodPaid){restoreSt(B.stamina);act.bloodPaid=true}
  if(['bastion','shell','centurion'].includes(e.cast?.k)&&motion!=='heavy'&&motion!=='parry'&&(p.x-e.x)*e.face>0){
-  n=max(1,round(n*.27));sound('guard',e.x);label(e.x,e.y-53,'格挡','#ffdc85',8)
+  n=max(1,round(n*min(.85,.27+affix('pierce')*.6)));sound('guard',e.x);label(e.x,e.y-53,'格挡','#ffdc85',8)
  }
  if(!dotHit&&e.type!=='stitch'){
   const doll=enemies.find(o=>o.alive&&o.type==='stitch'&&o.thread===e.id&&range(o,e)<135);
@@ -5360,6 +5565,9 @@ function damage(e,mul,a,push,skill=false,dotHit=false,motion='parry',move=null,a
    if(trip.flags.bloodDomainHits>=5){trip.flags.bloodDomainHits=0;gainShield(stat('hp')*.1,4)}
   }
   if(crit){
+   if(hasMythicMod('critCd')&&!(trip.flags.critCdLock>0)){
+    trip.flags.critCdLock=.5;for(const sk of skills)reduceCooldown(sk,.3)
+   }
    if(!skill&&career.ranks[7]>0){
     e.bleed=3;e.bleedStacks=min(3,(e.bleedStacks||0)+1);e.bleedPower=max(e.bleedPower||0,career.ranks[7]*.18);e.bleedTick=e.bleedTick||.8
    }
@@ -5388,7 +5596,23 @@ function damage(e,mul,a,push,skill=false,dotHit=false,motion='parry',move=null,a
   effect('contact',{x:e.x,y:e.y-e.h*.47},.19+force*.018,{a,force,crit,col:move?.color||spec.color,motion,style:move?.key});
   if(!e.boss&&!e.elite&&e.type!=='knight'&&!e.cast)e.stun=max(.12,e.stun)
  }
+ if(!dotHit&&hasMythicMod('bloodShield')){
+  trip.flags.bsDmg=(trip.flags.bsDmg||0)+n;
+  if(trip.flags.bsDmg>=180){trip.flags.bsDmg-=180;gainShield(stat('hp')*.04,4)}
+ }
+ if(!dotHit&&e.burn>0&&e.alive){
+  if(wearing('uEmberBlade')&&!skill)pulse(e,64,.75,'#ff8e47',false);
+  if(setCount('ember')>=4){
+   e.emberHits=(e.emberHits||0)+1;
+   if(e.emberHits>=3){
+    e.emberHits=0;pulse(e,96,2.1,'#ff7b38',true);
+    for(let q of enemiesUp())if(range(q,e)<=96+q.r){q.burn=max(q.burn||0,3);q.tick=.35;q.burnMul=max(q.burnMul||1,1.35)}
+    label(e.x,e.y-e.h-18,'❖ 烬焰审判','#ff9e58',12)
+   }
+  }
+ }
  if(e.hp<=0){
+  e.killedByCrit=!!crit;
   if(!dotHit&&!e.summon){
    if(bonus.blood)trip.flags.blood=bonus.blood>=4?2:1;
    if(bonus.borrow&&e.burn>0&&act&&!act.borrowed){
@@ -5420,6 +5644,12 @@ function defeat(e,allowShards=true){
   if(skillRank('bloodDomain')>=3&&(trip.flags.bloodDomainExt||0)<3){trip.flags.bloodDomain+=1;trip.flags.bloodDomainExt=(trip.flags.bloodDomainExt||0)+1}
  }
  if(e.freeze>0&&wearing('snowCoat'))restoreSt(guardCost());
+ if(hasRuneProc('killHeal'))heal(stat('hp')*.04);
+ if(hasRuneProc('killGold')||hasMythicMod('greedBlade'))drop(e,'coin',max(2,round((e.boss?24:e.elite?10:4)*(hasMythicMod('greedBlade')?1.2:1))));
+ if(setCount('raider')>=4&&e.killedByCrit){
+  drop(e,'coin',e.boss?20:e.elite?10:5);
+  if(!bossRush&&Math.random()<.22)drop(e,'gear',loot(localPick(materials,e.zone??zoneAt(e.home.x,e.home.y)),tierForEnemy(e),1))
+ }
  e.alive=false;kills++;bestiary[e.type]=(bestiary[e.type]||0)+1;
  advanceContract('zoneKill',1,e.zone);
  if(e.elite&&e.type!=='mimic')advanceContract('elite',1);
@@ -5449,6 +5679,7 @@ function hurt(n,a,source,projectile=false){
  if(p.inv>0){
   if(p.act?.k==='roll'&&!p.act.evaded){
    p.act.evaded=true;if(talent(16))flags.evaded=true;
+   if(wearing('uChronoCharm')){for(const sk of skills)reduceCooldown(sk,1.5);label(p.x,p.y-64,'★ 逆时 · 冷却 −1.5s','#9ce8ff',10)}
    triggerOathProc();
    if(bonus.speed)flags.wind=B.windTime;
    if(bonus.ghost&&!p.act.extra){
@@ -5470,7 +5701,9 @@ function hurt(n,a,source,projectile=false){
   }
  };
  if(p.guard&&p.parryTime>0){
-  p.inv=.55;restoreSt(25+(setCount('watch')>=2?25:0));
+  p.inv=.55;restoreSt(25+(setCount('watch')>=2?25:0)+round(affix('parrySt')));
+  if(wearing('uChronoCharm')){for(const sk of skills)reduceCooldown(sk,1.5);label(p.x,p.y-64,'★ 逆时 · 冷却 −1.5s','#9ce8ff',10)}
+  if(hasRuneProc('parryShield'))gainShield(stat('hp')*.08,4);
   achievements.parries=(achievements.parries||0)+1;checkAchievements();
   if(talent(15))flags.riposte=true;
   triggerOathProc();
@@ -5505,6 +5738,7 @@ function hurt(n,a,source,projectile=false){
  }
  if(d>=stat('hp')*.15&&career.ranks[18]>0)flags.unyielding=4;
  breakRecall();p.hp=max(0,p.hp-d);p.inv=.53;p.flash=block?.11:.24;
+ if(d>0&&hasRuneProc('fireThorns')){pulse(p,66,.65,'#ff7b47',true)}
  if(d>0&&enemies.some(e=>e.alive&&e.boss&&e.aggro))bossHitTaken=true;
  if(!(flags.bloodDomain>0)){p.vx=cos(a)*(block?38:116);p.vy=sin(a)*(block?38:116)*depth}
  if(d||block)label(p.x,p.y-47,(block?'格挡 ':'')+'−'+d,block?cream:'#ff7065',12);
@@ -6029,14 +6263,15 @@ function localPick(pool,z){
  const extra=local.length*(J.localWeight-1);
  return Math.random()*(pool.length+extra)<extra?pick(local):pick(pool)
 }
-const family=key=>heritage.get(key)?.[3]||key;
-const traitText=key=>heritage.has(key)?'<small style="color:#ffcf89">✦ '+heritage.get(key)[5]+'</small>':extraTraits[key]?'<small style="color:#ffcf89">✦ '+extraTraits[key]+'</small>':'';
+const family=key=>heritage.get(key)?.[3]||uniqueDefs[key]?.fam||(key==='emberSword'?'sword':key);
+const traitText=key=>uniqueDefs[key]?'<div class="uniqTag">★ 唯一暗金特效</div><small style="color:#ffcf89;display:block">'+uniqueDefs[key].desc+'</small>':heritage.has(key)?'<small style="color:#ffcf89">✦ '+heritage.get(key)[5]+'</small>':extraTraits[key]?'<small style="color:#ffcf89">✦ '+extraTraits[key]+'</small>':'';
 const originText=k=>province.has(k)?expedition.zones[province.get(k)][0]:'';
 function affinity(key,mat){
  const row=heritage.get(key);
  return row&&mat?.key===row[1][0]?cfg.affixes[row[4]]:null
 }
-const gearKeys=expedition.items.filter(row=>row[4]==='gear').map(row=>row[0]),plans=gearKeys.map(k=>'bp_'+k);
+const uniqueKeys=Object.keys(uniqueDefs);
+const gearKeys=expedition.items.filter(row=>row[4]==='gear'&&!uniqueDefs[row[0]]).map(row=>row[0]),plans=gearKeys.map(k=>'bp_'+k);
 for(let [j,k] of gearKeys.entries())expedition.items.push([plans[j],expedition.items.find(v=>v[0]===k)[1]+'图纸',1,1,'plan',12]);
 const materials=expedition.items.filter(row=>row[4]==='material').map(row=>row[0]);
 const relicInfo={
@@ -6167,29 +6402,32 @@ function relicIcon(key){
  }
 }
 const catalog=Object.fromEntries(expedition.items.map(row=>[row[0],row]));
-const kinds={flash:'照明',currency:'金币',gear:'装备',relic:'收藏品',material:'材料',potion:'补给',return:'回城',plan:'图纸',temper:'强化材料',core:'高阶晶核',tonic:'战术补给',tome:'技能残卷'};
+const kinds={flash:'照明',currency:'金币',gear:'装备',relic:'收藏品',material:'材料',potion:'补给',return:'回城',plan:'图纸',temper:'强化材料',core:'高阶晶核',tonic:'战术补给',tome:'技能残卷',rune:'符文'};
 const rndInt=(lo,hi)=>floor(random(lo,hi+1));
-const itemColor=o=>tiers[o.grade][1];
-const cloneItem=o=>({...o,mod:o.mod?{...o.mod}:null,mod2:o.mod2?{...o.mod2}:null,id:serial++});
+const itemColor=o=>o?.unique?'#ff9e4a':tiers[o.grade][1];
+const cloneItem=o=>({...o,mod:o.mod?{...o.mod}:null,mod2:o.mod2?{...o.mod2}:null,mods:Array.isArray(o.mods)?o.mods.map(m=>({...m})):undefined,runes:Array.isArray(o.runes)?o.runes.slice():undefined,id:serial++});
 function loot(key,grade=0,count=1,tier=0){
  if(relicInfo[key])grade=relicInfo[key][0];
+ if(runeDefs[key])grade=runeDefs[key].grade;
+ if(uniqueDefs[key])grade=4;
  if(key==='erodeCore'||key==='tomeShield')grade=2;
  if(key==='nightCore'||key==='tomeAstral'||key==='tomeBlood')grade=3;
  let [,name,w,h,kind,base]=catalog[key];
  let o={id:serial++,key,kind,name,w,h,grade,count,turned:false,gx:0,gy:0,known:true,progress:0};
  if(kind==='gear'){
+  const isUniq=!!uniqueDefs[key];
   let gt=gearTiers[clamp(tier||0,0,2)],info=cfg.gear[base],waveMul=1+.22*(wave-1)/(wave+2);
   let tierMul=base===0?gt.atkMul:base===3?gt.hpMul:gt.defMul;
-  let famMul=({axe:1.26,plate:1.28,sabre:1.05,spear:1.14,robe:1.07,pendant:1.18,brace:1.1,knife:.91,hood:.86,crownHelm:1.16,ashVisor:1.08,frostCrown:1.12,greaves:1.16,striders:1.08,galeBoots:1.12,emberTreads:1.15,gauntlets:1.18,wraps:.9,bloodGrips:1.12,runicGloves:1.1})[family(key)]||1;
-  let v=info[3]*[.78,1.15,1.72,2.42,3.28][grade]*famMul*tierMul*(waveMul+cfg.growth.gearNight*(cycle-1))*random(.9,1.12);
-  let [statName,k,amount]=pick(cfg.affixes);
-  o.name=(grade?cfg.prefix[grade-1][base]:'行旅')+name;o.type=base;o.tier=gt.id;
+  let famMul=({axe:1.26,plate:1.28,sabre:1.05,spear:1.14,robe:1.07,pendant:1.18,brace:1.1,knife:.91,hood:.86,crownHelm:1.16,ashVisor:1.08,frostCrown:1.12,greaves:1.16,striders:1.08,galeBoots:1.12,emberTreads:1.15,gauntlets:1.18,wraps:.9,bloodGrips:1.12,runicGloves:1.1,cinderMail:1.14,cinderHelm:1.1,ashBoots:1.1,cinderGrips:1.12,raiderMask:1.04,raiderGloves:1.06})[family(key)]||1;
+  let v=info[3]*[.78,1.15,1.72,2.42,3.28][grade]*famMul*tierMul*(isUniq?1.08:1)*(waveMul+cfg.growth.gearNight*(cycle-1))*random(.9,1.12);
+  o.name=isUniq?name:(grade?cfg.prefix[grade-1][base]:'行旅')+name;o.type=base;o.tier=gt.id;
+  if(isUniq)o.unique=true;
   o.val=isFlatGear(base)?round(v):round(v*100)/100;
-  o.mod=grade>=2?{name:statName,key:k,value:round(amount*(grade-1)*gt.modMul*1000)/1000}:null;
-  if(gt.id>=2&&grade>=3){
-   let [s2,k2,a2]=pick(cfg.affixes.filter(row=>row[1]!==k));
-   o.mod2={name:s2,key:k2,value:round(a2*(grade-2)*gt.modMul*1000)/1000}
-  }
+  o.mods=rollGearMods(o);
+  o.mythicMod=grade>=4?pick(Object.keys(mythicMods)):null;
+  o.sockets=isUniq||grade>=4?2:grade>=2?1:0;
+  o.runes=[];
+  syncLegacyMods(o)
  }
  return o
 }
@@ -6204,7 +6442,7 @@ function makeItem(grade){
 const boxWeights={3:[600,290,92,16,2],4:[460,355,145,34,6],5:[300,360,240,82,18]};
 function rollTier(size){
  const wt=!home?(worldTiers[worldTier]||worldTiers[0]):worldTiers[0];
- const luck=!home?modes[mode].luck*wt.luck*covenantLuck()*paragonStats().luck*(relicMilestones().curator?1.1:1):1;
+ const luck=!home?modes[mode].luck*wt.luck*covenantLuck()*paragonStats().luck*(relicMilestones().curator?1.1:1)*(1+gearLuckBonus()):1;
  const base=boxWeights[size]||boxWeights[4];
  const row=base.map((w,i)=>w*luck**(i*.58));
  let r=Math.random()*row.reduce((a,b)=>a+b),g=4;
@@ -6258,7 +6496,7 @@ function sortPack(items=p.bag,width=BW,height=BH){
  return true
 }
 function stackOf(items,o){
- return items.find(k=>k!==o&&k.known&&k.key===o.key&&(o.kind==='currency'||(k.grade===o.grade&&['material','potion','plan','temper','core','tonic','tome','return','flash'].includes(o.kind))))
+ return items.find(k=>k!==o&&k.known&&k.key===o.key&&(o.kind==='currency'||(k.grade===o.grade&&['material','potion','plan','temper','core','tonic','tome','rune','return','flash'].includes(o.kind))))
 }
 function insert(o,items=p.bag,width=BW,height=BH,cell=null){
  let stack=stackOf(items,o);
@@ -6342,7 +6580,7 @@ function campNav(){
 }
 function price(o){
  if(o.kind==='currency')return o.count;
- const tierMul=o.kind==='gear'?[1,1.45,2.1][clamp(o.tier||0,0,2)]:1;
+ const tierMul=o.kind==='gear'?[1,1.45,2.1][clamp(o.tier||0,0,2)]*(o.unique?1.5:1):1;
  return max(o.legacyPrice||0,round((o.kind==='gear'?8:catalog[o.key][5])*[1,1.6,2.8,5,9][o.grade]*tierMul)*o.count)
 }
 function salePrice(o){return o.kind==='currency'?o.count+' 金':'售价 '+price(o)+' 金'}
@@ -6400,7 +6638,7 @@ function chestSpace(box,o){
  return best
 }
 // Chests hold relics, crafting materials, plus occasional temper stones or coins (never gear).
-const chestLootKinds=['relic','relic','relic','material','material','material','material','temper','coin'];
+const chestLootKinds=['relic','relic','relic','material','material','material','material','temper','coin','rune'];
 function makeChest(x,y,size){
  const z=zoneAt(x,y),[,lo,hi]=expedition.boxes[size],total=rndInt(lo,hi);
  const box={x,y,chest:true,kind:'chest',prop:true,items:[],total,size,searched:false,revealed:0,id:chests.length};
@@ -6408,7 +6646,8 @@ function makeChest(x,y,size){
   let grade=rollTier(size),o=null,cell=null;
   for(let j=0;j<22;j++){
    let cat=j===21?pick(['coin','temper','material']):pick(chestLootKinds);
-   let key=cat==='coin'?'coin':cat==='temper'?'dust':cat==='relic'?localPick(relicPools[grade],z):j===21?pick(['leaf','coreIron','wax','slag','ore','coal']):localPick(materials,z);
+   const rPool=worldTier>=2?runeKeys:worldTier===1?runeKeys.slice(0,7):runeKeys.slice(0,4);
+   let key=cat==='coin'?'coin':cat==='temper'?'dust':cat==='rune'?pick(rPool):cat==='relic'?localPick(relicPools[grade],z):j===21?pick(['leaf','coreIron','wax','slag','ore','coal']):localPick(materials,z);
    o=loot(key,cat==='temper'||cat==='coin'?0:grade,cat==='coin'?rndInt(6,13)*(grade+1):cat==='material'?rndInt(1,2):1);
    if(box.items.reduce((s,q)=>s+q.w*q.h,0)+o.w*o.h>size*size-(total-i-1))continue;
    cell=chestSpace(box,o);
@@ -6428,7 +6667,7 @@ function makeCorpse(x,y,rich=false){
  for(let i=0;i<gearCount;i++){
   let grade=rollGearGrade(rich?5:4),o=null,cell=null;
   for(let j=0;j<16;j++){
-   let key=j===15?pick(['ring','brace','pendant','wraps','orbitRing','prismDrop','muteBell']):localPick(gearKeys,z);
+   let key=j===15?pick(['ring','brace','pendant','wraps','orbitRing','prismDrop','muteBell']):(rich&&worldTier>=1&&Math.random()<.06?pick(uniqueKeys):localPick(gearKeys,z));
    o=loot(key,grade,1,worldTier);
    cell=chestSpace(box,o);
    if(cell)break
@@ -8055,12 +8294,43 @@ const button=(name,action,primary=false,disable=false)=>'<button class="btn '+(p
 const art=k=>'<span data-art="'+k+'"></span>';
 function modLine(m){
  if(!m)return '';
- return m.name+' '+(m.key==='haste'?'−':'+')+Number((m.value*100).toFixed(1))+'%'
+ const sign=negAffixes.has(m.key)?'−':'+';
+ const valStr=flatAffixes.has(m.key)?String(round(m.value)):Number((m.value*100).toFixed(1))+'%';
+ return m.name+' '+sign+valStr
+}
+function implicitLine(o){
+ const imp=o?.kind==='gear'?gearImplicits[o.key]:null;
+ if(!imp)return '';
+ const row=affixRow(imp.key);
+ if(!row)return '';
+ return '<span class="impLine">◇ 底材固有 · '+modLine({name:row[0],key:imp.key,value:imp.val})+'</span>'
+}
+function runeSummaryHTML(o){
+ if(!o||o.kind!=='gear'||!(o.sockets>0))return '';
+ const sk=runeSlotKind(o.type),rs=o.runes||[];
+ const parts=[];
+ for(let i=0;i<o.sockets;i++){
+  const rk=rs[i],rd=rk?runeDefs[rk]:null;
+  parts.push(rd?'<span style="color:'+rd.color+'">● '+rd.name+'（'+rd[sk].txt+'）</span>':'<span style="color:#8f8498">○ 空符文孔</span>')
+ }
+ return '<small style="display:block;margin-top:.12cqw">'+parts.join('<br>')+'</small>'
 }
 function modInfo(g){
- let out='';
- if(g.mod)out+='<small style="color:#a7dabe">'+modLine(g.mod)+'</small>';
- if(g.mod2)out+='<small style="color:#8cd8ff">◆ '+modLine(g.mod2)+'</small>';
+ let out=implicitLine(g);
+ const ms=gearMods(g);
+ ms.forEach((m,i)=>{
+  const col=i===0?'#a7dabe':i===1?'#8cd8ff':'#d7b2ff';
+  out+='<small style="color:'+col+';display:block">'+(i?'◆ ':'')+modLine(m)+'</small>'
+ });
+ if(g.mythicMod&&mythicMods[g.mythicMod]){
+  const mm=mythicMods[g.mythicMod];
+  out+='<span class="mythLine">❖ 神话词条 · '+mm.name+'：'+mm.desc+'</span>'
+ }
+ out+=runeSummaryHTML(g);
+ if(g.m3||g.m6||g.m9){
+  const tags=[g.m3?'+3词缀增幅':'',g.m6?'+6孔位突破':'',g.m9?'+9大师铭刻':''].filter(Boolean).join(' · ');
+  out+='<small style="color:#ffdf8c;display:block">✦ '+tags+'</small>'
+ }
  return out
 }
 function gearInfo(g){
@@ -8305,6 +8575,78 @@ function treasureIcon(key,hidden=false){
    rect(6,4,20,24,ink);rect(8,6,16,20,'#2e1f2d');rect(8,6,4,20,rust);
    rect(12,8,10,16,'#ebd8b7');rect(13,10,8,2,c1);rect(13,14,8,2,c1);rect(13,18,6,2,c1);
    ring(17,15,6,6,c1,0,TAU,1.5);glint(21,9,4,white)
+  }
+  if(runeDefs[key]){
+   const rc=runeDefs[key].color;
+   glow(16,16,15,rc,.55);
+   poly(ink,16,2,27,9,27,23,16,30,5,23,5,9);
+   poly('#251d30',16,4,25,10,25,22,16,28,7,22,7,10);
+   path(rc,16,6,23,11,23,21,16,26,9,21,9,11,16,6);
+   line(16,8,16,24,rc,2);line(11,13,21,19,rc,2);line(21,13,11,19,cream,1);
+   glint(16,16,4,white)
+  }
+  if(key==='emberSword'||key==='uEmberBlade'){
+   const hi=key==='uEmberBlade';
+   if(hi)glow(16,16,16,'#ff6a2b',.62);
+   c.save();c.translate(16,26);c.scale(.94,.76);blade(0,0,0,32);c.restore();
+   line(15,4,15,20,hi?'#ffcf66':'#ff7838',2);line(17,6,17,18,'#ff4d22',1);
+   rect(10,21,12,3,gold);glint(16,6,hi?5:3,'#ffe694')
+  }
+  if(key==='uBloodCleaver'){
+   glow(16,14,15,'#ff2e48',.6);
+   rect(14,3,4,27,ink);rect(15,5,2,25,'#8a2a38');
+   poly('#b82438',4,4,15,7,28,3,30,19,22,22,17,12,4,19);
+   poly('#ff7a84',24,6,28,17,23,19,21,9);path(gold,6,6,15,8,26,5);glint(24,10,4,cream)
+  }
+  if(key==='cinderMail'||key==='uCrowMantle'){
+   const crow=key==='uCrowMantle';
+   if(crow)glow(16,16,14,'#a870ff',.52);
+   poly(crow?'#2c2240':'#6e2e2a',2,7,10,2,16,7,23,2,30,8,27,17,23,13,28,29,4,29,9,13,5,17);
+   path(crow?'#c796ff':'#ff944d',8,4,16,14,24,4);
+   rect(15,11,2,18,crow?'#84e6ff':'#ffd073');
+   if(crow){for(let x of [7,11,21,25])line(x,22,x+(x<16?-2:2),29,'#6c528e',2);glint(16,12,4,cream)}
+   else{rect(8,16,16,3,gold);glow(16,16,7,'#ff6622',.45)}
+  }
+  if(key==='cinderHelm'||key==='raiderMask'||key==='uAegisCrown'){
+   if(key==='raiderMask'){
+    poly(ink,4,10,16,5,28,10,25,25,16,29,7,25);poly('#24383b',6,11,16,7,26,11,23,24,16,27,9,24);
+    rect(8,14,6,3,'#5cf0b8');rect(18,14,6,3,'#5cf0b8');path('#9ef7d6',9,22,16,19,23,22)
+   }else{
+    const aegis=key==='uAegisCrown';
+    if(aegis)glow(16,14,15,'#ffcf5c',.58);
+    poly(ink,5,26,5,12,11,4,21,4,27,12,27,26,21,29,11,29);
+    poly(aegis?'#d9a54a':'#78362e',7,25,7,13,12,6,20,6,25,13,25,25,20,27,12,27);
+    rect(9,16,14,4,night);rect(10,17,12,2,aegis?'#84f5ff':'#ff8e47');
+    path(gold,6,9,11,3,16,8,21,3,26,9);if(aegis)glint(16,9,5,white)
+   }
+  }
+  if(key==='ashBoots'||key==='uPhantomBoots'){
+   const ph=key==='uPhantomBoots';
+   if(ph)glow(16,16,14,'#5cf0b8',.55);
+   for(let dx of [0,11]){
+    poly(ink,4+dx,5,13+dx,5,13+dx,21,17+dx,23,17+dx,28,3+dx,28,3+dx,19);
+    poly(ph?'#2b4858':'#5c2b28',5+dx,6,12+dx,6,12+dx,21,16+dx,24,16+dx,27,4+dx,27,4+dx,19);
+    rect(5+dx,7,7,2,ph?'#74ffd8':'#ff9e4a');rect(4+dx,25,12,2,ph?'#49c6e8':'#ff6622')
+   }
+   if(ph)glint(16,12,4,'#a8fff0')
+  }
+  if(key==='cinderGrips'||key==='raiderGloves'||key==='uAstralGauntlets'){
+   const tone=key==='uAstralGauntlets'?'#4a307a':key==='raiderGloves'?'#284c4a':'#7c3228';
+   const trim=key==='uAstralGauntlets'?'#e2b8ff':key==='raiderGloves'?'#6ef5c8':'#ff9e4a';
+   if(key==='uAstralGauntlets')glow(16,16,15,'#b87aff',.58);
+   poly(ink,6,29,6,14,10,6,15,6,16,12,18,5,23,5,24,13,27,13,26,23,22,29);
+   poly(tone,8,27,8,15,11,8,14,8,15,14,19,7,22,7,22,15,25,15,24,22,20,27);
+   rect(8,22,13,4,trim);glint(15,17,key==='uAstralGauntlets'?5:3,cream)
+  }
+  if(key==='uGreedRing'){
+   glow(16,16,15,'#ffcf48',.62);
+   ring(16,18,10,10,ink,0,TAU,5);ring(16,18,10,10,'#ffd966',0,TAU,3);
+   poly('#ff5a3c',9,8,16,1,23,8,16,16);poly('#ffe68a',12,8,16,3,20,8,16,12);glint(16,7,4,white)
+  }
+  if(key==='uChronoCharm'){
+   glow(16,16,15,'#7ce8ff',.58);
+   oval(16,17,11,11,ink);oval(16,17,9,9,'#1c324a');ring(16,17,10,10,gold,0,TAU,2);
+   rect(13,3,6,4,gold);line(16,17,16,10,'#9ef5ff',2);line(16,17,22,17,gold,2);glint(16,17,3,white)
   }
   if(hidden){
    c.globalCompositeOperation='source-in';rect(0,0,32,32,'#847b8d');c.globalCompositeOperation='source-over';
@@ -8626,9 +8968,6 @@ function gridHTML(list,w,h,id){
  return s+list.map(o=>tileHTML(o,true)).join('')+kbCursorHTML(id)+'</div>'
 }
 const affixBaseMap=Object.fromEntries(cfg.affixes.map(([,k,v])=>[k,v]));
-function itemAffixVal(o,key){
- return (o?.mod?.key===key?o.mod.value:0)+(o?.mod2?.key===key?o.mod2.value:0)
-}
 function gearScore(o){
  if(!o||o.kind!=='gear')return 0;
  const base=cfg.gear[o.type][3];
@@ -8639,10 +8978,15 @@ function gearScore(o){
   main*=Math.pow(rNow/rBase,.72)
  }
  let modPts=0;
- for(const m of [o.mod,o.mod2])if(m&&affixBaseMap[m.key])modPts+=(m.value/affixBaseMap[m.key])*38;
- const traitPts=(heritage.has(o.key)||extraTraits[o.key])?45:0;
- const tierPts=clamp(o.tier||0,0,2)*15;
- return max(1,round(main+modPts+traitPts+tierPts))
+ for(const m of gearMods(o))if(m&&affixBaseMap[m.key])modPts+=(m.value/affixBaseMap[m.key])*32;
+ const imp=gearImplicits[o.key];
+ if(imp&&affixBaseMap[imp.key])modPts+=(imp.val/affixBaseMap[imp.key])*24;
+ const mythicPts=o.mythicMod?70:0;
+ const runePts=(o.runes?.length||0)*45;
+ const traitPts=o.unique?90:(heritage.has(o.key)||extraTraits[o.key])?45:0;
+ const milePts=(o.m3?20:0)+(o.m6?30:0)+(o.m9?55:0);
+ const tierPts=clamp(o.tier||0,0,2)*18;
+ return max(1,round(main+modPts+mythicPts+runePts+traitPts+milePts+tierPts))
 }
 const totalGearScore=()=>p.gear.reduce((s,g)=>s+(g?gearScore(g):0),0);
 function scoreDeltaHTML(o,compact=false){
@@ -8680,7 +9024,7 @@ function gearCompareHTML(o){
   const dd=weaponDps(o)-weaponDps(cur),dc=dd>.2?'up':dd<-.2?'dn':'eq';
   extra+='<br>估算秒伤：<b class="'+dc+'">'+(dd>=0?'+':'')+dd.toFixed(1)+'</b>（'+weaponDps(o).toFixed(1)+' vs '+weaponDps(cur).toFixed(1)+'）'
  }
- const fmtMods=x=>[x.mod,x.mod2].filter(Boolean).map(modLine).join(' / ')||'无';
+ const fmtMods=x=>gearMods(x).map(modLine).join(' / ')||'无';
  const modNew=fmtMods(o),modOld=fmtMods(cur);
  if(modNew!==modOld)extra+='<br>词缀：'+modNew+' <small style="color:#9e8d84">（原 '+modOld+'）</small>';
  return '<div class="cmpBox">对比 '+itemName(cur)+'：评分 <b class="'+sCls+'">'+(ds>=0?'+':'')+ds+'</b>（'+sc+' vs '+curSc+'）<br>'+cfg.gear[o.type][1]+' <b class="'+cls+'">'+fmt(dv)+'</b>'+extra+'</div>'
@@ -8691,11 +9035,18 @@ function tileHTML(o,grid){
  let big=grid?min(1.86,max(o.w,o.h)*.84,({gem:1.43,ingot:1.48,chalice:1.33,scroll:1.48})[o.key]||2):.8;
  let better=isBetterGear(o);
  let tBadge=o.kind==='gear'&&o.tier>=1?'<i class="tierMark t'+o.tier+'">'+['Ⅰ','Ⅱ','Ⅲ'][o.tier]+'</i>':'';
+ let sockHTML='';
+ if(grid&&o.kind==='gear'&&o.sockets>0){
+  sockHTML='<div class="sockDots">'+Array.from({length:o.sockets},(_,i)=>{
+   const rk=o.runes?.[i],rc=rk?runeDefs[rk]?.color:'#fff';
+   return '<span class="'+(rk?'filled':'')+'" style="'+(rk?'background:'+rc+';color:'+rc:'')+'"></span>'
+  }).join('')+'</div>'
+ }
  let scTip=o.kind==='gear'?' · 评分 '+gearScore(o):'';
- return '<span role="button" aria-label="'+itemName(o)+'" title="'+itemName(o)+scTip+' · '+salePrice(o)+(o.locked?' · 已锁定':'')+'" data-item="'+o.id+'" class="tile'+(selected===o?' picked':'')+(bagCursor.carry?.o===o?' holding':'')+(batch?.ids.has(o.id)?' chosen':'')+(batch&&(o.kind==='currency'||o.locked)?' protected':'')+'" style="'+pos+'--stroke:'+col+';--shine:'+col+'37;--spin:'+(o.turned?'90deg':'0deg')+';--icon:calc(var(--cell)*'+big+')">'+
+ return '<span role="button" aria-label="'+itemName(o)+'" title="'+itemName(o)+scTip+' · '+salePrice(o)+(o.locked?' · 已锁定':'')+'" data-item="'+o.id+'" class="tile'+(o.unique?' uniqueTile':'')+(o.m9?' masterwork':'')+(selected===o?' picked':'')+(bagCursor.carry?.o===o?' holding':'')+(batch?.ids.has(o.id)?' chosen':'')+(batch&&(o.kind==='currency'||o.locked)?' protected':'')+'" style="'+pos+'--stroke:'+col+';--shine:'+col+'37;--spin:'+(o.turned?'90deg':'0deg')+';--icon:calc(var(--cell)*'+big+')">'+
  '<span data-sprite="'+o.key+'"></span>'+
- (o.locked?'<i class="lockMark">🔒</i>':'')+tBadge+
- (o.count>1||o.kind==='currency'?'<i>'+o.count+'</i>':'')+(better&&grid?'<i class="better">↑</i>':'')+'</span>'
+ (o.locked?'<i class="lockMark">🔒</i>':'')+tBadge+sockHTML+(o.unique?'<i class="uniqMark">★</i>':'')+
+ (o.count>1||o.kind==='currency'?'<i>'+o.count+'</i>':'')+(better&&grid&&!o.unique?'<i class="better">↑</i>':'')+'</span>'
 }
 function fillArt(root){
  root.querySelectorAll('[data-sprite]').forEach(v=>v.replaceWith(treasureIcon(v.dataset.sprite,v.dataset.hidden==='true')))
@@ -8760,7 +9111,11 @@ function describe(o){
  if(o.kind==='relic')return itemClass(o)+' · '+tiers[o.grade][0]+'收藏品<br>同名藏品品质固定，可在古物商处兑换图纸与装备，或交给商人回收。';
  if(o.kind==='gear'){
   const gt=gearTiers[clamp(o.tier||0,0,2)];
-  return scoreBadgeHTML(o)+'<small style="color:'+gt.color+'">'+gt.name+' · '+gearSlotNames[o.type]+' · 强化上限 +'+gt.maxPlus+'</small>'+gearStat(o)+modInfo(o)+traitText(o.key)+setInfoHTML(o)
+  return scoreBadgeHTML(o)+'<small style="color:'+gt.color+'">'+gt.name+(o.unique?' · ★ 暗金唯一':'')+' · '+gearSlotNames[o.type]+' · 强化上限 +'+gt.maxPlus+'</small>'+gearStat(o)+modInfo(o)+traitText(o.key)+setInfoHTML(o)
+ }
+ if(o.kind==='rune'&&runeDefs[o.key]){
+  const rd=runeDefs[o.key];
+  return '可镶嵌符文（1×1 可堆叠 · 铁匠铺自由插拔）<br><small style="color:#ffd88c">武器：'+rd.weapon.txt+'<br>护甲/头盔：'+rd.armor.txt+'<br>饰品/战靴/护手：'+rd.acc.txt+'</small>'
  }
  if(o.kind==='tonic')return ({furyPot:'远征中使用：30 秒内攻击力提升 25%。',ironBalm:'远征中使用：30 秒内减伤提升 15%。',whetstone:'远征中使用：35 秒内普通与重击附带灼烧并额外 +15% 火伤。',compassScroll:'远征中使用：标出最近未搜寻的宝箱或尸骸并揭开迷雾。'})[o.key];
  if(o.kind==='core')return '高阶锻造晶核（1×1 可堆叠）。<br>'+(o.key==='erodeCore'?'在 Ⅱ 阶及以上击败精英或首领掉落。<br>用于铁匠打造 Ⅱ 阶装备、强化 +6/+7 或技能 Ⅲ 阶研习。':'在 Ⅲ 阶击败精英或首领掉落。<br>用于铁匠打造 Ⅲ 阶双词缀装备、强化 +8/+9 或大招 Ⅲ 阶研习。');
@@ -8987,7 +9342,7 @@ function findById(id){
 function searchStep(dt){
  if(document.hidden||!opened)return;
  let o=searchNext();if(!o)return;
- o.progress+=dt;
+ o.progress+=dt*searchSpeedMul();
  searchPulse-=dt;if(searchPulse<=0){sound('search',p.x,random(.9,1.15));searchPulse=.63}
  if(o.progress>=tiers[o.grade][2]){
   o.known=true;opened.revealed++;opened.recent=o;searchPulse=.44;
@@ -9298,16 +9653,19 @@ el('panel').addEventListener('click',e=>{
  let btn=e.target.closest('[data-cmd]');if(btn&&isBag()&&!btn.disabled)command(btn.dataset.cmd)
 });
 
+let reforgeLocks=new Set(),chosenRune=null;
 function workItems(){
  let all=[...p.bag,...vault.items],of=kind=>all.filter(o=>o.kind===kind);
- let blueprints=of('plan'),mats=of('material'),equipment=[...p.gear.filter(Boolean),...of('gear')],stones=of('temper'),cores=of('core');
- let salvageable=of('gear').filter(o=>!o.locked),reforgeable=equipment.filter(o=>o.grade>=2);
+ let blueprints=of('plan'),mats=of('material'),equipment=[...p.gear.filter(Boolean),...of('gear')],stones=of('temper'),cores=of('core'),runes=of('rune');
+ let salvageable=of('gear').filter(o=>!o.locked),reforgeable=equipment.filter(o=>o.grade>=1);
+ let socketable=equipment.filter(o=>(o.sockets||0)>0),ascendable=equipment.filter(o=>(o.tier||0)<unlockedWorldTier);
  if(!blueprints.includes(chosenPlan))chosenPlan=blueprints[0];
  if(!mats.includes(chosenMat))chosenMat=mats.find(o=>o.count>=2)||mats[0];
- const eqList=smithTab==='salvage'?salvageable:smithTab==='reforge'?reforgeable:equipment;
- if(!eqList.includes(chosenGear))chosenGear=eqList[0];
+ if(!runes.includes(chosenRune))chosenRune=runes[0]||null;
+ const eqList=smithTab==='salvage'?salvageable:smithTab==='reforge'?reforgeable:smithTab==='socket'?socketable:smithTab==='ascend'?ascendable:equipment;
+ if(!eqList.includes(chosenGear)){chosenGear=eqList[0];reforgeLocks.clear()}
  const coreCount=k=>cores.filter(o=>o.key===k).reduce((s,o)=>s+o.count,0);
- return {blueprints,mats,equipment,salvageable,reforgeable,stones,cores,coreCount,total:stones.reduce((s,o)=>s+o.count,0)}
+ return {blueprints,mats,equipment,salvageable,reforgeable,socketable,ascendable,stones,cores,runes,coreCount,total:stones.reduce((s,o)=>s+o.count,0)}
 }
 function craftOddsFor(matGrade,tier){
  let row=market.craftOdds[matGrade].slice();
@@ -9323,16 +9681,21 @@ function salvageYield(g){
  const dustCount=[0,1,1,2,3][g.grade]+floor((g.plus||0)/2);
  const coinCount=max(4,round(price(g)*.35));
  const coreKey=(g.tier||0)>=1&&g.grade>=3?gearTiers[g.tier].core:null;
- return {matKey,matGrade:g.grade,matCount,dustCount,coinCount,coreKey}
+ return {matKey,matGrade:g.grade,matCount,dustCount,coinCount,coreKey,runes:(g.runes||[]).slice()}
 }
 function workCost(){
  let level=chosenGear?.plus||0;
  let coreKey=level>=7?'nightCore':level>=5?'erodeCore':null;
- let dual=!!chosenGear?.mod2;
+ let locks=reforgeLocks.size;
+ let reforgeCore=locks>=2?'erodeCore':null;
+ let nextTier=min(2,(chosenGear?.tier||0)+1);
+ let ascCore=nextTier===1?'erodeCore':'nightCore';
+ let ascGold=nextTier===1?120:260;
  return {
   gold:market.temperCost*(level+1)+(level>=5?25*(level-4):0),
   dust:level+1,coreKey,coreNeed:coreKey?1:0,
-  reforgeGold:dual?48:24,reforgeDust:dual?2:1
+  reforgeGold:[24,52,90][min(2,locks)],reforgeDust:[1,2,3][min(2,locks)],reforgeCore,reforgeCoreNeed:reforgeCore?1:0,
+  ascCore,ascCoreNeed:2,ascGold
  }
 }
 function workBtn(txt,cmd,active=false,disabled=false){
@@ -9340,24 +9703,28 @@ function workBtn(txt,cmd,active=false,disabled=false){
 }
 function renderSmith(note=''){
  smithTier=clamp(smithTier,0,unlockedWorldTier);
- let {blueprints,mats,equipment,salvageable,reforgeable,stones,coreCount,total}=workItems(),pane=el('panel');
- let craft=smithTab==='craft',temper=smithTab==='temper',salvage=smithTab==='salvage',reforge=smithTab==='reforge';
- let list=(arr,sel,empty)=>'<div class="workList">'+(arr.length?arr.map(o=>'<button data-work="'+o.id+'" class="ware'+(o===sel?' active':'')+'"><span data-sprite="'+o.key+'"></span><span style="color:'+itemColor(o)+'">'+itemName(o)+(o.kind==='gear'?'<small>评分 '+gearScore(o)+' · '+gearStat(o)+(o.mod?' · '+o.mod.name:'')+(o.mod2?'/'+o.mod2.name:'')+'</small>':'<small>'+itemWhere(o)+'</small>')+'</span><em>'+(o.kind==='gear'?itemWhere(o):'× '+o.count)+'</em></button>').join(''):'<small class="stockNote">'+empty+'</small>')+'</div>';
- let gt=gearTiers[smithTier],{gold,dust,coreKey,coreNeed,reforgeGold,reforgeDust}=workCost();
- let cost=craft?gt.craftGold:temper?gold:reforge?reforgeGold:0;
+ let {blueprints,mats,equipment,salvageable,reforgeable,socketable,ascendable,stones,cores,runes,coreCount,total}=workItems(),pane=el('panel');
+ let craft=smithTab==='craft',temper=smithTab==='temper',salvage=smithTab==='salvage',reforge=smithTab==='reforge',socket=smithTab==='socket',ascend=smithTab==='ascend';
+ let list=(arr,sel,empty)=>'<div class="workList">'+(arr.length?arr.map(o=>'<button data-work="'+o.id+'" class="ware'+(o===sel?' active':'')+'"><span data-sprite="'+o.key+'"></span><span style="color:'+itemColor(o)+'">'+itemName(o)+(o.kind==='gear'?'<small>评分 '+gearScore(o)+' · '+gearStat(o)+(gearMods(o).length?' · '+gearMods(o).map(m=>m.name).join('/'):'')+'</small>':o.kind==='rune'?'<small>'+runeDefs[o.key].weapon.txt+'</small>':'<small>'+itemWhere(o)+'</small>')+'</span><em>'+(o.kind==='gear'?itemWhere(o):'× '+o.count)+'</em></button>').join(''):'<small class="stockNote">'+empty+'</small>')+'</div>';
+ let gt=gearTiers[smithTier],{gold,dust,coreKey,coreNeed,reforgeGold,reforgeDust,reforgeCore,reforgeCoreNeed,ascCore,ascCoreNeed,ascGold}=workCost();
+ let cost=craft?gt.craftGold:temper?gold:reforge?reforgeGold:ascend?ascGold:0;
  let craftCoreNeed=craft&&gt.core?1:0,craftCoreHave=gt.core?coreCount(gt.core):0;
  let temperCoreHave=coreKey?coreCount(coreKey):0,maxP=chosenGear?gearMaxPlus(chosenGear):5;
+ let reforgeCoreHave=reforgeCore?coreCount(reforgeCore):0,ascCoreHave=coreCount(ascCore);
+ let emptySock=chosenGear&&(chosenGear.runes?.length||0)<(chosenGear.sockets||0);
  let reason=craft?(!chosenPlan?'缺少图纸':!chosenMat||chosenMat.count<2?'所选材料不足 2 件':craftCoreNeed&&craftCoreHave<craftCoreNeed?'缺少'+catalog[gt.core][1]:''):
   temper?(!chosenGear?'缺少装备':(chosenGear.plus||0)>=maxP?'已达到该阶位强化上限 +'+maxP:total<dust?'淬火石不足':coreNeed&&temperCoreHave<coreNeed?'缺少'+catalog[coreKey][1]:''):
   salvage?(!chosenGear?'无可拆解装备':''):
-  (!chosenGear?'缺少史诗及以上装备':total<reforgeDust?'淬火石不足':'');
+  socket?(!chosenGear?'无带孔装备':!emptySock?'该装备符文孔已满（可先免费卸下）':!chosenRune?'请选择一枚符文':''):
+  ascend?(!chosenGear?(unlockedWorldTier===0?'解锁 Ⅱ 阶世界后开放升阶':'无低阶装备可升阶'):ascCoreHave<ascCoreNeed?'缺少'+catalog[ascCore][1]+' ×'+ascCoreNeed:''):
+  (!chosenGear?'缺少精良及以上装备':total<reforgeDust?'淬火石不足':reforgeCoreNeed&&reforgeCoreHave<reforgeCoreNeed?'缺少'+catalog[reforgeCore][1]:'');
  if(!reason&&cost>campGold())reason='金币不足';
  let item=forgeResult||(craft?null:chosenGear),key=item?.key||(craft&&chosenPlan?chosenPlan.key.slice(3):craft?'bp_sabre':'dust');
  let label=item?itemName(item):craft?(chosenPlan?'['+gt.label+'] '+catalog[key][1]:'请选择图纸'):'请选择装备';
  let oddsArr=craft&&chosenMat&&!forgeResult?craftOddsFor(chosenMat.grade,smithTier):null;
  let odds=oddsArr?'<div class="odds">'+tiers.map(([t,col],i)=>'<span style="color:'+col+'">'+t+'<br>'+oddsArr[i]+'%</span>').join('')+'</div>':'';
- let detail=item?'<div class="flavor">'+scoreBadgeHTML(item)+gearStat(item)+modInfo(item)+'</div>':'';
- detail+=traitText(key);
+ let detail=item?(reforge||socket?'<div class="flavor">'+scoreBadgeHTML(item)+gearStat(item)+implicitLine(item)+'</div>':'<div class="flavor">'+scoreBadgeHTML(item)+gearStat(item)+modInfo(item)+'</div>'):'';
+ if(!reforge&&!socket)detail+=traitText(key);
  if(craft&&!item&&heritage.has(key)){
   let row=heritage.get(key);
   detail+='<small>'+(affinity(key,chosenMat)?'◆ 已匹配':'搭配 '+row[1][1])+' · 史诗以上锁定'+cfg.affixes[row[4]][0]+'</small>'
@@ -9374,23 +9741,47 @@ function renderSmith(note=''){
  }).join('')+'</div>':'';
  let extraBox='';
  if(craft){
-  let coreHint=gt.core?'<small style="color:'+gt.color+'">需 '+catalog[gt.core][1]+'　'+craftCoreHave+' / 1'+(smithTier===2?' · 传说/神话自带双词缀':'')+'</small>':'<small>Ⅰ 阶最高打造至传说，解锁 Ⅱ/Ⅲ 阶后可打造高阶与神话装备。</small>';
+  let coreHint=gt.core?'<small style="color:'+gt.color+'">需 '+catalog[gt.core][1]+'　'+craftCoreHave+' / 1 · 14词缀池按部位权重生成</small>':'<small>Ⅰ 阶最高打造至传说，解锁 Ⅱ/Ⅲ 阶后可打造高阶与神话装备。</small>';
   extraBox=tierBar+(forgeResult?'<div class="filigree"></div><small>已放入行囊（满时自动存仓），可继续打造或切换强化。</small>':chosenMat?'<small>投入材料　'+tiers[chosenMat.grade][0]+' · '+chosenMat.name+' ×2（'+itemWhere(chosenMat)+'）</small>'+coreHint+odds:coreHint+'<small>支持直接使用行囊与仓库中的图纸、材料和晶核。</small>')
- }else if(temper){
-  extraBox='<div class="filigree"></div>'+(chosenGear&&(chosenGear.plus||0)>=maxP?'<div class="flavor" style="color:#98f2c2">已达到该阶位最高强化等级（+'+maxP+'）</div>':'<div class="flavor">淬火石　'+total+' / '+dust+'　·　可用金币　'+campGold()+' / '+cost+(coreKey?'<br><span style="color:#ffcb7d">'+catalog[coreKey][1]+'　'+temperCoreHave+' / '+coreNeed+'</span>':'')+'</div>')
+ }else if(temper&&chosenGear){
+  const pl=chosenGear.plus||0;
+  extraBox='<div class="milestoneTrack"><div class="'+(chosenGear.m3?'lit':'')+'"><b>+3 突破</b>全词缀 +12%</div><div class="'+(chosenGear.m6?'lit':'')+'"><b>+6 突破</b>开2孔/主属性+10%</div><div class="'+(chosenGear.m9?'lit':'')+'"><b>+9 觉醒</b>大师铭刻+18%</div></div>'+
+   (pl>=maxP?'<div class="flavor" style="color:#98f2c2">已达到该阶位最高强化等级（+'+maxP+'）</div>':'<div class="flavor">淬火石　'+total+' / '+dust+'　·　可用金币　'+campGold()+' / '+cost+(coreKey?'<br><span style="color:#ffcb7d">'+catalog[coreKey][1]+'　'+temperCoreHave+' / '+coreNeed+'</span>':'')+'</div>')
  }else if(salvage&&chosenGear){
   let y=salvageYield(chosenGear);
-  extraBox='<div class="filigree"></div><div class="curioNeed"><b>预计拆解返还：</b><br>· '+tiers[y.matGrade][0]+' '+catalog[y.matKey][1]+' ×'+y.matCount+(y.dustCount?'<br>· 淬火石 ×'+y.dustCount:'')+(y.coreKey?'<br>· '+catalog[y.coreKey][1]+' ×1':'')+'<br>· 金币 +'+y.coinCount+'</div>'
+  extraBox='<div class="filigree"></div><div class="curioNeed"><b>预计拆解返还：</b><br>· '+tiers[y.matGrade][0]+' '+catalog[y.matKey][1]+' ×'+y.matCount+(y.dustCount?'<br>· 淬火石 ×'+y.dustCount:'')+(y.coreKey?'<br>· '+catalog[y.coreKey][1]+' ×1':'')+(y.runes.length?'<br>· 完整返还已镶嵌符文：'+y.runes.map(k=>runeDefs[k]?.name||k).join('、'):'')+'<br>· 金币 +'+y.coinCount+'</div>'
  }else if(reforge&&chosenGear){
-  extraBox='<div class="filigree"></div><div class="curioNeed"><b>'+(chosenGear.mod2?'双词缀重铸':'词缀重铸')+'：</b>'+(chosenGear.mod2?'同时重随为两条全新不重复词缀':'重随为另一条随机词缀')+'（攻速/冷却/技伤/吸血），保留主属性、阶位与强化。<br>消耗：淬火石 '+total+' / '+reforgeDust+' · 金币 '+campGold()+' / '+reforgeGold+'</div>'
+  const ms=gearMods(chosenGear),maxLocks=max(0,ms.length-1);
+  const lockRows=ms.map((m,i)=>{
+   const on=reforgeLocks.has(i),dis=!on&&reforgeLocks.size>=maxLocks;
+   return '<div class="modLockRow'+(on?' locked':'')+'"><span>'+modLine(m)+'</span><button data-work="lock-'+i+'" '+(dis?'disabled':'')+'>'+(on?'🔒 已锁':'🔓 锁定')+'</button></div>'
+  }).join('');
+  const mythBtn=chosenGear.grade>=4?'<div class="ops" style="margin-top:.32cqw">'+workBtn('重洗神话词条 · 65 金 + 2 淬火石','rerollMythic',false,total<2||campGold()<65)+'</div>':'';
+  extraBox='<div class="modLockList">'+lockRows+'</div><div class="curioNeed"><b>锁定洗练：</b>锁定 '+reforgeLocks.size+' / '+maxLocks+' 条，重随其余词缀（14 词缀池不重复）。<br>消耗：淬火石 '+total+' / '+reforgeDust+' · 金币 '+campGold()+' / '+reforgeGold+(reforgeCore?' · '+catalog[reforgeCore][1]+' '+reforgeCoreHave+'/'+reforgeCoreNeed:'')+'</div>'+mythBtn
+ }else if(socket&&chosenGear){
+  const sk=runeSlotKind(chosenGear.type),rs=chosenGear.runes||[];
+  const slotsHTML=Array.from({length:chosenGear.sockets||0},(_,i)=>{
+   const rk=rs[i],rd=rk?runeDefs[rk]:null;
+   if(rd)return '<div class="runeSlot filled"><span data-sprite="'+rk+'"></span><div style="flex:1"><b style="color:'+rd.color+'">'+rd.name+'</b><br><small>'+rd[sk].txt+'</small></div><button data-work="unsocket-'+i+'">免费卸下</button></div>';
+   return '<div class="runeSlot"><div style="flex:1">○ 空符文孔（点击下方按钮镶嵌选中符文）</div></div>'
+  }).join('');
+  const previewRune=chosenRune&&runeDefs[chosenRune.key]?'<div class="curioNeed"><b>选中符文效果（'+['武器','护甲','饰品'][sk==='weapon'?0:sk==='armor'?1:2]+'槽）：</b><br>'+runeDefs[chosenRune.key][sk].txt+'</div>':'';
+  extraBox='<div class="runeSlotBar">'+slotsHTML+'</div>'+previewRune
+ }else if(ascend&&chosenGear){
+  const nt=gearTiers[min(2,(chosenGear.tier||0)+1)];
+  extraBox='<div class="filigree"></div><div class="curioNeed"><b>阶位升阶：'+gearTiers[chosenGear.tier||0].label+' → '+nt.label+'</b><br>· 主属性与全部词缀按高阶倍率同步跃升<br>· 保留符文孔、已镶嵌符文、神话词条与暗金特效<br>· 强化等级保留至多 +5（上限提升至 +'+nt.maxPlus+'）<br>消耗：'+catalog[ascCore][1]+' '+ascCoreHave+' / '+ascCoreNeed+' · 金币 '+campGold()+' / '+ascGold+'</div>'
  }
- let menu='<div class="ops">'+workBtn('图纸打造','craft',craft)+workBtn('装备强化','temper',temper)+workBtn('装备拆解','salvage',salvage)+workBtn('词缀重铸','reforge',reforge)+'</div>';
+ let menu='<div class="smithMenu">'+workBtn('打造','craft',craft)+workBtn('强化','temper',temper)+workBtn('洗练','reforge',reforge)+workBtn('符文','socket',socket)+workBtn('升阶','ascend',ascend)+workBtn('拆解','salvage',salvage)+'</div>';
+ let runeCraftBar='<div class="ops" style="margin-top:.25cqw;gap:.35cqw">'+
+  '<button class="btn" style="font-size:.86cqw;min-height:2.2cqw" title="消耗 2 件任意材料 + 1 淬火石 + 45 金合成随机符文" data-work="craftRune" '+(mats.reduce((s,o)=>s+o.count,0)<2||total<1||campGold()<45?'disabled':'')+'>合符文 · 45金</button>'+
+  '<button class="btn" style="font-size:.86cqw;min-height:2.2cqw" title="消耗 1 侵蚀/永夜晶核 + 90 金，必出金/红高阶符文" data-work="craftHiRune" '+((coreCount('erodeCore')+coreCount('nightCore'))<1||campGold()<90?'disabled':'')+'>晶核符文 · 90金</button></div>';
  let rows=craft?'<div class="col"><div class="colTitle">选择图纸<small>消耗 1 张 · 跨行囊与仓库</small></div>'+list(blueprints,chosenPlan,'暂无图纸。可在古物商墨尘处以藏品兑换，或在尸骸与精英中寻找。')+'</div><div class="col"><div class="colTitle">选择材料<small>消耗 2 件 · 跨行囊与仓库</small></div>'+list(mats,chosenMat,'暂无材料。击杀小怪、开启宝箱或在古物商处兑换均可获得。')+'</div>':
-  '<div class="col wide"><div class="colTitle">'+(salvage?'选择要拆解的装备<small>仅显示未穿戴且未锁定的装备</small>':reforge?'选择史诗及以上装备<small>淬火石 ×'+total+'</small>':'选择装备<small>已穿戴 / 行囊 / 仓库 · 淬火石 ×'+total+'</small>')+'</div>'+list(salvage?salvageable:reforge?reforgeable:equipment,chosenGear,salvage?'暂无可拆解的闲置装备（已穿戴与已锁定装备已保护）。':reforge?'需要史诗（紫）及以上品质的装备才可重铸词缀。':'可打造装备，或在远征尸骸与古物商处获得。')+'</div>';
+  socket?'<div class="col"><div class="colTitle">选择带孔装备<small>史诗 1 孔 · 传说+6/神话 2 孔</small></div>'+list(socketable,chosenGear,'暂无带符文孔的装备（史诗及以上装备自带孔位）。')+'</div><div class="col"><div class="colTitle">选择符文<small>精英/首领/宝箱掉落或下方合成</small></div>'+list(runes,chosenRune,'暂无符文。可点击下方合成符文，或在远征击败精英/首领获取。')+runeCraftBar+'</div>':
+  '<div class="col wide"><div class="colTitle">'+(salvage?'选择要拆解的装备<small>未穿戴且未锁定 · 自动返还已镶嵌符文</small>':reforge?'选择精良及以上装备<small>支持锁定心仪词缀 · 淬火石 ×'+total+'</small>':ascend?'选择可升阶装备<small>可升至当前已解锁世界阶位（'+worldTiers[unlockedWorldTier].label+'）</small>':'选择装备<small>已穿戴 / 行囊 / 仓库 · 淬火石 ×'+total+'</small>')+'</div>'+list(salvage?salvageable:reforge?reforgeable:ascend?ascendable:equipment,chosenGear,salvage?'暂无可拆解的闲置装备（已穿戴与已锁定装备已保护）。':reforge?'需要精良（蓝）及以上品质的装备才可洗练词缀。':ascend?(unlockedWorldTier===0?'击败 Ⅰ 阶四首领解锁 Ⅱ 阶后即可为装备升阶。':'所有装备均已达到当前最高世界阶位。'):'可打造装备，或在远征尸骸与古物商处获得。')+'</div>';
  let showResult=forgeResult&&craft;
- let btnLabel=craft&&forgeResult?'继续选材':reason||(craft?'打造 '+gt.label+' · '+cost+' 金':temper?'强化 · '+cost+' 金':salvage?'确认拆解':'重铸词缀 · '+cost+' 金');
+ let btnLabel=craft&&forgeResult?'继续选材':reason||(craft?'打造 '+gt.label+' · '+cost+' 金':temper?'强化 · '+cost+' 金':salvage?'确认拆解':socket?'镶嵌符文（免费）':ascend?'升阶至 '+gearTiers[min(2,(chosenGear?.tier||0)+1)].label+' · '+cost+' 金':'洗练未锁词缀 · '+cost+' 金');
  pane.className='panel cargo workshop';
- pane.innerHTML='<button class="close" data-do="back">×</button>'+campNav()+'<div class="cargoHead"><h2>铁匠 · 铁山</h2>'+menu+purseHTML()+'</div><div class="cols">'+rows+'<div class="col"><div class="colTitle">'+(showResult?'打造完成':craft?'打造预览':temper?'强化预览':salvage?'拆解预览':'重铸预览')+'<small>'+(craft?'可选 Ⅰ/Ⅱ/Ⅲ 阶打造':temper?'上限 Ⅰ+5 / Ⅱ+7 / Ⅲ+9':salvage?'回收材料、淬火石与晶核':'替换随机词缀')+'</small></div><div class="inspector result'+(forgeResult?' newFind':'')+'"><span data-sprite="'+key+'"></span><b style="color:'+(item?itemColor(item):'#f9dca7')+'">'+(item?tiers[item.grade][0]+' · ':'')+label+'</b>'+detail+extraBox+'</div><div class="ops">'+workBtn(btnLabel,'apply',true,!!reason&&!showResult)+'</div></div></div><div class="statusLine"><span id="feedback">'+(note||(craft?'支持跨行囊与仓库使用图纸、材料、晶核与金币。':salvage?'拆解高阶传说/神话装备可返还对应阶位晶核。':reforge?'重铸必定切换为主词缀不同的组合，Ⅲ阶保留双词缀结构。':'强化上限随装备世界阶位提升，+6 以上需对应晶核。'))+'</span><span class="quiet">Esc 离开铁匠铺</span></div>';
+ pane.innerHTML='<button class="close" data-do="back">×</button>'+campNav()+'<div class="cargoHead"><h2>铁匠 · 铁山</h2>'+menu+purseHTML()+'</div><div class="cols">'+rows+'<div class="col"><div class="colTitle">'+(showResult?'打造完成':craft?'打造预览':temper?'强化与突破':salvage?'拆解预览':socket?'符文孔位':ascend?'阶位升阶':'锁定洗练')+'<small>'+(craft?'可选 Ⅰ/Ⅱ/Ⅲ 阶打造':temper?'+3/+6/+9 里程碑突破':salvage?'回收材料、晶核与符文':socket?'支持免费拆卸更换':ascend?'保留词缀与符文':'锁定后仅重随其余词缀')+'</small></div><div class="inspector result'+(forgeResult?' newFind':'')+'"><span data-sprite="'+key+'"></span><b style="color:'+(item?itemColor(item):'#f9dca7')+'">'+(item?(item.unique?'★ 暗金 · ':tiers[item.grade][0]+' · '):'')+label+'</b>'+detail+extraBox+'</div><div class="ops">'+workBtn(btnLabel,'apply',true,!!reason&&!showResult)+'</div></div></div><div class="statusLine"><span id="feedback">'+(note||(craft?'支持跨行囊与仓库使用图纸、材料、晶核与金币。':salvage?'拆解高阶传说/神话装备可返还晶核，已镶嵌符文会自动退回。':socket?'同一枚符文镶嵌在武器、护甲、饰品上会触发不同部位效果，可随时免费拔插。':ascend?'升阶可将心仪的 Ⅰ/Ⅱ 阶极品与暗金装备同步强化至高阶。':reforge?'点击词缀右侧按钮可锁定满意词条，神话装备还可单独重洗神话词条。':'强化至 +3 / +6 / +9 将分别触发词缀增幅、额外符文孔与大师铭刻觉醒！'))+'</span><span class="quiet">Esc 离开铁匠铺</span></div>';
  fillArt(pane);hud()
 }
 function useStack(o,n){
@@ -9417,12 +9808,14 @@ function smithAction(){
   if(grade<0)grade=3;
   let item=loot(a.key.slice(3),grade,1,smithTier);
   const match=affinity(item.key,m);
-  if(item.mod&&match){
-   item.mod={name:match[0],key:match[1],value:round(match[2]*(grade-1)*gt.modMul*1000)/1000};
-   if(item.mod2&&item.mod2.key===match[1]){
-    let [s2,k2,a2]=pick(cfg.affixes.filter(row=>row[1]!==match[1]));
-    item.mod2={name:s2,key:k2,value:round(a2*(grade-2)*gt.modMul*1000)/1000}
+  if(grade>=2&&match){
+   const ms=gearMods(item);
+   ms[0]=makeAffixObj(match[1],grade,smithTier,0,false);
+   for(let i=1;i<ms.length;i++)if(ms[i].key===match[1]){
+    const alt=cfg.affixes.find(row=>!ms.some(x=>x.key===row[1]));
+    if(alt)ms[i]=makeAffixObj(alt[1],grade,smithTier,i,false)
    }
+   item.mods=ms;syncLegacyMods(item)
   }
   let bagFree=p.bag.filter(o=>o===a?o.count>1:o===m?o.count>2:true);
   let vaultFree=vault.items.filter(o=>o===a?o.count>1:o===m?o.count>2:true);
@@ -9440,37 +9833,76 @@ function smithAction(){
   let n=dust;for(let o of stones){let take=min(o.count,n);useStack(o,take);n-=take;if(!n)break}
   if(coreNeed)consumeCores(cores,coreKey,coreNeed);
   item.plus=(item.plus||0)+1;
-  let inc=temperStep(item);
+  let inc=temperStep(item),mileMsg='';
   item.val=isFlatGear(item.type)?round(item.val+inc):round((item.val+inc)*100)/100;
-  if(item.type===3&&p.gear[3]===item)p.hp=stat('hp');
+  if(item.plus>=3&&!item.m3){
+   item.m3=true;
+   for(const m of gearMods(item))m.value=flatAffixes.has(m.key)?max(1,round(m.value*1.12)):round(m.value*1.12*1000)/1000;
+   syncLegacyMods(item);mileMsg=' · ✦ +3 突破：全部词缀 +12%！'
+  }
+  if(item.plus>=6&&!item.m6){
+   item.m6=true;
+   if((item.sockets||0)<2){item.sockets=2;item.runes=item.runes||[];mileMsg=' · ✦ +6 突破：解锁第 2 符文孔！'}
+   else{item.val=isFlatGear(item.type)?round(item.val*1.1):round(item.val*1.1*100)/100;mileMsg=' · ✦ +6 突破：主属性额外 +10%！'}
+  }
+  if(item.plus>=9&&!item.m9){
+   item.m9=true;
+   item.val=isFlatGear(item.type)?round(item.val*1.18):round(item.val*1.18*100)/100;
+   mileMsg=' · ✦ +9 觉醒：大师铭刻，主属性额外 +18%！'
+  }
+  if(p.gear.includes(item))p.hp=min(stat('hp'),max(p.hp,stat('hp')));
   checkAchievements();
-  forgeResult=item;sound('anvil');saveSoon();renderSmith('强化成功 · '+itemName(item))
+  forgeResult=item;sound('anvil');if(mileMsg)sound('uncover4');saveSoon();renderSmith('强化成功 · '+itemName(item)+mileMsg)
  }else if(smithTab==='salvage'){
   let item=chosenGear;
   if(!item||item.locked||p.gear.includes(item))return;
   let y=salvageYield(item);
   removeItem(p.bag,item);removeItem(vault.items,item);
+  for(const rk of y.runes)if(runeDefs[rk])giveCampItem(loot(rk));
   let mat=loot(y.matKey,y.matGrade,y.matCount);
   let matDest=giveCampItem(mat);
   if(y.dustCount)giveCampItem(loot('dust',0,y.dustCount));
   if(y.coreKey)giveCampItem(loot(y.coreKey,y.coreKey==='nightCore'?3:2,1));
   giveCampItem(loot('coin',0,y.coinCount));
-  chosenGear=null;forgeResult=null;
+  chosenGear=null;forgeResult=null;reforgeLocks.clear();
   sound('anvil');sound('pack');saveSoon();
-  renderSmith('拆解完成 · 获得 '+tiers[y.matGrade][0]+catalog[y.matKey][1]+' ×'+y.matCount+(y.dustCount?'、淬火石 ×'+y.dustCount:'')+(y.coreKey?'、'+catalog[y.coreKey][1]+' ×1':'')+'、金币 +'+y.coinCount+(matDest?'（放入'+matDest+'）':''))
+  renderSmith('拆解完成 · 获得 '+tiers[y.matGrade][0]+catalog[y.matKey][1]+' ×'+y.matCount+(y.dustCount?'、淬火石 ×'+y.dustCount:'')+(y.coreKey?'、'+catalog[y.coreKey][1]+' ×1':'')+(y.runes.length?'、返还符文 ×'+y.runes.length:'')+'、金币 +'+y.coinCount+(matDest?'（放入'+matDest+'）':''))
  }else if(smithTab==='reforge'){
-  let item=chosenGear,{reforgeGold,reforgeDust}=workCost(),gt=gearTiers[clamp(item?.tier||0,0,2)];
-  if(!item||item.grade<2||total<reforgeDust||!spend(reforgeGold))return;
+  let item=chosenGear,{reforgeGold,reforgeDust,reforgeCore,reforgeCoreNeed}=workCost();
+  if(!item||item.grade<1||total<reforgeDust||(reforgeCoreNeed&&coreCount(reforgeCore)<reforgeCoreNeed)||!spend(reforgeGold))return;
   let n=reforgeDust;for(let o of stones){let take=min(o.count,n);useStack(o,take);n-=take;if(!n)break}
-  let pool=cfg.affixes.filter(row=>row[1]!==item.mod?.key);
-  let [statName,k,amount]=pick(pool);
-  item.mod={name:statName,key:k,value:round(amount*(item.grade-1)*gt.modMul*1000)/1000};
-  if(item.mod2){
-   let [s2,k2,a2]=pick(cfg.affixes.filter(row=>row[1]!==k));
-   item.mod2={name:s2,key:k2,value:round(a2*(item.grade-2)*gt.modMul*1000)/1000}
-  }
+  if(reforgeCoreNeed)consumeCores(cores,reforgeCore,reforgeCoreNeed);
+  item.mods=rollGearMods(item,[...reforgeLocks]);
+  syncLegacyMods(item);
+  if(p.gear.includes(item))p.hp=min(p.hp,stat('hp'));
   forgeResult=item;sound('anvil');sound('uncover'+item.grade);saveSoon();
-  renderSmith('重铸成功 · 新词缀：'+modLine(item.mod)+(item.mod2?' / '+modLine(item.mod2):''))
+  renderSmith('洗练成功 · 词缀：'+gearMods(item).map(modLine).join(' / '))
+ }else if(smithTab==='socket'){
+  let item=chosenGear,r=chosenRune;
+  if(!item||!r||!runeDefs[r.key])return;
+  item.runes=item.runes||[];
+  if(item.runes.length>=(item.sockets||0))return;
+  useStack(r,1);
+  item.runes.push(r.key);
+  if(p.gear.includes(item))p.hp=min(stat('hp'),max(p.hp,stat('hp')));
+  forgeResult=item;sound('anvil');sound('uncover'+runeDefs[r.key].grade);saveSoon();
+  renderSmith('已镶嵌 '+runeDefs[r.key].name+' 至 '+itemName(item))
+ }else if(smithTab==='ascend'){
+  let item=chosenGear,{ascCore,ascCoreNeed,ascGold}=workCost();
+  if(!item||(item.tier||0)>=unlockedWorldTier||coreCount(ascCore)<ascCoreNeed||!spend(ascGold))return;
+  consumeCores(cores,ascCore,ascCoreNeed);
+  const oldT=gearTiers[item.tier||0],newT=gearTiers[(item.tier||0)+1];
+  const oldMul=item.type===0?oldT.atkMul:item.type===3?oldT.hpMul:oldT.defMul;
+  const newMul=item.type===0?newT.atkMul:item.type===3?newT.hpMul:newT.defMul;
+  const ratio=newMul/oldMul,modRatio=newT.modMul/oldT.modMul;
+  item.tier=newT.id;
+  item.val=isFlatGear(item.type)?round(item.val*ratio):round(item.val*ratio*100)/100;
+  for(const m of gearMods(item))m.value=flatAffixes.has(m.key)?max(1,round(m.value*modRatio)):round(m.value*modRatio*1000)/1000;
+  syncLegacyMods(item);
+  if((item.plus||0)>5)item.plus=5;
+  if(p.gear.includes(item))p.hp=stat('hp');
+  forgeResult=item;sound('anvil');sound('uncover4');saveSoon();
+  renderSmith('升阶成功 · '+itemName(item)+' 已晋升至 '+newT.name+'！')
  }
 }
 el('panel').addEventListener('click',e=>{
@@ -9478,8 +9910,8 @@ el('panel').addEventListener('click',e=>{
  if(nav&&home){
   let target=nav.dataset.nav;
   if(target&&target!==modal){
-   pausedFromMenu=false;galleryPickKey=null;
-   shopIndex=0;curioIndex=0;curioPicks=[];curioResult=null;chosenPlan=chosenMat=chosenGear=forgeResult=null;
+   pausedFromMenu=false;galleryPickKey=null;reforgeLocks.clear();
+   shopIndex=0;curioIndex=0;curioPicks=[];curioResult=null;chosenPlan=chosenMat=chosenGear=chosenRune=forgeResult=null;
    panel(target);sound('pack')
   }
   return
@@ -9487,13 +9919,57 @@ el('panel').addEventListener('click',e=>{
  let b=e.target.closest('[data-work]');if(!b||b.disabled||modal!=='smith'||!home)return;
  let key=b.dataset.work;
  if(key==='apply'){if(smithTab==='craft'&&forgeResult){forgeResult=null;renderSmith();return}smithAction();return}
+ if(key.startsWith('lock-')&&chosenGear){
+  const idx=Number(key.slice(5)),maxLocks=max(0,gearMods(chosenGear).length-1);
+  if(reforgeLocks.has(idx))reforgeLocks.delete(idx);
+  else if(reforgeLocks.size<maxLocks)reforgeLocks.add(idx);
+  sound('pack');renderSmith();return
+ }
+ if(key==='rerollMythic'&&chosenGear&&chosenGear.grade>=4){
+  const {stones,total}=workItems();
+  if(total<2||!spend(65))return;
+  let n=2;for(let o of stones){let take=min(o.count,n);useStack(o,take);n-=take;if(!n)break}
+  const pool=Object.keys(mythicMods).filter(k=>k!==chosenGear.mythicMod);
+  chosenGear.mythicMod=pick(pool);
+  sound('anvil');sound('uncover4');saveSoon();
+  renderSmith('神话词条已重洗：❖ '+mythicMods[chosenGear.mythicMod].name);return
+ }
+ if(key.startsWith('unsocket-')&&chosenGear){
+  const idx=Number(key.slice(9)),rs=chosenGear.runes||[];
+  const rk=rs[idx];
+  if(!rk)return;
+  if(!giveCampItem(loot(rk))){renderSmith('行囊与仓库空间均不足，无法卸下符文');return}
+  rs.splice(idx,1);
+  if(p.gear.includes(chosenGear))p.hp=min(p.hp,stat('hp'));
+  sound('pack');saveSoon();renderSmith('已免费卸下 '+runeDefs[rk].name+' 并放回行囊/仓库');return
+ }
+ if(key==='craftRune'||key==='craftHiRune'){
+  const {mats,stones,cores,coreCount,total}=workItems();
+  if(key==='craftRune'){
+   if(mats.reduce((s,o)=>s+o.count,0)<2||total<1||!spend(45))return;
+   let need=2;for(const m of mats){let t=min(m.count,need);useStack(m,t);need-=t;if(!need)break}
+   for(const s of stones){useStack(s,1);break}
+   const rk=pick(Math.random()<.28?runeKeys.slice(4,7):runeKeys.slice(0,4));
+   const it=loot(rk),dest=giveCampItem(it);chosenRune=it;
+   sound('anvil');sound('uncover'+runeDefs[rk].grade);saveSoon();
+   renderSmith('符文合成成功 · '+runeDefs[rk].name+(dest?' 已放入'+dest:''));return
+  }else{
+   const useNight=coreCount('nightCore')>0,ck=useNight?'nightCore':'erodeCore';
+   if(coreCount(ck)<1||!spend(90))return;
+   consumeCores(cores,ck,1);
+   const rk=useNight?(Math.random()<.45?'runeEclipse':pick(runeKeys.slice(4,7))):pick(runeKeys.slice(4,7));
+   const it=loot(rk),dest=giveCampItem(it);chosenRune=it;
+   sound('anvil');sound('uncover'+runeDefs[rk].grade);saveSoon();
+   renderSmith('高阶符文合成成功 · '+runeDefs[rk].name+(dest?' 已放入'+dest:''));return
+  }
+ }
  forgeResult=null;
- if(['craft','temper','salvage','reforge'].includes(key))smithTab=key;
+ if(['craft','temper','salvage','reforge','socket','ascend'].includes(key)){smithTab=key;reforgeLocks.clear()}
  else if(key.startsWith('tier-')){let t=Number(key.slice(5));if(t>=0&&t<=unlockedWorldTier)smithTier=t}
  else{
   let o=[...p.bag,...p.gear,...vault.items].find(v=>v?.id===Number(key));
   if(!o)return;
-  if(o.kind==='plan')chosenPlan=o;else if(o.kind==='material')chosenMat=o;else chosenGear=o
+  if(o.kind==='plan')chosenPlan=o;else if(o.kind==='material')chosenMat=o;else if(o.kind==='rune')chosenRune=o;else{chosenGear=o;reforgeLocks.clear()}
  }
  let offsets=[...document.querySelectorAll('.workList')].map(v=>v.scrollTop);
  renderSmith();document.querySelectorAll('.workList').forEach((v,i)=>v.scrollTop=offsets[i]||0)
@@ -10386,7 +10862,7 @@ function panel(k){
    button('邮箱云存档','cloud',k==='cloud',k==='cloud')+button('GitHub 云存档','github',k==='github',k==='github')+'</div><div id="cloudBody"></div>'
  }else if(k==='pause'){
   html='<div class="sub">烬月城　 / 　守夜人</div><h2>战斗暂停</h2>'+statBox([['首领',slain+' / 4'],['消灭敌人',kills],['获得物品',found],['用时',duration(elapsed)]])+
-  '<div class="growthEntry">'+button('天赋与技能　'+available()+' 点','tree',!!available())+button('当局祝福　'+(home?'—':boonMeter()),'bless')+(!home?(bossRush?button('退出首领连战（无损）','quitrush',true):finished?button('迎战下一夜','nextnight',true):button('退出远征','retreat',false,!!recall||winDelay>0)):'')+'</div>'+soundMenu()+'<div class="saveLine"><span id="saveText">'+saveStatus()+'</span>'+button('立即保存','save')+button('导出存档','export')+button('导入存档','import')+button('云存档设置','cloud')+'</div>'+'<div class="pauseList">'+button('继续游戏','back',true)+button('键位设置','controls')+button('触控布局','pad')+button('查看背包','inventory')+button('珍藏馆','gallery')+button('守夜成就','achievements')+button('怪物图鉴','bestiary')+button('远征档案','chronicle')+button('操作指南','help')+'</div><div class="pauseFoot">'+button(fullActive()?'退出全屏':'进入全屏','full')+button('重置存档','confirm')+'</div>'+'<div class="archiveNote"><span id="archiveMessage">首次从本地版迁移，请先导入 JSON 存档。兼容 v0.6 至 v0.22 存档格式。</span>'+(backupExists()?button('恢复导入前的存档','undo'):'')+'</div>'
+  '<div class="growthEntry">'+button('天赋与技能　'+available()+' 点','tree',!!available())+button('当局祝福　'+(home?'—':boonMeter()),'bless')+(!home?(bossRush?button('退出首领连战（无损）','quitrush',true):finished?button('迎战下一夜','nextnight',true):button('退出远征','retreat',false,!!recall||winDelay>0)):'')+'</div>'+soundMenu()+'<div class="saveLine"><span id="saveText">'+saveStatus()+'</span>'+button('立即保存','save')+button('导出存档','export')+button('导入存档','import')+button('云存档设置','cloud')+'</div>'+'<div class="pauseList">'+button('继续游戏','back',true)+button('键位设置','controls')+button('触控布局','pad')+button('查看背包','inventory')+button('珍藏馆','gallery')+button('守夜成就','achievements')+button('怪物图鉴','bestiary')+button('远征档案','chronicle')+button('操作指南','help')+'</div><div class="pauseFoot">'+button(fullActive()?'退出全屏':'进入全屏','full')+button('重置存档','confirm')+'</div>'+'<div class="archiveNote"><span id="archiveMessage">首次从本地版迁移，请先导入 JSON 存档。兼容 v0.6 至 v0.23 存档格式。</span>'+(backupExists()?button('恢复导入前的存档','undo'):'')+'</div>'
  }else if(k==='rushWin'&&rushResult){
   const r=rushResult;
   html='<div class="sub">首领连战　 / 　'+worldTiers[r.wt].name+' · '+modes[r.mode].name+'</div><h2>✦ 擂台制霸 ✦</h2>'+
@@ -11041,7 +11517,7 @@ joy.onpointermove=joystick;
 joy.onlostpointercapture=e=>{if(touchId!==e.pointerId)return;touchId=null;stick.x=stick.y=0;joy.firstChild.style.transform=''};
 // Persist inventory identities and the route, then reconstruct the terrain canvas from its seed.
 const SAVE_KEY='emberWatch.camp.v22',LEGACY_KEY='emberWatch.camp.v21',GM_SAVE_KEY='emberWatch.gm.v22',BACKUP_KEY=SAVE_KEY+'.beforeImport';
-const SAVE_VERSION=22,MAX_SAVE_BYTES=3200000;
+const SAVE_VERSION=23,MAX_SAVE_BYTES=3200000;
 let gmMode=false,gmFlags={god:false,oneHit:false},gmLogs=[],gmPickKey='sword',gmPickGrade=4,gmPickTier=2,gmPickCount=1;
 const activeSaveKey=()=>gmMode?GM_SAVE_KEY:SAVE_KEY;
 let incoming=null,readingFile=false,saveSource='';
@@ -11180,10 +11656,18 @@ function runGMCommand(raw){
  }
  if(cmd==='gearset'){
   const t=clamp((parseInt(a1,10)||3)-1,0,2),g=clamp(parseInt(a2,10)||4,0,4);
-  const picks=['axe','soulPlate','orbitRing','frostCrown','emberTreads','runicGloves'];
+  const picks=['uEmberBlade','cinderMail','uGreedRing','uAegisCrown','uPhantomBoots','uAstralGauntlets'];
   for(const k of picks){const it=loot(k,g,1,t);p.gear[it.type]=it}
   p.hp=stat('hp');hudState='';hud();saveSoon();
-  ok('已穿戴一套 '+gearTiers[t].label+' '+tiers[g][0]+' 6 槽毕业装（总评分 '+totalGearScore()+'）');return
+  ok('已穿戴一套 '+gearTiers[t].label+' 暗金+套装毕业装（总评分 '+totalGearScore()+'）');return
+ }
+ if(cmd==='runes'){
+  let n=0;for(const rk of runeKeys)if(giveCampItem(loot(rk,0,2)))n++;
+  saveSoon();ok('已发放全套 '+n+' 种符文 ×2 至行囊/仓库');return
+ }
+ if(cmd==='uniques'){
+  let n=0;for(const uk of uniqueKeys)if(giveCampItem(loot(uk,4,1,unlockedWorldTier)))n++;
+  saveSoon();ok('已发放全部 '+n+' 件暗金核心装备至行囊/仓库');return
  }
  if(cmd==='relics'||cmd==='relic'){
   if(a1==='all'){
@@ -11276,7 +11760,9 @@ function renderGM(){
      '<button data-gm="cmd:wt 3">解锁世界 Ⅲ 阶</button>'+
      '<button data-gm="cmd:skills">9 技能 Ⅲ 阶满</button>'+
      '<button data-gm="cmd:expand">仓库208+背包88满级</button>'+
-     '<button data-gm="cmd:gearset 3 4">穿一套 Ⅲ 阶红装</button>'+
+     '<button data-gm="cmd:gearset 3 4">穿一套 Ⅲ 阶暗金装</button>'+
+     '<button data-gm="cmd:runes">全 8 符文 ×2</button>'+
+     '<button data-gm="cmd:uniques">全 8 暗金装备</button>'+
     '</div></div>'+
     '<div class="gmSec"><h3>物资与收藏品快捷发放</h3><div class="gmBtns">'+
      '<button data-gm="cmd:give dust 30 0">淬火石 ×30</button>'+
@@ -11352,7 +11838,7 @@ function decodeProgress(raw){
  valid(typeof raw==='string'&&raw.length>0&&raw.length<=MAX_SAVE_BYTES,'存档为空或超出大小限制');
  let s;
  try{s=JSON.parse(raw.replace(/^\uFEFF/,''))}catch{throw Error('文件不是有效的 JSON 存档')}
- valid(s&&[6,7,8,9,10,14,15,16,17,18,19,20,21,SAVE_VERSION].includes(s.version)&&(s.version===6||s.game==='ember-watch'),'请选择《烬月城》v0.6 至 v0.22 存档');
+ valid(s&&[6,7,8,9,10,14,15,16,17,18,19,20,21,22,SAVE_VERSION].includes(s.version)&&(s.version===6||s.game==='ember-watch'),'请选择《烬月城》v0.6 至 v0.23 存档');
  let budget=180000;
  function scan(v,d=0){
   valid(d<22&&--budget>0);
@@ -11413,9 +11899,24 @@ function decodeProgress(raw){
    valid(o.tier===undefined||int(o.tier,0,gearTiers.length-1));
    const maxP=gearTiers[o.tier||0].maxPlus;
    valid(o.type===slot&&num(o.val,0)&&o.count===1&&int(o.plus??0,0,maxP));
-   if(o.mod)valid(cfg.affixes.some(row=>row[1]===o.mod.key)&&num(o.mod.value,0,1));
-   if(o.mod2)valid(cfg.affixes.some(row=>row[1]===o.mod2.key)&&num(o.mod2.value,0,1)&&o.mod2.key!==o.mod?.key);
-   if(o.tier===undefined)o.tier=0
+   const validMod=m=>m&&cfg.affixes.some(row=>row[1]===m.key)&&num(m.value,0,flatAffixes.has(m.key)?500:2);
+   if(o.mod)valid(validMod(o.mod));
+   if(o.mod2)valid(validMod(o.mod2)&&o.mod2.key!==o.mod?.key);
+   if(o.mods!==undefined){
+    valid(arr(o.mods,4)&&o.mods.every(validMod)&&new Set(o.mods.map(m=>m.key)).size===o.mods.length);
+   }else{
+    o.mods=[o.mod,o.mod2].filter(Boolean)
+   }
+   if(o.mythicMod!==undefined&&o.mythicMod!==null)valid(Object.hasOwn(mythicMods,o.mythicMod));
+   if(o.sockets!==undefined)valid(int(o.sockets,0,2));else o.sockets=o.grade>=4?2:o.grade>=2?1:0;
+   if(o.runes!==undefined)valid(arr(o.runes,o.sockets)&&o.runes.every(rk=>Object.hasOwn(runeDefs,rk)));else o.runes=[];
+   if(o.unique!==undefined)valid(typeof o.unique==='boolean');
+   for(const mk of ['m3','m6','m9'])if(o[mk]!==undefined)valid(typeof o[mk]==='boolean');
+   if(o.tier===undefined)o.tier=0;
+   syncLegacyMods(o)
+  }
+  if(kind==='rune'){
+   valid(Object.hasOwn(runeDefs,o.key)&&o.grade===runeDefs[o.key].grade)
   }
  }
  function grid(list,w,h,known=true){
