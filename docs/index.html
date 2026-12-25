@@ -4437,17 +4437,14 @@ function resetHero(x,y){
  el('hint').innerHTML=home?(mobile?'点选摊位或传送门':'<kbd>WASD</kbd> 移动　·　点击摊位或靠近按 <kbd>G</kbd> 交互'):'<kbd>Tab</kbd> 查看行图　·　<kbd>B</kbd> 背包　·　<kbd>V</kbd> 回城';
  updateKeys();el('hint').hidden=phase!=='ready'
 }
-function toCamp(keep=true){
+function toCamp(extracted=true){
  const fromField=!home;
- if(fromField&&keep){
+ if(fromField&&extracted){
   if([...p.bag,...safe.items].some(o=>o.kind==='relic'))advanceContract('extractRelic',1);
   if(!finished)recordRun('extract')
  }
  clearBlessings();
- if(keep&&!home){
-  parked={enemies,chests,events,walls,sceneryProps,drops,stains,visited,glimmers,position:{x:p.x,y:p.y}};
-  for(let e of enemies){e.aggro=false;e.flee=0;e.cast=e.lunge=null;e.burn=e.stun=e.freeze=e.vx=e.vy=0;e.poise=e.unstoppable=e.poiseDecay=e.coordWait=0;delete e.counterReady;e.x=e.home.x;e.y=e.home.y;confine(e)}
- }else{parked=null;finished=false}
+ parked=null;route=null;slain=winDelay=0;finished=false;cycle=1;wave=1;flashLeft=0;
  home=true;phase='ready';stock=shopRoll();if(fromField)curioRefreshes=0;curios=curioRoll();contracts=rollContracts(fromField||contracts.length>0);shopIndex=0;curioIndex=0;curioPicks=[];curioResult=null;expandModal=null;
  enemies=[];chests=[];events=[];walls=[];sceneryProps=[];drops=[];stains=[];visited=new Set();glimmers=[];activeEvent=visibleEvent=activeRift=null;
  p.hp=stat('hp');p.pots=max(p.pots,H.potion);p.cd={};resetHero(W/2,241);p.face=1;
@@ -4469,16 +4466,13 @@ function moveLegacyEntryChests(boxes){
   }
  }
 }
-function startExpedition(resume=false){
+function startExpedition(){
  const fromCamp=home;
  if(fromCamp)clearBlessings(Date.now());
  home=false;phase='play';el('radar').hidden=false;el('guide').hidden=false;
  resetHero(W/2,241);
- if(resume&&parked){
-  ({enemies,chests,events,walls,sceneryProps,drops,stains,visited,glimmers}=parked);
-  if(!Array.isArray(events))events=[];
-  Object.assign(p,parked.position);p.foot={...parked.position}
- }else{
+ parked=null;
+ {
   chronicle.runs++;
   if(!fromCamp&&finished){cycle++;wave=1;p.hp=stat('hp');p.pots=max(p.pots,H.potion)}
   else{
@@ -4573,7 +4567,7 @@ function startExpedition(resume=false){
  }
  parked=null;camera.x=clamp(320-p.x,640-W,0);camera.y=travelCameraY();
  el('pips').innerHTML=expedition.bosses.map(()=>'<i></i>').join('');
- updateZone();updateRadar();saveSoon();sound('portal');toast(resume?'已回到上次离开的位置':'第 '+route.number+' 次远征 · 沿金色主路探索',1.6)
+ updateZone();updateRadar();saveSoon();sound('portal');toast('第 '+route.number+' 次远征 · 沿金色主路探索',1.6)
 }
 function startBossRush(){
  if(!home)return;
@@ -4612,13 +4606,13 @@ function exitBossRush(won=false){
   saveGame();panel('rushWin');sound('uncover4')
  }else toast('已退出首领连战 · 装备与行囊完好无损',2.4)
 }
-function useGate(resume){
- leavePanel();startExpedition(resume)
+function useGate(){
+ leavePanel();startExpedition()
 }
 const atEntrance=()=>!home&&range(p,{x:route.entry.x-53,y:route.entry.y})<83;
 function callResident(actor){
  if(modal||!actor)return;
- if(!home){if(actor.job==='back'&&range(actor,p)<83&&winDelay<=0){if(trip.kills||trip.triggered)panel('retreat');else{toCamp();sound('portal')}}return}
+ if(!home){if(actor.job==='back'&&range(actor,p)<83&&winDelay<=0)panel('retreat');return}
  shopIndex=0;curioIndex=0;curioPicks=[];curioResult=null;chosenPlan=chosenMat=chosenGear=forgeResult=null;smithTab='craft';
  panel(actor.job);sound('pack')
 }
@@ -4657,7 +4651,7 @@ function riftStep(dt){
   activeRift.ev.used=true;activeRift=null;
   chronicle.riftExtracts=(chronicle.riftExtracts||0)+1;
   checkAchievements();
-  toCamp(true);sound('portal');toast('✦ 裂隙撤离成功！全部战利品已安全带回营地',3);return true
+  toCamp(true);sound('portal');toast('✦ 裂隙撤离成功！本次远征结束，全部战利品已安全带回营地',3);return true
  }
  return false
 }
@@ -4667,7 +4661,7 @@ function recallStep(dt){
  recall.left-=dt;
  if(recall.left<=0){
   let o=recall.item;if(!--o.count)removeItem(p.bag,o);
-  toCamp();sound('uncover2');return true
+  toCamp(true);sound('uncover2');toast('已撤离回营 · 本次远征结束，战利品已安全带回',2.4);return true
  }
 }
 function updateZone(){
@@ -4676,7 +4670,7 @@ function updateZone(){
  if(bossTarget!==boss){bossTarget=boss;hudState=''}
  el('place').textContent=home?'余烬营地':boss?boss.name+' Lv.'+boss.level:expedition.zones[region][0];
  el('boss').hidden=!boss;el('wave').hidden=!!boss;
- el('waveNum').textContent=home?(parked?'第 '+route.number+' 次远征 · 可继续':worldTiers[worldTierChoice].short+' · 整备出发'):bossRush?'首领连战 · '+worldTiers[bossRush.wt].short+' · '+slain+' / 4 · '+duration(bossRush.elapsed):finished?worldTiers[worldTier].short+' · 远征完成 · 自由探索':worldTiers[worldTier].short+' · '+modes[mode].name+(activeCovenants.length?' · '+activeCovenants.length+'契':'')+' · 第 '+cycle+' 夜　首领 '+slain+' / 4';
+ el('waveNum').textContent=home?(worldTiers[worldTierChoice].short+' · 整备出发'):bossRush?'首领连战 · '+worldTiers[bossRush.wt].short+' · '+slain+' / 4 · '+duration(bossRush.elapsed):finished?worldTiers[worldTier].short+' · 远征完成 · 自由探索':worldTiers[worldTier].short+' · '+modes[mode].name+(activeCovenants.length?' · '+activeCovenants.length+'契':'')+' · 第 '+cycle+' 夜　首领 '+slain+' / 4';
  [...el('pips').children].forEach((v,i)=>v.classList.toggle('lit',i<slain));
  if(boss)el('bhp').style.width=pct(max(0,boss.hp/boss.max));
  el('xpLine').style.width=pct(min(1,xp/experienceGoal));
@@ -7788,9 +7782,8 @@ function gateHTML(){
  '精英与小怪增援，敌人的生命和攻击提高；'+wt.name+' × 困难将显著提升高品质掉落。',
  '只能看见身边的环境，掉落与宝箱品质提升最多。闪光卷轴 ×'+p.bag.filter(o=>o.kind==='flash').reduce((s,o)=>s+o.count,0)+' · 按 '+keyName('KeyX')+' 扩大照明 '+tuning.flashTime+' 秒'
  ][modeChoice]+'</div>'+
- (parked?'<div class="note">旧远征　'+worldTiers[worldTier].short+' · '+modes[mode].name+' · 第 '+cycle+' 夜　首领 '+slain+' / 4　·　续关保留原阶级与难度</div>'+button('继续旧远征','resume'):'')+
- button((parked?'新开':'出发')+' · '+wt.short+' · '+d.name,parked?'replace':'depart',true)+button('首领连战 · 擂台','bossrush')+button('留在营地','back')+
- '<small class="risk">阵亡会失去背包、随身金币、快捷血瓶与穿戴装备；首领连战擂台阵亡无损且不覆盖旧远征。</small>'
+ button('出发 · '+wt.short+' · '+d.name,'depart',true)+button('首领连战 · 擂台','bossrush')+button('留在营地','back')+
+ '<small class="risk">阵亡会失去背包、随身金币、快捷血瓶与穿戴装备；回营撤离即结束本次远征，无法返回旧地图；首领连战擂台阵亡无损。</small>'
 }
 function paintMap(canvas,full){
  uncover();updateChart();
@@ -8775,7 +8768,7 @@ function describe(o){
   const sk=skillDefs[tomeToSkill[o.key]],r=skillRank(sk.id);
   return '技能残卷（1×1 可堆叠） · 对应技能：<b>'+sk.name+'</b>（当前 '+(r?['','Ⅰ','Ⅱ','Ⅲ'][r]+' 阶':'未习得')+'）。<br>'+(r>=3?'该技能已达 Ⅲ 阶满级，可在商人处高价出售。':'在营地使用可直接习得或免材料研习升阶。')
  }
- return ({currency:'占用一格，拾取后自动合并。',material:'交给营地铁匠打造装备。<br>需要同种同品质材料 2 件。<br>击杀怪物、开启宝箱均可获得。',temper:'交给营地铁匠强化装备（Ⅰ阶 +5 / Ⅱ阶 +7 / Ⅲ阶 +9），或用于词缀重铸。',plan:'铁匠打造'+(o.kind==='plan'?catalog[o.key.slice(3)][1]:'')+'时消耗 1 张。<br>可在古物商墨尘处以藏品兑换，或在精英与尸骸中获得。',return:'远征中按 V 使用。<br>原地引导 '+market.castTime+' 秒回到营地。<br>移动、出招或受伤会中断。',potion:'使用后补充 1 瓶战斗血瓶。',relic:'遗落在烬月城的旧物。<br>可在古物商处兑换好货，或交给商人回收。'})[o.kind]
+ return ({currency:'占用一格，拾取后自动合并。',material:'交给营地铁匠打造装备。<br>需要同种同品质材料 2 件。<br>击杀怪物、开启宝箱均可获得。',temper:'交给营地铁匠强化装备（Ⅰ阶 +5 / Ⅱ阶 +7 / Ⅲ阶 +9），或用于词缀重铸。',plan:'铁匠打造'+(o.kind==='plan'?catalog[o.key.slice(3)][1]:'')+'时消耗 1 张。<br>可在古物商墨尘处以藏品兑换，或在精英与尸骸中获得。',return:'远征中按 V 使用。<br>原地引导 '+market.castTime+' 秒安全撤离回营。<br>回营等同于退出本次远征（无法返回原地图）；移动、出招或受伤会中断。',potion:'使用后补充 1 瓶战斗血瓶。',relic:'遗落在烬月城的旧物。<br>可在古物商处兑换好货，或交给商人回收。'})[o.kind]
 }
 function inspection(o){
  if(!o&&modal==='merchant')return shopInfo();
@@ -10356,13 +10349,11 @@ function panel(k){
  if(k==='gm'){renderGM();return}
  if(k==='retreat'){
   const free=atEntrance();
-  html='<div class="sub">第 '+cycle+' 夜　/　远征</div><h2>退出远征并回营？</h2><div class="note">'+lossNote()+'<br>保留当前地图、装备和天赋。'+(free?'已抵达入口，可直接返回。':'离开入口后需使用回城卷轴，移动或受击将打断读条。')+'</div>'+
-   button('继续探索','back')+button(free?'从入口回营':p.bag.some(o=>o.kind==='return')?'使用回城卷轴':'缺少卷轴 · 可从入口回营','retire',true,!free&&!p.bag.some(o=>o.kind==='return'))
+  html='<div class="sub">第 '+cycle+' 夜　/　远征</div><h2>撤离并结束远征？</h2><div class="note">'+lossNote()+'<br>回营等同于退出本次远征，当前地图与未拾取战利品不再保留（行囊、装备与天赋安全带回）。'+(free?'已抵达入口，可直接撤离回营。':'离开入口后需使用回城卷轴，移动或受击将打断读条。')+'</div>'+
+   button('继续探索','back')+button(free?'从入口撤离回营':p.bag.some(o=>o.kind==='return')?'使用回城卷轴':'缺少卷轴 · 可从入口回营','retire',true,!free&&!p.bag.some(o=>o.kind==='return'))
  }else if(['tree','bless','respec'].includes(k))html=growthPanel(k);
  else if(k==='gate'){
   html=gateHTML()
- }else if(k==='replace'){
-  html='<div class="sub">远征之门</div><h2>放弃上一次远征？</h2><div class="note">旧地图、地上掉落与宝箱进度会被清空。<br>保留角色等级、天赋、装备和行囊，并从第 1 夜重新出发。</div>'+button('返回','gate')+button('生成 '+worldTiers[worldTierChoice].short+' · '+modes[modeChoice].name+' 地图','depart',true)
  }else if(k==='map'){html=mapHTML()}
  else if(k==='reward'){
   close=false;
@@ -10570,8 +10561,8 @@ el('panel').onclick=e=>{
   }
   if(cmd==='bossrush'){leavePanel();startBossRush();return}
   if(cmd==='mode'&&modes[i]){modeChoice=i;panel('gate');sound('arrange');return}
-  if(cmd==='depart'||cmd==='resume')useGate(cmd==='resume');
-  else if(cmd==='gate'||cmd==='replace')panel(cmd);
+  if(cmd==='depart')useGate();
+  else if(cmd==='gate')panel(cmd);
   return
  }
  if(cmd==='home'&&modal==='win'){leavePanel();toCamp(false);sound('portal');saveGame();return}
@@ -11656,16 +11647,16 @@ function restoreProgress(s){
   cancelDrag();batch=null;pausedFromMenu=false;
   let level=s.level;
   mode=s.mode;modeChoice=s.modeChoice;worldTier=s.worldTier||0;unlockedWorldTier=s.unlockedWorldTier||0;worldTierChoice=clamp(s.worldTierChoice||0,0,unlockedWorldTier);covenantChoice=s.covenantChoice||[];activeCovenants=s.activeCovenants||[];loadouts=s.loadouts||[null,null,null];achievements=s.achievements||newAchievements();bossRush=null;activeRift=null;bossHitTaken=false;flashLeft=s.flashLeft;pendingRelics=s.pendingRelics;clearFog(s.chartedTiles);
-  if(level){
+  if(level&&!s.home){
    home=false;terrain(level.route);
    moveLegacyEntryChests(level.chests);
    for(let box of level.chests){box.recent=box.items.find(v=>v.id===box.recentId);delete box.recentId}
-   parked={...level,events:level.events||[],visited:new Set(level.visited),glimmers,walls,sceneryProps};
-   if(s.home){home=true;walls=[];sceneryProps=[];glimmers=[];events=[]}
-   else{
-    ({enemies,chests,events,drops,stains,visited}=parked);if(!Array.isArray(events))events=[];parked=null;
-    el('radar').hidden=false;el('guide').hidden=false;el('pips').innerHTML=expedition.bosses.map(()=>'<i></i>').join('')
-   }
+   parked=null;
+   ({enemies,chests,events,drops,stains}=level);if(!Array.isArray(events))events=[];
+   visited=new Set(level.visited);
+   el('radar').hidden=false;el('guide').hidden=false;el('pips').innerHTML=expedition.bosses.map(()=>'<i></i>').join('')
+  }else{
+   parked=null;route=null;home=true;walls=[];sceneryProps=[];glimmers=[];events=[]
   }
   ({vault,safe,bestiary,contracts,chronicle,serial,BH,stock,curios,discoveredRelics,runNumber,cycle,wave,elapsed,kills,found,xp,experienceGoal,slain,finished,winDelay,career,trip,bonus,bonusIds,offers,waypoint,record,t}=s);
   curioRefreshes=s.curioRefreshes||0;bagReq=s.bagReq||null;expandModal=null;
@@ -11678,7 +11669,7 @@ function restoreProgress(s){
   Object.assign(p,s.hero);p.hp=min(p.hp,stat("hp"));p.st=min(p.st,stamina());
   if(s.version<8){
    stock.splice(1,0,{o:loot('flash'),cost:tuning.flashPrice,sold:false});
-   if(level){
+   if(level&&!s.home){
     for(let e of level.enemies)tuneEnemy(e,true);
     uncover(route.entry);uncover(level.position);
     for(let box of level.chests)if(box.revealed)uncover(box);
