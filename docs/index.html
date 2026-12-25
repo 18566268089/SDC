@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>烬月城 · 守夜人 · 九境远征 ｜ v0.15</title>
+<title>烬月城 · 守夜人 · 九境远征 ｜ v0.15.1</title>
 <link rel="stylesheet" href="./cloud.css?v=13">
 <script defer src="./cloud.js?v=13"></script>
 <style>
@@ -20,7 +20,11 @@ canvas{image-rendering:pixelated;display:block;pointer-events:none}
 #hud{font-size:1.08cqw;text-shadow:0 .14cqw .12cqw #08020b,0 0 .4cqw #07020b}
 #hud button{pointer-events:auto}
 #heroPanel{position:absolute;top:3.6cqh;left:2.15cqw;display:flex;align-items:center}
-#portrait{width:6.9cqw;height:6.9cqw;z-index:1;filter:drop-shadow(0 .25cqw .22cqw #070411)}
+#talentPortrait{position:relative;z-index:1;width:6.9cqw;height:6.9cqw}
+#portrait{width:100%;height:100%;filter:drop-shadow(0 .25cqw .22cqw #070411)}
+#talentDot{position:absolute;top:7%;right:7%;transform:translate(50%,-50%);width:clamp(10px,1.3cqw,22px);aspect-ratio:1;border-radius:50%;border:max(1px,.1cqw) solid #ffdf9a;background:radial-gradient(circle at 34% 28%,#fff5d9 0 9%,#ff5944 13% 28%,#f31d26 45% 66%,#97051c 75%);box-shadow:0 0 0 max(1px,.12cqw) #240b16,0 0 .65cqw #f82527aa;pointer-events:none}
+@media(hover:hover){#talentPortrait:hover{filter:brightness(1.24)}}
+#talentPortrait:active{transform:scale(.96)}
 #status{width:17.5cqw;margin-left:-.75cqw;margin-bottom:.22cqw}
 #heroName{display:flex;align-items:baseline;gap:.84cqw;padding-left:1.05cqw;letter-spacing:.17cqw;font:bold 1.34cqw SimSun,serif}
 #level{color:#ebc587;letter-spacing:.035cqw;font:bold 1.08cqw Georgia,serif}
@@ -605,7 +609,7 @@ html,body{overscroll-behavior:none}
 <canvas id="world" width="640" height="360"></canvas>
 <canvas id="numbers"></canvas>
 <div id="hud">
- <div id="heroPanel"><canvas id="portrait" width="52" height="52"></canvas>
+ <div id="heroPanel"><button type="button" id="talentPortrait" title="天赋树" aria-label="天赋树" aria-haspopup="dialog"><canvas id="portrait" width="52" height="52"></canvas><span id="talentDot" aria-hidden="true" hidden></span></button>
  <div id="status"><div id="heroName">守夜骑士<span id="level"></span></div>
  <div class="meter"><i id="hp"></i><b id="hpText"></b></div>
  <div class="meter" id="energy" title="耐力"><i id="st"></i></div><div id="xpTrack"><div id="xpLine"></div></div><div id="blessingMeter" hidden></div></div></div>
@@ -3649,7 +3653,6 @@ function updateZone(){
  el('boss').hidden=!boss;el('wave').hidden=!!boss;
  el('waveNum').textContent=home?(parked?'第 '+route.number+' 次远征 · 可继续':'整备 · 出发'):finished?'远征完成 · 自由探索':modes[mode].name+' · 第 '+cycle+' 夜　首领 '+slain+' / 4';
  [...el('pips').children].forEach((v,i)=>v.classList.toggle('lit',i<slain));
- el('level').textContent='Lv. '+career.level+(available()?'  +'+available():'');
  if(boss)el('bhp').style.width=pct(max(0,boss.hp/boss.max));
  el('xpLine').style.width=pct(min(1,xp/experienceGoal));
  el('blessingMeter').hidden=home;
@@ -6251,6 +6254,7 @@ function makeHUD(){
   btn.onclick=e=>{if(e.detail===0){if(k==='bag')panel('inventory');else press(k)}}
  }
  el('hint').innerHTML=mobile?'拖动左侧摇杆移动，点击招式出击':'<kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>　移动　·　<kbd>Tab</kbd>　地图　·　<kbd>B</kbd>　背包';
+ el('talentPortrait').onclick=()=>{if(!modal)openTalentTree()};
  el('help').onclick=()=>panel('help');el('pause').onclick=()=>panel('pause')
 }
 function toast(msg,d=1.5){notice=d;el('toast').textContent=msg;el('toast').hidden=false}
@@ -6264,9 +6268,18 @@ function hud(){
   seed=prev
  }
  if(!modal&&performance.now()>radarTime){updateZone();updateRadar();clearCombatView();radarTime=performance.now()+86}
- let next=[phase,modal,notice>0,Math.ceil(p.hp),p.st,p.pots,p.gold,p.new,p.guard,p.running,p.act?.k,stat('hp'),...Object.values(p.cd)].join('|');
+ const points=available();
+ let next=[phase,modal,career.level,points,notice>0,Math.ceil(p.hp),p.st,p.pots,p.gold,p.new,p.guard,p.running,p.act?.k,stat('hp'),...Object.values(p.cd)].join('|');
  if(next===hudState)return;
  hudState=next;
+ const levelText='Lv. '+career.level+(points>0?'  +'+points:'');
+ if(el('level').textContent!==levelText){
+  el('level').textContent=levelText;
+  el('talentDot').hidden=points<=0;
+  const btn=el('talentPortrait');
+  btn.title=points>0?'天赋树 · '+points+' 点待分配':'天赋树';
+  btn.setAttribute('aria-label',btn.title)
+ }
  let maxhp=stat('hp');
  el('hpText').textContent=Math.ceil(p.hp)+' / '+maxhp;
  el('hp').style.width=pct(p.hp/maxhp);el('st').style.width=pct(p.st/stamina());
@@ -7213,7 +7226,16 @@ function relicGallery(){
  }).join('');
  return '<div class="sub">余烬营地　 / 　珍藏目录</div><h2>藏品图鉴</h2><div class="collection">'+data+'</div><div class="note">现有 '+owned.size+' / '+all.length+' 种　·　统计行囊与仓库中的藏品，标价为单件标准售价。</div>'+button('返回','pause')
 }
-let focusedTalent=0;
+let focusedTalent=0,treeFromPortrait=false;
+function openTalentTree(){
+ treeFromPortrait=!modal;focusedTalent=0;
+ el('talentPortrait').blur();panel('tree')
+}
+function closeGrowthPanel(){
+ if(modal==='respec')panel('tree');
+ else if(modal==='tree'&&treeFromPortrait)leavePanel();
+ else panel('pause')
+}
 const canReach=(i,ranks=career.ranks)=>i===J.talents.length?totals(ranks)===maxRanks:parentNode(i)<0||ranks[parentNode(i)]>0;
 const canInvest=i=>Number.isInteger(i)&&i>=0&&i<=J.talents.length&&available()>0&&canReach(i)&&(i===J.talents.length||career.ranks[i]<rankLimit(i));
 function clearDormantCores(){
@@ -7269,7 +7291,7 @@ function talentTree(){
   '<div class="growDetail"><div><strong>'+name+'　'+level+(deep?'':' / '+rankLimit(i))+'</strong><small>'+hint+'</small>'+desc+'</div>'+
   controls+button('重置　'+resetFee()+' 金','respec',false,!home||!used)+'</div></div>'+
   (totals(r)===maxRanks?button('守夜余烬　'+career.embers,'node-21',deep):'')+
-  '<div class="note">核心可全部学习，同时激活两个　·　自由切换　·　仅可在营地重置</div>'+button('返回暂停','pause')
+  '<div class="note">核心可全部学习，同时激活两个　·　自由切换　·　仅可在营地重置</div>'+button(treeFromPortrait?'返回游戏':'返回暂停','pause')
 }
 function attributeLabel(i,n){
  const key=cfg.perks[i][3];
@@ -7466,9 +7488,10 @@ el('panel').onclick=e=>{
   return
  }
  if(modal==='pause'&&cmd==='nextnight'&&finished&&!home){phase='win';panel('win');return}
- if(modal==='pause'&&['tree','bless'].includes(cmd)){if(cmd==='tree')focusedTalent=0;panel(cmd);return}
+ if(modal==='pause'&&cmd==='tree'){openTalentTree();return}
+ if(modal==='pause'&&cmd==='bless'){panel(cmd);return}
  if(['tree','bless','respec'].includes(modal)){
-  if(cmd==='back'||cmd==='pause')panel(modal==='respec'?'tree':'pause');
+  if(cmd==='back'||cmd==='pause')closeGrowthPanel();
   else if(modal==='tree'&&cmd==='node'){focusedTalent=i;panel('tree')}
   else if(modal==='tree'&&cmd==='invest')invest(i);
   else if(modal==='tree'&&(cmd==='slot'||cmd==='toggle'))switchCore(cmd==='slot'?i:null);
@@ -7587,7 +7610,7 @@ document.addEventListener('keydown',e=>{
   return
  }
  if(['tree','bless','respec'].includes(modal)){
-  if(e.code==='Escape')panel(modal==='respec'?'tree':'pause');
+  if(e.code==='Escape')closeGrowthPanel();
   if(modal==='tree'&&e.code.startsWith('Arrow')){
    e.preventDefault();let n=focusedTalent%7,b=floor(focusedTalent/7)%3;
    const step={ArrowUp:[0,0,0,1,2,3,4],ArrowDown:[1,3,4,5,6,5,6],ArrowLeft:[0,1,1,3,3,5,5],ArrowRight:[0,2,2,4,4,6,6]};
