@@ -1,0 +1,44 @@
+{
+  "version": "0.23.2",
+  "build": 2302,
+  "time": "2026-12-25T12:08:32.764Z",
+  "notes": "支持双端在线热更新（Windows / Android 一键检查并拉取最新游戏内容，免重装）",
+  "baseUrl": "https://18566268089.github.io/SDC/",
+  "files": [
+    {
+      "path": "index.html",
+      "sha256": "73a2d07d46791eea408f3cf53679f92085456dc488ddb2e45caf599b7043d91d",
+      "size": 711473
+    },
+    {
+      "path": "platform.js",
+      "sha256": "51335aa00aac0323a3ca651d90ad8ca75112e1eeb4b997744738be47abab3e82",
+      "size": 6546
+    },
+    {
+      "path": "cloud.js",
+      "sha256": "7f15f40b3665ee910a37b761c3081cda974ce71d4c728c86f7da6d44a8a92abb",
+      "size": 36342
+    },
+    {
+      "path": "cloud.css",
+      "sha256": "023a892e82b2815d279392e41134b0e9f772eadcb52600c88270edd2d2e983ac",
+      "size": 3698
+    },
+    {
+      "path": "config.json",
+      "sha256": "8ccfec9d62a63d316e39f12c0609a9bfdca505e8c33c338683dde728d2c7ac83",
+      "size": 180
+    },
+    {
+      "path": "recordings.json",
+      "sha256": "12d06ed0c9fbfad2c84b5e99558139e6d3ce9270185db17e1de0aa2425fe4635",
+      "size": 4754283
+    },
+    {
+      "path": "supabase-2.121.0.js",
+      "sha256": "4ec3b7e87b1e41c3b11e62ff3a5a066bb8f35cc18a9f06ea97e03ed58952b782",
+      "size": 223499
+    }
+  ]
+}

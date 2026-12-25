@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>烬月城 · 守夜人 · 九境远征 ｜ v0.23</title>
+<title>烬月城 · 守夜人 · 九境远征 ｜ v0.23.2</title>
 <link rel="stylesheet" href="./cloud.css?v=13">
-<script src="./platform.js?v=1"></script>
+<script src="./platform.js?v=2"></script>
 <script defer src="./cloud.js?v=13"></script>
 <style>
 *{box-sizing:border-box;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
@@ -10861,9 +10861,14 @@ function panel(k){
   el('panel').classList.add('cloudPanel');
   html='<div class="sub">设置　 / 　存档管理</div><div class="cloudTabs" role="group" aria-label="云存档设置">'+
    button('邮箱云存档','cloud',k==='cloud',k==='cloud')+button('GitHub 云存档','github',k==='github',k==='github')+'</div><div id="cloudBody"></div>'
+ }else if(k==='update'){
+  html=updatePanelHTML()
  }else if(k==='pause'){
-  html='<div class="sub">烬月城　 / 　守夜人</div><h2>战斗暂停</h2>'+statBox([['首领',slain+' / 4'],['消灭敌人',kills],['获得物品',found],['用时',duration(elapsed)]])+
-  '<div class="growthEntry">'+button('天赋与技能　'+available()+' 点','tree',!!available())+button('当局祝福　'+(home?'—':boonMeter()),'bless')+(!home?(bossRush?button('退出首领连战（无损）','quitrush',true):finished?button('迎战下一夜','nextnight',true):button('退出远征','retreat',false,!!recall||winDelay>0)):'')+'</div>'+soundMenu()+'<div class="saveLine"><span id="saveText">'+saveStatus()+'</span>'+button('立即保存','save')+button('导出存档','export')+button('导入存档','import')+button('云存档设置','cloud')+'</div>'+'<div class="pauseList">'+button('继续游戏','back',true)+button('键位设置','controls')+button('触控布局','pad')+button('查看背包','inventory')+button('珍藏馆','gallery')+button('守夜成就','achievements')+button('怪物图鉴','bestiary')+button('远征档案','chronicle')+button('操作指南','help')+'</div><div class="pauseFoot">'+button(fullActive()?'退出全屏':'进入全屏','full')+(window.sdcPlatform?.isDesktop?button('存档目录','savesdir')+button('退出游戏','quitapp'):'')+button('重置存档','confirm')+'</div>'+'<div class="archiveNote"><span id="archiveMessage">首次从本地版迁移，请先导入 JSON 存档。兼容 v0.6 至 v0.23 存档格式。</span>'+(backupExists()?button('恢复导入前的存档','undo'):'')+'</div>'
+  const vi=window.sdcPlatform?.canUpdate?window.sdcPlatform.getVersionInfo():null;
+  const verTag=vi?' · v'+vi.version+(vi.source==='hot'?' (已热更)':''):'';
+  const updLabel=updateState.hasUpdate?'更新至 v'+updateState.remote.version:'检查更新';
+  html='<div class="sub">烬月城　 / 　守夜人'+verTag+'</div><h2>战斗暂停</h2>'+statBox([['首领',slain+' / 4'],['消灭敌人',kills],['获得物品',found],['用时',duration(elapsed)]])+
+  '<div class="growthEntry">'+button('天赋与技能　'+available()+' 点','tree',!!available())+button('当局祝福　'+(home?'—':boonMeter()),'bless')+(!home?(bossRush?button('退出首领连战（无损）','quitrush',true):finished?button('迎战下一夜','nextnight',true):button('退出远征','retreat',false,!!recall||winDelay>0)):'')+'</div>'+soundMenu()+'<div class="saveLine"><span id="saveText">'+saveStatus()+'</span>'+button('立即保存','save')+button('导出存档','export')+button('导入存档','import')+button('云存档设置','cloud')+'</div>'+'<div class="pauseList">'+button('继续游戏','back',true)+button('键位设置','controls')+button('触控布局','pad')+button('查看背包','inventory')+button('珍藏馆','gallery')+button('守夜成就','achievements')+button('怪物图鉴','bestiary')+button('远征档案','chronicle')+button('操作指南','help')+'</div><div class="pauseFoot">'+button(fullActive()?'退出全屏':'进入全屏','full')+(window.sdcPlatform?.canUpdate?button(updLabel,'checkupdate',!!updateState.hasUpdate):'')+(window.sdcPlatform?.isDesktop?button('存档目录','savesdir')+button('退出游戏','quitapp'):'')+button('重置存档','confirm')+'</div>'+'<div class="archiveNote"><span id="archiveMessage">首次从本地版迁移，请先导入 JSON 存档。兼容 v0.6 至 v0.23 存档格式。</span>'+(backupExists()?button('恢复导入前的存档','undo'):'')+'</div>'
  }else if(k==='rushWin'&&rushResult){
   const r=rushResult;
   html='<div class="sub">首领连战　 / 　'+worldTiers[r.wt].name+' · '+modes[r.mode].name+'</div><h2>✦ 擂台制霸 ✦</h2>'+
@@ -10999,6 +11004,14 @@ el('panel').onclick=e=>{
   return
  }
  if(cmd==='full'&&modal==='pause'){toggleFull();return}
+ if(cmd==='checkupdate'&&modal==='pause'){openUpdatePanel();return}
+ if(modal==='update'){
+  if(cmd==='updCheck'){runUpdateCheck(false);return}
+  if(cmd==='updApply'){runUpdateApply();return}
+  if(cmd==='updReload'){saveGame();window.sdcPlatform?.reloadApp?.();return}
+  if(cmd==='updReset'){saveGame();window.sdcPlatform?.resetHotUpdate?.();return}
+  if(cmd==='back'||cmd==='pause'){panel('pause');return}
+ }
  if(cmd==='savesdir'&&modal==='pause'){window.sdcPlatform?.openSavesDir?.();return}
  if(cmd==='quitapp'&&modal==='pause'){saveGame();window.sdcPlatform?.quitApp?.();return}
  if(cmd==='pad'&&modal==='pause'){openPads();return}
@@ -11170,7 +11183,7 @@ document.addEventListener('keydown',e=>{
  }
  if(e.repeat)return;
  if(modal){
-  if(['import','gallery','bestiary','chronicle'].includes(modal)){if(code==='Escape')panel('pause');return}
+  if(['import','gallery','bestiary','chronicle','update'].includes(modal)){if(code==='Escape')panel('pause');return}
   if(['gate','replace','smith','arsenal','antiquary','board','event','expand'].includes(modal)){if(code==='Escape'||code==='KeyG'||code==='Tab')leavePanel();return}
   if(isBag()){
    if(batch){if(['Escape','KeyB','KeyG'].includes(code))saleCommand('batchBack');return}
@@ -12247,7 +12260,73 @@ function frame(now){
  }
  requestAnimationFrame(frame)
 }
+const updateState={status:'idle',hasUpdate:false,local:null,remote:null,changedFiles:[],downloadBytes:0,progress:null,msg:'',appliedVersion:''};
+function updatePanelHTML(){
+ const vi=window.sdcPlatform?.getVersionInfo?.()||{version:'0.23.2',build:2302,source:'web'};
+ const kb=Math.max(1,Math.round((updateState.downloadBytes||0)/1024));
+ let body='';
+ if(updateState.status==='checking')body='<div class="note">正在连接更新服务器检查最新版本…</div>';
+ else if(updateState.status==='downloading'){
+  const pr=updateState.progress;
+  body='<div class="note">正在拉取并校验更新文件'+(pr?'（'+pr.step+' / '+pr.total+' · '+pr.file+'）':'…')+'<br>校验通过后自动写入，失败将安全回退旧版。</div>'
+ }else if(updateState.status==='applied'){
+  body='<div class="note" style="color:#9ef2d2">✦ 已成功拉取并校验 v'+updateState.appliedVersion+'！<br>点击下方「立即重启生效」即可载入最新游戏内容（存档完全保留）。</div>'
+ }else if(updateState.status==='error'){
+  body='<div class="note" style="color:#ff9387">检查或拉取失败：'+updateState.msg+'<br>离线状态下可正常继续本地游玩。</div>'
+ }else if(updateState.hasUpdate&&updateState.remote){
+  body='<div class="note" style="color:#ffe4a0">✦ 发现新版本 <b>v'+updateState.remote.version+'</b>（Build '+updateState.remote.build+'）<br>'+
+   (updateState.remote.notes||'更新内容：玩法与数值优化')+'<br><small style="color:#cbb8a8">需增量更新 '+updateState.changedFiles.length+' 个文件，约 '+kb+' KB（免重装安装包）</small></div>'
+ }else if(updateState.status==='done'){
+  body='<div class="note" style="color:#9ef2d2">当前已是最新版本 v'+vi.version+'（Build '+vi.build+'）。</div>'
+ }else{
+  body='<div class="note">客户端可直接从线上拉取最新游戏内容，无需重新下载安装包。<br>点击「检查更新」对比最新版本。</div>'
+ }
+ const busy=updateState.status==='checking'||updateState.status==='downloading';
+ let btns='';
+ if(updateState.status==='applied')btns+=button('立即重启生效','updReload',true);
+ else if(updateState.hasUpdate)btns+=button('立即拉取更新（'+kb+' KB）','updApply',true,busy)+button('重新检查','updCheck',false,busy);
+ else btns+=button(busy?'处理中…':'检查更新','updCheck',true,busy);
+ if(vi.source==='hot')btns+=button('还原内置版本','updReset',false,busy);
+ btns+=button('返回暂停','pause',false,busy);
+ return '<div class="sub">客户端在线热更新 · '+(window.sdcPlatform?.isDesktop?'Windows':'Android')+'</div><h2>版本与在线更新</h2>'+
+  statBox([['当前版本','v'+vi.version],['构建号',vi.build],['运行来源',vi.source==='hot'?'热更新包':'内置原包']])+
+  body+'<div style="margin-top:.8cqw">'+btns+'</div>'
+}
+async function runUpdateCheck(silent=false){
+ if(!window.sdcPlatform?.canUpdate)return;
+ if(!silent){updateState.status='checking';updateState.msg='';if(modal==='update')panel('update')}
+ const res=await window.sdcPlatform.checkUpdate();
+ if(!res?.ok){
+  if(!silent){updateState.status='error';updateState.msg=res?.error||'网络异常';if(modal==='update')panel('update')}
+  return
+ }
+ updateState.status='done';updateState.hasUpdate=!!res.hasUpdate;updateState.local=res.local;updateState.remote=res.remote;
+ updateState.changedFiles=res.changedFiles||[];updateState.downloadBytes=res.downloadBytes||0;updateState.msg='';
+ if(modal==='update')panel('update');
+ else if(silent&&res.hasUpdate&&!modal)toast('✦ 发现新版本 v'+res.remote.version+' · 暂停菜单可一键拉取热更新',3.2)
+}
+async function runUpdateApply(){
+ if(!window.sdcPlatform?.canUpdate||updateState.status==='downloading')return;
+ saveGame();
+ updateState.status='downloading';updateState.progress=null;updateState.msg='';
+ if(modal==='update')panel('update');
+ const off=window.sdcPlatform.onUpdateProgress(pr=>{updateState.progress=pr;if(modal==='update')panel('update')});
+ const res=await window.sdcPlatform.applyUpdate();
+ off();
+ if(!res?.ok){
+  updateState.status='error';updateState.msg=res?.error||'下载或校验失败';
+  if(modal==='update')panel('update');return
+ }
+ updateState.status='applied';updateState.hasUpdate=false;updateState.appliedVersion=res.version||updateState.remote?.version||'';
+ sound('uncover4');
+ if(modal==='update')panel('update')
+}
+function openUpdatePanel(){
+ panel('update');
+ if(updateState.status==='idle'||updateState.status==='error')runUpdateCheck(false)
+}
 updateSound();scenery();makeHUD();resize();init();loadGame();render();hud();requestAnimationFrame(frame);
+if(window.sdcPlatform?.canUpdate)setTimeout(()=>runUpdateCheck(true),3500);
 </script>
 <!-- Audio bank served via ./recordings.json for independent browser caching -->
 </body>

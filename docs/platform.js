@@ -1,9 +1,11 @@
 (() => {
   const desk = window.sdcDesktop || null;
   const cap = window.Capacitor || null;
+  const andUpd = window.sdcAndroidUpdater || null;
   const isDesktop = !!desk;
   const isAndroid = !!(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform() && cap.getPlatform?.() === 'android');
   const isNative = isDesktop || isAndroid;
+  const canUpdate = isDesktop || (isAndroid && !!andUpd);
 
   let desktopFull = false;
   if (isDesktop && typeof desk.isFullscreenSync === 'function') {
@@ -14,6 +16,21 @@
       desktopFull = !!flag;
       document.dispatchEvent(new Event('fullscreenchange'));
     });
+  }
+
+  const progressListeners = new Set();
+  if (isDesktop && typeof desk.onUpdateProgress === 'function') {
+    desk.onUpdateProgress(p => progressListeners.forEach(fn => { try { fn(p); } catch {} }));
+  }
+
+  let reqSeq = 0;
+  const pendingAndroid = new Map();
+  function _resolveAndroid(reqId, result) {
+    const fn = pendingAndroid.get(reqId);
+    if (fn) { pendingAndroid.delete(reqId); fn(result); }
+  }
+  function _onAndroidProgress(prog) {
+    progressListeners.forEach(fn => { try { fn(prog); } catch {} });
   }
 
   function parseTime(raw) {
@@ -79,6 +96,66 @@
     return isDesktop ? desktopFull : false;
   }
 
+  function getVersionInfo() {
+    try {
+      if (isDesktop && typeof desk.getVersionSync === 'function') return desk.getVersionSync();
+      if (isAndroid && andUpd && typeof andUpd.getVersionSync === 'function') return JSON.parse(andUpd.getVersionSync());
+    } catch {}
+    return { version: '0.23.2', build: 2302, source: 'web', notes: '' };
+  }
+
+  async function checkUpdate(overrideBase = '') {
+    if (isDesktop && typeof desk.checkUpdate === 'function') {
+      return desk.checkUpdate(overrideBase || undefined);
+    }
+    if (isAndroid && andUpd && typeof andUpd.checkUpdateAsync === 'function') {
+      return new Promise(resolve => {
+        const id = 'chk-' + (++reqSeq);
+        pendingAndroid.set(id, resolve);
+        andUpd.checkUpdateAsync(id, overrideBase || '');
+      });
+    }
+    return { ok: false, error: '当前环境不支持客户端热更新' };
+  }
+
+  async function applyUpdate(overrideBase = '') {
+    if (isDesktop && typeof desk.applyUpdate === 'function') {
+      return desk.applyUpdate(overrideBase || undefined);
+    }
+    if (isAndroid && andUpd && typeof andUpd.applyUpdateAsync === 'function') {
+      return new Promise(resolve => {
+        const id = 'upd-' + (++reqSeq);
+        pendingAndroid.set(id, resolve);
+        andUpd.applyUpdateAsync(id, overrideBase || '');
+      });
+    }
+    return { ok: false, error: '当前环境不支持客户端热更新' };
+  }
+
+  async function resetHotUpdate() {
+    if (isDesktop && typeof desk.resetHotUpdate === 'function') {
+      const r = await desk.resetHotUpdate();
+      if (r?.ok) desk.reloadApp?.();
+      return r;
+    }
+    if (isAndroid && andUpd && typeof andUpd.resetHotUpdate === 'function') {
+      andUpd.resetHotUpdate();
+      return { ok: true };
+    }
+    return { ok: false };
+  }
+
+  function reloadApp() {
+    if (isDesktop && typeof desk.reloadApp === 'function') desk.reloadApp();
+    else if (isAndroid && andUpd && typeof andUpd.reloadApp === 'function') andUpd.reloadApp();
+    else location.reload();
+  }
+
+  function onUpdateProgress(fn) {
+    progressListeners.add(fn);
+    return () => progressListeners.delete(fn);
+  }
+
   function openSavesDir() {
     if (isDesktop && typeof desk.openSavesDir === 'function') desk.openSavesDir();
   }
@@ -93,7 +170,6 @@
     }
   }
 
-  // Android native immersive mode & hardware back button -> Escape
   if (isAndroid) {
     document.addEventListener('DOMContentLoaded', () => {
       try { cap.Plugins?.StatusBar?.hide?.().catch?.(() => {}); } catch {}
@@ -110,13 +186,22 @@
     isDesktop,
     isAndroid,
     isNative,
+    canUpdate,
     hydrateSave,
     saveFile,
     haptic,
     toggleFullscreen,
     isFullscreen,
+    getVersionInfo,
+    checkUpdate,
+    applyUpdate,
+    resetHotUpdate,
+    reloadApp,
+    onUpdateProgress,
     openSavesDir,
     quitApp,
-    reportAchievement
+    reportAchievement,
+    _resolveAndroid,
+    _onAndroidProgress
   };
 })();
