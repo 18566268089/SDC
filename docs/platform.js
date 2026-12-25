@@ -53,18 +53,30 @@
     }
   }
 
+  let lastAndroidSaveAt = 0, pendingAndroidSave = null;
+  function flushAndroidSave(force = false) {
+    if (!isAndroid || !cap?.Plugins?.Filesystem || !pendingAndroidSave) return;
+    const now = performance.now();
+    if (!force && now - lastAndroidSaveAt < 15000) return;
+    const { key, raw } = pendingAndroidSave;
+    pendingAndroidSave = null;
+    lastAndroidSaveAt = now;
+    cap.Plugins.Filesystem.writeFile({
+      path: 'emberwatch/' + key + '.json',
+      data: raw,
+      directory: 'DATA',
+      encoding: 'utf8',
+      recursive: true
+    }).catch(() => {});
+  }
+
   function saveFile(key, raw) {
     if (!raw) return;
     if (isDesktop && typeof desk.writeSave === 'function') {
       try { desk.writeSave(key, raw); } catch (e) { console.warn('[platform] writeSave failed:', e); }
     } else if (isAndroid && cap?.Plugins?.Filesystem) {
-      cap.Plugins.Filesystem.writeFile({
-        path: 'emberwatch/' + key + '.json',
-        data: raw,
-        directory: 'DATA',
-        encoding: 'utf8',
-        recursive: true
-      }).catch(() => {});
+      pendingAndroidSave = { key, raw };
+      flushAndroidSave(false);
     }
   }
 
@@ -171,8 +183,9 @@
   }
 
   if (isAndroid) {
+    document.addEventListener('visibilitychange', () => { if (document.hidden) flushAndroidSave(true); });
+    window.addEventListener('pagehide', () => flushAndroidSave(true));
     document.addEventListener('DOMContentLoaded', () => {
-      try { cap.Plugins?.StatusBar?.hide?.().catch?.(() => {}); } catch {}
       try {
         cap.Plugins?.App?.addListener?.('backButton', () => {
           document.dispatchEvent(new KeyboardEvent('keydown', { code: 'Escape', key: 'Escape', bubbles: true }));

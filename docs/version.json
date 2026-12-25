@@ -1,19 +1,19 @@
 {
-  "version": "0.23.3",
-  "build": 2303,
-  "time": "2026-12-25T12:23:35.604Z",
-  "notes": "新增全套手柄适配（战斗/技能/震动、开箱背包整理、全菜单方向焦点导航，支持 Xbox/PS/通用手柄）",
+  "version": "0.23.4",
+  "build": 2304,
+  "time": "2026-12-25T13:03:38.512Z",
+  "notes": "专项修复移动端卡死：地形/迷雾ImageData像素批渲染、光晕贴图缓存、音频异步分片解码、手柄低频探测与安卓存档桥接限流",
   "baseUrl": "https://18566268089.github.io/SDC/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "7821d56b048a6ceb69fe7ef48da9acc5f6e44729151d7dc019cdc804a907dfaf",
-      "size": 720292
+      "sha256": "454c4dacc49ad1b93dc4cdcb8213359ec78ef06e7d3c48959c71ed9099db50fd",
+      "size": 722828
     },
     {
       "path": "platform.js",
-      "sha256": "51335aa00aac0323a3ca651d90ad8ca75112e1eeb4b997744738be47abab3e82",
-      "size": 6546
+      "sha256": "d30b84edea3b3df0a17271745adaf9490553001fd9276f4573323b7f89be71e0",
+      "size": 7092
     },
     {
       "path": "cloud.js",
