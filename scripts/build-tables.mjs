@@ -60,7 +60,7 @@ await writeStyledWorkbook(resolve(TABLES, 'story.xlsx'), [
 
       { id: 600321, stageId: 600302, seq: 1, speaker: '牧师 · 赛拉斯', avatar: 'priest', text: '醒醒，骑士！只要篝火未熄，我的引魂术便会一次次把你的灵魂从地狱拉回。' },
       { id: 600322, stageId: 600302, seq: 2, speaker: '牧师 · 赛拉斯', avatar: 'priest', text: '但你必须记住生死铁律：[[red:所有带在身上的装备、行囊、金币与血瓶都无法跨界带出]]；唯独你的[[gold:等级、天赋、营地仓库与贴身保险匣]]能留存于世。' },
-      { id: 600323, stageId: 600302, seq: 3, speaker: '牧师 · 赛拉斯', avatar: 'priest', text: '重整旗鼓吧。若你身无长物，余烬总会为你留下一柄救命短剑。' },
+      { id: 600323, stageId: 600302, seq: 3, speaker: '牧师 · 赛拉斯', avatar: 'priest', text: '重整旗鼓吧。若你身无长物，余烬总会为你留下一对救命双匕。' },
 
       { id: 600401, stageId: 600400, seq: 1, speaker: '牧师 · 赛拉斯', avatar: 'priest', text: '单凭一柄剑无法夺回整座城池。看篝火东西两侧——暗雾之下，昔日[[gold:烬月城长街]]的商铺与工坊废墟仍在。' },
       { id: 600402, stageId: 600400, seq: 2, speaker: '牧师 · 赛拉斯', avatar: 'priest', text: '先去西侧修复那座[[gold:行商货棚废墟]]吧！材料可以[[gold:分批投入工地]]，已捐献的物资即使阵亡也不会丢失。' },
@@ -245,7 +245,7 @@ await writeStyledWorkbook(resolve(TABLES, 'camp.xlsx'), [
       { id: 2002, code: 'forge', name: '守夜锻炉', icon: '⚒', tag: '铁匠折扣与品质', desc: '扩建高温熔炉，降低铁匠与刻纹师金币消耗，并提升高品打造率。', fxList: '铁匠金币 -5% · 高品打造 +4%|铁匠金币 -10% · 高品打造 +8%|铁匠金币 -15% · 高品打造 +12%|铁匠金币 -20% · 高品打造 +16%|铁匠金币 -25% · 高品打造 +20%' },
       { id: 2003, code: 'alchemy', name: '炼金工坊', icon: '⚗', tag: '血瓶与开局护盾', desc: '研配守夜灵药，提升血瓶疗效、解锁更多血瓶副效与开局护盾。', fxList: '血瓶疗效 +6%|血瓶疗效 +12% · 血瓶上限 +1|血瓶疗效 +18% · 血瓶上限 +1 · 开局 12% 护盾|血瓶疗效 +24% · 血瓶上限 +2 · 开局 18% 护盾|血瓶疗效 +32% · 血瓶上限 +2 · 开局 25% 护盾' },
       { id: 2004, code: 'watchtower', name: '瞭望哨塔', icon: '🗼', tag: '搜索、视野与掉率', desc: '架设守夜明灯，加快开箱搜尸速度、扩大无光视野与幸运值；3/5 级自动标出首领。', fxList: '搜索 +10% · 照明 +12 · 掉率 +4%|搜索 +20% · 照明 +24 · 掉率 +8%|搜索 +30% · 照明 +38 · 掉率 +12% · 开局标出 1 位首领|搜索 +40% · 照明 +52 · 掉率 +16% · 开局标出 1 位首领|搜索 +55% · 照明 +70 · 掉率 +22% · 开局标出 2 位首领' },
-      { id: 2005, code: 'abyssAltar', name: '深渊祭坛', icon: '✦', tag: '无尽深渊专属', desc: '铭刻深渊契印，在无尽深渊爬塔中提供攻防增幅、层间回血与奖池倍率加成。', fxList: '深渊攻击 +5% · 护甲 +3% · 奖池 +10% · 层回血 +6%|深渊攻击 +10% · 护甲 +6% · 奖池 +20% · 层回血 +12%|深渊攻击 +16% · 护甲 +9% · 奖池 +32% · 层回血 +18%|深渊攻击 +22% · 护甲 +12% · 奖池 +45% · 层回血 +25%|深渊攻击 +30% · 护甲 +16% · 奖池 +60% · 层回血 +35%' }
+      { id: 2005, code: 'abyssAltar', name: '深渊祭坛', icon: '✦', tag: '无尽深渊专属', desc: '铭刻深渊契印，在无尽深渊爬塔中提供攻防增幅、层间回血与奖池倍率加成。', fxList: '深渊攻击 +5% · 减伤 +3% · 奖池 +10% · 层回血 +6%|深渊攻击 +10% · 减伤 +6% · 奖池 +20% · 层回血 +12%|深渊攻击 +16% · 减伤 +9% · 奖池 +32% · 层回血 +18%|深渊攻击 +22% · 减伤 +12% · 奖池 +45% · 层回血 +25%|深渊攻击 +30% · 减伤 +16% · 奖池 +60% · 层回血 +35%' }
     ]
   },
   {
@@ -306,7 +306,7 @@ await writeStyledWorkbook(resolve(TABLES, 'camp.xlsx'), [
     rows: [
       { id: 32101, code: 'ward', name: '余烬护盾剂', reqAlchemyLv: 0, gold: 20, desc: '饮用血瓶后额外获得 14% 最大生命的护盾（持续 6 秒）。' },
       { id: 32102, code: 'haste', name: '疾风回耐剂', reqAlchemyLv: 1, gold: 25, desc: '饮用血瓶瞬间回复 45 耐力，并在 6 秒内移速 +16%。' },
-      { id: 32103, code: 'fury', name: '血棘狂涌剂', reqAlchemyLv: 2, gold: 30, desc: '饮用血瓶后 8 秒内攻击力与技能伤害 +15%。' },
+      { id: 32103, code: 'fury', name: '血棘狂涌剂', reqAlchemyLv: 2, gold: 30, desc: '饮用血瓶后 8 秒内攻击力与奥术伤害 +15%。' },
       { id: 32104, code: 'cleanse', name: '圣灰净血剂', reqAlchemyLv: 3, gold: 35, desc: '饮用血瓶立即清除负面状态，并在 4 秒内所受伤害降低 20%。' }
     ]
   },
@@ -342,7 +342,7 @@ await writeStyledWorkbook(resolve(TABLES, 'camp.xlsx'), [
     ],
     rows: [
       { id: 32301, code: 'box_weapon', name: '蒙尘兵匣（随机武器）', kind: 1, gold: 135, minGrade: 2, desc: '至少开出史诗（紫）武器，高概率出传说（金）乃至神话（红）！' },
-      { id: 32302, code: 'box_armor', name: '旧日甲囊（随机防具/饰品）', kind: 1, gold: 120, minGrade: 2, desc: '至少开出史诗（紫）护甲/头盔/战靴/护手/饰品，可出暗金与套装。' },
+      { id: 32302, code: 'box_armor', name: '旧日甲囊（随机防具/饰品）', kind: 1, gold: 120, minGrade: 2, desc: '至少开出史诗（紫）上衣/头盔/战靴/护手/饰品，可出暗金与套装。' },
       { id: 32303, code: 'box_rune', name: '封蜡符筒（高阶符文）', kind: 2, gold: 110, minGrade: 2, desc: '随机开出 1 枚史诗至神话阶符文，有机会直接开出「蚀月符文」。' },
       { id: 32304, code: 'box_relic', name: '黑市秘匣（古物藏品）', kind: 1, gold: 150, minGrade: 2, desc: '随机开出 1 件史诗至神话阶收藏品，助你冲击珍藏馆与高阶扩仓！' },
       { id: 32305, code: 'taboo_blood', name: '猩红禁忌药瓶', kind: 3, gold: 85, minGrade: 3, desc: '下局远征攻击 +18% 且掉金 +20%，但生命上限临时 −12%（双刃剑）。' }
@@ -361,7 +361,7 @@ await writeStyledWorkbook(resolve(TABLES, 'growth.xlsx'), [
       { zh: '流派定位', en: 'role', type: 'string*', note: '【作用】一句话定位标签' },
       { zh: '视觉光色', en: 'color', type: 'string*', note: '【作用】角色披风/护盾/残影色偏 HEX' },
       { zh: '攻击倍率', en: 'powerBonus', type: 'float*', note: '【作用】常驻攻击力加成（如 0.08 = +8%）' },
-      { zh: '护甲加成', en: 'armorBonus', type: 'float*', note: '【作用】常驻减伤加成' },
+      { zh: '减伤加成', en: 'armorBonus', type: 'float*', note: '【作用】常驻减伤加成' },
       { zh: '暴击加成', en: 'critBonus', type: 'float*', note: '【作用】常驻暴击率加成' },
       { zh: '冷却缩减', en: 'cdBonus', type: 'float*', note: '【作用】常驻冷却缩减比例' },
       { zh: '吸血加成', en: 'leechBonus', type: 'float*', note: '【作用】常驻生命偷取比例' },
@@ -370,9 +370,9 @@ await writeStyledWorkbook(resolve(TABLES, 'growth.xlsx'), [
     ],
     rows: [
       { id: 3001, code: 'templar', name: '圣殿壁垒', role: '招架反击 · 护盾承伤', color: '#ffd978', powerBonus: 0.04, armorBonus: 0.08, critBonus: 0.0, cdBonus: 0.0, leechBonus: 0.0, passiveDesc: '完美招架窗口 +0.08 秒；招架/格挡自动获得 8% 生命圣盾并强化下次重击 +28% 范围震荡伤。', recommend: '长剑 / 巨斧 · 守夜套 · 铁壁冲锋' },
-      { id: 3002, code: 'shadow', name: '影月猎手', role: '极速位移 · 绕后流血', color: '#58f0d0', powerBonus: 0.05, armorBonus: 0.0, critBonus: 0.09, cdBonus: 0.04, leechBonus: 0.0, passiveDesc: '翻滚化作幽青疾步（冷却 −18%），闪避后 2.5 秒内暴击率 +14% 且击杀敌人回复 12 耐力。', recommend: '短剑 / 弯刀 · 霜林套 · 影步回旋' },
+      { id: 3002, code: 'shadow', name: '影月猎手', role: '极速位移 · 绕后流血', color: '#58f0d0', powerBonus: 0.05, armorBonus: 0.0, critBonus: 0.09, cdBonus: 0.04, leechBonus: 0.0, passiveDesc: '翻滚化作幽青疾步（冷却 −18%），闪避后 2.5 秒内暴击率 +14% 且击杀敌人回复 12 耐力。', recommend: '双匕 / 弯刀 · 霜林套 · 影步回旋' },
       { id: 3003, code: 'berserker', name: '猩红狂战', role: '卖血硬刚 · 狂怒吸血', color: '#ff645c', powerBonus: 0.1, armorBonus: 0.0, critBonus: 0.04, cdBonus: 0.0, leechBonus: 0.05, passiveDesc: '已损失生命越多战意越盛（最高额外 +26% 攻击与 +18% 攻速）；重击命中额外回复 4% 生命。', recommend: '断首斧 / 长枪 · 血契套 · 血怒战吼' },
-      { id: 3004, code: 'spellblade', name: '星穹魔剑', role: '技能循环 · 剑气连携', color: '#b594ff', powerBonus: 0.04, armorBonus: 0.0, critBonus: 0.04, cdBonus: 0.12, leechBonus: 0.0, passiveDesc: '技能伤害 +16%；每次普攻缩短主动技能剩余冷却 0.35 秒，释放技能后 4 秒内攻击额外 +14%。', recommend: '长剑 / 弯刀 · 星界套 · 霜星坠 / 雷霆链' }
+      { id: 3004, code: 'spellblade', name: '星穹魔剑', role: '技能循环 · 剑气连携', color: '#b594ff', powerBonus: 0.04, armorBonus: 0.0, critBonus: 0.04, cdBonus: 0.12, leechBonus: 0.0, passiveDesc: '奥术伤害 +16%；每次普攻缩短主动技能剩余冷却 0.35 秒，释放技能后 4 秒内攻击额外 +14%。', recommend: '长剑 / 弯刀 · 星界套 · 霜星坠 / 雷霆链' }
     ]
   },
   {
@@ -392,15 +392,15 @@ await writeStyledWorkbook(resolve(TABLES, 'growth.xlsx'), [
       { zh: '三阶说明', en: 't3', type: 'string*', note: '【作用】Ⅲ阶觉醒说明' }
     ],
     rows: [
-      { id: 10101, code: 'dash', slot: 'dash', name: '破空斩', tag: '穿透突刺', color: '#5689ff', cd: 4.5, mul: 2.7, radius: 122, t1: '向前无敌突刺，穿透路径敌人造成 270% 技伤。', t2: '基础冷却缩短 0.5 秒；突刺终点触发 95% 风刃爆裂。', t3: '穿过 ≥2 名敌人或命中首领时返还 30% 冷却并回复 12 耐力。' },
-      { id: 10102, code: 'shadowStep', slot: 'dash', name: '影步回旋', tag: '绕后暴击', color: '#4ee8c8', cd: 3.8, mul: 2.15, radius: 165, t1: '瞬移至最近敌人身后横斩（215% 技伤，本次 +20% 暴击率并附 4 秒流血）。', t2: '命中后 2.5 秒内移速 +18%、攻速 +15%。', t3: '本次斩击暴击立即返还 40% 冷却，并在起跳点留下 1.8 秒嘲讽影分身。' },
-      { id: 10103, code: 'shieldCharge', slot: 'dash', name: '铁壁冲锋', tag: '护盾控场', color: '#f5be5b', cd: 5.5, mul: 2.3, radius: 115, t1: '举盾突进撞晕路径非首领 1.0 秒（230% 技伤），获 12% 生命护盾（4 秒）。', t2: '护盾提升至 18%，撞击非霸体精英/首领额外打断蓄力。', t3: '终点爆发破盾冲击波（110% 技伤）并附加 3 秒 +12% 易伤。' },
-      { id: 10201, code: 'wheel', slot: 'wheel', name: '焚环', tag: '烈焰清群', color: '#f43715', cd: 7.0, mul: 2.5, radius: 99, t1: '周身爆发烈焰（250% 技伤），击退并灼烧周围敌人。', t2: '灼烧伤害 +35%；每命中 1 名敌人回复 5 耐力（上限 20）。', t3: '额外引爆二段炎浪（125% 技伤）并在地面留下 3 秒余烬环。' },
-      { id: 10202, code: 'thunderChain', slot: 'wheel', name: '雷霆链', tag: '感电连锁', color: '#78d8ff', cd: 6.2, mul: 2.25, radius: 195, t1: '召唤落雷在最多 5 名敌人体间弹跳（225% 技伤并附 4 秒感电）。', t2: '弹跳上限增至 7 次；对已感电目标伤害 +25%。', t3: '仅命中 1 名首领时自动额外劈落 2 道天雷（每道 85% 技伤）。' },
-      { id: 10203, code: 'warCry', slot: 'wheel', name: '血怒战吼', tag: '狂怒吸血', color: '#ff6670', cd: 8.5, mul: 1.5, radius: 120, t1: '震退周围敌人（150% 技伤），6 秒内攻击 +22%、吸血 +8%。', t2: '持续时间延长至 8 秒，并附加霸体减伤 12%。', t3: '战吼期间每次暴击延长 0.6 秒持续（至多 +3 秒）并回复 4% 生命。' },
-      { id: 10301, code: 'star', slot: 'star', name: '霜星坠', tag: '冰霜爆发', color: '#7ee6ff', cd: 10.0, mul: 3.6, radius: 132, t1: '高空陨落寒星（360% 技伤），大范围冻结/减速敌人。', t2: '作用半径 +20%，对冰冻目标额外触发 95% 碎冰爆裂。', t3: '陨落点残留 4 秒极寒星域，持续减速并每秒造成 65% 冰伤。' },
-      { id: 10302, code: 'emberStorm', slot: 'star', name: '余烬陨星阵', tag: '持续轰炸', color: '#ff8e47', cd: 11.5, mul: 4.1, radius: 150, t1: '召唤 5 波火陨持续砸落（总计 410% 技伤并大范围灼烧）。', t2: '陨星波次增至 7 波，每波范围微幅扩大。', t3: '末波巨陨必定暴击并附加 4 秒 +18% 破甲。' },
-      { id: 10303, code: 'bloodDomain', slot: 'star', name: '猩红剑域', tag: '斩杀领域', color: '#e85cff', cd: 12.0, mul: 2.9, radius: 135, t1: '展开 5 秒剑气领域（瞬发 290% 技伤），域内攻速 +25%、普攻附带斩击波。', t2: '领域持续延至 6.5 秒，域内暴击伤害 +30%。', t3: '领域结束瞬间引爆终结剑阵，对生命低于 35% 的敌人造成双倍斩杀伤害。' }
+      { id: 10101, code: 'dash', slot: 'dash', name: '破空斩', tag: '穿透突刺', color: '#5689ff', cd: 4.5, mul: 2.7, radius: 122, t1: '向前无敌突刺，穿透路径敌人造成 270% 奥术伤害。', t2: '基础冷却缩短 0.5 秒；突刺终点触发 95% 风刃爆裂。', t3: '穿过 ≥2 名敌人或命中首领时返还 30% 冷却并回复 12 耐力。' },
+      { id: 10102, code: 'shadowStep', slot: 'dash', name: '影步回旋', tag: '绕后暴击', color: '#4ee8c8', cd: 3.8, mul: 2.15, radius: 165, t1: '瞬移至最近敌人身后横斩（215% 奥术伤害，本次 +20% 暴击率并附 4 秒流血）。', t2: '命中后 2.5 秒内移速 +18%、攻速 +15%。', t3: '本次斩击暴击立即返还 40% 冷却，并在起跳点留下 1.8 秒嘲讽影分身。' },
+      { id: 10103, code: 'shieldCharge', slot: 'dash', name: '铁壁冲锋', tag: '护盾控场', color: '#f5be5b', cd: 5.5, mul: 2.3, radius: 115, t1: '举盾突进撞晕路径非首领 1.0 秒（230% 奥术伤害），获 12% 生命护盾（4 秒）。', t2: '护盾提升至 18%，撞击非霸体精英/首领额外打断蓄力。', t3: '终点爆发破盾冲击波（110% 奥术伤害）并附加 3 秒 +12% 易伤。' },
+      { id: 10201, code: 'wheel', slot: 'wheel', name: '焚环', tag: '烈焰清群', color: '#f43715', cd: 7.0, mul: 2.5, radius: 99, t1: '周身爆发烈焰（250% 奥术伤害），击退并灼烧周围敌人。', t2: '灼烧伤害 +35%；每命中 1 名敌人回复 5 耐力（上限 20）。', t3: '额外引爆二段炎浪（125% 奥术伤害）并在地面留下 3 秒余烬环。' },
+      { id: 10202, code: 'thunderChain', slot: 'wheel', name: '雷霆链', tag: '感电连锁', color: '#78d8ff', cd: 6.2, mul: 2.25, radius: 195, t1: '召唤落雷在最多 5 名敌人体间弹跳（225% 奥术伤害并附 4 秒感电）。', t2: '弹跳上限增至 7 次；对已感电目标伤害 +25%。', t3: '仅命中 1 名首领时自动额外劈落 2 道天雷（每道 85% 奥术伤害）。' },
+      { id: 10203, code: 'warCry', slot: 'wheel', name: '血怒战吼', tag: '狂怒吸血', color: '#ff6670', cd: 8.5, mul: 1.5, radius: 120, t1: '震退周围敌人（150% 奥术伤害），6 秒内攻击 +22%、吸血 +8%。', t2: '持续时间延长至 8 秒，并附加霸体减伤 12%。', t3: '战吼期间每次暴击延长 0.6 秒持续（至多 +3 秒）并回复 4% 生命。' },
+      { id: 10301, code: 'star', slot: 'star', name: '霜星坠', tag: '冰霜爆发', color: '#7ee6ff', cd: 10.0, mul: 3.6, radius: 132, t1: '高空陨落寒星（360% 奥术伤害），大范围冻结/减速敌人。', t2: '作用半径 +20%，对冰冻目标额外触发 95% 碎冰爆裂。', t3: '陨落点残留 4 秒极寒星域，持续减速并每秒造成 65% 冰伤。' },
+      { id: 10302, code: 'emberStorm', slot: 'star', name: '余烬陨星阵', tag: '持续轰炸', color: '#ff8e47', cd: 11.5, mul: 4.1, radius: 150, t1: '召唤 5 波火陨持续砸落（总计 410% 奥术伤害并大范围灼烧）。', t2: '陨星波次增至 7 波，每波范围微幅扩大。', t3: '末波巨陨必定暴击并附加 4 秒 +18% 破防。' },
+      { id: 10303, code: 'bloodDomain', slot: 'star', name: '猩红剑域', tag: '斩杀领域', color: '#e85cff', cd: 12.0, mul: 2.9, radius: 135, t1: '展开 5 秒剑气领域（瞬发 290% 奥术伤害），域内攻速 +25%、普攻附带斩击波。', t2: '领域持续延至 6.5 秒，域内暴击伤害 +30%。', t3: '领域结束瞬间引爆终结剑阵，对生命低于 35% 的敌人造成双倍斩杀伤害。' }
     ]
   }
 ]);
@@ -483,4 +483,126 @@ await writeStyledWorkbook(resolve(TABLES, 'locale.xlsx'), [
   }
 ]);
 
-console.log('✅ Built all 6 standardized Excel workbooks in design/tables/ (story, npc, camp, growth, world, locale)');
+// 7. item.xlsx — the column declarations are shared by the headers and row mapper.
+const shapeLabels = '矩形 扇形 环形 蓄力扇形 单点弹道 穿透弹道 扇形散射 落点圆形';
+const enums = {
+  tierGroup:'基础默认 进阶解锁', rangeTier:'较短 短 中等 长 较长 远 较远 极远',
+  lightShape:shapeLabels, heavyShape:shapeLabels,
+  traitType:'剑势格挡 双匕割裂 月舞动量 枪尖控距 蓄力霸体半圆 魔能飞剑引爆 深渊触手升温浮游 刀意居合见切 双轮弹巢腾空倾泻 箭簇穿星连锁 三元素调和法阵 击飞撞墙丧钟 双向钩锁死神处决 接刃魔法爆弹',
+  group:'通用进攻 专属伤害 进攻功能 生存机动 探索收益', valType:'百分比 固定整数',
+  bucket:'非直接乘区 - 通用增伤 专属伤害 暴击操作 目标易伤破防',
+  grade:'史诗 传说 神话', slotKind:'武器 防具 饰品'
+};
+function itemSheet(name, schema, values) {
+  const columns = ('id:主键:int* '+schema).split(/\s+/).map(field=>{
+    const [en,zh,type='string*'] = field.split(':');
+    const start = en==='grade'?2:en==='bucket'?0:1;
+    const note = enums[en]?.split(' ').map((s,i)=>s==='-'?'':(i+start)+' = '+s).filter(Boolean).join('\n');
+    return {en,zh,type,note:note||'【作用】'+zh+'（'+en+'）'};
+  });
+  const rows=values.map(values=>{
+    if(values.length!==columns.length)throw new Error(name+' 缺少列 '+values[0]);
+    return Object.fromEntries(columns.map(({en},i)=>[en,values[i]??'']));
+  });
+  return {name,columns,rows};
+}
+const stat=(txt,stat)=>JSON.stringify({txt,stat});
+const proc=(proc,txt,stat)=>JSON.stringify({proc,txt,stat});
+const runes=[
+    ['runeEmber','赤焰','#ff7b47',proc('burn','点燃 35% · 双嵌 65% 且燃烧增伤 25%'),proc('fireThorns','受击释放反伤火环 · 双嵌增伤 60%'),stat('持续伤害 +18%',{dotDmg:.18}),'runeEdge'],
+    ['runeFrost','寒霜','#7ce4ff',proc('chill','重击附寒霜减速与冻伤 · 双嵌易伤 +10%'),stat('减伤 +5%',{armor:.05}),stat('暴击率 +6%',{crit:.06}),'runeTitan'],
+    ['runeTempest','疾雷','#ffe066',stat('攻速 +9%',{speed:.09}),stat('闪避减耗 −12%',{dodgeSave:.12}),stat('移速 +5%',{moveSpd:.05}),'runeArcane'],
+    ['runeVamp','血契','#ff637d',stat('吸血 +2.2%',{leech:.022}),stat('最大生命 +8%',{maxHpPct:.08}),proc('killHeal','击杀回复 4% 生命 · 双嵌 7%'),'runeGreed'],
+    ['runeArcane','秘法','#c796ff',stat('奥术伤害 +20%',{magic:.20}),stat('冷却 −8%',{haste:.08}),stat('奥术伤害 +14% · 冷却 −4%',{magic:.14,haste:.04}),'runeThunder'],
+    ['runeTitan','泰坦','#f7c46c',stat('首领增伤 +16%',{bossDmg:.16}),proc('parryShield','招架回耐 +10 · 完美招架获 8% 护盾',{parrySt:10}),stat('破防 +6%',{breakDef:.06}),'runeAegis'],
+    ['runeGreed','贪婪','#ffd55a',proc('killGold','击杀额外掉金币 · 双嵌 +70%'),proc('fastSearch','搜箱速度 +25% · 双嵌 +45%'),stat('寻宝率 +14%',{luck:.14}),'runePlague'],
+    ['runeEdge','锋刃','#fff4a8',stat('武器伤害 +16%',{weaponDmg:.16}),stat('攻击力 +9%',{atkPct:.09}),stat('武器伤害 +12% · 攻速 +5%',{weaponDmg:.12,speed:.05}),'runeEclipse'],
+    ['runeEclipse','蚀月','#ff5868',stat('暴击伤害 +26%',{critDmg:.26}),stat('减伤 +5% · 最大生命 +8%',{armor:.05,maxHpPct:.08}),stat('暴击率 +7% · 暴伤 +18%',{crit:.07,critDmg:.18})],
+    ['runeThunder','惊蛰','#8ef6ff',proc('thunder','追加伤害 +24% · 暴击 20% 落雷',{extraDmg:.24}),proc('dodgeArc','极限闪避释放电弧追加波'),stat('追加伤害 +18% · 闪避减耗 −8%',{extraDmg:.18,dodgeSave:.08})],
+    ['runePlague','噬魂','#62f09c',proc('longDot','持续伤害 +24% · 异常持续时间 +25%',{dotDmg:.24}),proc('poisonNova','受击释放剧毒新星'),stat('持续伤害 +18% · 冷却 −6%',{dotDmg:.18,haste:.06})],
+    ['runeAegis','不朽','#ffbe98',stat('攻击力 +13%',{atkPct:.13}),stat('最大生命 +12% · 吸血 +1.5%',{maxHpPct:.12,leech:.015}),stat('攻击力 +8% · 减伤 +4%',{atkPct:.08,armor:.04})]
+].map(([code,name,color,weapon,armor,acc,target],i)=>
+  [7301+i,code,name+'符文',2+Math.floor(i/4),color,weapon,armor,acc,target]);
+await writeStyledWorkbook(resolve(TABLES,'item.xlsx'),[
+  itemSheet('weapon_family','code:句柄 name:武器名称 tierGroup:解锁层级:enum* rangeTier:距离档:enum* lightShape:轻击形状:enum* heavyShape:重击形状:enum* baseReach:基础射程:int* baseSpeed:攻速系数:float* baseAtkMul:攻击系数:float* innerEnd:内圈终点:float innerMul:内圈倍率:float sweetStart:优势区起点:float sweetMul:优势倍率:float traitType:机制:enum* hookStat:转模属性 hookDesc:转模说明 affixBias:倾向词条:string[] branchAName:流派甲 branchADesc:甲说明 branchBName:流派乙 branchBDesc:乙说明',[
+    [5001,"sword","长剑",1,3,1,1,68,1,1,0,1,0,1,1,"parrySt","以守代攻：每 1 点「招架回耐」使剑势重击与弹反波伤害 +3%","parrySt|weaponDmg|critDmg|atkPct","剑势反制","招架触发高爆突刺","连斩御风","3 段轻击附加中距剑气波，偏持续压制"],
+    [5002,"knife","双匕",1,1,1,1,48,1.38,0.72,0,1,0,1,2,"crit","致命连刃：轻击暴击额外 +1 层割裂，溢出 80% 暴率 1:2 转暴伤","crit|extraDmg|speed|atkPct","暗影刺杀","穿背 5 层直伤满爆","剧毒涂刃","印记改为可传染剧毒，击杀向周围扩散叠层，转型清群毒刺"],
+    [5003,"sabre","弯刀",1,2,2,3,60,1.15,0.88,0,1,0,1,3,"moveSpd","疾风借势：额外「移动速度%」按 3.5× 转月舞斩击伤 + 1× 月舞攻速","weaponDmg|moveSpd|speed|critDmg","流风收割","月舞叠攻速移速 + 360° 续航","血月乱舞","重击改造成可移动引导旋风斩，持续挂流血"],
+    [5004,"spear","逐风枪",1,5,1,1,102,0.82,1.12,0.45,0.75,0.65,1.35,4,"speed","贯锋破军：枪尖自带 30% 穿透；额外「攻速」100% 转枪尖暴伤","weaponDmg|speed|critDmg|atkPct","破阵枪尖","控距甜点暴击串敌","旋风御敌","重击改为原地高速舞枪，弹飞飞弹并击退近身怪"],
+    [5005,"axe","断首斧",1,4,2,4,82,0.64,1.48,0,1,0,1,5,"maxHpPct","泰山压顶：每 +1%「最大生命%」使重击/蓄力 +2.2%；攻速半转蓄力","weaponDmg|maxHpPct|breakDef|critDmg","裂地碎甲","蓄力半圆霸体挂易伤","狂战连劈","取消蓄力，改为消耗耐力/生命的高速二连重砸"],
+    [5006,"arcaneBlade","魔能剑",2,1,1,8,48,1,0.92,0,1,0,1,6,"haste","御剑连鸣：「冷却缩减」按 75% 同步缩短魔能飞剑自动穿刺间隔","magic|extraDmg|speed|haste","精锐三剑（御剑炮台流）","场上飞剑上限 3 把，每把享有高单发伤害、高攻速与更长驻留（10s），主打自动索敌持续高压输出（主吃 奥术伤害）","万剑归宗（集群核爆流）","场上飞剑上限扩至 6 把（单把倍率下调防超模），重击消耗全部 6 把飞剑汇聚引爆，按剑数叠乘爆炸半径与伤害（主吃 追加伤害）"],
+    [5007,"abyssGrimoire","吸能咒书",2,6,5,5,175,0.72,0.6,0,1,0,1,7,"haste","深渊永动：DOT 不暴击；「冷却缩减」按 85% 加速升温与浮游脉冲","dotDmg|haste|magic|atkPct","深渊熔炉（极致单体融化流）","满阶升温上限拔高至 7.5×，3 触手齐吸同目标附加虚空易伤 +15% 与生命汲取（主吃 持续伤害 + 奥术伤害）","噬能瘟疫（连锁清群传染流）","被吸目标死亡触发范围虚空爆裂（追加伤害），并将触手与 50% 升温进度传染给附近新目标（主吃 持续伤害 + 追加伤害）"],
+    [5008,"katana","太刀",2,3,1,1,74,1.1,0.92,0,1,0,1,8,"dodgeSave","踏影见切：每 1%「闪避减耗」使见切疾刺与路径刀花伤 +1.8%","dodgeSave|extraDmg|critDmg|weaponDmg","樱花见切（极致追加连闪流）","穿刺见切时路径刀花数量翻倍并挂流血，且成功见切返还 5 点刀意无缝连环居合（主吃 追加伤害 + 暴伤）","绯月一闪（蓄力贯穿重击流）","蓄力越久穿刺本体倍率飙升（最高 2.2×）并附带 35% 穿透，未触发见切也在终点绽放巨型绯月刀花（主吃 武器伤害 + 破防）"],
+    [5009,"dualRevolvers","双持左轮",2,6,5,5,175,1.3,0.65,0,1,0,1,9,"dodgeSave","疾影双轮：攻速同步加速换弹；每 1%「闪避减耗」使滑步双射 +2%","extraDmg|dodgeSave|speed|critDmg","狂风枪斗（闪避追加流）","特殊闪避左右双射升级为穿甲爆弹（溅射 追加伤害），且触发极限闪避瞬间补满 12 发弹匣（主吃 追加伤害 + 暴击）","绯红弹雨（满匣倾泻流）","弹匣上限扩至 16 发，腾空减伤提至 40%（仍会被首领重招打落），倾泻附带「灼银弹」挂燃烧，最后 2 发必暴火爆（主吃 武器伤害 + 持续伤害）"],
+    [5010,"moonBow","狩月重弓",2,8,5,6,320,0.72,1.38,0.28,0.7,0.66,1.35,10,"speed","蓄势贯星：攻速加速拉弦；完美松弦必暴+40%穿透+远端暴伤放大","weaponDmg|critDmg|speed|extraDmg","穿星狙杀（远端一箭流）","强化完美松弦远端暴伤与穿透递增，每多穿 1 敌伤害 +20%（主吃 武器伤害 + 暴伤）","银簇爆散（连锁清屏流）","轻击一次钉入 2 枚月银箭簇，重箭震碎箭簇的溅射半径与连锁范围大幅扩大（主吃 追加伤害 + 攻速）"],
+    [5011,"eclipseStaff","星蚀权杖",2,7,5,8,240,0.95,0.88,0,1,0,1,11,"haste","星轨加速：「冷却缩减」按 85% 缩短星蚀法阵延迟并驱动技能循环","magic|haste|critDmg|speed","星陨单极（同印核爆流）","允许连续存 2 枚相同元素印记（火火极大燃烧 DOT、冰冰极寒大圆、雷雷高频天雷追加），简化节奏专注单赛道极端放大","混沌三响（元素反应大师流）","轻击轮转攻速 +15%，重击触发 火冰/火雷/冰雷 元素反应后立即缩短全部技能 CD 1.5s（主吃 奥术伤害 + 冷却）"],
+    [5012,"tollHammer","丧钟巨锤",2,4,1,8,80,0.6,1.52,0,1,0,1,12,"breakDef","震钟碎骨：每 1%「破防」使撞击与余震追加伤 +2.2%；攻速半转破韧","breakDef|extraDmg|weaponDmg|maxHpPct","撼地保龄（撞击控制流）","重击击飞力道与碰撞二次碎裂范围大幅提高，连环撞击多名敌人时伤害递增（主吃 追加伤害 + 破防）","镇魂丧钟（首领余震流）","重击改为原地超大范围五重丧钟震荡波，不依赖墙体也能对单体首领打出恐怖总伤与护盾转化（主吃 武器伤害 + 防反护盾）"],
+    [5013,"moonScythe","噬月链镰",2,5,2,6,95,0.8,1.15,0,1,0,1,13,"leech","血祭收割：每 1%「吸血」直接使死神处决与流血伤害 +12%","leech|weaponDmg|dotDmg|extraDmg","死神收割（极限处决流）","强化斩杀线与「收割斩杀」追加伤倍率，击杀刷新钩锁 CD 并短时大幅提速（主吃 武器伤害 + 追加伤害）","血链绞杀（鲜血持续流）","铁链勾中目标后保留 4s 血链链接，期间持续抽取生命并高频叠加流血（主吃 持续伤害 + 吸血）"],
+    [5014,"arcaneChakram","魔法旋刃",2,6,5,7,185,1.15,0.72,0,1,0,1,14,"moveSpd","动能旋爆：爆弹双吃奥术+追加；每 1%「移速」使爆弹 +4% 且利接刃","magic|extraDmg|moveSpd|dotDmg","连环接刃（爆弹核爆流）","旋刃上限扩至 4 枚，重击 3 刃回弹落点排布为顺滑连跳弧线，连续接刃每层使下一颗魔法爆弹增伤 +18% 并扩大半径（主吃 奥术伤害 + 追加伤害 + 暴伤）","绞魂月轮（滞空切割流）","滞空停留时间翻倍（0.65s → 1.30s）并附流血与减速，最多 3 枚在同目标叠加锯切，接刃爆弹改为立即引爆目标残留的持续伤害（主吃 持续伤害 + 追加伤害）"]
+  ]),
+  itemSheet('affix_def','code:句柄 name:词条 group:类别:enum* valType:数值类型:enum* baseVal:基准值:float* cap:上限:float bucket:乘区:enum* isNeg:负向显示:bool',[
+    [7001,"atkPct","攻击力%",1,1,0.08,null,2,0],
+    [7002,"weaponDmg","武器伤害%",2,1,0.12,null,3,0],
+    [7003,"magic","奥术伤害%",2,1,0.16,null,3,0],
+    [7004,"dotDmg","持续伤害%",2,1,0.18,null,3,0],
+    [7005,"extraDmg","追加伤害%",2,1,0.18,null,3,0],
+    [7006,"speed","攻速",3,1,0.07,null,0,0],
+    [7007,"crit","暴击率",3,1,0.05,0.95,4,0],
+    [7008,"critDmg","暴击伤害",3,1,0.16,null,4,0],
+    [7009,"haste","冷却缩减",3,1,0.07,0.64,0,1],
+    [7010,"breakDef","破防",3,1,0.04,null,5,0],
+    [7011,"bossDmg","首领增伤",3,1,0.1,null,5,0],
+    [7012,"maxHpPct","最大生命%",4,1,0.06,null,0,0],
+    [7013,"leech","吸血",4,1,0.015,null,0,0],
+    [7014,"parrySt","招架回耐",4,2,6,null,0,0],
+    [7015,"dodgeSave","闪避减耗",4,1,0.08,null,0,1],
+    [7016,"moveSpd","移动速度",4,1,0.03,null,0,0],
+    [7017,"luck","寻宝率",5,1,0.08,null,0,0]
+  ]),
+  itemSheet('mythic_mod','code:句柄 name:神话词条 desc:效果',[
+    [7101,"execute","处决","对生命低于 25% 的敌人伤害 +35%（首领 +18%）"],
+    [7102,"echoCast","法术回响","释放 Q/E/R 技能有 22% 概率立即返还 40% 冷却"],
+    [7103,"critCd","暴击急流","暴击命中使全部技能冷却 −0.3 秒（0.5s 触发间隔）"],
+    [7104,"bloodShield","血盾庇护","每累计造成 180 伤害自动获得 4% 最大生命护盾"],
+    [7105,"greedBlade","横财之锋","击杀额外掉落 20% 金币，且寻宝率 +12%"],
+    [7106,"unstoppableHeavy","势不可挡","重击伤害 +20% 并强化破防与打断效果"],
+    [7107,"extraEcho","追魂回响","追加伤害 +25%，每触发 3 次追加伤害回复 8 耐力"],
+    [7108,"dotSpread","蚀骨蔓延","持续伤害 +22%，击杀时向附近传染 50% 剩余层数"],
+    [7109,"deepBreak","碎防重破","破防额外降低 8% 减伤，持续时间延长 2 秒"]
+  ]),
+  itemSheet('set_def','code:句柄 name:套装 color:颜色 items:部件:string[]* b2:两件效果 b4:四件效果',[
+    [7201,"watch","守夜铁壁","#f4c977","soulPlate|muteBell|crownHelm|greaves|gauntlets","招架额外回耐 +25，格挡减伤额外 +15%","完美招架释放守夜震波（220% 范围追加伤害 + 12% 生命护盾）"],
+    [7202,"frost","霜林游侠","#7ce4ff","snowCoat|prismDrop|frostCrown|galeBoots|gloves","对冰冻目标暴击 +15%，移速 +6%","暴击命中非首领 30% 概率冻结 1.2 秒并爆发冰刺溅射追加伤害"],
+    [7203,"blood","血契狂战","#ff7a84","plate|ashVisor|emberTreads|bloodGrips|ring","重击伤害 +18%，装备吸血效率 +30%","生命低于 55% 时攻击 +22%，重击命中获得 8% 生命护盾"],
+    [7204,"astral","星界秘法","#c796ff","robe|orbitRing|hood|striders|runicGloves","奥术伤害 +18%，冷却缩减 +8%（总上限 64%）","释放技能后向最近敌人发射追踪星矢（135% 奥术伤害）"],
+    [7205,"ember","烬焰审判","#ff8e47","cinderMail|pendant|cinderHelm|ashBoots|cinderGrips","重击与技能命中附带 3 秒灼烧，灼烧持续伤害 +35%","命中燃烧目标每累计 3 次触发「烬焰审判」范围焰爆（210% 追加伤害并引燃周围）"],
+    [7206,"raider","夜行掠夺者","#5cf0b8","mossGreaves|brace|raiderMask|boots|raiderGloves","移速 +10%、搜箱速度 +30%、寻宝率 +15%","闪避后 2.5 秒内暴击 +25%，暴击击杀额外掉落金币并有概率追加材料"]
+  ]),
+  itemSheet('rune_def','code:句柄 name:符文 grade:品质:enum* color:颜色 weaponJson:武器效果:json* armorJson:防具效果:json* accJson:饰品效果:json* fuseTarget:合成目标:string',runes),
+  itemSheet('runeword_def','code:句柄 name:共鸣 slotKind:槽位:enum* runeA:符文甲 runeB:符文乙 desc:效果',[
+    [7401,'overload','超载炎雷',1,'runeEmber','runeThunder','命中燃烧目标引发雷火追加爆破，冷却 1.2 秒'],
+    [7402,'moonEdge','斩月无双',1,'runeEdge','runeEclipse','重击暴击附 20% 单发穿透并回 8 耐'],
+    [7403,'scarlet','猩红瘟疫',1,'runePlague','runeVamp','持续伤害享 50% 吸血，击杀传染'],
+    [7404,'swiftCast','迅法雷鸣',1,'runeArcane','runeTempest','施放 Q/E/R 后 3 秒攻速和移速 +15%'],
+    [7405,'bulwark','守夜圣壁',2,'runeTitan','runeAegis','完美格挡获得 12% 护盾，有盾全伤 +12%'],
+    [7406,'afterShock','雷影步',2,'runeTempest','runeThunder','极限闪避留下雷影，0.4 秒后引爆追加雷伤'],
+    [7407,'judgement','天罚回响',3,'runeEclipse','runeThunder','追加伤害暴击使全技能冷却 −0.25 秒，间隔 0.5 秒'],
+    [7408,'treasury','王庭金库',3,'runeGreed','runeAegis','每携带 500 金币攻击力 +1%，上限 +15%']
+  ]),
+  itemSheet('unique_def','code:句柄 fam:底材 bossZone:首领区域:int* nativePool:原生池:string[]* desc:规则改写',[
+    [7501,"uGreedRing","ring",7,"luck|atkPct|crit|critDmg|extraDmg","背包每占用 8 格，攻击力 +4%、寻宝率 +6%（最高 8 层，当前可随背包负荷动态生效）。"],
+    [7502,"uChronoCharm","pendant",0,"haste|dodgeSave|parrySt|atkPct|critDmg","完美闪避或完美招架后，所有技能剩余冷却立即缩短 1.5 秒。"],
+    [7503,"uBloodCleaver","axe",2,"weaponDmg|maxHpPct|atkPct|critDmg|breakDef","重击消耗 6% 当前生命，必定暴击并引发 200% 范围血爆。"],
+    [7504,"uCrowMantle","robe",6,"dodgeSave|moveSpd|critDmg|atkPct|maxHpPct","闪避后 2.5 秒内移速 +20%，下一次攻击必定暴击并额外 +25% 伤害。"],
+    [7505,"uEmberBlade","sword",2,"dotDmg|extraDmg|weaponDmg|atkPct|speed","轻重击必定点燃敌人；命中燃烧目标时触发 75% 范围余烬溅射。"],
+    [7506,"uAegisCrown","crownHelm",7,"maxHpPct|parrySt|atkPct|breakDef|leech","每 8 秒自动获得 10% 最大生命护盾；持有护盾期间攻击力 +18%。"],
+    [7507,"uPhantomBoots","striders",6,"moveSpd|dodgeSave|extraDmg|speed|crit","搜寻宝箱与尸骸速度 +45%，闪避无敌延长，闪避穿过敌人造成 120% 影斩伤害。"],
+    [7508,"uAstralGauntlets","runicGloves",0,"magic|haste|extraDmg|critDmg|atkPct","释放 Q/E/R 技能有 30% 概率追加一次 150% 范围星陨震波并回复 15 耐力。"]
+  ]),
+  itemSheet('gear_tier','tierIdx:阶位索引:int* label:简称 name:阶位 levelCap:角色上限:int* maxPlus:强化上限:int* atkMul:攻击倍率:float* hpMul:生命倍率:float* defMul:防具倍率:float* modMul:词条倍率:float* coreKey:晶核:string craftGold:打造费用:int* color:颜色',[
+    [7601,0,'Ⅰ阶','Ⅰ 阶 · 初临',20,5,1,1,1,1,'',35,'#9edec7'],
+    [7602,1,'Ⅱ阶','Ⅱ 阶 · 侵蚀',40,7,1.70,1.70,1.15,1.15,'erodeCore',79,'#f7c46c'],
+    [7603,2,'Ⅲ阶','Ⅲ 阶 · 永夜',60,9,2.85,2.85,1.30,1.30,'nightCore',143,'#ff7c6e']
+  ])
+]);
+console.log('✅ Built all 7 standardized Excel workbooks in design/tables/ (story, npc, camp, growth, world, locale, item)');

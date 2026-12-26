@@ -93,6 +93,7 @@
   timer=setTimeout(()=>{timer=null;check(false)},delay)
  }
  function saved(data){
+  if(gmMode)return;
   try{
    github.onSaved(data);
    if(blocked||!linked)return;
@@ -102,7 +103,7 @@
    if(linked.dirty)queue()
   }catch{stale()}
  }
- const requireSafe=()=>{if(!readyToSave||blocked)throw Error('storage')};
+ const requireSafe=()=>{if(gmMode||!readyToSave||blocked)throw Error('storage')};
  function bind(revision,dirty=false){
   requireSafe();github.pause();const data=JSON.parse(rawSave());lastState=stateOf(data);
   linked={user:user.id,revision,dirty,time:data.time};persist();pending=null;conflict=false;
@@ -145,12 +146,13 @@
   say(linked.dirty?'本机有更新，稍后自动同步。':'已同步　'+date(remote.updated_at))
  }
  async function reconcile(manual){
-  if(!user||blocked||!readyToSave)return;
+  if(gmMode||!user||blocked||!readyToSave)return;
   if(!navigator.onLine){say('当前离线，进度保留在本机。联网后重试。',true);return}
   if(!manual&&loaded&&current()&&linked.dirty&&!conflict&&!pending){
    await upload(linked.revision);return
   }
-  const row=await read();requireSafe();remote=row;loaded=true;
+  const row=await read();if(gmMode)return;
+  requireSafe();remote=row;loaded=true;
   if(pending&&row?.request_id===pending.request){
    bind(row.revision,pending.state!==stateOf(JSON.parse(rawSave())))
   }
@@ -196,6 +198,7 @@
   }
  }
  function check(manual=true){
+  if(gmMode)return;
   if(!client||!user||confirm||conflict&&!manual||!manual&&!current())return;
   return job(()=>reconcile(manual))
  }
@@ -411,6 +414,7 @@
    retryTimer=setTimeout(()=>{retryTimer=null;kick()},interval)
   }
   function kick(force=false){
+   if(gmMode)return;
    if(!token||!navigator.onLine||blocked||needsChoice||confirmGit||operation||loading||locked)return;
    if(!automatic&&!retryNeeded)return;
    if(force||retryNeeded||anchor?.dirty)sync('resume')
@@ -584,10 +588,10 @@
    }catch{fail('invalid')}
   }
   async function sync(action){
-   if(operation||!token||loading||locked||blocked)return;
+   if(gmMode||operation||!token||loading||locked||blocked)return;
    const background=action==='resume';
    const job=new AbortController(),previous=record;
-   const ensure=()=>{if(job!==operation||job.signal.aborted||blocked)fail('cancel')};
+   const ensure=()=>{if(gmMode||job!==operation||job.signal.aborted||blocked)fail('cancel')};
    operation=job;confirmGit='';clearTimeout(retryTimer);retryTimer=null;retryNeeded=false;
    status(action==='upload'?'正在检查版本并上传…':action==='download'?'正在核对 GitHub 进度…':'正在连接私有仓库…');
    renderGit();updateBadge();
@@ -705,7 +709,12 @@
   document.addEventListener('click',e=>{
    if(e.target.closest('[data-do="save"]'))queueMicrotask(()=>kick(true))
   },true);
-  return {open,leave,start,onSaved,pause,updateBadge,cancel,connected:()=>!!token}
+  // Keep device preferences and any in-progress local credential read when entering the GM profile.
+  function suspend(){
+   if(operation)cancel();
+   clearTimeout(retryTimer);retryTimer=null
+  }
+  return {open,leave,start,onSaved,pause,updateBadge,cancel,suspend,resume:()=>kick(true),connected:()=>!!token}
  }
  const github=createGitHubPanel();
  window.sdcCloud={saved,detach,draw,check,stale,github};

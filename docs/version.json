@@ -1,14 +1,14 @@
 {
-  "version": "0.29.2",
-  "build": 2902,
-  "time": "2026-12-25T18:51:41.346Z",
-  "notes": "修复启动异步读表导致云存档同步竞态误读本地存档、营地临时buff导致读档失败及导入/云端读档未立即落盘问题",
+  "version": "0.30.0",
+  "build": 3000,
+  "time": "2026-12-26T05:08:32.041Z",
+  "notes": "迭代 A/B 与 GM 指令台。重构装备养成、战斗结算和寻宝掉落，新增五种武器精通、双流派与四个 GM 调试模块，支持手机进入独立测试档。",
   "baseUrl": "https://18566268089.github.io/SDC/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "8be5cc915761984156df8bb72f347df7237f326ce80c3b3186a5b765aa14d322",
-      "size": 892802
+      "sha256": "cdfaa6cca48e1549e0272866c64ac9583cf0504a2941659ca2b940e8fde75ee8",
+      "size": 1010626
     },
     {
       "path": "platform.js",
@@ -17,8 +17,8 @@
     },
     {
       "path": "cloud.js",
-      "sha256": "092cbd5cc600131ee898aaa21217fae37faabd37aeb514d5dd106562a18c6f74",
-      "size": 37712
+      "sha256": "425fef7f532f31a9236e40b73f9cc4b7769ca074ff4181e6d8b883887e64c9ea",
+      "size": 38052
     },
     {
       "path": "cloud.css",
@@ -42,18 +42,23 @@
     },
     {
       "path": "data/bundle.js",
-      "sha256": "9dac7083a26cdc4dfdc04db0b39f72960f943243a9487bedf866e18f0b1b984f",
-      "size": 33988
+      "sha256": "29ab5b3c116f460d85a3c1976cb017804dc916adffd135c0fa8713a58243ea6b",
+      "size": 57127
     },
     {
       "path": "data/camp.json",
-      "sha256": "3b6eb9c86cd9facc4181a33f6966f850fabb3d2fbd27dd4020a1960119ac3656",
+      "sha256": "d1219038d2fc674a2ea32d0186bfcc72e3c3a2847e13ca8ee263db362427f2f1",
       "size": 7207
     },
     {
       "path": "data/growth.json",
-      "sha256": "b266c52c15491c03843db52fc7ad96f5d831c9f0b56001d9e8bf09c88b714e70",
-      "size": 4989
+      "sha256": "84c9ae00429e9592a9b64e2df6a62a58b479b117b3e9f3c0df93ccc6ad975fcf",
+      "size": 5061
+    },
+    {
+      "path": "data/item.json",
+      "sha256": "4d78390e61d4740890d539cea995e4c72ae7f1ad29d5b8278e31d48f78d68289",
+      "size": 23059
     },
     {
       "path": "data/locale.json",
@@ -62,8 +67,8 @@
     },
     {
       "path": "data/manifest.json",
-      "sha256": "662928a59eb532c39fc9abcb1a46978878638e8ea599c5b16c5b84d02e9a2520",
-      "size": 59
+      "sha256": "3170c9b76f06d08b46feefacdef144e647359ffa9a2c2809ab477766d7b6ea36",
+      "size": 66
     },
     {
       "path": "data/npc.json",
@@ -72,7 +77,7 @@
     },
     {
       "path": "data/story.json",
-      "sha256": "2668618c5ccde39fadd2781acf1af658c85db976aa8fdf378e3aeb93f994e1ae",
+      "sha256": "4d609f9ca41eac585bcf3fcf2d9574c152f08943fba07918955389ea75c19585",
       "size": 10783
     },
     {
