@@ -63,7 +63,7 @@ try{
   return result
  });
  console.log('migration',old,migrated);
- assert.equal(migrated[0],26);assert.ok(migrated[1]>=old[1]&&migrated[2]>=old[2]);assert.equal(migrated[3],5);
+ assert.equal(migrated[0],27);assert.ok(migrated[1]>=old[1]&&migrated[2]>=old[2]);assert.equal(migrated[3],5);
  assert.deepEqual(migrated[4],['breakDef','maxHpPct','dotDmg','magic']);assert.equal(migrated[5],.114);
  await page.evaluate(()=>{
   let seed=260507;

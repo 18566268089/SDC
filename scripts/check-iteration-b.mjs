@@ -36,7 +36,7 @@ try{
  previous=false;await page.reload();
  const next=await page.evaluate(()=>[SAVE_VERSION,p.gear[0].name,p.gear[0].val,totalGearScore(),weaponBranch(),weaponLevel()]);
  console.log('legacy dagger',old,next);
- assert.equal(old[0],25);assert.ok(next[3]>=old[3]);assert.equal(next[0],26);assert.ok(next[1].includes('双匕')&&old[2]===next[2]);assert.deepEqual(next.slice(4),['A',1]);
+ assert.equal(old[0],25);assert.ok(next[3]>=old[3]);assert.equal(next[0],27);assert.ok(next[1].includes('双匕')&&old[2]===next[2]);assert.deepEqual(next.slice(4),['A',1]);
  const field=await page.evaluate(()=>{
   const check=(ok,msg)=>{if(!ok)throw Error(msg)},eq=(v,t,msg)=>check(Math.abs(v-t)<1e-6,msg+' got '+v+' expected '+t);
   init();pendingStoryQueue=[];dialogueState=null;modal=null;home=true;

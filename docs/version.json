@@ -1,14 +1,14 @@
 {
   "version": "0.30.0",
   "build": 3000,
-  "time": "2026-12-26T05:08:32.041Z",
+  "time": "2026-12-26T07:11:26.884Z",
   "notes": "迭代 A/B 与 GM 指令台。重构装备养成、战斗结算和寻宝掉落，新增五种武器精通、双流派与四个 GM 调试模块，支持手机进入独立测试档。",
   "baseUrl": "https://18566268089.github.io/SDC/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "cdfaa6cca48e1549e0272866c64ac9583cf0504a2941659ca2b940e8fde75ee8",
-      "size": 1010626
+      "sha256": "961170e872b48fe3c27faf47e169b249a780f04cd462c33a92a30293344c0891",
+      "size": 1181872
     },
     {
       "path": "platform.js",
@@ -42,18 +42,18 @@
     },
     {
       "path": "data/bundle.js",
-      "sha256": "29ab5b3c116f460d85a3c1976cb017804dc916adffd135c0fa8713a58243ea6b",
-      "size": 57127
+      "sha256": "93bff68aad938cb15578e4b12132d95c39dac697447449abae6f60bfe509a7c1",
+      "size": 65587
     },
     {
       "path": "data/camp.json",
-      "sha256": "d1219038d2fc674a2ea32d0186bfcc72e3c3a2847e13ca8ee263db362427f2f1",
-      "size": 7207
+      "sha256": "d1f5b35b917e22195a732dde5e8a935d9dfa3985b8d3cb4bd105d0adbf7118a3",
+      "size": 7440
     },
     {
       "path": "data/growth.json",
-      "sha256": "84c9ae00429e9592a9b64e2df6a62a58b479b117b3e9f3c0df93ccc6ad975fcf",
-      "size": 5061
+      "sha256": "7c658afe88f5652703a745f9ec4055017b369d4d66dfe7b6f42fc997b1655dfd",
+      "size": 13288
     },
     {
       "path": "data/item.json",
