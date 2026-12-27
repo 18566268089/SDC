@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>烬月城 · 守夜人 · 九境远征 ｜ v0.31.1</title>
+<title>烬月城 · 守夜人 · 九境远征 ｜ v0.32.0</title>
 <link rel="stylesheet" href="./cloud.css?v=13">
-<script src="./platform.js?v=3101"></script>
+<script src="./platform.js?v=3200"></script>
 <script defer src="./cloud.js?v=15"></script>
 <style>
 *{box-sizing:border-box;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
@@ -1718,7 +1718,7 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
  "growth":{"hpWave":0.28,"damageWave":0.18,"dropPotion":0.048,"hpNight":1.52,"damageNight":1.38,"gearNight":0.26,"maxPots":5}
 }
 </script>
-<script src="./data/bundle.js?v=3101-e"></script>
+<script src="./data/bundle.js?v=3200"></script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s), el=id=>document.getElementById(id);
@@ -21110,7 +21110,7 @@ function frame(now){
 }
 const updateState={status:'idle',hasUpdate:false,local:null,remote:null,changedFiles:[],downloadBytes:0,progress:null,msg:'',appliedVersion:''};
 function updatePanelHTML(){
- const vi=window.sdcPlatform?.getVersionInfo?.()||{version:'0.31.1',build:3101,source:'web'};
+ const vi=window.sdcPlatform?.getVersionInfo?.()||{version:'0.32.0',build:3200,source:'web'};
  const kb=Math.max(1,Math.round((updateState.downloadBytes||0)/1024));
  let body='';
  if(updateState.status==='checking')body='<div class="note">正在连接更新服务器检查最新版本…</div>';
