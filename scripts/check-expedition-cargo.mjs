@@ -97,7 +97,7 @@ for(const touch of [false,true])await testExpedition(touch=>{
   const box=chests.find(c=>c.items.some(o=>o.key===key));check(box,'no '+key);
   visit(box);exSearchBegin(box);exSearchTick(10);
   check(box.items[0].known,'unknown '+key);
-  exSearchPanel(box);selected=box.items[0];command('take');leavePanel();
+  check(modal==='chest'&&opened===box,'automatic inventory '+key);selected=box.items[0];command('take');leavePanel();
  }
  check(replay().hero.bag.filter(o=>['exLiner','exMural'].includes(o.key)).length===2,'lost cargo in transit');
  const ev=events.find(e=>e.kind==='survey');visit(ev);useNearby();click('ev-survey');

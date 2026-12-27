@@ -48,35 +48,47 @@ if(import.meta.url===pathToFileURL(process.argv[1]).href)for(const touch of [fal
  };
  const near=layout();
  interact();check(exSearchState&&!modal,'start live');
- const live=layout();
+ const scan=el('exScan'),visible=()=>!scan.hidden&&!!scan.getClientRects().length;
+ const game=el('game').getBoundingClientRect(),bounds=scan.getBoundingClientRect();
+ check(visible()&&el('interact').hidden,'competing live controls');
+ check(bounds.left>game.left+game.width*.4&&bounds.width>=game.width*.25&&bounds.right<=game.right+1&&bounds.top>=game.top-1&&bounds.bottom<=game.bottom+1,'scan panel clipped or covering combat');
+ for(const id of ['exScanBag','exScanClose']){
+  const control=el(id),r=control.getBoundingClientRect();
+  check(r.width>0&&r.height>0&&r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight+1,'control clipped '+id)
+ }
+ const live=[Math.ceil(bounds.width),Math.ceil(bounds.height)];
+ const count=cls=>scan.querySelectorAll('.exScanTile.'+cls).length;
+ check(count('unknown')===items.length&&!count('known'),'unknown footprints');
+ check(!scan.textContent.includes(first.name),'item name visible before reveal');
  const calm={x:p.x+26,y:p.y,alive:true,r:4,hp:10,delay:0};
  check(!minionTarget(p,70,[calm])&&minionTarget(p,70,[calm,{...calm,aggro:true}])?.aggro,'summon woke patrol');
  const before=elapsed;
  for(let i=0;i<12;i++)step(1/60);
  const at=first.progress;
  check(at>0&&elapsed>before&&!first.known,'simulation did not advance');
- interact();check(modal==='chest','manage');
+ interact();check(modal==='chest'&&opened===box&&!visible(),'manage');
  const paused=elapsed;
  step(.2);searchStep(.2);check(first.progress===at&&paused===elapsed,'managed search advanced');
- leavePanel();step(.02);check(first.progress>at,'resume');
+ leavePanel();step(.02);check(first.progress>at&&visible(),'resume');
  window.dispatchEvent(new Event('blur'));const hidden=first.progress;step(.1);check(modal==='pause'&&first.progress===hidden,'background time');leavePanel();
  const locked=JSON.stringify(first);
  keys.add('KeyD');step(.02);keys.delete('KeyD');
- check(!exSearchState&&JSON.stringify(first)===locked,'movement consumed progress');
- openBox(box);check(exSearchState&&JSON.stringify(first)===locked,'reopened reroll');
+ check(!exSearchState&&!visible()&&JSON.stringify(first)===locked,'movement consumed progress');
+ openBox(box);check(exSearchState&&visible()&&JSON.stringify(first)===locked,'reopened reroll');
  p.inv=1;hurt(15,0,null);check(exSearchState,'invincible interrupted');
  p.inv=0;gainShield(1000);const hp=p.hp;
  first.progress=box.exSearch.slots[first.id].seconds-.001;
  orbs.push({x:p.x-1,y:p.y,v:100,a:0,r:3,age:0,owner:{id:0,x:p.x+20,y:p.y,dmg:15}});
- step(.02);check(!exSearchState&&!first.known&&p.hp===hp&&!orbs.length,'shielded last hit');
+ step(.02);check(!exSearchState&&!visible()&&!first.known&&p.hp===hp&&!orbs.length,'shielded last hit');
  openBox(box);exSearchTick(.02);
  check(first.known&&box.revealed===1,'reveal');
+ check(visible()&&count('known')===1&&count('unknown')===items.length-1&&!modal,'premature full window or stale tile');
  box.items.reverse();check(exSearchNext(box)===items[1],'order changed');
  exSearchStop();chests=[];
  const door=testBox('locked');openBox(door);check(!exSearchState&&door.exSearch.locked,'no key');
  const key=exCargoMark(loot('exKey'),'search');p.bag.push(key);
  openBox(door);check(exSearchState&&!door.exSearch.locked&&!p.bag.includes(key),'key not consumed');
- press('guard');check(!exSearchState,'defense');
+ press('guard');check(!exSearchState&&!visible(),'defense');
  resetInput();p.inv=0;hitstop=0;
  const pad={index:0,connected:true,buttons:[],axes:[0,0,0,0]};
  Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>[pad]});
@@ -101,7 +113,16 @@ if(import.meta.url===pathToFileURL(process.argv[1]).href)for(const touch of [fal
  check(speed.every(v=>Math.abs(v-.2)<1e-8),'simulation mismatch');
  exSearchStop();chests=[];
  const stats=runStats().chests;bonus.scavenger=3;
- const complete=b=>{openBox(b);for(let i=0;i<b.total;i++)exSearchTick(10);check(b.searched,'did not finish')};
+ const complete=b=>{
+  openBox(b);
+  for(let i=0;i<b.total;i++){
+   check(!modal&&visible(),'early bag '+b.exSearch.purpose);
+   exSearchTick(10)
+  }
+  check(b.searched&&!exSearchState&&!visible(),'did not finish');
+  check(modal==='chest'&&opened===b&&el('bagGrid')&&el('chestGrid'),'no automatic inventory '+b.exSearch.purpose);
+  leavePanel()
+ };
  p.hp=stat('hp')*.4;const hurtHp=p.hp;
  complete(testBox('medical'));complete(testBox('living',3));check(p.hp===hurtHp&&runStats().chests===stats,'small drawer bonus');
  const full=testBox('production',4);complete(full);

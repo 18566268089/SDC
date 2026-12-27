@@ -185,8 +185,7 @@ function exSearchNext(box){
 function exSearchStop(){
  if(!exSearchState)return;
  exSearchState=null;radarTime=0;
- const trigger=el('interact');
- trigger.hidden=true;trigger.classList.remove('liveScan')
+ exScanHide();el('interact').hidden=true
 }
 function exSearchNear(box){
  return range(p,box)<=expedition.chestRange&&inSight(box)&&lineClear(p,box)&&combatSight(p,box)
@@ -228,15 +227,63 @@ function exSearchManage(){
  if(!exSearchCan(exSearchState)){exSearchStop();return false}
  exSearchPanel(exSearchState);return true
 }
+// Presentation only. Never copy a hidden item's name, grade, art or future
+// search time into the DOM. The inventory dialog handles all transfers.
+const exScan=document.getElementById('exScan');
+let exScanCursor=null,exScanPct=-1;
+function exScanHide(){
+ exScan.hidden=true;
+ stage.classList.remove('exScanning');
+ exScanCursor=null;exScanPct=-1
+}
+function exScanDraw(box,current){
+ const grid=el('exScanGrid'),log=el('exScanLoot');
+ grid.style.setProperty('--n',box.size);grid.replaceChildren();log.replaceChildren();
+ el('exScanTitle').textContent=cacheTitle(box);
+ el('exScanCount').textContent='已发现 '+box.revealed+' / '+box.total;
+ el('exScanStep').textContent='搜索中　'+current.w+'×'+current.h;
+ el('exScanBag').textContent='整理背包'+(gpState.connected?'　↓':mobile?'':'　'+keyName('KeyB')+' / '+keyName('KeyG'));
+ const recent=[],byId=new Map(box.items.map(o=>[o.id,o]));
+ for(const id of box.exSearch.order){
+  const o=byId.get(id);
+  if(!o)continue;
+  const tile=document.createElement('div');
+  tile.className='exScanTile '+(o.known?'known':o===current?'unknown active':'unknown');
+  tile.style.gridArea=(o.gy+1)+' / '+(o.gx+1)+' / span '+o.h+' / span '+o.w;
+  tile.setAttribute('role','img');
+  if(o.known){
+   const name=itemName(o)+(o.count>1?' ×'+o.count:'');
+   tile.setAttribute('aria-label',name);tile.title=name;
+   tile.style.setProperty('--quality',itemColor(o));
+   tile.append(treasureIcon(o.key));
+   if(o.count>1){
+    const amount=document.createElement('small');amount.textContent=o.count;tile.append(amount)
+   }
+   const line=document.createElement('div');
+   line.textContent=name;line.style.color=itemColor(o);line.title=name;recent.unshift(line)
+  }else{
+   tile.textContent='?';
+   tile.setAttribute('aria-label',(o===current?'搜索中':'未辨识')+' · '+o.w+'×'+o.h)
+  }
+  grid.append(tile)
+ }
+ if(recent.length)log.append(...recent.slice(0,4));
+ else log.textContent=box.revealed?'已发现的物品已取走':'等待揭晓';
+ exScanCursor=current;exScanPct=-1;
+ exScan.hidden=false;stage.classList.add('exScanning')
+}
+exScan.querySelector('#exScanClose').onclick=()=>exSearchStop();
+exScan.querySelector('#exScanBag').onclick=()=>exSearchManage();
+exScan.oncontextmenu=e=>e.preventDefault();
 function exSearchPrompt(){
- const box=exSearchState,o=box&&exSearchNext(box);
+ const box=exSearchState,o=box&&!modal&&exSearchNext(box);
  if(!o)return;
- const trigger=el('interact'),v=unit(o.progress/box.exSearch.slots[o.id].seconds);
- const prefix=mobile?'':gpState.connected?'↓ ':keyName('KeyG')+' ';
- const tip='搜索 '+o.w+'×'+o.h+'　'+floor(v*100)+'% · 已发现 '+box.revealed+'/'+box.total+'　'+prefix+'整理';
- trigger.classList.add('liveScan');trigger.hidden=!!modal;
- if(trigger.textContent!==tip)trigger.textContent=tip;
- trigger.style.setProperty('--scanFill',pct(v))
+ if(!el('interact').hidden)el('interact').hidden=true;
+ if(exScanCursor!==o)exScanDraw(box,o);
+ const v=floor(unit(o.progress/box.exSearch.slots[o.id].seconds)*100);
+ if(exScanPct===v)return;
+ exScanPct=v;exScan.style.setProperty('--scanFill',v+'%');
+ el('exScanPercent').textContent=v+'%'
 }
 function exSearchFinish(box){
  box.searched=true;exSearchStop();
@@ -261,7 +308,7 @@ function exSearchTick(dt){
   sound('uncover'+o.grade,p.x);
   label(p.x,p.y-66,'发现 '+o.name,itemColor(o),11);
   const next=exSearchNext(box);
-  if(!next){exSearchFinish(box);return}
+  if(!next){exSearchFinish(box);exSearchPanel(box);return}
   exSearchLock(box,next);saveSoon()
  }
  exSearchPrompt()

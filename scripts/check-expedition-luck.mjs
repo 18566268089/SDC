@@ -1,6 +1,9 @@
 import {searchCheck} from './check-expedition-search.mjs';
 await searchCheck(()=>{
  const cfg=exCfg('search');
+ const finish=box=>{
+  exSearchTick(10);check(modal==='chest'&&opened===box,'missing completed search inventory');leavePanel()
+ };
  function material(){
   const b=testBox('production',3);
   delete b.exSearch;
@@ -35,7 +38,7 @@ await searchCheck(()=>{
  openBox(boxes[0]);check(save===JSON.stringify(exSearchLuck),'restore reroll');
  exSearchLeave();check(exSearchLuck.credit===cfg.cap&&exSearchLuck.legend===cfg.legend,'abandoned lock lost');
  const b=material();openBox(b);const o=b.items[0];
- exSearchTick(10);
+ finish(b);
  const c=exSearchLuck.claims[o.id];check(c.shown&&c.held===cfg.cost[3]*(1-cfg.firstShare),'first debit');
  const half=c.held/2;
  exSearchPaid(o,1);check(c.held===half&&c.n===1,'partial stack');
@@ -44,10 +47,10 @@ await searchCheck(()=>{
  check(!exSearchLuck.claims[o.id]&&available===exSearchLuck.credit,'duplicate settlement');
  exSearchRestore();exSearchLuck.credit=12;exSearchLuck.epic=cfg.epic;
  const ep=material();openBox(ep);check(ep.items[0].grade>=2,'epic threshold missed');
- exSearchTick(10);const ec=exSearchLuck.claims[ep.items[0].id],unused=ec.held,before=exSearchLuck.credit;
+ finish(ep);const ec=exSearchLuck.claims[ep.items[0].id],unused=ec.held,before=exSearchLuck.credit;
  exSearchLeave();check(exSearchLuck.credit===before+unused,'lost second debit not released');
  exSearchRestore();exSearchLuck.credit=12;exSearchLuck.legend=cfg.legend;
- const carry=material();openBox(carry);exSearchTick(10);
+ const carry=material();openBox(carry);finish(carry);
  const single=exCargoSlice(carry.items[0],1),pending=exSearchLuck.claims[carry.items[0].id],original=pending.held;
  check(insert(single),'carry');
  const earned=exSearchLuck.credit;
@@ -58,7 +61,7 @@ await searchCheck(()=>{
  exSearchRestore();exSearchLuck.legend=cfg.legend;
  const small=testBox('treasure',3);delete small.exSearch;
  const key=relicPools[0].find(k=>catalog[k][2]*catalog[k][3]===1);
- small.items=[loot(key)];exSearchPrepare(small,{purpose:'treasure'});openBox(small);exSearchTick(9);
+ small.items=[loot(key)];exSearchPrepare(small,{purpose:'treasure'});openBox(small);finish(small);
  check(exSearchLuck.legend===cfg.legend,'ineligible shape reset the counter');
  exSearchRestore();
  for(let i=0;i<60;i++){

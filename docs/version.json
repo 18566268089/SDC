@@ -1,18 +1,18 @@
 {
-  "version": "0.34.0",
-  "build": 3400,
-  "time": "2026-12-27T21:02:04.906Z",
-  "notes": "九境远征 · 自选地图与入口，实时搜索与巡逻，随身委托、保险匣押运、王印跨夜和寄送，新增撤离与阵亡战报。兼容旧存档。",
+  "version": "0.34.1",
+  "build": 3401,
+  "time": "2026-12-27T21:19:06.844Z",
+  "notes": "半屏实时开箱 · 右侧显示容器与逐件搜索进度。可随时展开背包整理，搜完自动打开。中断后保留进度。",
   "baseUrl": "https://18566268089.github.io/SDC/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "70b1f84d4f60dd63f034ce5899d92f001f09e7d55bb9c38084554c505a379a8d",
-      "size": 1428669
+      "sha256": "4ccc0f647ac61cfc83a73bd1a20051776cc791529d262d15cb932c24be134739",
+      "size": 1434434
     },
     {
       "path": "platform.js",
-      "sha256": "fe92c86ce1541677f6e1368f0b5f70e85ada6a2c1a257923bf4555c0735b3443",
+      "sha256": "5a6f6907e752acca3b3aedbc05cc0962d02ea21a644b8f883519f1ceb315b597",
       "size": 7173
     },
     {
@@ -107,8 +107,8 @@
     },
     {
       "path": "expedition/search.js",
-      "sha256": "4c9745816107fbc5ebb0dcef06f0bb472e2b885cba47f8c76597fcee3fc6b4fe",
-      "size": 17433
+      "sha256": "341bb832a78dd9b658c6ac9255458bd6b0f8deaadb695570dc56012ea05b043c",
+      "size": 19520
     },
     {
       "path": "assets/hero/hero_sheet.png",
