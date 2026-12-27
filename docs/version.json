@@ -1,18 +1,18 @@
 {
-  "version": "0.32.6",
-  "build": 3206,
-  "time": "2026-12-27T14:41:48.458Z",
-  "notes": "缩短宝箱和尸骸中各品质物品的搜索时间，传说和神话提速更多。原有搜索加成与掉落规则保持不变。",
+  "version": "0.32.7",
+  "build": 3207,
+  "time": "2026-12-27T16:55:44.112Z",
+  "notes": "修复无尽深渊「宝藏裂隙」中宝箱怪不显示、无法攻击，导致无法清层和继续下潜的问题。",
   "baseUrl": "https://18566268089.github.io/SDC/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "d21fa189d7cd08914819bd4a4aa790c1a7e97779d9b18bfe6364b5b999bc82ee",
-      "size": 1240662
+      "sha256": "56d92136f4e672962f7198f568188379dab131d4f912592645d0c039a1fb3615",
+      "size": 1240650
     },
     {
       "path": "platform.js",
-      "sha256": "fca8bd406f7f60cd3c27a122e4d4a4bec572717fc3d9d61f49337891a3f56df7",
+      "sha256": "d053a4baea24bbe8e02ad26fd603811e0d45becff7fb561285b533798154a342",
       "size": 7173
     },
     {
