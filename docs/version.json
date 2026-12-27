@@ -1,14 +1,14 @@
 {
   "version": "0.31.1",
   "build": 3101,
-  "time": "2026-12-26T09:16:06.983Z",
+  "time": "2026-12-27T00:10:42.785Z",
   "notes": "D-1 长剑动作试玩。待机、移动、翻滚、轻击首段和普通重击接入像素序列帧，按战斗时间同步武器和刀光。",
   "baseUrl": "https://18566268089.github.io/SDC/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "49a2b9d887f6f14269625f787fe11472b92a24d2b4b9a3e1b2ec56baf0bf4d60",
-      "size": 1192627
+      "sha256": "7ad43db8b7af6044ee372162e976600c9fa5da7718aa90f678408734ca84ad52",
+      "size": 1225038
     },
     {
       "path": "platform.js",
@@ -42,8 +42,8 @@
     },
     {
       "path": "data/bundle.js",
-      "sha256": "93bff68aad938cb15578e4b12132d95c39dac697447449abae6f60bfe509a7c1",
-      "size": 65587
+      "sha256": "6dbbf05ec2ba3c06f8a3b241b78e25b3d41d65599ad6343381d0dc0aea397e97",
+      "size": 115071
     },
     {
       "path": "data/camp.json",
@@ -52,8 +52,8 @@
     },
     {
       "path": "data/growth.json",
-      "sha256": "7c658afe88f5652703a745f9ec4055017b369d4d66dfe7b6f42fc997b1655dfd",
-      "size": 13288
+      "sha256": "9c521ab8133a44de991c0d2e93c59890aa607b4ed9213a55c740744f0b3e99dc",
+      "size": 62772
     },
     {
       "path": "data/item.json",
