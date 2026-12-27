@@ -47,6 +47,7 @@ for(const [,attrs,body] of readFileSync('docs/index.html','utf8').matchAll(/<scr
  execFileSync(process.execPath,['--check'],{input:body});checked++;
 }
 assert.ok(checked);
+assert.match(readFileSync('docs/index.html','utf8'), /<link rel="icon"[^>]*href="data:image\/png;base64,[^"]+"/);
 console.log('Growth sheets',counts,'inline scripts checked',checked);
 const {chromium}=createRequire(import.meta.url)('playwright-core');
 const browser=await chromium.launch({channel:process.env.SDC_BROWSER||'chrome',headless:true});
@@ -58,7 +59,7 @@ try{
  await page.route('**/*',route=>{
   const url=new URL(route.request().url()),path=resolve(root,url.pathname.slice(1));
   if(url.origin!==origin||!path.startsWith(root+sep))return route.abort();
-  if(url.pathname==='/favicon.ico')return route.fulfill({status:204});
+  if(url.pathname==='/favicon.ico'&&process.argv.includes('--legacy'))return route.fulfill({status:204});
   return route.fulfill({path})
  });
  await page.goto(origin+'/index.html');

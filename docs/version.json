@@ -1,18 +1,18 @@
 {
-  "version": "0.32.0",
-  "build": 3200,
-  "time": "2026-12-27T00:13:36.122Z",
+  "version": "0.32.1",
+  "build": 3201,
+  "time": "2026-12-27T00:15:00.965Z",
   "notes": "迭代 E · 14 种武器瞬充、24 种铭文、8 大职业誓约、40 种祝福与全新星盘。旧档自动升级至 v28，保留等级并免费返还旧星盘点数。多设备游玩请先全部更新。",
   "baseUrl": "https://18566268089.github.io/SDC/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "63684867be0509feb31c0782e8f92fba17db21da0971f78c52cb60fc2f1134eb",
-      "size": 1225036
+      "sha256": "f36d51b44523979d12b0f2de635c8ff2fc1bb511236bf19df0cfdc11c553ed46",
+      "size": 1227025
     },
     {
       "path": "platform.js",
-      "sha256": "c48ea3c5929c6087a33b51a12bf0f384e3a66820ba13a904ff06c3b2927c1be4",
+      "sha256": "772c21229cf5ed2622751361101cbda600aae8266ffb9341f9fb2ca926d1ff3a",
       "size": 7173
     },
     {
