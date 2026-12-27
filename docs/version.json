@@ -1,18 +1,18 @@
 {
-  "version": "0.33.3",
-  "build": 3303,
-  "time": "2026-12-27T18:49:26.122Z",
-  "notes": "背包和暂停菜单新增角色属性页，可查看 27 项属性、加成来源、上限与武器转化。支持悬停、触控与手柄选中，返回时保留原有选择。",
+  "version": "0.34.0",
+  "build": 3400,
+  "time": "2026-12-27T21:02:04.906Z",
+  "notes": "九境远征 · 自选地图与入口，实时搜索与巡逻，随身委托、保险匣押运、王印跨夜和寄送，新增撤离与阵亡战报。兼容旧存档。",
   "baseUrl": "https://18566268089.github.io/SDC/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "f905ffe67dbe99956ab166c8ea5dbf10433a76d99c60577088d00c999d30a7f7",
-      "size": 1418731
+      "sha256": "70b1f84d4f60dd63f034ce5899d92f001f09e7d55bb9c38084554c505a379a8d",
+      "size": 1428669
     },
     {
       "path": "platform.js",
-      "sha256": "5d577be29142a6c42c7606ac14030fa4b280d187c4441c22667e90252b2348e4",
+      "sha256": "fe92c86ce1541677f6e1368f0b5f70e85ada6a2c1a257923bf4555c0735b3443",
       "size": 7173
     },
     {
@@ -42,13 +42,18 @@
     },
     {
       "path": "data/bundle.js",
-      "sha256": "cad9f802ceede6c3bbc45fb02f08e86d7e62018a246242754684ffc8b4b400fb",
-      "size": 116760
+      "sha256": "5d48317049fdd76f05f5cbd3704ecb68ca0b337661d450f39d2d0cfb5c2d1004",
+      "size": 122777
     },
     {
       "path": "data/camp.json",
       "sha256": "d1f5b35b917e22195a732dde5e8a935d9dfa3985b8d3cb4bd105d0adbf7118a3",
       "size": 7440
+    },
+    {
+      "path": "data/expedition.json",
+      "sha256": "727e139fa3060daaedaed424d55b29f434acbed5bd4f9a8636d6f4607248a958",
+      "size": 6003
     },
     {
       "path": "data/growth.json",
@@ -67,8 +72,8 @@
     },
     {
       "path": "data/manifest.json",
-      "sha256": "3170c9b76f06d08b46feefacdef144e647359ffa9a2c2809ab477766d7b6ea36",
-      "size": 66
+      "sha256": "2fc8a34ad8d0e5758db69fc2f77d04b45f400176282604e7bf0b751b415618ba",
+      "size": 79
     },
     {
       "path": "data/npc.json",
@@ -84,6 +89,26 @@
       "path": "data/world.json",
       "sha256": "c4f19656f064988b97040c133856aa87d1bc77e597069136fb3def9aa7b31bff",
       "size": 4976
+    },
+    {
+      "path": "expedition/cargo.js",
+      "sha256": "e35f50f2776f6c2fc8b03d1ebe0f5d553ca2579e0369b7e64fce9f3f1b545cce",
+      "size": 23688
+    },
+    {
+      "path": "expedition/core.js",
+      "sha256": "ffb9e5164d52e42ad6b7d034f885b47f60a007d11a56fde9dcd646cee01499a0",
+      "size": 21232
+    },
+    {
+      "path": "expedition/map.js",
+      "sha256": "4dc9332bf3a0f8f6de3c0f4bb121d49432cf26d666c27b923056b14c787b02cf",
+      "size": 27813
+    },
+    {
+      "path": "expedition/search.js",
+      "sha256": "4c9745816107fbc5ebb0dcef06f0bb472e2b885cba47f8c76597fcee3fc6b4fe",
+      "size": 17433
     },
     {
       "path": "assets/hero/hero_sheet.png",

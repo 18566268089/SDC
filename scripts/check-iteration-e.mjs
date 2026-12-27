@@ -263,7 +263,7 @@ try{
   {
    gmMode=false;init();readyToSave=true;masterTab='oath';
    const copy=()=>JSON.parse(JSON.stringify(snapshot())),read=s=>decodeProgress(JSON.stringify(s));
-   const assertValid=()=>check(read(copy()).version===28,'v28 roundtrip');
+   const assertValid=()=>check(read(copy()).version===SAVE_VERSION,'v'+SAVE_VERSION+' roundtrip');
    assertValid();
    check(!masterHTML().includes('mTab-oath')&&!weaponSchoolHTML().includes('weaponBranch-B')&&!skillBookHTML().includes('skGlyph-B'),'Lv1 gate');
    panel('enchanter');
@@ -302,6 +302,7 @@ try{
    init();saveLoadout(0);
    function legacy(){
     const s=copy();s.version=27;s.experienceGoal=16;s.xp=15;
+    delete s.trip.ex;delete s.exProfile;
     Object.assign(s.career,{level:17,resets:2,oath:'templar',unlockedOaths:['templar','shadow','spellblade'],ranks:[3,2,2,2,2,1,...Array(24).fill(0)],cores:[5]});
     for(const lo of s.loadouts)if(lo){lo.oath='shadow';lo.cores=[5];delete lo.ranks}
     s.trip.stacks=Array(30).fill(0);
@@ -311,7 +312,7 @@ try{
    const old=legacy();
    showImport(JSON.stringify(old),'file');check(installSave(),'import v27');
    const saved=JSON.parse(localStorage.getItem(SAVE_KEY));
-   check(saved.version===28&&!read(saved).refundedTree&&career.level===17&&career.oath==='vanguard'&&career.unlockedOaths.includes('tempest')&&career.unlockedOaths.includes('arcanist'),'migration oath and level');
+   check(saved.version===SAVE_VERSION&&!read(saved).refundedTree&&career.level===17&&career.oath==='vanguard'&&career.unlockedOaths.includes('tempest')&&career.unlockedOaths.includes('arcanist'),'migration oath and level');
    check(loadouts[0].oath==='tempest'&&!loadouts[0].cores.length&&career.ranks.length===40&&!totals(career.ranks)&&treePoints()===17&&career.resets===2&&!career.cores.length,'free refund');
    check(experienceGoal===experienceFor(17,0)&&xp===15&&trip.stacks.length===40&&!totals(trip.stacks),'XP + stacks');
    const pg=legacy();pg.career.level=60;pg.career.paragonLevels=11;pg.xp=5000;pg.experienceGoal=6000;
@@ -334,7 +335,9 @@ try{
     }
     restoreProgress(read(fresh));modal='';phase='play'
    }
-   console.log('WP6 mid-action v28 validation: 24 glyphs × 3, 14 empowered heavies × 2');
+   console.log('WP6 mid-action v'+SAVE_VERSION+' validation: 24 glyphs × 3, 14 empowered heavies × 2');
+   // A v27 fixture must also contain a v27-compatible world, not the new map.
+   init();pendingStoryQueue=[];dialogueState=null;exLegacy=true;startExpedition();exLegacy=false;
    const field=legacy(),r=field.trip;
    for(const j of [5,13,14,15,18,19,24,27]){r.stacks[j]=j===5?4:1;field.bonusIds.push(j)}
    r.pending=1;r.triggered=totals(r.stacks)+1;field.screen='reward';field.offers=[13,15,14];
@@ -354,7 +357,7 @@ try{
    dispatchGMCommand('empower');check(labels.some(l=>l.str.includes('瞬充')),'GM empower');
    const n=bonus.power;dispatchGMCommand('bless power');check(bonus.power===n+1,'GM grant');assertValid()
   }
-  console.log('WP6 gates, badges, v27 camp + mid-reward → v28, second load, GM');
+  console.log('WP6 gates, badges, v27 camp + mid-reward → v'+SAVE_VERSION+', second load, GM');
  },counts);
  if(process.argv.includes('--legacy')){
   // Use the original v27 writer as an independent fixture, without touching user storage.
@@ -388,9 +391,9 @@ try{
     const s=decodeProgress(localStorage.getItem(SAVE_KEY));
     return [s.version,career.level,career.resets,career.ranks.length,treePoints(),career.oath,loadouts[0].oath,bonus.magic,s.xp,p.bag.map(o=>o.id)]
    });
-   assert.deepEqual(state,[28,17,3,40,17,'vanguard','vanguard',2,15,ids])
+   assert.deepEqual(state,[await page.evaluate(()=>SAVE_VERSION),17,3,40,17,'vanguard','vanguard',2,15,ids])
   }
-  console.log('WP6 real v27 writer → automatic v28 disk upgrade → reload');
+  console.log('WP6 real v27 writer → automatic disk upgrade → reload');
  }
  await page.waitForTimeout(100);
  assert.deepEqual(errors,[]);

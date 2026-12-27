@@ -105,7 +105,16 @@ try{
    check(home&&!story.deathStorySeen&&!JSON.parse(read()).story.deathStorySeen&&!pendingStoryQueue.includes('S3B'),'胜利回营写入首死标记或排入引魂剧情');
    check(chronicle.clears===1&&chronicle.extracts===1&&chronicle.deaths===0&&chronicle.logs.length===1&&chronicle.logs[0].result==='clear','通关统计重复或结果错误')
   };
-  sceneGate();clearNight();
+  // New expeditions count a return only once, even when no king was killed.
+  sceneGate();
+  check(exActive()&&exUseExit()&&trip.ex.exit?.kind==='entry','新远征入口不可用');
+  exExitTick(exCfg('core').exitSeconds[0]);
+  check(home&&modal==='summary'&&!chronicle.deaths&&chronicle.extracts===1&&!chronicle.clears&&exProfile.last.net===0,'新远征空撤误算收益或战绩');
+  click('back');
+  check(dialogue('S3A')&&!story.deathStorySeen,'新远征零杀撤离未进入凯旋剧情');
+
+  // Existing saves without a departure snapshot use the original four-king flow.
+  exLegacy=true;sceneGate();clearNight();
   check(dialogue('S3A'),'首夜胜利回营缺少凯旋疗伤');click('dlgSkip');
   check(dialogue('S4'),'凯旋后未揭示废墟');click('dlgSkip');
   check(story.stage==='S5'&&!pendingStoryQueue.length,'凯旋剧情未结束');
@@ -119,6 +128,7 @@ try{
   sceneGate();el('pause').click();click('retreat');click('retire');click('back');
   check(home&&dialogue('S3A')&&!story.deathStorySeen&&chronicle.extracts===1&&chronicle.clears===0,'入口撤离剧情或统计错误');
 
+  exLegacy=false;
   function fillPacks(){
    p.bag.length=vault.items.length=0;
    for(const [items,w,h] of [[p.bag,BW,BH],[vault.items,VW,vaultRows()]]){

@@ -1,0 +1,31 @@
+{
+  "stack": { "potion": 3, "tonic": 3, "return": 2, "flash": 3, "key": 3 },
+  "items": [
+    ["exMural", "失落王朝壁画", 4, 2, "treasure", 110],
+    ["exTapestry", "行商挂毯", 4, 2, "treasure", 16],
+    ["exLiner", "王室保险匣内胆", 3, 2, "escort", 0],
+    ["exEmber", "首领锻造余烬", 1, 1, "forgemat", 30],
+    ["exKey", "普通钥匙", 1, 1, "key", 8]
+  ],
+  "orders": [
+    ["ore", "商人", 2, 45, "dust", 1],
+    ["relic", "古物商", 1, 55, "dust", 1],
+    ["forge", "铁匠", 1, 90, "dust", 2],
+    ["survey", "史官", 1, 40, "dust", 1]
+  ],
+  "upgrade": {
+    "gold": 320, "material": "ore", "grade": 2, "count": 3,
+    "relicGrade": 2, "relicCount": 2
+  },
+  "raven": {
+    "limit": 1, "weights": [48, 36, 16], "runeWeights": [36.9, 45.1, 18],
+    "excluded": [], "relicMargin": 1.1
+  },
+  "muralGrade": 2,
+  "emberGrade": 2,
+  "muralChance": 0.55,
+  "largeBox": 4,
+  "ravenAllSold": "本批已售罄，完成新的远征目标后补货",
+  "orderPolicy": "接单后整趟有效。随身物品含保险匣，只核验不收走。寄送、途中丢失、购买和出发自带均不算。阵亡没有报酬。",
+  "linerPolicy": "困难或地狱前往高资区。内胆占 3×2 格，必须在背包中亲自带回。失败可重试，交付时才扣材料和金币。"
+}

@@ -1,0 +1,14 @@
+{
+ "exitRadius": 88,
+ "exitSeconds": [4,5,6],
+ "riftSeconds": 15,
+ "shipWidth": 3,
+ "shipHeight": 2,
+ "shipRate": 0.16,
+ "shipMin": 8,
+ "sealGold": 18,
+ "steps": [[2,"dust",2],[4,"dust",4],[6,"erodeCore",1],[8,"dust",10],[12,"nightCore",1]],
+ "maxNightLoot": 1.65,
+ "nightLootStep": 0.12,
+ "enabled": true
+}

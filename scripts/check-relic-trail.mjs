@@ -21,7 +21,8 @@ try{
    const check=(ok,msg)=>{if(!ok)throw Error(msg)};
    let state=712;
    Math.random=()=>((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296);
-   init();pendingStoryQueue=[];dialogueState=null;
+   // This test compares pre-rolled chests on v28 maps, including their reserved slots.
+   init();exLegacy=true;pendingStoryQueue=[];dialogueState=null;
    check(!relicDistrictGuide(),'camp shows a route');
    startExpedition();
    check(J.localWeight===3&&J.localRelicWeight===6,'shared loot weight changed');

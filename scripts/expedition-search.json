@@ -1,0 +1,36 @@
+{
+  "times": [0.85,1.4,2.1,2.8,3.5],
+  "quick": 0.55,
+  "springHeal": 0.35,
+  "cap": 24,
+  "gain": 1,
+  "epic": 8,
+  "legend": 18,
+  "boost": 0.015,
+  "soft": 0.025,
+  "cost": [0,0,2,4,8],
+  "firstShare": 0.5,
+  "stocks": {
+    "peddlerPot": ["bottle",28,2],
+    "peddlerScroll": ["home",24,1],
+    "peddlerFlash": ["flash",29,1],
+    "peddlerFury": ["furyPot",37,1],
+    "peddlerCompass": ["compassScroll",31,1]
+  },
+  "names": {
+    "medical":"医疗柜","military":"军需箱","living":"生活柜","production":"工坊料箱",
+    "magic":"秘法柜","treasure":"珍宝匣","corpse":"旅人遗骸","loose":"散落物",
+    "locked":"上锁宝箱","key":"钥匙匣","cargo":"委托箱","cursed":"诅咒宝匣"
+  },
+  "pools": {
+    "medical":["bottle","bottle","bottle","flash","material","furyPot","relic"],
+    "military":["gear","gear","gear","material","dust","bottle","relic","rune"],
+    "living":["bottle","material","material","home","coin","bottle","relic","flash"],
+    "production":["material","material","material","material","dust","relic","rune","coin"],
+    "magic":["rune","rune","flash","rune","material","relic","compassScroll","furyPot"],
+    "treasure":["relic","relic","relic","relic","material","material","coin","rune","dust"],
+    "loose":["bottle","material","flash","coin","relic"],
+    "locked":["relic","relic","material","material","rune","gear","dust"],
+    "key":["exKey"]
+  }
+}

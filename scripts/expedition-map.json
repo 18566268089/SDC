@@ -1,0 +1,18 @@
+{
+  "sizes": {
+    "small": {"name":"小型","zones":[3,4],"kings":[1,2],"rx":495,"ry":272,"rich":1,"exits":1,"rifts":1,"shortcuts":1,"stages":[95,170,260]},
+    "medium":{"name":"中型","zones":[5,7],"kings":[2,3],"rx":675,"ry":365,"rich":2,"exits":2,"rifts":1,"shortcuts":2,"stages":[145,260,410]},
+    "large": {"name":"大型","zones":[9,9],"kings":[4,4],"rx":866,"ry":424,"rich":3,"exits":2,"rifts":2,"shortcuts":3,"stages":[200,350,555]}
+  },
+  "sample":{"zones":[1,2,3],"seed":330341,"size":"small","survey":3,"deposit":2,"danger":[1,2,0]},
+  "districts":[
+    ["猎人小屋","living"],["城防军库","military"],["矿工工棚","production"],
+    ["守墓人小屋","living"],["星象书库","magic"],["军需帐篷","military"],
+    ["渡口医舍","medical"],["王室宝库","treasure"],["晶石工坊","production"]
+  ],
+  "stages":["正常","暮色","血月","永夜"],
+  "intel":[3,2,1],
+  "dangerNames":["零散","结队","重兵"],
+  "patrol":{"pace":[0.66,0.80,0.94,1.06],"radius":[1,1.03,1.07,1.12],"turn":1.25,"roam":0.48,"proximity":0.46,"viewCos":-0.1},
+  "moon":{"elite":1,"escorts":2,"bonusKey":"dust","bonus":1}
+}

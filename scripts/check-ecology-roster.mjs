@@ -64,7 +64,8 @@ try {
    for(let n=0;n<samples;n++){
     seed=4101+1009*n;
     init();pendingStoryQueue=[];dialogueState=null;leavePanel();
-    modeChoice=md;unlockedWorldTier=worldTierChoice=n%3;
+    // Replay the legacy 4-king topology. New variable rosters are exercised in check-expedition-map.
+    exLegacy=true;modeChoice=md;unlockedWorldTier=worldTierChoice=n%3;
     startExpedition();
     const arms=route.arms.length,base=23+6*arms+route.links.length,
      extra=Math.min(19+5*arms,Math.ceil(base*modes[md].extra)),mimics=md?2:1;
@@ -101,7 +102,7 @@ try {
   }
   for(let md=0;md<3;md++){
    init();pendingStoryQueue=[];dialogueState=null;leavePanel();
-   modeChoice=md;unlockedWorldTier=worldTierChoice=2;covenantChoice=['eliteSwarm'];
+   exLegacy=true;modeChoice=md;unlockedWorldTier=worldTierChoice=2;covenantChoice=['eliteSwarm'];
    startExpedition();groups(false);
    const base=23+6*route.arms.length+route.links.length;
    const regular=enemies.slice(0,base).filter(e=>!e.elite&&!e.boss).length;
