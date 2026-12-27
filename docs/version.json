@@ -1,18 +1,18 @@
 {
-  "version": "0.32.3",
-  "build": 3203,
-  "time": "2026-12-27T00:41:07.130Z",
-  "notes": "修复高分辨率下耐力条阴影遮挡武器刻度。太刀常显刀意点数，满 10 点提示可居合。双枪、星蚀权杖、吸能咒书、魔能剑与魔法旋刃也会显示资源读数。",
+  "version": "0.32.4",
+  "build": 3204,
+  "time": "2026-12-27T00:47:53.066Z",
+  "notes": "武器资源条仅保留刻度。太刀刀意满层时扫过金光，红色亮边和菱形光点持续到刀意消耗或衰减。",
   "baseUrl": "https://18566268089.github.io/SDC/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "8ccbcf5db474a178436febb4013d234c76ab256f9fa40d536b2ebc32e1c5036e",
-      "size": 1238809
+      "sha256": "702f967726fefffef6b0aa54d3edb837ed9b02403eb5d46c405c9c6de8665348",
+      "size": 1239129
     },
     {
       "path": "platform.js",
-      "sha256": "26520656683e676cdbda6bfbebf37146529a9b77826d0298e54353ae94b4dc54",
+      "sha256": "b2d0dd16861d65efd8f6da0d8f737134e9a4ca7ea1b0baf2c4a230cded5d558e",
       "size": 7173
     },
     {

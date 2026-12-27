@@ -7,7 +7,7 @@ const root=resolve('docs'),origin='https://sdc-hud.invalid';
 const browser=await chromium.launch({channel:process.env.SDC_BROWSER||'chrome'});
 try{
  for(const [width,height,touch] of [[960,560],[1280,720],[1920,1080],[2560,1440],[3840,2160],[844,390,true],[667,320,true]]){
-  const page=await browser.newPage({viewport:{width,height},isMobile:!!touch,hasTouch:!!touch});
+  const page=await browser.newPage({viewport:{width,height},isMobile:!!touch,hasTouch:!!touch,reducedMotion:'no-preference'});
   const errors=[];
   page.on('pageerror',e=>errors.push(e.stack));
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
@@ -21,10 +21,13 @@ try{
    toggleGMMode();panel('gm');career.unlockedWeapons=playableWeapons();
    p.gear[0]=loot('katana',0);resetWeaponState();startGMTraining(false);
   });
-  const label=page.locator('#weaponReadout');
-  assert.equal(await label.innerText(),'刀意 0/10');
+  const intent=()=>page.locator('#weaponRes').getAttribute('aria-label');
+  const ready=()=>page.locator('#weaponMeter').evaluate(m=>m.classList.contains('iaiReady'));
+  assert.equal(await page.locator('#weaponMeter').innerText(),'');
+  assert.equal(await ready(),false);
+  assert.equal(await intent(),'刀意 0 / 10');
   await page.evaluate(()=>{triggerWeaponEmpower();hud()});
-  assert.equal(await label.innerText(),'刀意 4/10');
+  assert.equal(await intent(),'刀意 4 / 10');
   const box=await page.locator('#weaponRes').boundingBox();
   assert.equal(box.height,6);assert.ok(box.width>=60);
   const clip={x:Math.floor(box.x),y:Math.floor(box.y),width:Math.ceil(box.width)+1,height:8};
@@ -39,25 +42,52 @@ try{
    })
   },{source:png.toString('base64'),box,clip});
   assert.deepEqual(lit,[true,true,true,true,false,false,false,false,false,false],width+'px shadow occlusion');
-  await page.evaluate(()=>{gainKatana(trip.flags,6);hud()});
-  assert.equal(await label.innerText(),'刀意 10/10 可居合');
+  const effect=await page.evaluate(()=>{
+   const meter=el('weaponMeter'),state=()=>meter.classList.contains('iaiReady');
+   gainKatana(trip.flags,5);hud();
+   const nine=state();
+   gainKatana(trip.flags,1);hud();
+   const once=meter.getAnimations({subtree:true}).find(a=>a.animationName==='iaiSweep');
+   gainKatana(trip.flags,1);hud();
+   const again=meter.getAnimations({subtree:true}).find(a=>a.animationName==='iaiSweep');
+   return [nine,state(),!!once&&once===again,getComputedStyle(meter,'::before').animationName,
+    meter.innerText,labels.some(l=>l.str.includes('刀意满'))]
+  });
+  assert.deepEqual(effect,[false,true,true,'iaiGlow','',false]);
+  assert.equal(await intent(),'刀意 10 / 10 · 可居合');
   const rect=id=>page.locator('#'+id).boundingBox();
-  const readout=await rect('weaponReadout'),bar=await rect('trainingBar'),energy=await rect('energy'),portrait=await rect('talentPortrait');
-  assert.ok(readout&&readout.height>=12&&readout.x+readout.width<=bar.x&&readout.y>=energy.y+energy.height&&box.x>portrait.x+portrait.width-1,'readout overlap '+width);
+  const meter=await rect('weaponMeter'),bar=await rect('trainingBar'),energy=await rect('energy'),portrait=await rect('talentPortrait');
+  assert.ok(meter.x+meter.width+20<=bar.x&&meter.y>=energy.y+energy.height&&box.x>portrait.x+portrait.width-1,'meter overlap '+width);
+  const flow=await page.evaluate(()=>{
+   const state=()=>{hud();return el('weaponMeter').classList.contains('iaiReady')};
+   const hold=()=>{keys.add('KeyK');setAttack('heavy',0);for(let n=0;n<30;n++)heroStep(1/120)};
+   hold();press('roll');heroStep(1/120);
+   const cancelled=p.act?.k==='roll'&&state();
+   resetGMTraining();gainKatana(trip.flags,KR.cap);hold();keys.delete('KeyK');heroStep(1/120);
+   const spent=p.act?.iaiDash&&!state()&&trip.flags.katanaIntent===0;
+   resetGMTraining();gainKatana(trip.flags,KR.cap);hud();stepKatana(KR.idle+KR.decay,trip.flags);
+   return [cancelled,spent,!state()&&trip.flags.katanaIntent===KR.cap-1]
+  });
+  assert.deepEqual(flow,[true,true,true]);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.evaluate(()=>{gainKatana(trip.flags,1);hud()});
+  assert.equal(await ready(),true);
+  assert.equal(await page.locator('#weaponMeter').evaluate(m=>m.getAnimations({subtree:true}).length),0);
   await page.evaluate(()=>{resetGMTraining();press('light')});
-  await page.waitForFunction(()=>el('weaponReadout').textContent==='刀意 1/10',null,{timeout:4500});
+  await page.waitForFunction(()=>el('weaponRes').title==='刀意 1 / 10',null,{timeout:4500});
   const resources=await page.evaluate(()=>{
-   const list=[];
+   const list=[];gainKatana(trip.flags,KR.cap);hud();
    for(const key of ['dualRevolvers','arcaneBlade','eclipseStaff','abyssGrimoire','arcaneChakram','sword']){
     p.gear[0]=loot(key,0);resetWeaponState();hud();
-    const text=el('weaponReadout');
-    list.push(text.getClientRects().length?text.textContent:'')
+    const meter=el('weaponMeter');
+    if(meter.innerText||meter.classList.contains('iaiReady'))throw Error('text or stale katana effect: '+key);
+    list.push(meter.hidden?'':el('weaponRes').title)
    }
    return list
   });
   assert.deepEqual(resources.map(t=>t.split(' ')[0]),['双轮弹巢','悬浮剑印','元素印','触手','旋刃','']);
   assert.deepEqual(errors,[]);
-  console.log(width+'x'+height,'katana 0 → 4 → 10 → reset → light hit 1, composited 4/10, swap OK');
+  console.log(width+'x'+height,'4/10 pixels, full cue, roll, release, decay, reduced motion, swap OK');
   await page.close()
  }
 }finally{await browser.close()}
