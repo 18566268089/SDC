@@ -22,7 +22,9 @@ try{
  await page.goto(origin+'/index.html');
  await page.evaluate(()=>{
   init();dialogueState=null;pendingStoryQueue=[];
-  equip(p.bag.find(o=>o.key==='knife'));career.weaponXp.knife=120;panel('master')
+  equip(p.bag.find(o=>o.key==='knife'));career.weaponXp.knife=120;
+  if(weaponSchoolHTML().includes('weaponBranch-B'))throw Error('初始角色提前开放进阶分支');
+  chronicle.bossKills=1;panel('master')
  });
  await press('[data-do="mTab-weapons"]');
  await press('[data-do="weaponBranch-B"]');
@@ -53,6 +55,7 @@ try{
   check(career.weaponXp.sword===1&&career.weaponXp.knife===120&&!switchWeaponBranch('knife','B'),'starter XP or dungeon lock');
   const initial={...career.weaponXp};
   init();dialogueState=null;pendingStoryQueue=[];
+  chronicle.bossKills=1; // 先满足进阶构筑的首领首杀条件，再单独检查精通等级。
   const money=campGold(),families=['sword','knife','sabre','spear','axe'];
   check(career.unlockedWeapons.join()===families.join(),'default unlocks');
   for(const k of families){

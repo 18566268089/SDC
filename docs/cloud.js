@@ -14,6 +14,7 @@
   (d.kills||0)===0 &&
   (d.chronicle?.runs||0)===0 &&
   (d.vault?.items?.length||0)===0 &&
+  (d.vault?.abyssPending?.length||0)===0 &&
   (d.discoveredRelics?.length||0)===0 &&
   !Object.values(d.camp||{}).some(v=>v>0) &&
   !Object.values(d.story?.rebuilt||{}).some(Boolean)
@@ -146,12 +147,12 @@
   say(linked.dirty?'本机有更新，稍后自动同步。':'已同步　'+date(remote.updated_at))
  }
  async function reconcile(manual){
-  if(gmMode||!user||blocked||!readyToSave)return;
+  if(gmMode||saveSuspended()||!user||blocked||!readyToSave)return;
   if(!navigator.onLine){say('当前离线，进度保留在本机。联网后重试。',true);return}
   if(!manual&&loaded&&current()&&linked.dirty&&!conflict&&!pending){
    await upload(linked.revision);return
   }
-  const row=await read();if(gmMode)return;
+  const row=await read();if(gmMode||saveSuspended())return;
   requireSafe();remote=row;loaded=true;
   if(pending&&row?.request_id===pending.request){
    bind(row.revision,pending.state!==stateOf(JSON.parse(rawSave())))
@@ -232,14 +233,14 @@
   }
   if(!readyToSave||!user||!loaded)return;
   if(id==='up'&&current()&&!conflict){
-   saveGame();if(!saveError)await job(()=>reconcile(true));return
+   if(saveGame())await job(()=>reconcile(true));return
   }
   if(id==='up'||id==='down'){confirm=id;draw();return}
   if(id==='accept'&&confirm){
    const choice=confirm;confirm='';
    await job(async()=>{
     if(choice==='up'){
-     saveGame();if(saveError)throw Error('storage');
+     if(!saveGame())throw Error('storage');
      await upload(remote?.revision||0)
     }else{
      const row=await read();
@@ -588,7 +589,7 @@
    }catch{fail('invalid')}
   }
   async function sync(action){
-   if(gmMode||operation||!token||loading||locked||blocked)return;
+   if(gmMode||saveSuspended()||operation||!token||loading||locked||blocked)return;
    const background=action==='resume';
    const job=new AbortController(),previous=record;
    const ensure=()=>{if(gmMode||job!==operation||job.signal.aborted||blocked)fail('cancel')};
@@ -611,6 +612,7 @@
     const repoInfo=await request('');
     if(repoInfo.id!==1510582865||repoInfo.full_name!==repo||repoInfo.private!==true)fail('repo');
     const latest=await getRecord(request);ensure();
+    if(saveSuspended())return;
     record=latest;
     if(!validated){
      validated=true;
@@ -626,7 +628,7 @@
     }
     if(!safe())fail('storage');
     // Rehydration can change transient fields. Keep the last disk snapshot on a clean cold start.
-    if(!background||modal==='pause'&&phase==='play')saveGame();
+    if((!background||modal==='pause'&&phase==='play')&&!saveGame())fail('storage');
     if(!safe())fail('storage');
     const raw=rawSave();let data;
     try{data=decodeProgress(raw)}catch{fail('storage')}
