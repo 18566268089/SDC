@@ -610,8 +610,31 @@ await writeStyledWorkbook(resolve(TABLES, 'growth.xlsx'), [
   ])
 ]);
 
-// 5. world.xlsx (World Tiers & Achievements)
+// 5. world.xlsx (World Tiers, Encounters & Achievements)
 await writeStyledWorkbook(resolve(TABLES, 'world.xlsx'), [
+  {
+    name: 'enemy_spawn',
+    columns: [
+      { zh: '遭遇ID', en: 'id', type: 'int*', note: '【作用】区域遭遇主键' },
+      { zh: '区域索引', en: 'zone', type: 'int*', note: '【作用】对应九境地图的区域索引，0~8 各一行' },
+      { zh: '区域名', en: 'name', type: 'string*', note: '【作用】策划核对区域' },
+      { zh: '各难度编队率', en: 'chances', type: 'float[]*', note: '【作用】普通、困难、地狱的组队概率，逗号分隔。入口首组优先组队，孤立点独行。' },
+      { zh: '可选队形', en: 'packsJson', type: 'json*', note: '【作用】从前至后排列敌人键。按区域、难度和现有普通/精英名额取合法子组合，每队最多一名主要辅助。' }
+    ],
+    rows: [
+      [0, '霜白松林', [['stag','archer','huntsman'], ['wraith','bat','archer']]],
+      [1, '烬月城垣', [['bone','standardBearer','warden'], ['ashSpear','standardBearer','centurion'], ['ashSpear','hound','warden']]],
+      [2, '赤焰矿坑', [['knight','miner','overseer'], ['knight','eye','oracle'], ['miner','emberLizard','overseer']]],
+      [3, '幽影墓园', [['cult','stitch','priest'], ['bone','lampHealer','oracle'], ['bone','cult','oracle']]],
+      [4, '星落遗庭', [['warden','archer','eye'], ['warden','disc','archer']]],
+      [5, '风蚀营地', [['centurion','hound','trapper'], ['knight','standardBearer','centurion'], ['wraith','hound','trapper']]],
+      [6, '萤火沼泽', [['slime','lampHealer','mireMother'], ['toad','bat','wraith']]],
+      [7, '丧钟王庭', [['warden','cult','oathStatue'], ['duelist','cult','priest'], ['knight','cult','warden']]],
+      [8, '紫晶裂谷', [['shell','eye','oracle'], ['shell','stalker','mirrorLord'], ['shell','oathStatue','oracle']]]
+    ].map(([zone, name, packs]) => ({
+      id: 4201 + zone, zone, name, chances: '0.70,0.80,0.90', packsJson: JSON.stringify(packs)
+    }))
+  },
   {
     name: 'world_tier',
     columns: [

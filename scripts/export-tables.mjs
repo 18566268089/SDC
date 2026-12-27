@@ -258,6 +258,23 @@ export async function exportAllTables() {
     }
   }
 
+  if (allSheets.has('enemy_spawn')) {
+    const zones = new Set();
+    for (const { id, zone, chances, packsJson } of allSheets.get('enemy_spawn').rows) {
+      const ctx = `[enemy_spawn / ${id}]`;
+      if (!Number.isInteger(zone) || zone < 0 || zone > 8 || zones.has(zone)) errors.push(ctx + ' 区域索引须为不重复的 0~8');
+      zones.add(zone);
+      if (chances?.length !== 3 || chances.some((p, i) => p < 0 || p > 1 || i > 0 && p < chances[i - 1])) {
+        errors.push(ctx + ' 普通、困难、地狱的编队率应在 0~1 内且不递减');
+      }
+      if (!Array.isArray(packsJson) || !packsJson.length || !packsJson.every(pack =>
+        Array.isArray(pack) && pack.length >= 2 && pack.length <= 3 &&
+        new Set(pack).size === pack.length && pack.every(k => typeof k === 'string' && k.trim())
+      )) errors.push(ctx + ' 队形应为二维数组，每组 2~3 个不同的敌人键');
+    }
+    if (zones.size !== 9) errors.push('[enemy_spawn] 九境均须定义遭遇配置');
+  }
+
   // DAG cycle validation on npc_unlock (if present)
   if (allSheets.has('npc_unlock')) {
     const unlockRows = allSheets.get('npc_unlock').rows;

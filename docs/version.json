@@ -1,18 +1,18 @@
 {
-  "version": "0.32.8",
-  "build": 3208,
-  "time": "2026-12-27T17:09:16.339Z",
-  "notes": "修复缺件配装误卸替补、特殊挑战误报保存成功和首夜通关误触引魂。深渊满仓奖励可在营地腾出空间后重新打开背包或仓库补领。",
+  "version": "0.33.0",
+  "build": 3300,
+  "time": "2026-12-27T17:48:22.290Z",
+  "notes": "九境编队与同队警觉，新增灰烬旗手、幽灯祭师、守誓石像。加入举盾护卫、晶刺反击、追猎截路、高掩体遮挡与首领远端回应。",
   "baseUrl": "https://18566268089.github.io/SDC/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "62a12211b2aa81a621e2d5007331d76a0b09fc6ca5aa0369f213f65ce9409ff0",
-      "size": 1243815
+      "sha256": "c2bc8b883e3b80407a810cc807ef6951f887d8b62ea91ef0e74ea2727a5b8a1f",
+      "size": 1279742
     },
     {
       "path": "platform.js",
-      "sha256": "7b0a2d676a35e7626e09680f66c5877d0937201cddf16811a0735f78ff9d9e18",
+      "sha256": "d298499613d02b7b8772cc30cbe6c447a266ed4d963074963af69b9e681d92ef",
       "size": 7173
     },
     {
@@ -42,8 +42,8 @@
     },
     {
       "path": "data/bundle.js",
-      "sha256": "042a739c481d4c277ae4af14d724b3a330f7410269924c88b82b65d37eeff62c",
-      "size": 115289
+      "sha256": "cad9f802ceede6c3bbc45fb02f08e86d7e62018a246242754684ffc8b4b400fb",
+      "size": 116760
     },
     {
       "path": "data/camp.json",
@@ -82,8 +82,8 @@
     },
     {
       "path": "data/world.json",
-      "sha256": "12a13206ed5d8d709217938674b89d320c947f532e83b09362d86cd329746b67",
-      "size": 3505
+      "sha256": "c4f19656f064988b97040c133856aa87d1bc77e597069136fb3def9aa7b31bff",
+      "size": 4976
     },
     {
       "path": "assets/hero/hero_sheet.png",

@@ -6,7 +6,7 @@
 <title>烬月城 · 守夜人 · 九境远征 ｜ v0.32.8</title>
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAFaElEQVR42u2aW08bRxTH8x4jcSs1CRjqkJYSY2ySgrGxjcHXXGgarkmcj5A2aqR+oD72qeozT6mal5ALEAIhBBvaB6RGeWpfUKVTnZmdncvu7K5vSImy0nnAMzv7/51zZvbsDGfOfLo+sGv351vQSmu54BF/kFj7WT+0n+0V7JxpHRprl0y812+O21QgUTQV7FeEi4LPS9bp65FMbe+wheHPEGFaKFwU1AedzHx9FgDym9HeQYzf23QQN/GSp03BaP3Q5esnguHk2DQGQdv6eX9bED1Eg+LlVOHCqejK2o9QWXtI7NnRvxIA/o3G2rGvBCOBiNGoEYKFylk8SxMm/KHF3AG4mSBSatlDuKaS1fs24n19Fo8ze3JpEtZHYxzgcZkYA8A27GMFYRFxhnCNgux9WXynJF4WsB6ahKdjU/AsGofn43EtwOL5S7B4jtpC74gmGmJKWSE8AtCJZO95+aFPwzEi/MXlBGxMTMNmLKkFWOoPwVJfiIM4QMiR4BNbCyCnj7jaOIgfmyIe3/iGCn+ZSMF2Mq0FWA6EYBkhFBA3CDEK2jTiAPJSieHsIhM2QAb/b+snYij+xXgCNiemYStOhe/MZGBlcFQLgG0rA6MExAkCn9VlTmx5iXUEUL1vt9qg+JPHD4jnUTx6/VV6BnZnZ2HlizCsBsNaAGzDPgiyjCAihJJO8uokR8EBQPG+kTrdhvfRTv54QAAwbV7GDfFzs7BXyMLqhTDcvjCmBcA27LNqB6FM7G4WBZ81Cp4AuPcDlrzHCbsVS8J2knoexaM4tDsXI1oAbGP9TIjAKEknlkosRVkq2UXBEcBcNm28/yQ0Cc+jNHW2E2nYyWRgLz8H+9dypvi7X+oBsI1BmJFQovD+9x9MAGsUXAGsK48IsB6Omd5/laKp86aUhYP5gin+7nBUDzAclSGC1ijoAXgUXAGc0mfjSoLk/k56BvZy1PvVb4twB8V/FYXy13oAbMM+2Pf2kE0UNCuSmkaeAFTvkxonMkUnbyIFu5kMvCnMwdvreTj8rkQ8Wx6Owr0RPQC2lVkUhiJ8LihpJD6zW1lSHQGc8p8ARCkA5j8FyMLBjTwc3ipR7xOAcQeAcQqAUbhYI4AwDxoDmOAA+4UsVG7k4eiDAYiwCKSkCBxJKeQBoJ4UagaANIln6CQ+uJaDw5tF+GvpKgVwmMTYxgHwfeA+iRsG+Mw3IFWe4jL6em4W9ks5qMwXaBoZUdCuQh6WUbGkwGc3FQDrflYDbU8bEzmPUchD9WYR/ly46u1FNjQmp0+A10QLjQDYLaMiQJWVElcSsDWV4lEoZuHgOoU4Wig5lxJMfNC+lKgKFe/xo/u1LaN2LzIE6GkbNAfFYk6sRPGF9jprQGAk5guOxZwofkWpSPGTk1W8x4++JwB1vcjUUqLHN2ACkG+BMC3oNieTtCZK00hgOr0t5fQAQV6JiuJxLByzKkzeHkv6eALo1c4D9AgDsG5aWe3veFEyL/eY4tsGtflfVzlNotDG5wI+7J+1MjF4/6utqQC6fmwcGYCJr6Oc1n3QsLnQagC99z0B6D8pRQgRQGcqgFt/HNMqvsZPSrePegbhJZ/LkZhkXu7h4uv8qHfbVukWINBbnxspxd4RoqkAaju7D8cQPa9beVy3VbxubDlBVDwAVGoU73ljq5atxS4JgoP4BRgVgP3uN/r2EBswluj7xkurCVuLXjd3LdEwIsJgVAAuepD0Fb3OAJqyuVvL9jp7sAjCTAUQ23i60JRh4zS8vV7rAYcYejG13v22CPDuF8nwN1F0Sw44mnXEpAM4lSOmZhzy6QBO7ZCv0WNWFGtnp3bM+tEcdH8U/2rw6Wrx9T9kDezDJcdB+wAAAABJRU5ErkJggg==">
 <link rel="stylesheet" href="./cloud.css?v=13">
-<script src="./platform.js?v=3208"></script>
+<script src="./platform.js?v=3300"></script>
 <script defer src="./cloud.js?v=16"></script>
 <style>
 *{box-sizing:border-box;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
@@ -1708,6 +1708,12 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
    "lord":["judgment","丧钟裁决","#ff535b",1.33,3,267]
   },
   "terrain":{"shallowSpeed":0.64,"crossingSpeed":1.14},
+  "guardRules":{
+   "knight":{"life":3.1,"cooldown":4.5,"hpRate":0.32,"width":24,"advance":0.78,"near":62,"turn":1.2,"stagger":1.05},
+   "warden":{"life":3.4,"cooldown":6,"hpRate":0.26,"width":64,"advance":0,"near":62,"protect":176,"stagger":1.3},
+   "shell":{"hits":2,"warning":0.89,"rays":5,"spacing":0.33,"reach":170,"width":8,"stagger":1.22,"name":"放射晶刺"},
+   "frontCos":0.5,"shieldOffset":5,"blockTaken":0.27,"lineColor":"#82dcff","crystalColor":"#ffd196"
+  },
   "vault":{"cols":8,"rows":6,"addRows":2,"prices":[66,121,187,264,352]},
   "market":{"scroll":18,"expansion":[94,215],"craftCost":35,"temperCost":20,"castTime":3,"starterCoins":120,
    "craftOdds":[[63,29,7,1,0],[23,51,21,4,1],[4,22,48,22,4],[0,4,23,55,18],[0,0,6,34,60]]},
@@ -1756,7 +1762,7 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
  "growth":{"hpWave":0.28,"damageWave":0.18,"dropPotion":0.048,"hpNight":1.52,"damageNight":1.38,"gearNight":0.26,"maxPots":5}
 }
 </script>
-<script src="./data/bundle.js?v=3208"></script>
+<script src="./data/bundle.js?v=3300"></script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s), el=id=>document.getElementById(id);
@@ -4268,6 +4274,33 @@ function lineClear(u,v){
  for(let i=1;i<n;i++)if(!dry(tileAt(mixNum(u.x,v.x,i/n),mixNum(u.y,v.y,i/n))))return false;
  return true
 }
+// Collision is measured at the feet in the same unprojected plane as range().
+// Low props still occupy navigation cells, without blocking arrows or interactions.
+const highCover=new Set(['tree','fir','willow','column','obelisk','spire','crystal','bell','tent','astrolabe']);
+function combatBlockDistance(from,a,length,pad=0,walking=false){
+ const dx=cos(a),dy=sin(a);
+ let nearest=Infinity;
+ for(const w of walls){
+  if(!w.r||!walking&&!highCover.has(w.kind))continue;
+  const r=w.r+pad,x=w.x-from.x,y=(w.y-from.y)/depth;
+  if(abs(x)>length+r||abs(y)>length+r)continue;
+  const along=x*dx+y*dy,off=x*dy-y*dx;
+  if(along<0||along>length+r||abs(off)>r)continue;
+  const hit=max(0,along-Math.sqrt(max(0,r*r-off*off)));
+  if(hit<=length)nearest=min(nearest,hit)
+ }
+ for(let n=0;n<min(length,nearest);n+=bankSize){
+  const d=min(length,n+bankSize);
+  if(!dry(tileAt(from.x+dx*d,from.y+dy*d*depth)))return n
+ }
+ return nearest
+}
+function combatSight(from,to){
+ return combatBlockDistance(from,dir(from,to),range(from,to))===Infinity
+}
+function combatRayEnd(from,a,len,pad=0,walking=false){
+ return ahead(from,a,min(len,combatBlockDistance(from,a,len,pad,walking)))
+}
 // A navigation grid is shared by all pursuers. Cache a short detour until the next junction.
 const nav={};
 function buildLanes(){
@@ -5121,6 +5154,9 @@ const frontier={
  emberLizard:[[2],1,0,['焰轨蜥',97,16,51,85,.86,1.94,13,33],'焚轨双折',.88,2,178],
  stalker:[[8],2,0,['裂隙潜猎者',94,17,54,75,.77,1.89,12,45],'虚实裂爪',1,1,162],
  duelist:[[7],2,0,['送葬侍剑',132,20,44,61,.84,1.72,13,52],'佯刺回扫',1.18,2,120],
+ standardBearer:[[1,5],0,0,['灰烬旗手',70,9,36,143,.86,2.12,11,52],'战旗号令',1.24,1,236],
+ lampHealer:[[3,6],1,0,['幽灯祭师',75,10,32,154,.9,2.05,11,48],'幽灯续命',1.36,1,231],
+ oathStatue:[[8,7],1,0,['守誓石像',113,11,23,125,.95,2.17,15,50],'守誓领域',1.3,1,224],
  centurion:[[1,5],0,1,['裂盾百夫长',346,22,31,60,.89,1.8,18,59],'盾撞回钺',1.06,2,118],
  huntsman:[[0],0,1,['白枝猎王',267,19,36,178,1.02,2.25,15,57],'幻树齐射',1.64,1,221],
  priest:[[3,7],1,1,['守墓司祭',289,19,31,155,.93,2.42,15,59],'竖碑招魂',1.74,1,211],
@@ -5132,8 +5168,16 @@ const frontier={
  lanternQueen:[[6],1,2,['万灯蟾后',1530,26,38,126,1,1.53,24,73],'万灯蛙鸣',1.26,3,267],
  bellKeeper:[[7],2,2,['无面敲钟人',2280,33,35,129,1.13,1.54,23,91],'暮钟错拍',1.42,2,267]
 };
-const constructs={phantomTree:['幻树',28],graveMark:['墓标',26],lens:['棱镜',52],shadeGuard:['幽影',58]};
-for(const [k,[title,hp]] of Object.entries(constructs))F[k]=[title,hp,10,k==='shadeGuard'?45:0,35,.68,1.5,9,34];
+const SUPPORT={
+ flag:{radius:156,duration:5.2,speed:1.22,reach:208,width:13,wind:.9,pass:25,retreat:91,behind:42,
+  melee:['bone','ashSpear','knight','hound','miner','duelist','stag','shell','stalker','emberLizard']},
+ lamp:{charges:2,radius:165,heal:.28},
+ statue:{radius:122,duration:3.8,gap:1.65,damage:.7,push:.3},
+ stitch:{radius:126,breakAt:135,share:.35,blast:29},
+ priest:{radius:198,cap:1,duration:6,blast:38,fallback:36}
+};
+const constructs={phantomTree:['幻树',28],graveMark:['墓标',26],lens:['棱镜',52],shadeGuard:['幽影',58],warBanner:['灰烬战旗',39]};
+for(const [k,[title,hp]] of Object.entries(constructs))F[k]=[title,hp,10,k==='shadeGuard'?45:0,35,.68,1.5,9,k==='warBanner'?48:34];
 for(const [key,[zones,,rank,row,name,wind,steps,reach]] of Object.entries(frontier)){
  F[key]=row;
  expedition.techniques[key]=[key,name,expedition.zones[zones[0]][3],wind,steps,reach]
@@ -5141,6 +5185,42 @@ for(const [key,[zones,,rank,row,name,wind,steps,reach]] of Object.entries(fronti
 const districtPool=(z,rank)=>Object.keys(frontier).filter(k=>{
  const [zones,minimum,tier]=frontier[k];return zones.includes(z)&&mode>=minimum&&rank===tier
 });
+// Support recruits only appear with an escort, never as a lone event or difficulty roll.
+const escortOnly=k=>k==='standardBearer'||k==='lampHealer'||k==='oathStatue';
+function regionalFighter(k,z){
+ if(!Object.hasOwn(F,k)||Object.hasOwn(constructs,k)||k==='mimic'||bossType(k))return false;
+ if(frontier[k])return frontier[k][0].includes(z)&&frontier[k][1]<=mode;
+ return expedition.zones[z].slice(5,8).includes(k)
+}
+// The order of each template is front to rear. Rank slots are a budget, not extra spawns.
+function rollSquad(row,count,elites,force=false){
+ if(!row||elites>1||(!force&&Math.random()>=row.chances[mode]))return null;
+ const plans=[];
+ for(const pack of row.packsJson){
+  let common=count-elites,rare=elites,support=false;
+  const keys=[];
+  for(const k of pack){
+   if(!regionalFighter(k,row.zone))continue;
+   if(eliteType(k)){
+    if(!rare)continue;
+    rare--
+   }else{
+    const aid=escortOnly(k)||k==='stitch';
+    if(!common||aid&&support)continue;
+    common--;support||=aid
+   }
+   keys.push(k)
+  }
+  if(keys.length<2)continue;
+  if(keys.includes('standardBearer')&&!keys.some(k=>SUPPORT.flag.melee.includes(k)))continue;
+  // An odd-sized abyss group may have a third common slot. Fill it from the same district.
+  const zone=expedition.zones[row.zone];
+  if(common)keys.push(zone.slice(5,7).find(k=>!keys.includes(k))||zone[5]);
+  if(rare)keys.push(zone[7]);
+  plans.push(keys)
+ }
+ return plans.length?pick(plans):null
+}
 function nightRoster(){
  const featured=new Set(),bosses={};
  for(const z of [0,2,6,7]){
@@ -5154,7 +5234,7 @@ function nightRoster(){
   if(kind==='mimic')return kind;
   const z=zoneAt(pos.x,pos.y),row=expedition.zones[z];
   if(bossType(kind))return bosses[z]||kind;
-  const rank=+(kind==='elite'),pool=districtPool(z,rank),near=range(pos,p)<310;
+  const rank=+(kind==='elite'),pool=districtPool(z,rank).filter(k=>!escortOnly(k)),near=range(pos,p)<310;
   const base=rank?[row[7]]:row.slice(5,7),slot=z*2+rank;
   if(pool.length&&!featured.has(slot)&&(!near||!rank)){
    featured.add(slot);return pick(pool)
@@ -6138,34 +6218,56 @@ function stopPlayerFlight(q,reason,target){
  if(!(q.hover>0))return finishPlayerProjectile(q,reason);
  q.phase='hover';q.phaseTime=0;q.ticks=0;q.targetId=target?.id??-1
 }
+// Use the same finite segment for contacts and rendering. The shield is not
+// part of the navigation grid and only stops incoming, non-piercing fire.
+function guardSegment(e,g){
+ const nx=cos(g.a),ny=sin(g.a),d=e.r+GUARD_RULES.shieldOffset;
+ return {nx,ny,x:e.x+nx*d,y:e.y+ny*d*depth,width:GUARD_RULES[e.type].width}
+}
+function guardCrossing(e,q,dx,dy,limit){
+ const g=enemyGuardState(e);
+ if(!g)return Infinity;
+ const s=guardSegment(e,g),dot=-(dx*s.nx+dy*s.ny);
+ if(dot<GUARD_RULES.frontCos)return Infinity;
+ const x=q.x-s.x,y=(q.y-s.y)/depth,dist=x*s.nx+y*s.ny;
+ if(dist<0)return Infinity;
+ const at=max(0,(dist-q.r)/dot);
+ return at<=limit&&abs((x+at*dx)*s.ny-(y+at*dy)*s.nx)<=s.width+q.r?at:Infinity
+}
 function stepPlayerFlight(q,dt){
  if(q.launch>0){dt=min(dt,q.age-q.launch);if(dt<=0)return}
  const target=enemies[q.targetId];
  if(target?.alive)projectileHeading(q,dir(q,target));
  const dx=cos(q.a),dy=sin(q.a);
  const travel=min(q.speed*dt,max(0,q.reach-q.traveled));
- let limit=travel,blocked=false;
- // Trace terrain in bank-sized increments and sweep against actor discs. A
- // fast shot must hit the first actual contact, independent of spawn order.
- for(let n=0;n<travel;n+=bankSize){
-  const d=min(travel,n+bankSize);
-  if(!dry(tileAt(q.x+dx*d,q.y+dy*d*depth))){limit=n;blocked=true;break}
- }
+ const obstacle=combatBlockDistance(q,q.a,travel,q.r),limit=min(travel,obstacle),blocked=obstacle!==Infinity;
+ const blockable=!q.penetrating&&!q.piercesShield&&q.actionTag!=='heavy';
  const hits=[];
  for(const e of enemies){
   if(!e.alive||e.delay>0||q.hitIds.has(e.id))continue;
+  if(blockable&&e.guardLine){
+   const at=guardCrossing(e,q,dx,dy,limit);
+   if(at<obstacle)hits.push({at,e,guard:true})
+  }
   const x=e.x-q.x,y=(e.y-q.y)/depth,r=q.r+e.r;
   const along=x*dx+y*dy,off=x*dy-y*dx;
   if(along< -r||along>limit+r||abs(off)>r)continue;
   const half=Math.sqrt(max(0,r*r-off*off)),at=max(0,along-half);
-  if(along+half>=0&&at<=limit&&lineClear(q,e))hits.push({at,e})
+  if(along+half>=0&&at<=limit&&at<obstacle&&combatSight(q,e))hits.push({at,e})
  }
  hits.sort((a,b)=>a.at-b.at);
  const from={x:q.x,y:q.y},start=q.traveled;
  const advance=d=>{q.x=from.x+dx*d;q.y=from.y+dy*d*depth;q.traveled=start+d};
- for(const {e,at} of hits){
+ for(const {e,at,guard} of hits){
   if(!e.alive)continue;
-  advance(at);contactPlayerProjectile(q,e);
+  advance(at);
+  if(guard){
+   // Do not grant on-hit rewards, marks or lifesteal for a shot stopped in front of the target.
+    const {n}=resolveHit(e,q.mul,q.dmgType,q,{shieldOnly:true,actionTag:q.actionTag,pierce:q.pierce,tagBonus:q.tagBonus,summon:q.kind==='familiar'});
+   wearEnemyGuard(e,n,q);
+   return stopPlayerFlight(q,'guard')
+  }
+  contactPlayerProjectile(q,e);
   if(q.phase==='done')return;
   if(!q.penetrating)return stopPlayerFlight(q,'hit',e)
  }
@@ -6352,7 +6454,7 @@ function revolverDodge(f){
  label(p.x,p.y-67,'狂风 · 满弹','#ffdc8c',10);sound('critical',p.x,1.23)
 }
 function revolverTarget(a,reach,preferred,rolling=false){
- const can=e=>e?.alive&&e.delay<=0&&range(p,e)<=reach+e.r&&inSight(e)&&lineClear(p,e);
+ const can=e=>e?.alive&&e.delay<=0&&range(p,e)<=reach+e.r&&inSight(e)&&combatSight(p,e);
  const fixed=enemies[preferred];
  if(can(fixed))return fixed;
  let best=null,distance=Infinity;
@@ -6407,7 +6509,7 @@ function revolverKick(act){
  sound('crush',p.x,1.16);
  let target=null,boss=null;
  for(const e of enemiesUp()){
-  if(!hitTestShape(p,e,a,m)||!lineClear(p,e))continue;
+  if(!hitTestShape(p,e,a,m)||!combatSight(p,e))continue;
   const controlled=!(e.unstoppable>0)&&applyControl(e,'stun',g.stun,act);
   const o=weaponContact(act,e,m,0,range(p,e)/m.reach,f);
   damage(e,m.mul*o.factor,a,controlled?g.kick:0,false,false,'heavy',m,act,{...o,gmSource:'猎手飞踢'});
@@ -6567,12 +6669,12 @@ function addPlayerMinion(kind,o,branch,target=null,slow=false){
   cd:rooted?b.tick:0,targetId:target?.id??null,rampTime:0,rampTier:1,slowLeft:slow?b.mudTime:0};
  playerMinions.push(m);return m
 }
-function minionTarget(o,r,targets,preferLinked=false){
+function minionTarget(o,r,targets,preferLinked=false,emitter=o){
  let target=null,best=Infinity;
  for(const e of targets){
   if(!e.alive||e.hp<=0||e.delay>0)continue;
   const d=range(o,e),score=d+(preferLinked&&!(e.tentacle>0)?r+100:0);
-  if(score>=best||d>r+e.r||!inSight(e)||!lineClear(o,e))continue;
+  if(score>=best||d>r+e.r||!inSight(e)||!combatSight(o,e)||emitter!==o&&!combatSight(emitter,e))continue;
   best=score;target=e
  }
  return target
@@ -6589,24 +6691,29 @@ function bladeStrike(act,hits){
  }
  const swords=playerMinions.filter(m=>m.kind==='arcaneSword');
  if(!swords.length)return;
- const at=boundedSkillPoint(p,act.a,moveFor(act).reach),blast=swordBlast(swords.length,branch);
+ const at=combatRayEnd(p,act.a,moveFor(act).reach),blast=swordBlast(swords.length,branch);
  for(const m of swords)effect('bladeRay',{x:m.x,y:m.y-minionLift(m)+18},.22,{end:at,w:4,col:'#96ffff'});
  playerMinions.length=0;for(const m of swords)expireSummon(m);
  pulse(at,blast.r,blast.mul,'#5fefff',false,false,gmExtra('飞剑引爆'));
  sound('shatter',at.x,.87);jolt(3.5,act.a);
  if(weaponLevel('arcaneBlade')>=5)addPlayerMinion('arcaneSword',p,branch)
 }
-function rootTentacle(m,e){
+function rootTentacle(m,e,origin=null){
  const angle=PI/6+(m.id-1)%WR.abyssGrimoire.cap*TAU/WR.abyssGrimoire.cap;
  const spot=boundedSkillPoint(e,angle,e.r+14);
  m.targetId=e.id;
  m.x=spot.x;m.y=spot.y;
- if(!safeFoot(m.x,m.y,4)){m.x=e.x;m.y=e.y}
+ if(!safeFoot(m.x,m.y,4)||!combatSight(e,m)||(origin&&!combatSight(origin,m))){m.x=e.x;m.y=e.y}
 }
 function bookStrike(act){
  const b=WR.abyssGrimoire,heavy=act.k==='heavy',mud=!!act.follow&&!heavy;
- const reach=heavy?b.familiarReach:b.reach,aim=skillAimPoint(act.a,reach);
- const target=minionTarget(aim,2,enemiesUp());
+ const reach=heavy?b.familiarReach:b.reach,aim=skillAimPoint(act.a,reach,combatSight);
+ // Casting a new root needs a clear path. An established root keeps its own line of sight.
+ const target=minionTarget(aim,2,enemiesUp(),false,p);
+ if(!target&&!mud&&!heavy){
+  const a=dir(p,aim),hit=combatBlockDistance(p,a,range(p,aim),4);
+  if(Number.isFinite(hit))Object.assign(aim,ahead(p,a,max(0,hit-1)))
+ }
  const origin=mud||heavy?p:aim;
  effect('crest',origin,.34,{r:mud?b.mudRadius:24,inner:0,col:heavy?'#ffd777':'#bb5bfb'});
  sound(heavy?'star':'fire',origin.x,heavy?1.35:.82);
@@ -6616,7 +6723,7 @@ function bookStrike(act){
  if(heavy)addPlayerMinion('familiar',p,act.branch);
  else{
   const m=addPlayerMinion('tentacle',origin,act.branch,mud?null:target,mud);
-  if(target&&!mud)rootTentacle(m,target);
+  if(target&&!mud)rootTentacle(m,target,p);
   syncTentacleStatus()
  }
 }
@@ -6702,7 +6809,7 @@ function tickFloater(m,dt,tempo,targets,index,count){
  const reach=sword?s.reach:b.familiarReach;
  m.cd=max(0,m.cd-dt);
  if(m.cd>1e-8)return;
- const e=minionTarget(p,reach,targets,!sword);
+ const e=minionTarget(p,reach,targets,!sword,m);
  m.targetId=e?.id??null;
  if(!e)return;
  m.cd=sword?tempo.sword:tempo.familiar;
@@ -6722,14 +6829,15 @@ function stepPlayerMinions(dt){
  }
  const targets=enemiesUp(),b=WR.abyssGrimoire,f=trip.flags;
  const vision=blade?WR.arcaneBlade.reach:b.familiarReach;
- if(targets.some(e=>range(p,e)<=vision+e.r&&inSight(e)&&lineClear(p,e)))delete f.minionIdle;
+ if(targets.some(e=>range(p,e)<=vision+e.r&&inSight(e)&&combatSight(p,e))||
+    playerMinions.some(m=>m.kind==='tentacle'&&minionTarget(m,b.reach,targets)))delete f.minionIdle;
  else if((f.minionIdle=(f.minionIdle||0)+dt)>=WR.minionIdle){clearPlayerMinions();return}
  const tempo=minionTempo(stat(),playerMinions[0].ownerBranch);
  let floating=0,total=0;
  for(const m of playerMinions){
   if(m.kind!=='tentacle'){total++;continue}
   const old=m.targetId===null?null:enemies[m.targetId];
-  if(old?.alive&&range(m,old)<=b.reach+old.r&&inSight(old)&&lineClear(m,old))continue;
+  if(old?.alive&&range(m,old)<=b.reach+old.r&&inSight(old)&&combatSight(m,old))continue;
   m.targetId=minionTarget(m,b.reach,targets)?.id??null;
   setMinionRamp(m,0);m.cd=b.tick
  }
@@ -6928,7 +7036,7 @@ function stepKatanaEffect(f,dt){
  const r=f.large?KR.moonRadius:KR.bloomRadius,col=f.large?'#ff3156':'#ff9cbf';
  burst(f.x,f.y-12,col,f.large?14:4);if(f.large)sound('shatter',f.x,1.3);
  const opts={...gmExtra(f.large?'绯月刀花':'见切刀花'),tagBonus:katanaBonus()};
- for(const e of enemiesUp())if(range(f,e)<=r+e.r&&lineClear(f,e)){
+ for(const e of enemiesUp())if(range(f,e)<=r+e.r&&combatSight(f,e)){
   if(f.bleed){
    e.bleed=max(e.bleed||0,dotDuration(KR.bleed));
    e.bleedPower=max(e.bleedPower||0,KR.bleedPower);
@@ -7346,7 +7454,7 @@ function melee3Targets(act,targets){
 }
 function melee3Contact(act,e,o){
  if(act.weapon!=='tollHammer'||act.k!=='light')return;
- if(['knight','shell','centurion'].includes(e.type)||['bastion','shell','centurion'].includes(e.cast?.k))
+ if(['knight','shell','centurion'].includes(e.type)||enemyGuardState(e))
   o.breakBonus=tollRules.shieldBreak
 }
 function scytheThreshold(boss,branch){
@@ -7453,7 +7561,7 @@ function stepTollWave(v){
   sound('hammer',v.x,.62+v.done*.085);
   effect('shockwave',v,.29,{r:radius,col:'#efb451',w:3});
   let dealt=0;
-  for(const e of enemiesUp())if(range(v,e)<=radius+e.r&&lineClear(v,e)){
+  for(const e of enemiesUp())if(range(v,e)<=radius+e.r&&combatSight(v,e)){
    dealt+=measuredDamage(e,g.waveMul,dir(v,e),0,false,true,'pulse',null,null,tollExtra('丧钟余震'))
   }
   if(v.count===g.wavesB&&dealt>0)gainShield(min(stat('hp')*g.shieldCap,(trip.flags.shield||0)+dealt*g.shieldRate))
@@ -7466,7 +7574,7 @@ function tollImpact(v,e,q){
  sound('hammer',e.x,.54);jolt(3,v.a);burstSparks(e.x,e.y-e.h*.5,v.a+PI,'#ffce66',15);
  effect('crest',e,.32,{inner:g.shatterRadius,r:g.shatterRadiusA,col:'#ffcc61'});
  label(e.x,e.y-e.h-14,wall?'撞墙粉碎':'撞敌粉碎 ×'+(n+1),'#ffce77',10);
- for(const target of enemiesUp())if(target===e||target===q||range(e,target)<=g.shatterRadiusA+target.r&&lineClear(e,target)){
+ for(const target of enemiesUp())if(target===e||target===q||range(e,target)<=g.shatterRadiusA+target.r&&combatSight(e,target)){
   damage(target,power,dir(e,target),0,false,true,'pulse',null,null,source);
   if(target.alive)applyControl(target,'stun',d,v)
  }
@@ -7550,7 +7658,7 @@ function stepMoonHook(v,dt,e){
  const a=dir(p,e);
  effect('slash',p,.3,{a,r:g.spinRadius,heavy:true,fin:true,motion:'heavy',face:p.face,style:'moonScythe',width:0,arc:PI,spin:true,color:'#ff6286'});
  sound('cross',p.x,1.12);
- for(const q of enemiesUp())if(range(q,p)<=g.spinRadius+q.r&&lineClear(p,q)){
+ for(const q of enemiesUp())if(range(q,p)<=g.spinRadius+q.r&&combatSight(p,q)){
   const reap=canReap(q,weaponBranch());
   damage(q,g.spinMul,dir(p,q),0,false,false,'heavy',null,null,scytheSpinOpts());
   if(reap)scytheReap(q,weaponBranch(),trip.flags)
@@ -8260,6 +8368,7 @@ function spawn(type,x,y,delay=0){
   swing:0,angry:false,seq:0,boss,elite,aggro:false,alive:true};
  confine(e);e.home={x:e.x,y:e.y};e.zone=zoneAt(e.x,e.y);
  if(!home&&isPoiseElite(e)&&(worldTier>=2||cycle>=3))e.affix=pick(['frenzied','fortified','swift']);
+ if(type==='lampHealer')e.lampCharges=SUPPORT.lamp.charges;
  tuneEnemy(e);enemies.push(e);return e
 }
 const newChronicle=()=>({perfectDodges:0,contractsDone:0,runs:0,extracts:0,clears:0,deaths:0,bossKills:0,bestLoot:0,maxCycle:1,maxCovenants:0,rushClears:0,bestRushTime:0,riftExtracts:0,abyssBest:0,abyssRuns:0,abyssBossKills:0,modeClears:[0,0,0],logs:[]});
@@ -8719,6 +8828,7 @@ function donateRelic(id){
  toast('已永久陈列于珍藏馆 · '+hit.o.name,2.4)
 }
 function resetHero(x,y){
+ resetTrail();
  clearAdvancedState();
  if(trip?.flags){delete trip.flags.sniperStance;delete trip.flags.mirrorSpeed}
  Object.assign(p,{x,y,foot:{x,y},act:null,st:stamina(),guard:false,running:false,exhaust:false,inv:home?0:1.6,parryTime:0,link:0,wait:0,walk:0,step:0,flash:0,vx:0,vy:0,stride:0,blend:0});
@@ -8798,16 +8908,51 @@ function startExpedition(){
   flashLeft=0;clearFog();terrain();chests=[];events=[];enemies=[];drops=[];stains=[];visited=new Set();slain=winDelay=0;finished=false;
   Object.assign(p,route.entry);p.foot={...route.entry};p.face=1;
   const chooseKind=nightRoster();
-  const attacker=(q,kind,x=0,y=0)=>{
-   if(kind==='regular'&&hasCovenant('eliteSwarm')&&Math.random()<.35)kind='elite';
+  const rankSlot=kind=>kind==='regular'&&hasCovenant('eliteSwarm')&&Math.random()<.35?'elite':kind;
+  const enemySite=(q,x,y)=>{
    let pos={x:q.x+x,y:q.y+y};
    if(range(pos,p)<expedition.entryClearance)pos=route.spine.samples.find(a=>range(a,p)>=232+abs(x))||route.main[2];
-   pos=shorePoint(pos.x,pos.y,11);
-   let kindAt=chooseKind(pos,kind);
-   const unit=spawn(kindAt,pos.x,pos.y);
+   return shorePoint(pos.x,pos.y,11)
+  };
+  const single=(pos,kind,preferred=null)=>{
+   const unit=spawn(preferred||chooseKind(pos,kind),pos.x,pos.y);
    if(!unit.boss&&kind!=='mimic'&&unit.zone!==zoneAt(pos.x,pos.y)){
-    enemies.pop();spawn(chooseKind(unit,kind),unit.x,unit.y)
+    enemies.pop();return spawn(chooseKind(unit,kind),unit.x,unit.y)
    }
+   return unit
+  };
+  const attacker=(q,kind,x=0,y=0)=>single(enemySite(q,x,y),rankSlot(kind));
+  const encounter=(q,from,offsets,opening=false)=>{
+   const slots=offsets.map(([x,y,kind='regular'])=>({pos:enemySite(q,x,y),kind:rankSlot(kind)}));
+   const z=zoneAt(slots[0].pos.x,slots[0].pos.y);
+   const plan=rollSquad(DB.all('enemy_spawn').find(r=>r.zone===z),slots.length,slots.filter(s=>s.kind==='elite').length,opening);
+   if(plan){
+    // Keep the node's lateral offsets. Turn them inward near a bank or district boundary.
+    const spots=[];
+    for(const [x,y] of offsets){
+     let site;
+     for(const [dx,dy] of [[x,y],[-x,-y],[x,-y],[-x,y],[-y,x],[y,-x]]){
+      const pt=enemySite(q,dx,dy);
+      if(zoneAt(pt.x,pt.y)!==z||range(pt,p)<expedition.entryClearance||
+         spots.some(o=>range(o,pt)<26)||range(q,pt)>encounterRules.alertRadius)continue;
+      site=pt;break
+     }
+     if(!site)break;
+     spots.push(site)
+    }
+    spots.sort((a,b)=>range(a,from)-range(b,from));
+    // Run the same wall correction as spawn before committing the team, so a correction
+    // across a district line cannot leave an unsupported caster or an orphaned squad id.
+    if(spots.length===plan.length&&spots.every((pos,i)=>{
+     const test={...pos,type:plan[i],r:F[plan[i]][7]};confine(test);
+     return zoneAt(test.x,test.y)===z&&range(test,p)>=expedition.entryClearance
+    })){
+     const squadId=enemies.length;
+     for(let i=0;i<plan.length;i++)spawn(plan[i],spots[i].x,spots[i].y).squadId=squadId;
+     return
+    }
+   }
+   for(const slot of slots)single(slot.pos,slot.kind)
   };
   const cacheSite=(q,x=0,y=0)=>{
    let a=shorePoint(q.x+x,q.y+y,9);
@@ -8827,17 +8972,18 @@ function startExpedition(){
   for(let j=1;j<route.main.length;j++){
    let q=route.main[j];
    if(j===12){attacker(q,'lord');cache(q,5,70,45);continue}
-   attacker(j===1?route.anchors.find(a=>a.outpost)||q:q,'regular');attacker(q,'regular',48,-18);
-   if(j%3===0)attacker(q,'elite',-50,16);
+   const formation=[[0,0],[48,-18]];
+   if(j%3===0)formation.push([-50,16,'elite']);
+   encounter(j===1?route.anchors.find(a=>a.outpost)||q:q,route.main[j-1],formation,j===1);
    if(j===3||j===9)cache(q,j===9?4:3,45,41);
    else if(j===6)corpse(q,false,45,41)
   }
   for(let [i,arm] of route.arms.entries()){
    let {end,knots}=arm,z=zoneAt(end.x,end.y),boss=route.anchors.slice(2,5).some(v=>v.x===end.x&&v.y===end.y)&&expedition.zones[z][4];
    if(boss)attacker(end,boss);
-   else{attacker(end,'elite');attacker(end,'regular',54,12)}
+   else encounter(end,knots[2],[[0,0,'elite'],[54,12]]);
    if(i%2===0)cache(end,boss?5:4,55,-37);else corpse(end,boss||i%4===1,55,-37);
-   for(let j of [1,2]){attacker(knots[j],'regular');attacker(knots[j],'regular',-27,16)}
+   for(let j of [1,2])encounter(knots[j],knots[j-1],[[0,0],[-27,16]])
   }
   for(let [i,seg] of route.links.entries()){
    let q=seg.knots[1];attacker(q,'elite');
@@ -8845,7 +8991,16 @@ function startExpedition(){
   }
   let grunts=enemies.filter(e=>!e.elite&&!e.boss);
   for(let q of shuffle(grunts).slice(0,Math.ceil(enemies.length*modes[mode].extra))){
-   attacker(q,Math.random()<.16?'elite':'regular',rndInt(-44,44),rndInt(-28,28))
+   // A difficulty reinforcement can take a third slot only in its source pair.
+   // A nearby team never inherits it, even when wall correction moves it closer.
+   const roll=Math.random()<.16?'elite':'regular',pos=enemySite(q,rndInt(-44,44),rndInt(-28,28));
+   const kind=rankSlot(roll),pair=q.squadId==null?[]:enemies.filter(o=>sameSquad(q,o));
+   const eligible=pair.length===2&&zoneAt(pos.x,pos.y)===q.zone&&!(kind==='elite'&&pair.some(o=>o.elite));
+   const hunt=eligible&&kind==='regular'&&q.zone===5&&pair.some(o=>o.type==='trapper')&&pair.some(o=>o.type==='hound');
+   const unit=single(pos,kind,hunt?'knight':null);
+   if(eligible&&unit.zone===q.zone&&!aidCaster(unit.type)&&pair.every(o=>{
+    const d=range(o,unit);return d>=o.r+unit.r&&d<=encounterRules.alertRadius
+   }))unit.squadId=q.squadId
   }
   for(let arm of shuffle(route.arms.slice()).slice(0,mode>=1?2:1))attacker(arm.knots[1],'mimic',-24,-28);
   const countKind=k=>chests.filter(b=>(b.kind||'chest')===k).length;
@@ -8982,8 +9137,9 @@ function abyssSpawnFloor(fl){
   if(abyss.mutator?.id==='frenzy'){u.speed*=1.18;u.cd*=.88}
   u.aggro=true;return u
  };
- const regPool=Object.keys(F).filter(k=>!bossType(k)&&!eliteType(k));
- const eliPool=Object.keys(F).filter(k=>eliteType(k)&&k!=='mimic');
+ const fighters=Object.keys(F).filter(k=>!Object.hasOwn(constructs,k)&&k!=='mimic'&&!bossType(k)&&
+  !escortOnly(k)&&(!frontier[k]||frontier[k][1]<=mode));
+ const regPool=fighters.filter(k=>!eliteType(k)),eliPool=fighters.filter(eliteType);
  if(isBoss){
   const bKey=abyssBossOrder[floor((fl/5-1))%abyssBossOrder.length];
   tuneAbyss(spawn(bKey,cx+205,cy));
@@ -8991,10 +9147,23 @@ function abyssSpawnFloor(fl){
  }else{
   const total=3+min(5,floor(fl/2));
   const elites=fl>=2?min(2,floor(fl/3)+(abyss.mutator?.id==='eliteWave'?1:0)):0;
-  for(let i=0;i<total;i++){
-   const ang=(i/total-.5)*1.6,dist=155+(i%2)*48;
-   const pt=shorePoint(cx+cos(ang)*dist,cy+sin(ang)*dist*.55,11);
-   tuneAbyss(spawn(i<elites?pick(eliPool):pick(regPool),pt.x,pt.y,.15+i*.06))
+  // Each adjacent arc of the arena borrows a district formation. Distribute the
+  // existing elite slots across pairs and keep a final triple for odd totals.
+  const themes=DB.all('enemy_spawn');
+  for(let start=0,group=0;start<total;group++){
+   const count=total-start===3?3:2,rare=+(group<elites);
+   const plan=rollSquad(themes.length?pick(themes):null,count,rare,true);
+   const squadId=enemies.length,spots=[];
+   for(let i=start;i<start+count;i++){
+    const ang=(i/total-.5)*1.6,dist=155+(i%2)*48;
+    spots.push(shorePoint(cx+cos(ang)*dist,cy+sin(ang)*dist*.55,11))
+   }
+   spots.sort((a,b)=>range(a,p)-range(b,p));
+   for(const [i,pt] of spots.entries()){
+    const k=plan?plan[i]:pick(i<rare?eliPool:regPool);
+    tuneAbyss(spawn(k,pt.x,pt.y,.15+(start+i)*.06)).squadId=squadId
+   }
+   start+=count
   }
  }
  if(abyss.mutator?.id==='rich'){
@@ -9488,7 +9657,7 @@ function enemiesUp(){return enemies.filter(e=>e.alive&&e.delay<=0)}
 function closest(q,aiming=false){
  let target=null,d=aiming?55:286;
  for(let e of enemiesUp()){
-  if(!inSight(e)||!nearScreen(e,4)||!aiming&&range(p,e)>286||!lineClear(p,e))continue;
+  if(!inSight(e)||!nearScreen(e,4)||!aiming&&range(p,e)>286||!combatSight(p,e))continue;
   let r=aiming?hypot(q.x-e.x,q.y-e.y+e.h*.42):range(q,e);
   if(r<d){target=e;d=r}
  }
@@ -9581,12 +9750,12 @@ function skillCursor(){
  const q={x:mouse.x-camera.x,y:mouse.y-camera.y+15};
  return range(p,q)>9?q:null
 }
-function skillAimPoint(a,reach){
+function skillAimPoint(a,reach,sight=lineClear){
  // A narrow forward cone prioritises the nearest visible enemy. Empty casts still reach full range.
  let best=null,dist=reach;
  for(const e of enemiesUp()){
   const d=range(p,e);
-  if(d>dist||!inSight(e)||!lineClear(p,e)||cos(dir(p,e)-a)<.86)continue;
+  if(d>dist||!inSight(e)||!sight(p,e)||cos(dir(p,e)-a)<.86)continue;
   best=e;dist=d
  }
  return best?{x:best.x,y:best.y}:boundedSkillPoint(p,a,reach)
@@ -9711,7 +9880,7 @@ function consumeWeaponBoost(act,f){
  }
 }
 function castSkyWave(act){
- const end=boundedSkillPoint(p,act.a,GR.skyWave.reach*(1+perkRate('quickQ','r')));
+ const end=combatRayEnd(p,act.a,GR.skyWave.reach*(1+perkRate('quickQ','r')));
  effect('glyphWave',p,GR.skyWave.time,{from:{x:p.x,y:p.y},end,a:act.a,hits:[],skId:'dash',skRank:act.skRank,
   glyph:'B',skillMul:GR.skyWave.mul,piercesShield:true,boost:act.boost,arcaneAmp:act.arcaneAmp,refund:act.refund});
  queueMirrorProjectile(p,end,GR.skyWave.width);
@@ -9721,7 +9890,7 @@ function stepSkyWave(f){
  const old={x:f.x,y:f.y},v=unit(f.age/f.d);
  f.x=mixNum(f.from.x,f.end.x,v);f.y=mixNum(f.from.y,f.end.y,v);
  for(const e of enemiesUp()){
-  if(f.hits.includes(e.id)||!withinLane(old,f,e,GR.skyWave.width+e.r)||!lineClear(f.from,e))continue;
+  if(f.hits.includes(e.id)||!withinLane(old,f,e,GR.skyWave.width+e.r)||!combatSight(f.from,e))continue;
   f.hits.push(e.id);if(e.boss)f.hitBoss=true;
 
   skillHit(e,'dash',f.a,44,f)
@@ -9940,7 +10109,7 @@ function surge(act){
  if(skId==='shadowStep'){
   if(!act.hit&&v>=.3){
    act.hit=true;effect('silhouette',act.origin||p,.32,{act,u:.3});
-   const target=enemiesUp().filter(e=>range(p,e)<=skillRadius('dash')&&lineClear(p,e)).sort((x,y)=>range(p,x)-range(p,y))[0];
+   const target=enemiesUp().filter(e=>range(p,e)<=skillRadius('dash')&&combatSight(p,e)).sort((x,y)=>range(p,x)-range(p,y))[0];
    if(target){
     const back=ahead(target,dir(p,target),target.r+22);
     const dest=safeFoot(back.x,back.y,10)?back:ahead(target,dir(target,p),target.r+16);
@@ -10004,6 +10173,11 @@ let controlSerial=0;
 const isPoiseElite=e=>e&&e.alive&&e.elite&&e.type!=='mimic'&&!e.summon&&!Object.hasOwn(constructs,e.type);
 function applyControl(e,kind,duration,act=null,fromParry=false){
  if(!e||!e.alive||e.boss)return false;
+ if(fromParry||!(e.unstoppable>0)){
+  cancelMonsterSupport(e);
+  clearEnemyGuard(e);
+  if(e.cast?.crystal){e.cast=null;e.wait=e.cd}
+ }
  if(isPoiseElite(e)){
   if(fromParry){
    e.unstoppable=0;e.poise=0;e.counterReady=false;e.cast=null;e.stun=max(e.stun||0,duration);return true
@@ -10052,18 +10226,18 @@ function pulse(o,r,mul,col,skill=true,shield=false,source=EXTRA_HIT){
  }
 }
 function arcHit(origin,a,len,width,mul,col,source=EXTRA_HIT){
- const end=ahead(origin,a,len);
+ const end=combatRayEnd(origin,a,len);
  effect('bladeRay',origin,.3,{end,w:width,col});
- for(let e of enemiesUp())if(withinLane(origin,end,e,width+e.r)&&lineClear(origin,e))damage(e,mul,a,0,false,true,'pulse',null,null,source)
+ for(let e of enemiesUp())if(withinLane(origin,end,e,width+e.r)&&combatSight(origin,e))damage(e,mul,a,0,false,true,'pulse',null,null,source)
 }
 function crescents(angle){
  const n=bonus.crescent,seen=new Set;
  let blasts=0;
  for(const offset of [0,-.46,.46].slice(0,perk('crescent','count'))){
-  const a=angle+offset,end=ahead(p,a,combat.arc),width=combat.arcWidth;
+  const a=angle+offset,end=combatRayEnd(p,a,combat.arc),width=combat.arcWidth;
   effect('bladeRay',p,.3,{end,w:width,col:n===4?'#ffe39a':'#9de9ff'});
   const targets=enemiesUp().filter(e=>!seen.has(e)&&withinLane(p,end,e,width+e.r)&&
-   (e.x-p.x)*cos(a)+(e.y-p.y)/depth*sin(a)>=0&&lineClear(p,e)).sort((x,y)=>range(x,p)-range(y,p));
+   (e.x-p.x)*cos(a)+(e.y-p.y)/depth*sin(a)>=0&&combatSight(p,e)).sort((x,y)=>range(x,p)-range(y,p));
   for(let e of targets){
    if(!e.alive)continue;
    seen.add(e);damage(e,perk('crescent','mul'),a,0,false,true,'pulse',null,null,gmExtra('连锁溅射'));
@@ -10499,9 +10673,9 @@ function strike(act){
  if(trip.flags.blinkTime>0){
   delete trip.flags.blinkTime;
   for(let j=0;j<perk('blinkVolley','count');j++){
-   const targets=enemiesUp().filter(e=>range(p,e)<286).sort((x,y)=>range(p,x)-range(p,y));
+   const targets=enemiesUp().filter(e=>range(p,e)<286&&combatSight(p,e)).sort((x,y)=>range(p,x)-range(p,y));
    if(!targets.length)break;
-   const target=targets[j%targets.length],end=ahead(p,dir(p,target),286);
+   const target=targets[j%targets.length],end=combatRayEnd(p,dir(p,target),286);
    effect('bladeRay',p,.24,{end,w:3,col:'#ffef76'});
    for(const q of targets.filter(q=>withinLane(p,end,q,8+q.r)).slice(0,bonus.blinkVolley>=3?2:1)){
     damage(q,perk('blinkVolley','mul'),0,0,false,true,'pulse',null,null,gmExtra('瞬步追箭'));restoreSt(perk('blinkVolley','st'))
@@ -10530,7 +10704,7 @@ function strike(act){
   jolt(move.kick*.47,key==='axe'||key==='sword'?PI/2:a)
  }
  effect('slash',origin,heavy?key==='sabre'?.36:.285:fin?.23:.167,{a,r:reach,heavy,fin,flip:motion==='lift',motion,face:p.face,style:key,width,arc,color,follow:act.follow,spin:act.spin,chargeFull:act.chargeFull});
- const targets=enemiesUp().filter(e=>hitTestShape(origin,e,a,move)&&lineClear(origin,e));
+ const targets=enemiesUp().filter(e=>hitTestShape(origin,e,a,move)&&combatSight(origin,e));
  if(key==='moonScythe'||key==='tollHammer')melee3Targets(act,targets);
  const forward=e=>(e.x-p.x)*cos(a)+(e.y-p.y)*sin(a)/depth;
  if(key==='spear'&&heavy&&!act.spin)targets.sort((u,v)=>forward(u)-forward(v));
@@ -10809,10 +10983,11 @@ function playMirrorHit(f){
  const twin=f.glyph==='A',bolt=f.k==='mirrorBolt';
  const mul=twin?GR.twinEcho.mul:skillDefs.mirrorEcho.mul;
  // Preserve the strike's original footprint even if the hero has since moved.
- const victims=enemiesUp().filter(e=>lineClear(f,e)&&(bolt?withinLane(f,f.end,e,f.width+e.r):hitTestShape(f,e,f.a,f)));
+ const end=bolt?combatRayEnd(f,dir(f,f.end),range(f,f.end)):null;
+ const victims=enemiesUp().filter(e=>combatSight(f,e)&&(bolt?withinLane(f,end,e,f.width+e.r):hitTestShape(f,e,f.a,f)));
  for(const side of [-1,1,2].slice(0,mirrorCount(f))){
   const start={x:f.x+24*side*f.face,y:f.y-6};
-  if(bolt)effect('bladeRay',start,.18,{end:f.end,w:3,col:'#93f9fc'});
+  if(bolt)effect('bladeRay',start,.18,{end,w:3,col:'#93f9fc'});
   else effect('mirrorArc',start,.2,{a:f.a,r:f.reach,arc:f.arc,width:f.width});
   for(const e of victims)if(e.alive)mirrorContact(e,f,mul)
  }
@@ -11345,20 +11520,21 @@ function resolveHit(e,mul,type,act,opts={}){
  const heavy=opts.actionTag==='heavy',ice=e.freeze>0&&setCount('frost')>=2;
  const test=gmMode&&gmCombat.target&&(!gmCombat.target.training||e.trainingPost||e===dummy?.target)?gmCombat.target:null;
  const solo=type==='weapon'&&bonus.solo&&(e.boss&&bonus.solo===4||!enemies.some(q=>q.alive&&q.delay<=0&&q!==e&&range(e,q)<perk('solo','r')));
- if(act?.shadowStrike)applyGlyphBreak(e,GR.shadowExecute.break,GR.shadowExecute.time);
+ if(!opts.shieldOnly&&act?.shadowStrike)applyGlyphBreak(e,GR.shadowExecute.break,GR.shadowExecute.time);
  const rot=oathRule('blight',2);
  const crit=type==='dot'?!!rot&&Math.random()<sheet.crit*rot.crit:!!opts.forceCrit||(gmMode&&gmCombat.crit!=='auto'?gmCombat.crit==='on':!!(act?.sureCrit||Math.random()<min(affixDefs.crit.cap,sheet.crit+(solo?perkRate('solo','crit'):0)+(type==='extra'?perkRate('extraAmp','crit')+talent(38):0)+(e.shadowMark>0?GR.shadowStep.crit:0)+(ice?.15:0)+(act?.bonusCrit||0))));
  const edge=heavy&&crit&&hasRuneword('moonEdge');
  const b=direct?sheet.breakDef+(heavy?talent(2):0)+perkRate('shred','shred'):0;
- if(b>0){
+ if(b>0&&!opts.shieldOnly){
   e.breakDefVal=max(e.breakDefTime>0?e.breakDefVal||0:0,b);
   e.breakDefTime=hasMythicMod('deepBreak')?6:nodeRule(2).time
  }
  const baseR=test?.baseR??e.baseR??enemyResistance(e),broken=test?.broken??((e.breakDefTime>0?e.breakDefVal||0:0)+(e.counterBreak||0)+(e.fireBreak||0)+(e.glyphBreak||0)+(e.iceBreak||0)+(e.eclipseBreak||0)+(opts.breakBonus||0));
  const r1=max(oathRule('vanguard',2)?.floor??-.10,baseR-broken-(broken>0&&!test?(oathRule('vanguard')?.shred||0):0));
- const f=opts.training?dummy:trip.flags;
+ // Shield-only contacts may use the shot's stats, but never spend on-hit bonuses.
+ const f=opts.training?dummy:opts.shieldOnly?{...trip.flags}:trip.flags;
  const stride=f.evaded>0&&['heavy','light'].includes(opts.actionTag)&&type==='weapon';
- if(stride){delete f.evaded;if(!opts.training)restoreSt(talent(16))}
+ if(stride){delete f.evaded;if(!opts.training&&!opts.shieldOnly)restoreSt(talent(16))}
  const pierce=direct?(test?.pierce??unit((opts.pierce||0)+(stride?nodeRule(16).pierce:0)+(type==='arcane'?perkRate('arcaneAmp','pierce'):0)+(opts.actionTag==='heavy'&&f.bloodPact>0&&f.frenzy?GR.bloodFrenzy.pierce:0)+(edge?.2:0))):0;
  const rFinal=r1>0?r1*(1-pierce):r1;
  const simulate=test?.status;
@@ -11374,7 +11550,7 @@ function resolveHit(e,mul,type,act,opts={}){
  if(strongStrike(act,opts))gen+=perkRate('chargeMaster');
  else if(heavy)gen+=perkRate('chargeMaster','heavy');
  if(opts.actionTag==='skillR')gen+=perkRate('ultDomain');
- if(type==='arcane'&&f.counter&&!opts.summon){gen+=perkRate('counter');delete f.counter;if(bonus.counter===4&&!opts.training)applyAreaBreak(e,B.splash,perkRate('counter','shred'))}
+ if(type==='arcane'&&f.counter&&!opts.summon){gen+=perkRate('counter');delete f.counter;if(bonus.counter===4&&!opts.training&&!opts.shieldOnly)applyAreaBreak(e,B.splash,perkRate('counter','shred'))}
  if(type==='arcane'&&f.empowerSpell){gen+=f.empowerSpell;delete f.empowerSpell}
  const duel=oathRule('duelist'),duel2=oathRule('duelist',2);
  if(duel&&f.duelTime>0){
@@ -11463,6 +11639,99 @@ function spreadDots(e){
   if(e.bleed>0){q.bleedStacks=max(q.bleedStacks||0,Math.ceil((e.bleedStacks||1)*.5));q.bleedPower=max(q.bleedPower||0,e.bleedPower||.18)}
  }
 }
+const GUARD_RULES=expedition.guardRules;
+const guardCapacity=e=>max(1,round(e.max*GUARD_RULES[e.type].hpRate));
+function validEnemyGuard(e,valid,num,int){
+ const line=e.guardLine,rule=GUARD_RULES[e.type],isShield=e.type==='knight'||e.type==='warden';
+ if(e.guardCooldown!==undefined)valid(isShield&&num(e.guardCooldown,0,rule.cooldown));
+ if(line!==undefined)valid(isShield&&!!line&&e.alive&&e.aggro&&!e.returning&&!e.cast&&!e.lunge&&
+  num(line.a,-PI,PI)&&int(line.hp,1,guardCapacity(e))&&num(line.left,0,rule.life)&&line.left>0);
+ const v=e.cast,s=GUARD_RULES.shell;
+ if(v?.shellHits!==undefined)valid(e.type==='shell'&&v.k==='shell'&&v.rush===true&&int(v.shellHits,1,s.hits-1));
+ if(v?.crystal!==undefined)valid(e.type==='shell'&&v.k==='shell'&&v.crystal===true&&!v.rush&&v.steps===1&&
+  v.z?.length===s.rays&&v.z.every(q=>q?.end&&num(q.angle)&&q.w===s.width)&&v.d===s.warning)
+}
+function enemyGuardState(e){
+ return e.guardLine&&e.alive&&e.aggro&&!e.returning&&e.stun<=0&&e.freeze<=0&&!e.cast&&!e.lunge?e.guardLine:null
+}
+function enemyGuardWalk(e){return enemyGuardState(e)?GUARD_RULES[e.type].advance:1}
+function clearEnemyGuard(e){
+ if(!e.guardLine)return;
+ delete e.guardLine;e.guardCooldown=GUARD_RULES[e.type].cooldown
+}
+function guardHasAlly(e,a){
+ const r=GUARD_RULES.warden;
+ return enemies.some(o=>o!==e&&o.alive&&o.delay<=0&&!o.summon&&!o.boss&&!o.propUnit&&sameSquad(e,o)&&
+  range(e,o)<r.protect&&cos(dir(e,o)-a)*range(e,o)<=e.r&&abs(sin(dir(e,o)-a))*range(e,o)<=r.width+o.r)
+}
+function stepEnemyGuard(e,dt){
+ if(e.type==='shell'){
+  if(e.cast?.crystal&&(e.stun>0||e.freeze>0||e.returning||!e.aggro))e.cast=null;
+  return
+ }
+ if(e.type!=='knight'&&e.type!=='warden')return;
+ if(e.guardCooldown>0)e.guardCooldown=max(0,e.guardCooldown-dt);
+ const r=GUARD_RULES[e.type],g=e.guardLine,wall=e.type==='warden';
+ if(!e.aggro||e.returning||e.stun>0||e.freeze>0||e.cast||e.lunge||e.counterReady||e.guardCooldown>0||
+    e.summon||e.trainingPost||!wall&&fx.some(f=>f.k==='lure'&&range(f,e)<154)){
+  clearEnemyGuard(e);return
+ }
+ const d=range(e,p),a=dir(e,p);
+ if(g){
+  if((g.left-=dt)<=0||(!wall&&d<=r.near)||wall&&!guardHasAlly(e,g.a)){clearEnemyGuard(e);return}
+  if(!wall){
+   const diff=atan2(sin(a-g.a),cos(a-g.a)),next=g.a+clamp(diff,-r.turn*dt,r.turn*dt);
+   g.a=atan2(sin(next),cos(next))
+  }
+ }else{
+  if(!(e.raidTime>0)||d<=r.near||!combatSight(e,p)||wall&&!guardHasAlly(e,a))return;
+  e.guardLine={a,hp:guardCapacity(e),left:r.life};
+  label(e.x,e.y-e.h-13,wall?'壁垒阵线':'举盾推进',GUARD_RULES.lineColor,10)
+ }
+ e.face=cos(e.guardLine.a)>0?1:-1;
+ if(wall)e.vx=e.vy=e.step=0
+}
+function wearEnemyGuard(e,n,at){
+ const g=e.guardLine;
+ if(!g)return;
+ g.hp-=max(1,round(n));
+ const col=GUARD_RULES.lineColor;
+ burstSparks(at.x,at.y-14,g.a,col,6);sound('guard',at.x);
+ if(g.hp>0)return;
+ clearEnemyGuard(e);e.stun=max(e.stun,GUARD_RULES[e.type].stagger);e.wait=e.cd;
+ label(e.x,e.y-e.h-12,'破盾 · 失衡','#ffcf74',11);sound('shieldBreak',e.x);
+ effect('crest',e,.28,{r:e.r*2,col,inner:0})
+}
+function startCrystalFan(e,v){
+ const r=GUARD_RULES.shell,z=[];
+ for(let j=0;j<r.rays;j++){
+  const angle=v.a+(j-(r.rays-1)/2)*r.spacing;
+  z.push({x:e.x,y:e.y,end:combatRayEnd(e,angle,r.reach),w:r.width,angle})
+ }
+ e.cast={k:'shell',title:r.name,col:GUARD_RULES.crystalColor,crystal:true,a:v.a,age:0,d:r.warning,stage:0,steps:1,z};
+ label(e.x,e.y-e.h-12,r.name,GUARD_RULES.crystalColor,10);sound('wind',e.x)
+}
+function guardHit(e,n,a,motion,act,opts){
+ const g=enemyGuardState(e),v=e.cast;
+ if(!g&&(!v||v.crystal||!['bastion','shell','centurion'].includes(v.k)))return n;
+ // A lobbed spell lands inside the formation. A flying shot uses its actual
+ // incoming direction even if the shooter has moved since release.
+ if(motion==='parry'||act?.shape===8||(!act?.kind&&['skillE','skillR'].includes(opts.actionTag)))return n;
+ const incoming=act?.kind||opts.summon?a+PI:dir(e,p),normal=g?g.a:v.a;
+ if(cos(incoming-normal)<GUARD_RULES.frontCos)return n;
+ if(motion==='heavy'||opts.piercesShield){
+  if(g)wearEnemyGuard(e,n,e);
+  else if(!e.unstoppable){e.cast=null;e.wait=e.cd;label(e.x,e.y-e.h-10,'破盾','#ffcf74',10)}
+  return n
+ }
+ if(g)wearEnemyGuard(e,n,e);
+ else if(v.k==='shell'&&v.rush&&n>0){
+  v.shellHits=(v.shellHits||0)+1;
+  if(v.shellHits>=GUARD_RULES.shell.hits)startCrystalFan(e,v)
+ }
+ sound('guard',e.x);label(e.x,e.y-53,'格挡','#ffdc85',8);
+ return max(1,round(n*GUARD_RULES.blockTaken))
+}
 function damage(e,mul,a,push,skill=false,dotHit=false,motion='parry',move=null,act=null,opts={}){
  if(!e.alive||e.hp<=0)return;
  const dmgType=opts.dmgType||(dotHit?'dot':skill?'arcane':'weapon');
@@ -11473,7 +11742,7 @@ function damage(e,mul,a,push,skill=false,dotHit=false,motion='parry',move=null,a
  if(!opts.actionTag&&dmgType==='weapon')opts={...opts,actionTag:motion==='heavy'?'heavy':'light'};
  if(e.type==='lens'&&motion==='heavy')mul=max(mul,e.hp/stat('power'));
  if(e.type==='magmaWyrm'&&e.cast?.k==='magmaWyrm'&&!e.cast.stage&&!dotHit)return;
- e.aggro=e.type!=='mimic';
+ alertEncounter(e,active||opts.summon);
  if(e.type==='mimic'&&!dotHit){
   e.flee=tuning.mimicRun;e.freeze=0;
   drop(e,'coin',rndInt(3,8));sound('treasure',e.x,1.36);burst(e.x,e.y-19,gold,7)
@@ -11505,12 +11774,14 @@ function damage(e,mul,a,push,skill=false,dotHit=false,motion='parry',move=null,a
   }
  }
 
- if(active&&!opts.piercesShield&&['bastion','shell','centurion'].includes(e.cast?.k)&&motion!=='heavy'&&motion!=='parry'&&(p.x-e.x)*e.face>0){
-  n=max(1,round(n*.27));sound('guard',e.x);label(e.x,e.y-53,'格挡','#ffdc85',8)
+ if(active)n=guardHit(e,n,a,motion,act,opts);
+ if(statueProtects(e)){
+  if(n>0)n=max(1,round(n*SUPPORT.statue.damage));
+  push*=SUPPORT.statue.push
  }
- if(!dotHit&&e.type!=='stitch'){
-  const doll=enemies.find(o=>o.alive&&o.type==='stitch'&&o.thread===e.id&&range(o,e)<135);
-  if(doll){const shared=floor(n*.35);n-=shared;doll.hp-=shared;doll.flash=.12;if(doll.hp<=0)defeat(doll,!secondary)}
+ if(!dotHit&&aidFighter(e)&&!e.elite&&e.type!=='stitch'){
+  const g=SUPPORT.stitch,doll=enemies.find(o=>o.alive&&o.type==='stitch'&&o.thread===e.id&&range(o,e)<=g.breakAt);
+  if(doll){const shared=floor(n*g.share);n-=shared;doll.hp-=shared;doll.flash=.12;if(doll.hp<=0)defeat(doll,!secondary)}
  }
  if(gmMode&&gmFlags.oneHit&&!dotHit)n=max(n,Math.ceil(e.hp));
  if(e.moonMark>0&&(skill||opts.summon))e.moonMarkHits=min(nodeRule(29).cap,(e.moonMarkHits||0)+1);
@@ -11550,7 +11821,7 @@ function damage(e,mul,a,push,skill=false,dotHit=false,motion='parry',move=null,a
  const prevCombo=comboStreak;
  if(!dotHit&&!home&&!e.propUnit)registerComboHit(crit);
  if(!dotHit){
-  let k=push*(e.boss?.12:e.type==='knight'?.52:1);
+  let k=enemyGuardState(e)?0:push*(e.boss?.12:e.type==='knight'?.52:1);
   e.vx=cos(a)*k;e.vy=sin(a)*k*depth;
   let spec=motionData[motion]||motionData.parry,force=(move?.kick||spec.kick)*(crit?1.16:1);
   const comboLift=1+min(10,prevCombo)*.018;
@@ -11612,6 +11883,8 @@ function damage(e,mul,a,push,skill=false,dotHit=false,motion='parry',move=null,a
 }
 function defeat(e,allowShards=true,allowMinionBurst=allowShards){
  if(!e.alive||e.trainingPost)return;
+ supportOnDefeat(e);
+ clearEnemyGuard(e);
  if(e.summon){e.alive=false;burst(e.x,e.y-18,'#c3ccff',12);return}
  if(talent(33))trip.flags.raid=nodeRule(33).time;
  if(e.elite){alchemyRefill();talentLoot(e)}
@@ -11783,6 +12056,135 @@ function hurt(n,a,source,projectile=false,attackKind=source?.cast?.k){
  if(p.hp<=0){lastHit=source.name;endRun(false)}
 }
 
+ // Encounter decisions use simulated movement, never held keys or the weapon type.
+const encounterRules={
+ alertRadius:192,far:138,raid:2.5,rearm:4.8,returnRange:374,leash:370,bossLeash:420,
+ replyReach:{eye:332,archer:294},bossRange:326,bossRearm:5.6,
+ trailTime:.22,retreatSpeed:28,maxLead:86,huntRange:264,huntTime:1.55,huntRest:3.9,
+ sprint:{hound:1.76,bat:1.58,stag:1.93},pounceRecovery:.42,
+ intercept:{trapper:.89,digger:.78,slime:.7,overseer:.8,stalker:.56},
+ cutoffRange:{trapper:220,overseer:204,digger:185,slime:154}
+};
+const playerTrail={vx:0,vy:0,time:0};
+function resetTrail(){playerTrail.vx=playerTrail.vy=playerTrail.time=0}
+function sampleTrail(x,y,dt){
+ const dx=p.x-x,dy=(p.y-y)/depth,speed=hypot(dx,dy)/dt,t=playerTrail;
+ if(home||!(dt>0)||speed<6||speed>H.speed*2.5){resetTrail();return}
+ if(t.vx*dx+t.vy*dy<=0)resetTrail();
+ const f=dt/min(t.time+dt,dt+.1);
+ t.vx+=(dx/dt-t.vx)*f;t.vy+=(dy/dt-t.vy)*f;t.time=min(1,t.time+dt)
+}
+function retreatingFrom(e){
+ const t=playerTrail;
+ return t.time>=encounterRules.trailTime&&
+  (t.vx*(p.x-e.x)+t.vy*(p.y-e.y)/depth)>encounterRules.retreatSpeed*range(e,p)
+}
+function retreatAim(e,leadSeconds=.5){
+ if(leadSeconds>0&&retreatingFrom(e)){
+  const t=playerTrail,q=ahead(p,Math.atan2(t.vy,t.vx),min(encounterRules.maxLead,leadSeconds*hypot(t.vx,t.vy)));
+  if(safeFoot(q.x,q.y,9)&&combatSight(p,q)&&!walls.some(w=>range(w,q)<w.r+9))return q
+ }
+ return {x:p.x,y:p.y}
+}
+function sameSquad(e,o){return e?.squadId!=null&&e.squadId===o?.squadId}
+function alertEncounter(e,direct){
+ if(e.type==='mimic'||e.trainingPost||e.propUnit||e.returning)return;
+ const first=!e.aggro;
+ if(!direct&&!first)return;
+ e.aggro=true;
+ if(e.summon)return;
+ const r=encounterRules,far=direct&&range(e,p)>=r.far;
+ if(far){
+  if(e.boss)e.raidHits=e.raidTime>0?min(2,(e.raidHits||0)+1):1;
+  e.raidTime=r.raid
+ }
+ // Never relay a received alarm. A lethal opening hit still wakes its own pack.
+ if(e.boss||e.squadId==null||(!first&&!far)||e.alarmLock>0)return;
+ if(far)e.alarmLock=.35;
+ for(const o of enemies){
+  if(o===e||!sameSquad(e,o)||!o.alive||o.boss||o.summon||o.returning||o.delay>0||
+     o.type==='mimic'||range(e,o)>r.alertRadius||range(o,p)>r.returnRange)continue;
+  // Allies already seeing the player get the same reaction time as independent discovery.
+  if(!o.aggro){o.aggro=true;o.wait=direct?max(.32,o.wait):.32;label(o.x,o.y-o.h-10,'!',gold,11)}
+  if(far)o.raidTime=r.raid
+ }
+}
+function tickEncounter(e,dt){
+ for(const k of ['raidTime','alarmLock','reactionCD','pursuit','pursuitCD','sidestepCD']){
+  if(e[k]>0)e[k]=max(0,e[k]-dt)
+ }
+ if(e.aggro&&(e.returning||range(e,p)>encounterRules.returnRange||
+   range(e,e.home)>(e.boss?encounterRules.bossLeash:encounterRules.leash))){
+  e.aggro=false;e.returning=true;e.poise=e.unstoppable=e.coordWait=0;e.counterReady=false;
+  e.pursuit=e.raidTime=e.raidHits=0;e.cast=null;e.lunge=null;
+  clearEnemyGuard(e);cancelMonsterSupport(e,true)
+ }
+ if(e.returning&&range(e,e.home)<10)e.returning=false
+}
+function beginChase(e,d){
+ const r=encounterRules;
+ if(!r.sprint[e.type])return 1;
+ if(d<=e.reach+14||d>r.huntRange){
+  e.pursuit=0;return 1
+ }
+ if(!e.pursuitCD&&retreatingFrom(e)&&combatSight(e,p)){
+  e.pursuit=r.huntTime;e.pursuitCD=r.huntRest;
+  label(e.x,e.y-e.h-10,'追猎','#ffc477',10)
+ }
+ return e.pursuit>0?r.sprint[e.type]:1
+}
+function flankDestination(e,d){
+ if(d<=e.reach*.8||d>encounterRules.huntRange)return null;
+ const side=e.id%2?1:-1;
+ // Advance obliquely until a pounce can connect. A wide arc at max range loses ground.
+ if(retreatingFrom(e)){
+  const lead=retreatAim(e,.58),dst=ahead(lead,dir(p,e)+side*1.28,min(55,e.reach*.6));
+  if(safeFoot(dst.x,dst.y,e.r)&&lineClear(e,dst))return dst
+ }else if(d<200&&enemies.some(o=>o!==e&&sameSquad(o,e)&&o.alive&&o.aggro&&range(o,p)<110)){
+  const dst=ahead(p,dir(p,e)+side*1.05,min(92,e.reach+14));
+  if(safeFoot(dst.x,dst.y,e.r))return dst
+ }
+ return null
+}
+function guardDestination(e){
+ const ally=enemies.find(o=>o!==e&&o.alive&&o.aggro&&sameSquad(e,o)&&range(o,e)<195&&
+  ['ashSpear','archer','cult','eye','trapper','disc','stitch','standardBearer','lampHealer'].includes(o.type));
+ if(!ally)return null;
+ const pt=ahead(ally,dir(ally,p),min(range(p,ally)*.5,72));
+ return safeFoot(pt.x,pt.y,e.r)?pt:null
+}
+function seekFireLane(e,d){
+ if(d>encounterRules.returnRange||d<55)return null;
+ if(!e.sidestepCD){
+  e.sidestepCD=.48;delete e.reposition;
+  for(const side of [1,-1]){
+   const q=ahead(e,dir(e,p)+side*1.16,58);
+   if(safeFoot(q.x,q.y,e.r)&&combatSight(e,q)&&combatSight(q,p)&&!walls.some(w=>range(w,q)<w.r+e.r)){
+    e.reposition=q;break
+   }
+  }
+ }
+ return e.reposition&&range(e,e.reposition)>7?e.reposition:null
+}
+function respondAtRange(e,d,a,technique){
+ const r=encounterRules;
+ if(e.reactionCD>0)return false;
+ if(e.boss){
+  if(d<=max(265,technique?.[5]||0)||d>r.bossRange||!e.raidTime||e.raidHits<2)return false;
+  // Reuse the existing tell and release. Do not consume the next normal combo.
+  if(e.type==='alpha')windup(e,'leap',.94,a,lungeZone(e,a,d+10,24));
+  else if(e.type==='lord')windup(e,'volley',.98,a);
+  else windup(e,'graves',1.14,a,[{x:p.x,y:p.y,r:e.type==='colossus'?52:39}]);
+  e.reactionCD=r.bossRearm;e.raidHits=0;
+  return true
+ }
+ const shot=d>technique[5]&&e.raidTime>0&&d<=r.replyReach[e.type];
+ const cutoff=d<=r.cutoffRange[e.type]&&d>e.reach*.8&&retreatingFrom(e);
+ if((!shot&&!cutoff)||controlBusy(e))return false;
+ if(enemies.some(o=>o!==e&&sameSquad(e,o)&&o.alive&&o.cast&&
+   (o.cast.z?.some(s=>s.end)||o.cast.k==='leap')))return false;
+ e.reactionCD=r.rearm;e.coordWait=0;e.seq++;specialCast(e);return true
+}
 // The cast preview and its impact use one set of coordinates.
 const pulling=['gravity','overseer','lanternQueen'];
 function controlBusy(e){
@@ -11797,6 +12199,19 @@ function conjure(key,pos,life,owner){
  return o
 }
 function activeShape(q){return !q.fake&&(q.anchor==null||enemies[q.anchor]?.alive)}
+// Ground eruptions and teleport slashes keep their marked footprints. Other
+// lines use one locked, clipped segment for the warning, impact and VFX.
+const directRaySkills=new Set(['gaze','barrage','judgment','ashSpear','disc','trapper','duelist','huntsman','overseer','mirrorLord','lanternQueen','bellKeeper','shell']);
+function enemyRay(k,from,to,w,props={}){
+ const angle=dir(from,to),end=directRaySkills.has(k)?combatRayEnd(from,angle,range(from,to)):{x:to.x,y:to.y};
+ return {x:from.x,y:from.y,end,angle,w,...props}
+}
+function castConnects(k,q,obj){
+ if(!q.end||!directRaySkills.has(k))return touchesShape(q,obj);
+ const dx=q.end.x-q.x,dy=(q.end.y-q.y)/depth;
+ const x=obj.x-q.x,y=(obj.y-q.y)/depth,at=x*dx+y*dy,len2=dx*dx+dy*dy;
+ return len2>0&&at>=0&&at<=len2&&abs(x*dy-y*dx)<=(q.w+3)*Math.sqrt(len2)&&combatSight(q,obj)
+}
 const touchesShape=(q,o)=>q.end?withinLane(q,q.end,o,q.w+3):range(q,o)<=q.r+3&&range(q,o)>=(q.inner||0);
 function escapeLane(z,d){
  if(!z.some(q=>activeShape(q)&&touchesShape(q,p)))return true;
@@ -11806,12 +12221,148 @@ function escapeLane(z,d){
  }
  return false
 }
+// Support channels only persist unit IDs. Auras are read from the living source
+// on contact, so walking out, breaking the banner or killing the source is immediate.
+const aidChannel=k=>k==='standardBearer'||k==='lampHealer'||k==='oathStatue';
+const aidCaster=k=>aidChannel(k)||k==='stitch'||k==='priest';
+const aidFighter=o=>o&&!o.boss&&!o.summon&&!o.propUnit&&!o.trainingPost&&o.type!=='mimic'&&!Object.hasOwn(constructs,o.type);
+const aidReady=o=>aidFighter(o)&&o.alive&&o.hp>0&&o.delay<=0&&!o.returning;
+const bannerUp=e=>enemies.some(o=>o.alive&&o.type==='warBanner'&&o.summon&&
+ (o.master===e.id||sameSquad(e,enemies[o.master])));
+function shadeSlotsFull(e){
+ const shades=enemies.filter(o=>o.alive&&o.type==='shadeGuard'&&o.summon&&
+   (o.master===e.id||sameSquad(e,enemies[o.master])));
+ return shades.length>=SUPPORT.priest.cap
+}
+function monsterAidTarget(e,thread=false){
+ const radius=thread?SUPPORT.stitch.radius:SUPPORT.lamp.radius;
+ let best=null,score=-Infinity;
+ for(const o of enemies){
+  if(!aidReady(o)||o===e||aidCaster(o.type)||range(e,o)>radius||!combatSight(e,o))continue;
+  if(thread?o.elite:o.hp>=o.max)continue;
+  const priority=(thread&&sameSquad(e,o)?2:0)+1-o.hp/o.max;
+  if(priority>score){best=o;score=priority}
+ }
+ return best
+}
+function supportTravel(e){
+ if(e.wardTime>0)return 0;
+ if(!aidFighter(e)||e.squadId==null)return 1;
+ const g=SUPPORT.flag;
+ return enemies.some(o=>o.alive&&o.type==='warBanner'&&o.summon&&enemies[o.master]?.alive&&
+  o.master!==e.id&&sameSquad(enemies[o.master],e)&&range(o,e)<=g.radius)?g.speed:1
+}
+function supportGoal(e,moveTarget){
+ if(e.type!=='standardBearer'||moveTarget!==p||range(e,p)>SUPPORT.flag.retreat)return null;
+ const ally=enemies.find(o=>aidReady(o)&&sameSquad(e,o)&&!aidCaster(o.type)&&
+  range(o,e)<=SUPPORT.flag.radius&&range(o,p)+SUPPORT.flag.behind>range(e,p));
+ if(!ally)return null;
+ const q=ahead(ally,dir(p,ally),SUPPORT.flag.behind);
+ return safeFoot(q.x,q.y,e.r)&&walls.every(w=>range(q,w)>w.r+e.r)?q:null
+}
+function statueProtects(e){
+ return aidFighter(e)&&e.squadId!=null&&enemies.some(o=>o.alive&&o!==e&&o.type==='oathStatue'&&
+  o.wardTime>0&&sameSquad(e,o)&&range(e,o)<=SUPPORT.statue.radius)
+}
+function endFlagOrders(flag){
+ for(const o of enemies)if(o.cast?.orderFlag===flag.id){o.cast=null;o.wait=o.cd}
+}
+function cancelMonsterSupport(e,leave=false){
+ if(e.cast?.orderFlag!=null){e.cast=null;e.wait=e.cd}
+ if(!aidCaster(e.type))return;
+ delete e.thread;delete e.wardTime;
+ if(e.cast?.k===e.type){e.cast=null;e.wait=e.cd}
+ if(e.type==='priest'||leave&&e.type==='standardBearer'){
+  for(const q of enemies)if(q.alive&&q.summon&&q.master===e.id&&
+     (q.type==='graveMark'||q.type==='warBanner'||leave&&q.type==='shadeGuard')){
+   q.alive=false;q.life=0;
+   if(q.type==='warBanner')endFlagOrders(q)
+  }
+ }
+}
+function supportOnDefeat(e){
+ cancelMonsterSupport(e,true);
+ if(e.summon&&['warBanner','graveMark','shadeGuard'].includes(e.type))e.life=0;
+ if(e.type==='warBanner')endFlagOrders(e);
+ if(e.type==='graveMark'&&enemies[e.master]?.cast?.grave===e.id)cancelMonsterSupport(enemies[e.master]);
+ if(!aidFighter(e))return;
+ for(const o of enemies){
+  if(o.thread===e.id)delete o.thread;
+  if(o.cast?.allyId===e.id)cancelMonsterSupport(o)
+ }
+}
+function orderCharge(flag,leader){
+ const g=SUPPORT.flag;
+ if(enemies.some(o=>o.alive&&sameSquad(leader,o)&&(o.lunge||o.cast?.k==='leap'||o.cast?.z?.some(q=>q.end))))return;
+ for(const o of enemies){
+  if(!aidReady(o)||!o.aggro||!sameSquad(leader,o)||!g.melee.includes(o.type)||o.cast||o.lunge||o.guardLine||
+     o.swing>0||o.freeze>0||o.stun>0||o.rootNet>0||range(o,flag)>g.radius||range(o,p)>g.reach||!combatSight(o,p))continue;
+  if(!o.elite&&fx.some(f=>f.k==='lure'&&range(o,f)<154))continue;
+  const aim=retreatAim(o),a=dir(o,aim),lane=lungeZone(o,a,min(g.reach,range(o,aim)+g.pass),g.width);
+  if(!combatSight(o,lane)||!escapeLane([{x:o.x,y:o.y,end:lane,w:g.width}],g.wind))continue;
+  windup(o,'leap',g.wind,a,lane);
+  Object.assign(o.cast,{title:'冲锋指令',col:gold,orderFlag:flag.id});
+  o.face=cos(a)<0?-1:1;flag.ordered=true;sound('wind',o.x);break
+ }
+}
+function supportTick(e,dt){
+ if(e.type==='warBanner'&&e.summon){
+  const leader=enemies[e.master];
+  if(!leader?.alive){e.alive=false;e.life=0;endFlagOrders(e);return}
+  if(!e.ordered&&e.life>SUPPORT.flag.wind)orderCharge(e,leader);
+  return
+ }
+ if(e.type==='graveMark'&&e.summon){
+  const owner=enemies[e.master];
+  if(!owner?.alive||owner.cast?.grave!==e.id){e.alive=false;e.life=0}
+  return
+ }
+ if(e.cast?.orderFlag!=null&&(!enemies[e.cast.orderFlag]?.alive||e.stun>0||e.freeze>0))cancelMonsterSupport(e);
+ if(!aidCaster(e.type))return;
+ if(e.freeze>0||e.stun>0&&e.cast)cancelMonsterSupport(e);
+ if(e.wardTime>0){e.vx=e.vy=0;e.wardTime=max(0,e.wardTime-dt)}
+ if(e.thread!=null&&(!enemies[e.thread]?.alive||range(e,enemies[e.thread])>SUPPORT.stitch.breakAt))delete e.thread;
+ if(e.cast?.allyId!=null){
+  const o=enemies[e.cast.allyId],limit=e.type==='stitch'?SUPPORT.stitch.breakAt:SUPPORT.lamp.radius;
+  if(!aidReady(o)||range(e,o)>limit||!combatSight(e,o))cancelMonsterSupport(e)
+ }
+}
+function validEnemySupport(e,list,valid,num,int){
+ const target=id=>int(id,0,list.length-1)&&list[id],v=e.cast;
+ if(e.raised!==undefined)valid(typeof e.raised==='boolean');
+ if(e.ordered!==undefined)valid(e.type==='warBanner'&&typeof e.ordered==='boolean');
+ if(e.lampCharges!==undefined)valid(e.type==='lampHealer'&&int(e.lampCharges,0,SUPPORT.lamp.charges));
+ if(e.wardTime!==undefined)valid(e.type==='oathStatue'&&num(e.wardTime,0,SUPPORT.statue.duration));
+ if(e.thread!==undefined){const o=target(e.thread);valid(e.type==='stitch'&&aidFighter(o)&&!o.elite&&!aidCaster(o.type))}
+ if(v?.allyId!==undefined){
+  const o=target(v.allyId);
+  valid(['stitch','lampHealer'].includes(e.type)&&v.k===e.type&&aidFighter(o)&&o.alive&&o!==e&&
+   !aidCaster(o.type)&&(e.type!=='stitch'||!o.elite))
+ }
+ if(v?.k==='lampHealer')valid(v.allyId!=null&&e.lampCharges>0);
+ if(v?.grave!==undefined&&e.alive){
+  const o=target(v.grave);valid(v.k==='priest'&&o?.type==='graveMark'&&o.master===e.id&&v.z?.[0]?.anchor===v.grave)
+ }
+ if(v?.orderFlag!==undefined){
+  const o=target(v.orderFlag);
+  valid(v.k==='leap'&&SUPPORT.flag.melee.includes(e.type)&&o?.type==='warBanner'&&o.summon&&o.alive&&o.ordered&&
+   target(o.master)?.type==='standardBearer'&&sameSquad(e,list[o.master]))
+ }
+ if(e.type==='warBanner'&&e.alive){
+  valid(e.summon&&e.propUnit&&target(e.master)?.type==='standardBearer'&&list[e.master].alive&&
+   num(e.life,0,SUPPORT.flag.duration)&&typeof e.ordered==='boolean')
+ }
+ if(e.summon&&e.alive&&(e.type==='graveMark'||e.type==='shadeGuard')){
+  valid(target(e.master)?.type==='priest'&&num(e.life,0,30)&&e.propUnit===(e.type==='graveMark'))
+ }
+}
 function frontierCast(e,stage){
  const [k,title,col,wind,beats]=expedition.techniques[e.type];
- const a=dir(e,p),side=a+PI/2,origin={x:e.x,y:e.y},aim={x:p.x,y:p.y};
+ const aim=retreatAim(e,encounterRules.intercept[k]||0);
+ const a=dir(e,aim),side=a+PI/2,origin={x:e.x,y:e.y};
  let steps=beats,d=stage?.76:wind,z=[],extra={};
  const disc=(q,r,props={})=>z.push({x:q.x,y:q.y,r,inner:0,...props});
- const ray=(from,to,w,props={})=>z.push({x:from.x,y:from.y,end:{x:to.x,y:to.y},angle:dir(from,to),w,...props});
+ const ray=(from,to,w,props={})=>z.push(enemyRay(k,from,to,w,props));
  const rush=(angle,len,w)=>{
   let end=lungeZone(e,angle,len,w);ray(origin,end,w);extra.rush=true
  };
@@ -11821,24 +12372,38 @@ function frontierCast(e,stage){
   case 'ashSpear':ray(origin,ahead(e,a,123),12);break;
   case 'digger':disc(aim,33);break;
   case 'disc':
-   if(!stage)e.bladeEnd=ahead(e,a,225);
+   if(!stage)e.bladeEnd=combatRayEnd(e,a,225);
    ray(stage?e.bladeEnd:origin,stage?e.discStart:e.bladeEnd,12);
    if(!stage)e.discStart=origin;break;
-  case 'trapper':for(let j=-2;j<=2;j++)ray(origin,ahead(e,a+j*.16,188),11);break;
+  case 'trapper':for(let j=-2;j<=2;j++)ray(origin,ahead(e,a+j*.16,max(188,range(e,aim)+4)),11);break;
   case 'shell':case 'stag':case 'emberLizard':
    rush(a,min(range(e,p)+31,201),k==='shell'?19:15);break;
   case 'miner':
    if(!stage){e.miningStart=origin;disc(ahead(e,a,35),39)}
    else ray(e.miningStart,ahead(e.miningStart,e.heading,163),19);break;
   case 'toad':disc(shorePoint(p.x,p.y,10),37);extra.jump={x:z[0].x,y:z[0].y};break;
+  case 'standardBearer':case 'oathStatue':{
+   const flag=k==='standardBearer',g=flag?SUPPORT.flag:SUPPORT.statue;
+   if((flag?bannerUp(e):e.wardTime>0)||!enemies.some(o=>aidReady(o)&&o!==e&&sameSquad(e,o)&&range(e,o)<=g.radius)){
+    windup(e,'volley',e.wind,a);return
+   }
+   const q=flag?ahead(e,a,e.r+F.warBanner[7]+4):origin;
+   disc(flag&&safeFoot(q.x,q.y,F.warBanner[7])&&combatSight(e,q)&&walls.every(w=>range(q,w)>w.r+F.warBanner[7])?q:origin,g.radius);break
+  }
+  case 'lampHealer':{
+   const ally=e.lampCharges>0&&monsterAidTarget(e);
+   if(!ally){windup(e,'volley',e.wind,a);return}
+   extra.allyId=ally.id;disc(ally,ally.r);break
+  }
   case 'stitch':{
-   const ally=enemiesUp().filter(o=>o!==e&&!o.elite&&!o.boss&&!o.summon&&!['stitch','mimic'].includes(o.type)&&range(e,o)<126).sort((a,b)=>a.hp-b.hp)[0];
-   if(ally)e.thread=ally.id;
-   disc(aim,29);break
+   delete e.thread;
+   const ally=monsterAidTarget(e,true);
+   if(ally)extra.allyId=ally.id;
+   disc(aim,SUPPORT.stitch.blast);break
   }
   case 'stalker':{
    const s=pick([-1,1]);
-   for(let j of [s,-s])ray(ahead(p,side,68*j),ahead(p,side,-13*j),12,{fake:j!==s});
+   for(let j of [s,-s])ray(ahead(aim,side,68*j),ahead(aim,side,-13*j),12,{fake:j!==s});
    extra.jump=shorePoint(z[0].x,z[0].y,11);break
   }
   case 'duelist':if(!stage)ray(e,ahead(e,a,137),13);else disc(e,68);break;
@@ -11850,15 +12415,16 @@ function frontierCast(e,stage){
     ray(tree,ahead(ahead(p,side,38*j),a,87),8,{anchor:tree.id})
    }break;
   case 'priest':{
-   const body=enemies.find(o=>!o.alive&&!o.summon&&!o.raised&&range(o,e)<198);
+   const g=SUPPORT.priest,eligible=o=>!o.alive&&aidFighter(o)&&!o.raised&&range(o,e)<g.radius;
+   const body=!shadeSlotsFull(e)&&(enemies.find(o=>eligible(o)&&sameSquad(e,o))||enemies.find(eligible));
    if(body){
     const marker=post('graveMark',body);extra.grave=marker.id;body.raised=true;
-    disc(marker,38,{anchor:marker.id})
-   }else disc(aim,36);
+    disc(marker,g.blast,{anchor:marker.id})
+   }else disc(aim,g.fallback);
    break
   }
   case 'overseer':
-   if(!stage){e.smash=ahead(e,a,30);ray(e,ahead(e,a,196),12)}
+   if(!stage){e.smash=ahead(e,a,30);ray(e,ahead(e,a,max(196,range(e,aim)+4)),12)}
    else disc(e.smash,51);break;
   case 'mirrorLord':{
    if(!stage)e.lenses=[-1,1].map(j=>post('lens',ahead(ahead(p,side,59*j),a,-52)).id);
@@ -11905,7 +12471,8 @@ function frontierCast(e,stage){
    extra.pendulum=angle;break
   }
  }
- if(!escapeLane(z,d)){
+ if(!aidChannel(k)&&!escapeLane(z,d)){
+  if(extra.grave!=null)cancelMonsterSupport(e);
   e.wait=e.cd;windup(e,'slash',e.wind,a,{...ahead(e,a,34),r:28});return
  }
  e.face=cos(a)<0?-1:1;
@@ -11913,7 +12480,28 @@ function frontierCast(e,stage){
 }
 function frontierRelease(e,v){
  const {k,a,z,stage,col,steps}=v;
+ if((aidCaster(k)||v.crystal)&&(!e.alive||e.cast!==v||e.freeze>0||e.stun>0))return;
  e.cast=null;e.swing=.33;e.wait=e.cd;
+ if(k==='standardBearer'){
+  if(bannerUp(e))return;
+  const flag=conjure('warBanner',z[0],SUPPORT.flag.duration,e);
+  flag.ordered=false;orderCharge(flag,e);burst(flag.x,flag.y-12,gold,8);return
+ }
+ if(k==='oathStatue'){
+  e.vx=e.vy=0;e.wardTime=SUPPORT.statue.duration;e.wait=e.wardTime+SUPPORT.statue.gap;
+  burst(e.x,e.y-12,col,10);return
+ }
+ if(v.allyId!=null){
+  const ally=enemies[v.allyId],stitch=k==='stitch',g=stitch?SUPPORT.stitch:SUPPORT.lamp;
+  if(!aidReady(ally)||aidCaster(ally.type)||range(e,ally)>(stitch?g.breakAt:g.radius)||!combatSight(e,ally))return;
+  if(stitch&&!ally.elite)e.thread=ally.id;
+  if(k==='lampHealer'&&e.lampCharges>0&&ally.hp<ally.max){
+   const heal=min(ally.max-ally.hp,max(1,round(ally.max*g.heal)));
+   ally.hp+=heal;e.lampCharges--;burst(ally.x,ally.y-13,'#90ffca',10);
+   label(ally.x,ally.y-ally.h,'+'+heal,'#90ffca',12)
+  }
+ }
+ if(k==='lampHealer')return;
  const live=z.filter(activeShape);
  if(v.rush){
   const q=z[0];
@@ -11923,10 +12511,15 @@ function frontierRelease(e,v){
  if(v.jump){Object.assign(e,v.jump);confine(e)}
  if(v.seedPool){effect('pool',z[0],6,{owner:e,tick:.85,r:33,col});e.seq--}
  if(k==='toad')effect('mud',z[0],2.6,{r:z[0].r});
- if(v.grave!=null&&enemies[v.grave]?.alive){conjure('shadeGuard',enemies[v.grave],6,e);enemies[v.grave].alive=false}
+ if(k==='priest'&&v.grave!=null){
+  const marker=enemies[v.grave];
+  if(!marker?.alive||marker.type!=='graveMark'||marker.master!==e.id)return;
+  if(!shadeSlotsFull(e))conjure('shadeGuard',marker,SUPPORT.priest.duration,e);
+  marker.life=0;marker.alive=false
+ }
  let hit=false;
  for(const q of live){
-  if(touchesShape(q,p))hit=true;
+  if(castConnects(k,q,p))hit=true;
   if(q.end)effect('bladeRay',q,.31,{end:q.end,col,w:q.w});
   else{effect('crest',q,.47,{col,r:q.r,inner:0,kind:k==='digger'?'hail':k==='magmaWyrm'?'melt':k});burst(q.x,q.y-6,col,6)}
  }
@@ -11934,11 +12527,15 @@ function frontierRelease(e,v){
   if(hit&&p.inv<=0&&!p.guard){trip.flags.slow=1.9;label(p.x,p.y-55,'缚足',col,11)}
  }else{
   const hook=k==='overseer'&&!stage||k==='lanternQueen'&&e.angry&&!stage;
-  const pull=hook&&touchesShape(z[0],p)&&!p.guard&&p.inv<=0;
+  const caught=hook&&castConnects(k,z[0],p),pull=caught&&!p.guard&&p.inv<=0;
   if(hit)hurt(e.dmg,a,e,false,k);
   if(home||!e.alive||e.stun>0)return;
   if(pull){const center=k==='overseer'?e.smash:e.lights[2];move(p,dir(p,center),min(114,range(p,center)))}
-  if(hook&&!touchesShape(z[0],p)&&!pull&&k==='lanternQueen'){e.stun=1.15;label(e.x,e.y-e.h,'缠住灯柱',col,10)}
+  if(hook&&!caught&&k==='lanternQueen'){e.stun=1.15;label(e.x,e.y-e.h,'缠住灯柱',col,10)}
+ }
+ if(v.crystal){
+  e.stun=max(e.stun,GUARD_RULES.shell.stagger);
+  label(e.x,e.y-e.h-10,'开壳 · 失衡',GUARD_RULES.crystalColor,10)
  }
  if(k==='magmaWyrm'&&!stage||k==='bellKeeper'&&stage+1===steps){
   e.wait+=.75;effect('crest',e,.54,{col:cream,r:32,inner:4});
@@ -11953,25 +12550,26 @@ function specialCast(e,stage=0){
  if(frontier[e.type])return frontierCast(e,stage);
  const [k,title,col,wind,steps]=expedition.techniques[e.type];
  const d=(stage?(k==='wolf'||k==='rushClaw'?.56:k==='melt'?.52:.76):wind)*(e.angry?.88:1);
- const a=dir(e,p),origin={x:e.x,y:e.y},target={x:p.x,y:p.y},z=[];
+ const a=dir(e,p),origin={x:e.x,y:e.y},target=retreatAim(e,encounterRules.intercept[e.type]||0),z=[];
  const circle=(q,r,inner=0)=>z.push({...q,r,inner});
  const laneAt=(q,angle,n,w,dual=false)=>{
   let v=cos(angle)*n,h=sin(angle)*n*depth;
-  z.push({x:q.x-(dual?v:0),y:q.y-(dual?h:0),end:{x:q.x+v,y:q.y+h},w,angle})
+  z.push(enemyRay(k,{x:q.x-(dual?v:0),y:q.y-(dual?h:0)},{x:q.x+v,y:q.y+h},w))
  };
  const along=(q,angle,n)=>({x:q.x+cos(angle)*n,y:q.y+sin(angle)*n*depth});
  let details={};
  switch(k){
   case 'wolf':case 'rushClaw':{
    let l=min(k==='wolf'?274:146,range(e,p)+36);
+   l=min(l,combatBlockDistance(e,a,l,min(e.r,11),true));
    for(let i=0;i<l;i+=5){
     let q=along(origin,a,i);
     if(!safeFoot(q.x,q.y,11)){l=max(0,i-5);break}
    }
    laneAt(origin,a,l,k==='wolf'?21:13);break
   }
-  case 'gaze':laneAt(origin,a,332,14);break;
-  case 'barrage':for(let i of [-1,0,1])laneAt(origin,a+i*.31,294,8);break;
+  case 'gaze':laneAt(origin,a,encounterRules.replyReach.eye,14);break;
+  case 'barrage':for(let i of [-1,0,1])laneAt(origin,a+i*.31,encounterRules.replyReach.archer,8);break;
   case 'reapArc':circle(origin,71);break;
   case 'echoRing':circle(origin,128,33);break;
   case 'bastion':circle(along(origin,a,45),56);break;
@@ -12019,7 +12617,7 @@ function specialRelease(e,v){
  for(let q of z){
   if(q.end){
    effect('bladeRay',q,charge?.29:.42,{end:q.end,col,w:q.w,kind:k});
-   if(!charge&&withinLane(q,q.end,p,q.w+3))hit=true
+   if(!charge&&castConnects(k,q,p))hit=true
   }else{
    let r=range(q,p);
    if(r<=q.r+3&&r>=q.inner)hit=true;
@@ -12042,6 +12640,7 @@ function windup(e,k,d,a,area){
  }
 }
 function lungeZone(e,a,l,w){
+ l=min(l,combatBlockDistance(e,a,l,min(e.r,11),true));
  for(let i=0;i<l;i+=4)if(!safeFoot(e.x+i*cos(a),e.y+i*sin(a)*depth,11)){l=max(0,i-4);break}
  let x=e.x+l*cos(a),y=e.y+l*sin(a)*depth;
  return {x,y,l,w,kind:'lane'}
@@ -12051,13 +12650,16 @@ function withinLane(start,end,obj,w){
  let k=clamp(((obj.x-start.x)*dx+(obj.y-start.y)*dy/depth)/max(1,dx*dx+dy*dy),0,1);
  return hypot(obj.x-start.x-k*dx,(obj.y-start.y)/depth-k*dy)<w
 }
+const enemyOrbLife=3.3,enemyOrbContact=10;
+function enemyOrbSpec(e){return {r:e.boss?7:5,v:e.boss?139:e.type==='archer'?184:116}}
 function attack(e){
  if(e.cast.z){specialRelease(e,e.cast);return}
  let {k,a,area:z,angles}=e.cast;
  sound(e.boss&&k!=='volley'?'boss':k==='volley'?'spell':'enemy',e.x);
  e.cast=null;e.swing=.27;e.wait=e.cd*(e.angry?.72:1);
  if(k==='volley'){
-  for(let angle of angles)orbs.push({x:e.x,y:e.y,a:angle,r:e.boss?7:5,v:e.boss?139:e.type==='archer'?184:116,owner:e,age:0});
+  const spec=enemyOrbSpec(e);
+  for(let angle of angles)orbs.push({x:e.x,y:e.y,a:angle,...spec,owner:e,age:0});
   burst(e.x,e.y-21,e.boss?'#ff5925':'#da69ff',10)
  }else if(k==='leap'){
   e.lunge={from:{x:e.x,y:e.y},to:z,time:.16,a};
@@ -12077,15 +12679,16 @@ function attack(e){
 }
 function enemyStep(e,dt){
  if(!e.alive)return;
- if(e.life!=null&&(e.life-=dt)<=0){e.alive=false;return}
+ if(e.life!=null&&(e.life-=dt)<=0){e.alive=false;if(e.type==='warBanner')endFlagOrders(e);return}
+ if(aidCaster(e.type)||e.type==='warBanner'||e.type==='graveMark'||e.cast?.orderFlag!=null)supportTick(e,dt);
  if(e.propUnit){e.flash-=dt;return}
- if(e.thread!=null&&(!enemies[e.thread]?.alive||range(e,enemies[e.thread])>135))delete e.thread;
  if(e.sealTime>0)e.sealTime-=dt;
  if(e.sigilTime>0)e.sigilTime=max(0,e.sigilTime-dt);
  updateEnemyStatuses(e,dt);
  if(!e.alive)return;
  if(e.delay>0){e.delay-=dt;if(e.delay<=0)effect('death',e,.3,{r:26});return}
  if(e.type==='mimic'){mimicStep(e,dt);return}
+ tickEncounter(e,dt);
  if(!e.aggro&&(abs(e.x-p.x)>475||abs(e.y-p.y)>308)&&e.burn<=0&&!e.cast&&!e.lunge&&range(e,e.home)<10)return;
  if(e.recoil)e.recoil.age+=dt;
  if(e.ghostHp>e.hp&&e.flash<.01)e.ghostHp=max(e.hp,e.ghostHp-dt*e.max*1.65);
@@ -12095,6 +12698,11 @@ function enemyStep(e,dt){
  if((e.poise||0)>0&&(e.poiseDecay-=dt)<=0){e.poise=max(0,e.poise-1);e.poiseDecay=4}
  if(!e.alive)return;
  if(e.trainingPost){stepTrainingPost(e,dt);return}
+ stepEnemyGuard(e,dt);
+ if(e.guardLine){
+  if(e.type==='warden')return;
+  e.wait=max(e.wait,dt*2)
+ }
  if(e.freeze>0){e.step=0;return}
  if(e.highVoltage>0&&skillRank('thunderChain')>=2)dt*=1-GR.thunderChain.slow;
  e.x+=e.vx*dt;e.y+=e.vy*dt;e.vx*=Math.exp(-12*dt);e.vy*=Math.exp(-12*dt);confine(e);
@@ -12106,7 +12714,14 @@ function enemyStep(e,dt){
   e.x=l.from.x+(l.to.x-l.from.x)*k;e.y=l.from.y+(l.to.y-l.from.y)*k;confine(e);
   if(withinLane(l.from,e,p,l.to.w+4)&&!l.done){hurt(e.dmg,l.a,e,false,'leap');l.done=true}
   if(l.col)burst(e.x,e.y-18,l.col,2,.48);
-  if(l.time<=0){e.lunge=null;if(l.next&&e.alive&&e.stun<=0)specialCast(e,l.next)}return
+  if(l.time<=0){
+   e.lunge=null;
+   if(l.next&&e.alive&&e.stun<=0)specialCast(e,l.next);
+   else if(!l.done&&encounterRules.sprint[e.type]){
+    e.stun=max(e.stun,encounterRules.pounceRecovery);e.pursuit=0;
+    label(e.x,e.y-e.h-10,'扑空','#ffcd86',10)
+   }
+  }return
  }
  if(e.cast){
   if(e.cast.k==='gravity'&&!p.inv&&!p.guard){
@@ -12116,10 +12731,10 @@ function enemyStep(e,dt){
   e.step=0;e.cast.age+=dt;if(e.cast.age>=e.cast.d){const wasCounter=e.cast.counter;attack(e);if(wasCounter){e.unstoppable=0;e.counterReady=false}}return
  }
  const lure=!e.elite&&!e.boss&&fx.find(f=>f.k==='lure'&&range(e,f)<154),target=lure||p;
- let a=dir(e,target),d=range(e,target),isMage=['cult','archer','eye','oracle','matron','disc','stitch','trapper','huntsman','priest','mirrorLord','digger'].includes(e.type);
+ let a=dir(e,target),d=range(e,target),isMage=['cult','archer','eye','oracle','matron','disc','stitch','trapper','huntsman','priest','mirrorLord','digger','standardBearer','lampHealer','oathStatue'].includes(e.type);
  const isFlanker=['hound','bat','stag','stalker'].includes(e.type);
  if(e.counterReady&&e.unstoppable>0&&!lure){
-  if(d<=max(e.reach+36,92)&&lineClear(e,p)){
+  if(d<=max(e.reach+36,92)&&combatSight(e,p)){
    e.counterReady=false;
    windup(e,'slam',.78,a,{x:e.x,y:e.y,r:min(86,e.reach+26)});
    if(e.cast)e.cast.counter=true;
@@ -12127,10 +12742,10 @@ function enemyStep(e,dt){
   }
   if(d>175){e.counterReady=false;e.unstoppable=0}
  }
- if(!e.aggro&&range(route.entry,p)>84&&d<(e.boss?242:e.elite?197:isMage?209:160)&&lineClear(e,p)){
-  e.aggro=true;e.wait=.32;if(e.boss)bossHitTaken=false;label(e.x,e.y-e.h-10,'!',e.boss?'#ff8260':'#ffe7b1',11)
+ if(!e.aggro&&!e.returning&&range(route.entry,p)>84&&d<(e.boss?242:e.elite?197:isMage?209:160)&&combatSight(e,target)){
+  if(lure)e.aggro=true;else alertEncounter(e,false);
+  e.wait=.32;if(e.boss)bossHitTaken=false;label(e.x,e.y-e.h-10,'!',e.boss?'#ff8260':'#ffe7b1',11)
  }
- if(e.aggro&&(d>374||range(e,e.home)>(e.boss?420:370))){e.aggro=false;e.poise=e.unstoppable=e.coordWait=0;e.counterReady=false}
  if(!e.aggro){
   let back=range(e,e.home);
   if(back>9){
@@ -12160,11 +12775,13 @@ function enemyStep(e,dt){
  };
  let technique=expedition.techniques[e.type];
  let special=technique&&e.seq%(e.boss&&e.angry?3:e.boss?4:3)===(['hound','cult','knight'].includes(e.type)?1:0);
- if(e.wait<=0&&special&&!lure&&d<=technique[5]&&lineClear(e,p)){
+ const visible=combatSight(e,target);
+ if(!lure&&visible&&technique&&e.wait<=0&&respondAtRange(e,d,a,technique))return;
+ if(e.wait<=0&&special&&!lure&&d<=technique[5]&&visible){
   if(controlBusy(e)||squadBusy()){e.coordWait=(e.coordWait||0)+.18;e.wait=.18;return}
   e.coordWait=0;e.seq++;specialCast(e);return
  }
- if(e.wait<=0&&(d<=e.reach||e.boss&&d<265)&&lineClear(e,p)){
+ if(e.wait<=0&&(d<=e.reach||e.boss&&d<265)&&visible){
   if(!lure&&squadBusy()){e.coordWait=(e.coordWait||0)+.22;e.wait=.22;return}
   e.coordWait=0;
   const turn=e.seq++,scale=e.angry?.77:1;
@@ -12213,26 +12830,21 @@ function enemyStep(e,dt){
   }
   return
  }
- let moveTarget=target;
- if(!lure&&isFlanker&&d>e.reach*.8&&d<200){
-  const frontAlly=enemies.some(q=>q!==e&&q.alive&&q.aggro&&!q.boss&&range(q,p)<110);
-  if(frontAlly){
-   const side=e.id%2?1:-1,flankPt=ahead(p,dir(p,e)+side*1.05,min(92,e.reach+14));
-   if(safeFoot(flankPt.x,flankPt.y,e.r))moveTarget=flankPt
-  }
- }else if(!lure&&['warden','centurion'].includes(e.type)&&d>58){
-  const backAlly=enemies.find(q=>q!==e&&q.alive&&q.aggro&&['ashSpear','archer','cult','eye'].includes(q.type)&&range(q,e)<195);
-  if(backAlly){
-   const guardPt={x:(p.x+backAlly.x)/2,y:(p.y+backAlly.y)/2};
-   if(safeFoot(guardPt.x,guardPt.y,e.r))moveTarget=guardPt
-  }
+ let goal=null,pace=1;
+ if(!lure){
+  if(isFlanker){pace=beginChase(e,d);goal=flankDestination(e,d)}
+  else if(['warden','centurion','knight'].includes(e.type)&&d>58)goal=guardDestination(e);
+  else if(isMage)goal=supportGoal(e,target)||(!visible&&seekFireLane(e,d))
  }
- let ma=dir(e,moveTarget),detour=steer(e,moveTarget),walk=detour!==null||d>e.reach*.76?1:isMage&&d<94?-.76:0;
+ const moveTarget=goal||target,ma=dir(e,moveTarget),detour=steer(e,moveTarget);
+ let walk=goal?(range(e,goal)>8?1:0):detour!==null||!visible||d>e.reach*.76?1:isMage&&d<94?-.76:0;
  if(e.boss&&!isMage&&d<43)walk=0;
  if(walk){
   let drift=e.type==='bat'?.46:.14;
   const slow=e.rootNet>0?0:e.trapSlow>0?GR.backstepTrap.rate:e.frostSlow>0?.65:e.plagueSlow>0?GR.plagueNova.rate:1;
-  move(e,detour??(ma+sin(e.id*3+elapsed*2.2)*drift),e.speed*dt*walk*terrainRate(e)*min(slow,minionSlow(e)));
+  // A pursuit and a war banner cannot multiply each other. A deployed statue is rooted.
+  const boost=pace>1?pace:supportTravel(e);
+  move(e,detour??(ma+sin(e.id*3+elapsed*2.2)*drift),e.speed*dt*walk*terrainRate(e)*min(slow,minionSlow(e))*boost*enemyGuardWalk(e));
   e.walk+=dt*(e.type==='hound'?16:9);e.step=sin(e.walk)
  }else e.step=0
 }
@@ -12240,7 +12852,7 @@ function enemyStep(e,dt){
 function separate(){
  let all=[p,...enemiesUp().filter(e=>nearScreen(e,106))];
  for(let i=1;i<all.length;i++){
-  let e=all[i];if(e.trainingPost||e.propUnit||e.type==='mimic'||e.lunge||e.cast||e.freeze>0)continue;
+  let e=all[i];if(e.trainingPost||e.propUnit||e.type==='mimic'||e.lunge||e.cast||e.freeze>0||e.wardTime>0||!enemyGuardWalk(e))continue;
   for(let j=0;j<all.length;j++){
    if(j===i||(j===0&&p.inv>0))continue;
    let q=all[j],d=range(e,q),gap=(q.r||10)+e.r+1;
@@ -12903,7 +13515,9 @@ function step(dt){
  }
  tickBoons(dt);
  if(recallStep(dt)||riftStep(dt))return;
+ const lastX=p.x,lastY=p.y;
  heroStep(dt);
+ sampleTrail(lastX,lastY,dt);
  if(playerMinions.length)stepPlayerMinions(dt);
  if(playerProjectiles.length)stepPlayerProjectiles(dt);
  for(let f of fx){
@@ -12914,13 +13528,13 @@ function step(dt){
   if(f.k==='glyphWave')stepSkyWave(f);
   if(f.k==='lure'&&f.decoy&&bonus.decoy>=2&&(f.tick-=dt)<=0){
    f.tick=perk('decoy','pulse');effect('crest',f,.4,{r:80,inner:0,col:'#a58cff'});
-   for(const e of enemiesUp())if(!e.boss&&!e.elite&&range(f,e)<=154)e.aggro=true
+   for(const e of enemiesUp())if(!e.returning&&!e.boss&&!e.elite&&range(f,e)<=154)e.aggro=true
   }
   if(f.k==='butterfly'){
    f.x=p.x+cos(f.age*4)*26;f.y=p.y+sin(f.age*4)*16;
    if((f.tick-=dt*summonSpeed(stat()))<=0){
     f.tick+=1;const e=closest(p);
-    if(e){effect('bladeRay',f,.2,{end:{x:e.x,y:e.y},w:3,col:'#ce97ff'});
+    if(e&&combatSight(f,e)){effect('bladeRay',f,.2,{end:{x:e.x,y:e.y},w:3,col:'#ce97ff'});
      damage(e,perk('summonFrenzy','mul'),0,0,false,true,'pulse',null,null,{...gmExtra('秘法灵蝶'),summon:true})}
    }
   }
@@ -12998,7 +13612,7 @@ function step(dt){
    f.tick-=dt*(f.glyph==='B'?1:summonSpeed(stat()));
    while(f.left>0&&f.tick<=0){
     f.tick+=f.interval||.5;f.left--;
-    const tE=enemiesUp().filter(e=>range(p,e)<=f.r+e.r).sort((a,b)=>range(p,a)-range(p,b))[0];
+    const tE=minionTarget(p,f.r,enemiesUp());
     if(tE){
      effect('bladeRay',p,.24,{end:{x:tE.x,y:tE.y},w:4,col:'#c796ff'});
      sound('cut',tE.x,1.35);
@@ -13014,13 +13628,17 @@ function step(dt){
   separate();
   orbs=orbs.filter(o=>{
    if(home||!o.owner)return false;
-   o.age+=dt;o.x+=cos(o.a)*o.v*dt;o.y+=sin(o.a)*o.v*dt*depth;
-   if(p.act?.spin&&p.act.weapon==='spear'&&range(o,p)<WR.spear.spinRadius+o.r){
-    effect('bladeRay',o,.24,{end:{x:o.owner.x,y:o.owner.y},w:3,col:'#b0fbff'});
-    damage(o.owner,WR.spear.deflect,o.a+PI,0,false,true,'pulse',null,null,gmExtra('长枪弹返'));sound('parry',o.x);return false
+   const dist=o.v*min(dt,max(0,enemyOrbLife-o.age));
+   if(combatBlockDistance(o,o.a,dist,o.r)!==Infinity)return false;
+   o.age+=dt;o.x+=cos(o.a)*dist;o.y+=sin(o.a)*dist*depth;
+   if(p.act?.spin&&p.act.weapon==='spear'&&range(o,p)<WR.spear.spinRadius+o.r&&combatSight(o,p)){
+    const end=combatRayEnd(o,dir(o,o.owner),range(o,o.owner));
+    effect('bladeRay',o,.24,{end,w:3,col:'#b0fbff'});
+    if(combatSight(o,o.owner))damage(o.owner,WR.spear.deflect,o.a+PI,0,false,true,'pulse',null,null,gmExtra('长枪弹返'));
+    sound('parry',o.x);return false
    }
-   if(range(o,p)<o.r+10){hurt(o.owner.dmg,o.a,o.owner,true);return false}
-   return o.age<3.3&&o.x>10&&o.x<W-10&&o.y>MINY-18&&o.y<MAXY+14
+   if(range(o,p)<o.r+enemyOrbContact&&combatSight(o,p)){hurt(o.owner.dmg,o.a,o.owner,true);return false}
+   return o.age<enemyOrbLife&&o.x>10&&o.x<W-10&&o.y>MINY-18&&o.y<MAXY+14
   });
   if(home){orbs=[];return}
   if(modal)return;
@@ -13085,8 +13703,43 @@ function warningRing(q,v,k){
   line(x+cos(a)*12,y+sin(a)*8,x-cos(a)*12,y-sin(a)*8,'#dcfbffbc')
  }
 }
+function drawEnemyGuard(e){
+ const v=e.cast,g=enemyGuardState(e);
+ if(!g){
+  if(e.type==='shell'&&v?.k==='shell'){
+   const r=GUARD_RULES.shell,n=v.crystal?r.hits:v.shellHits||0;
+   for(let i=0;i<r.hits;i++){
+    const x=e.x+(i-(r.hits-1)/2)*8,y=e.y-e.h-16;
+    poly(ink,x-4,y,x,y-6,x+4,y,x,y+5);
+    poly(i<n?GUARD_RULES.crystalColor:'#514164',x-3,y,x,y-5,x+3,y,x,y+4)
+   }
+  }
+  return
+ }
+ const s=guardSegment(e,g),wall=e.type==='warden',h=wall?23:15,col=GUARD_RULES.lineColor;
+ const left=s.x-s.ny*s.width,top=s.y+s.nx*s.width*depth,right=s.x+s.ny*s.width,bottom=s.y-s.nx*s.width*depth;
+ poly('#28598685',left,top,right,bottom,right,bottom-h,left,top-h);
+ line(left,top,right,bottom,ink,5);line(left,top,right,bottom,col,2);
+ line(left,top-h,right,bottom-h,'#e7fcff',2);
+ const count=wall?6:2;
+ for(let i=0;i<=count;i++){
+  const x=mixNum(left,right,i/count),y=mixNum(top,bottom,i/count);
+  line(x,y,x,y-h,i&&i<count?'#baf2ff8a':col,2);
+  if(i===0||i===count)glint(x,y-h,3,col)
+ }
+ const x=s.x,y=s.y-h/2;
+ poly(ink,x-7,y-6,x+7,y-6,x+6,y+3,x,y+8,x-6,y+3);
+ poly('#2675a4',x-5,y-4,x+5,y-4,x+4,y+2,x,y+6,x-4,y+2);
+ line(x,y-4,x,y+4,cream,2);
+ const bar=wall?41:31,y0=e.y-e.h-14;
+ rect(e.x-bar/2-1,y0-1,bar+2,5,ink);rect(e.x-bar/2,y0,bar*unit(g.hp/guardCapacity(e)),3,col);
+ for(let i=1;i<4;i++)rect(e.x-bar/2+bar*i/4,y0,1,3,'#20455c')
+}
 function warningStrip(q,v,k){
- let {x,y,w,end,angle:a}=q,col=v.col,u=sin(a)*w,b=-cos(a)*w*depth;
+ let {x,y,w,end,angle:a}=q;
+ if(v.rush||v.k==='wolf'||v.k==='rushClaw')w+=4;
+ else if(directRaySkills.has(v.k))w+=3;
+ let col=v.col,u=sin(a)*w,b=-cos(a)*w*depth;
  let quad=[x-u,y-b,end.x-u,end.y-b,end.x+u,end.y+b,x+u,y+b];
  poly(col+(k>.82?'68':'37'),...quad);
  path(col,...quad,x-u,y-b);
@@ -13116,9 +13769,28 @@ function casting(e,v,k){
   oval(X,Y,r,r,col);oval(X,Y,r*.55,r*.55,cream);glint(X,Y,r*1.6,white)
  }
 }
+function drawSupportArea(e,v){
+ if(!inSight(e))return;
+ const flag=e.type==='warBanner'||v?.k==='standardBearer';
+ const g=flag?SUPPORT.flag:SUPPORT.statue,tone=flag?'#ffc066':'#80e4ff';
+ const q=flag&&v?v.z[0]:e,r=g.radius,progress=v?unit(v.age/v.d):unit((flag?e.life:e.wardTime)/g.duration);
+ ring(q.x,q.y,r,r*depth,tone+'80');
+ if(v)ring(q.x,q.y,r,r*depth,tone,-PI/2,-PI/2+TAU*progress,2);
+ else ring(q.x,q.y,18,18*depth,tone,-PI/2,-PI/2+TAU*progress,2);
+ for(let i=0;i<12;i++){
+  const a=i*TAU/12,x=q.x+cos(a)*r,y=q.y+sin(a)*r*depth;
+  if(flag)poly(tone,x-2,y-3,x+4,y,x-2,y+3);
+  else poly(tone,x-3,y-2,x+3,y-2,x+3,y+1,x,y+4,x-3,y+1)
+ }
+}
 function telegraph(e){
  let {x,y,cast:v}=e;
  if(e.delay>0){if(e.delay<.8)marker(x,y,20,1-e.delay/.8);return}
+ if(e.type==='warBanner'||e.wardTime>0)drawSupportArea(e);
+ if(aidChannel(v?.k)){
+  if(v.k!=='lampHealer')drawSupportArea(e,v);
+  return
+ }
  if(!v)return;
  let k=v.age/v.d,z=v.area;
  if(v.z){
@@ -13131,8 +13803,10 @@ function telegraph(e){
   if(v.pendulum!=null){let tip=ahead(e,v.pendulum,61);line(x,y-33,tip.x,tip.y,gold,2);oval(tip.x,tip.y,6,6,cream)}
   return
  }
- if(v.k==='volley')for(let a of v.angles)lane(x,y,{x:x+cos(a)*157,y:y+sin(a)*157*depth},3,k);
- else if(v.k==='leap')lane(x,y,z,z.w,k);
+ if(v.k==='volley'){
+  const spec=enemyOrbSpec(e);
+  for(let a of v.angles)lane(x,y,combatRayEnd(e,a,spec.v*enemyOrbLife,spec.r),spec.r+enemyOrbContact,k)
+ }else if(v.k==='leap')lane(x,y,z,z.w+4,k);
  else for(let r of v.k==='graves'?z:[z])marker(r.x,r.y,r.r,k)
 }
 function drawShadow(o){
@@ -13248,6 +13922,43 @@ function drawFrontier(e,angle,b){
   rect(-6,-60,16,4,night);rect(3,-59,5,2,col);shard(1,-28,8);glow(0,-29,26,col,.4);return
  }
  if(k==='graveMark'){rect(-10,-23,20,24,'#675873');oval(0,-22,10,9,'#95859f');rect(-7,-22,14,19,'#302338');shard(0,-17,4);return}
+ if(k==='standardBearer'||k==='warBanner'){
+  const planted=k==='warBanner',x=planted?0:-9,y=(planted?-40:-48)+round(2*sin(t*3+e.id))-u*5;
+  if(planted){oval(0,-2,12,5,ink);rect(-8,-6,16,5,'#874945');rect(-5,-7,10,2,gold)}
+  else skeleton(e.step,false,angle);
+  line(x,0,x,y,ink,5);line(x,0,x,y,gold,2);shard(x,y,3,'#ffcb69');
+  const tip=x-(planted?26:19),sway=round(sin(t*6+e.id)*2);
+  poly(ink,x,y+2,tip-2,y+4+sway,tip+3,y+11,tip-2,y+21+sway,x,y+18);
+  poly('#bd4538',x-1,y+3,tip,y+5+sway,tip+6,y+11,tip,y+19+sway,x-1,y+16);
+  path('#ffcb69',tip,y+5+sway,x-1,y+3,x-1,y+16,tip,y+19+sway);
+  poly(cream,x-9,y+5,x-5,y+12,x-9,y+10,x-13,y+13);return
+ }
+ if(k==='lampHealer'){
+  mage(b,e.cast);
+  path('#89f7ce',-13,-25+b,1,-44+b,12,-28+b);
+  for(let i=0;i<SUPPORT.lamp.charges;i++){
+   const x=(i?1:-1)*18,y=-25+b-6*u+2*sin(t*4+i*PI);
+   line(0,-40+b,x,y-7,gold);rect(x-6,y-8,12,15,ink);
+   rect(x-6,y-7,12,2,gold);rect(x-6,y+4,12,2,gold);
+   if(i<e.lampCharges){oval(x,y,4,5,'#8dffcb');glow(x,y,12,'#8dffcb',.55);rect(x-1,y-3,2,5,white)}
+  }
+  return
+ }
+ if(k==='oathStatue'){
+  const raised=e.wardTime>0?1:u,stone='#716c88',light='#b6bfd0';
+  rect(-17,-10,34,11,ink);rect(-15,-8,30,6,stone);rect(-14,-9,28,2,light);
+  poly(ink,-13,-9,-9,-25,-16,-35,0,-42,16,-35,9,-25,13,-9);
+  poly(stone,-10,-10,-8,-24,0,-32,8,-24,10,-10);
+  for(const j of [-1,1]){
+   const y=-23-12*raised;
+   poly(ink,j*9,-30,j*23,y-8,j*22,y+7,j*9,-17);
+   poly(stone,j*10,-29,j*21,y-6,j*20,y+6,j*10,-19);
+   line(j*10,-29,j*21,y-6,light,2)
+  }
+  rect(-8,-42,16,12,ink);poly(light,-10,-39,0,-48,10,-39,0,-36);
+  const tone=raised?'#80e4ff':light;rect(-5,-35,11,2,tone);shard(0,-22,4,tone);
+  if(raised)glow(0,-22,19,tone,.6*raised);return
+ }
  if(k==='lens'){shard(0,-18+b,9);ring(0,-18+b,15,6,gold);return}
  if(k==='shadeGuard'){c.globalAlpha=.58;skeleton(e.step,false,angle);glow(0,-24,20,col,.25);return}
  if(k==='shell'){
@@ -13527,7 +14238,16 @@ function drawUnit(o,death=null){
   }
  }else{
   if(o.cast?.z)casting(o,o.cast,o.cast.age/o.cast.d);
-  if(o.thread!=null&&enemies[o.thread]?.alive)line(o.x,o.y-23,enemies[o.thread].x,enemies[o.thread].y-20,'#f1a0f8',2);
+  if(o.guardLine||o.type==='shell')drawEnemyGuard(o);
+  if(o.thread!=null||o.cast?.allyId!=null){
+   const ally=enemies[o.cast?.allyId??o.thread];
+   if(ally?.alive&&inSight(o)&&inSight(ally)){
+    const tone=o.type==='lampHealer'?'#8dffcb':'#f1a0f8',u=o.cast?.allyId!=null?unit(o.cast.age/o.cast.d):1;
+    line(o.x,o.y-23,ally.x,ally.y-20,tone+'78',1);
+    line(o.x,o.y-23,mixNum(o.x,ally.x,u),mixNum(o.y-23,ally.y-20,u),tone,2);
+    glint(ally.x,ally.y-20,4,tone)
+   }
+  }
   if(o.sealTime>0)glint(o.x,o.y-o.h,5,'#86ecff');
   if(trip.flags.brand===o.id)glint(o.x+9,o.y-o.h,5,'#ff8e3c');
   if(o.sigilTime>0)glint(o.x-9,o.y-o.h,6,'#ffcd4b');
@@ -18230,14 +18950,25 @@ function relicGallery(){
  }).join('');
  return campNav()+'<div class="sub">余烬营地　 / 　永久陈列</div><h2>珍藏馆</h2><div class="milestoneBar">'+milestones+'</div>'+confirmHTML+'<div class="collection">'+data+'</div><div class="note">已陈列 '+owned.size+' / '+all.length+' 种　·　'+(home?'点击高亮的「可陈列」藏品可自愿交出 1 件实物永久陈列（不返金币，计入里程碑）。':'野外仅可查看进度，回营后可选择实物上交陈列。')+'</div>'+button(pausedFromMenu?'返回暂停':'返回','back')
 }
+// Tactical role is independent of rank and area. Constructs belong to their caster.
+const foeRoles={
+ bone:'强攻',ashSpear:'强攻',duelist:'强攻',colossus:'强攻',lord:'强攻',bellKeeper:'强攻',
+ cult:'火力',eye:'火力',archer:'火力',disc:'火力',huntsman:'火力',mirrorLord:'火力',
+ hound:'突袭',bat:'突袭',stag:'突袭',emberLizard:'突袭',stalker:'突袭',wraith:'突袭',alpha:'突袭',magmaWyrm:'突袭',
+ knight:'防御',shell:'防御',warden:'防御',centurion:'防御',oathStatue:'防御',
+ slime:'控场',digger:'控场',trapper:'控场',miner:'控场',toad:'控场',oracle:'控场',overseer:'控场',mireMother:'控场',matron:'控场',thornTree:'控场',lanternQueen:'控场',
+ stitch:'辅助',priest:'辅助',standardBearer:'辅助',lampHealer:'辅助',
+ mimic:'寻宝',
+};
 const foeTips={
- bone:'挥斩前摇清晰，迎招格挡或绕背反击',cult:'施放冥火连爆，优先近身打断施法',hound:'高速折返撕咬，侧移避开直线突进',knight:'举盾时正面减伤，重击破防或绕后',
- bat:'释放声波环，拉开或翻滚穿过',slime:'喷溅腐液池，切勿在毒圈内久留',eye:'锁定发射灼热射线，横向走位躲避',archer:'三线齐射，借地形或格挡推进',
- ashSpear:'压枪后直线挺刺，横移或招架收枪破绽',digger:'脚下出现裂纹后立刻离开，骨刺不追踪',disc:'星刃沿原线折返，绕侧面贴身输出',trapper:'扇形绳网仅减速，翻滚仍可使用',
- shell:'正面合甲冲撞，绕后或重击破防',stag:'角尖闪亮时方向锁定，躲开后追击',miner:'抡锤后矿缝延迟喷火，两段预警分开躲',toad:'跳落留下短时泥圈，落地僵直时反击',
- stitch:'牵线分担小怪伤害，优先击杀人偶',emberLizard:'先直冲再折线冲刺，留意转角方向',stalker:'实线爪痕先扑、虚线为假，看清实线招架',duelist:'先举剑骗招，等剑柄下沉再完美招架',
- mimic:'受击掉金并逃跑，追击斩杀可获藏品',warden:'破城震波范围大，看准起手翻滚或招架',wraith:'影遁十字斩瞬移切入，留意落点预警',oracle:'虚空引力牵引，及时向外翻滚脱身',
- centurion:'侧身举盾蓄力，重击打断或绕背侧',huntsman:'幻树间拉弦齐射，击碎一棵幻树解射线',priest:'竖起墓标召唤幽影，优先击破墓标',overseer:'钩索拖拽，格挡钩头或绷紧前闪避',
+ bone:'挥斩前摇清晰，迎招格挡或绕背反击',cult:'施放冥火连爆，优先近身打断施法',hound:'直退会引来追猎，横移骗空折返扑击再反打',knight:'遭远袭后举盾推进，绕侧或重击破盾，贴近后留意反斩',
+ bat:'追猎时侧移躲扑，翻滚穿过声波环',slime:'毒池预判退路，看到落点后转向',eye:'遭远袭会提前发射长射线，锁线后横移',archer:'同伴遇袭会三线反击，横移或借高柱掩护',
+ ashSpear:'压枪后直线挺刺，横移或招架收枪破绽',digger:'预判退路埋骨刺，裂纹出现后变向',disc:'星刃沿原线折返，绕侧面贴身输出',trapper:'扇形绳网会截住退路，横移避网，中网仍可翻滚',
+ shell:'合甲时正面连击会蓄满晶刺，躲开扇形射线后趁开壳反击',stag:'角尖闪亮时方向锁定，躲开后追击',miner:'抡锤后矿缝延迟喷火，两段预警分开躲',toad:'跳落留下短时泥圈，落地僵直时反击',
+ standardBearer:'战旗加速同队并指挥一次冲锋，拆旗或横移躲开',lampHealer:'每盏灯可治疗一次，打断引导或拉远目标',oathStatue:'圈内同伴减伤且抗击退，引出圈或直击石像',
+ stitch:'牵线后分担普通战友的直击伤害，控制人偶或拉断线',emberLizard:'先直冲再折线冲刺，留意转角方向',stalker:'实线爪痕先扑、虚线为假，看清实线招架',duelist:'先举剑骗招，等剑柄下沉再完美招架',
+ mimic:'受击掉金并逃跑，追击斩杀可获藏品',warden:'锁向架盾保护同伴，绕端、用贯穿重箭或落点法术，收盾后留意破城震波',wraith:'影遁十字斩瞬移切入，留意落点预警',oracle:'虚空引力牵引，及时向外翻滚脱身',
+ centurion:'侧身举盾蓄力，重击打断或绕背侧',huntsman:'幻树间拉弦齐射，击碎一棵幻树解射线',priest:'同一具尸体只能招魂一次，击碎墓标或打断司祭',overseer:'钩索拖拽，格挡钩头或绷紧前闪避',
  mirrorLord:'双镜接力折射，重击可碎镜或站末扫位',mireMother:'吞毒池吐出带豁口毒环，沿缺口向内穿',
  matron:'冰棘花冠大范围封锁，把握间隙贴身',colossus:'熔脉多段喷发，沿冷却地面规避',alpha:'逐月三连扑击，节奏翻滚后反击',lord:'丧钟裁决高压连击，招架创造输出窗',
  thornTree:'枝条拍地后原路返刺，横移进空隙砍树心',magmaWyrm:'破土后侧腹暴露，利用旧冷却区躲熔痕',lanternQueen:'暗囊为安全区，躲舌击趁缠柱打腹部',bellKeeper:'双钟影错拍，随摆锤先后向内穿过击钟芯'
@@ -18261,7 +18992,7 @@ function bestiaryPanel(){
   const count=bestiary[k]||0,seen=count>0;
   const zone=frontier[k]?.[0]?.[0]??expedition.zones.findIndex(row=>row[4]===k);
   const source=bossType(k)&&zoneUniques(zone).length?'<small style="color:#ffcf89">Ⅱ阶起 · 专属暗金　'+zoneUniques(zone).map(id=>catalog[id][1]).join('、')+'</small>':'';
-  return '<div class="bestiaryCard '+(seen?'seen':'')+'"><header><span>'+F[k][0]+'</span><em>'+(seen?'击杀 '+count:'未击败')+'</em></header><small>'+diffName(k)+' · '+zoneNames(k)+'</small>'+(seen?(foeTips[k]||'观察预警招架与走位反击'):'击败该敌人后解锁对策记录')+source+'</div>'
+  return '<div class="bestiaryCard '+(seen?'seen':'')+'"><header><span>'+F[k][0]+'</span><em>'+(seen?'击杀 '+count:'未击败')+'</em></header><small>'+foeRoles[k]+' · '+diffName(k)+' · '+zoneNames(k)+'</small>'+(seen?(foeTips[k]||'观察预警招架与走位反击'):'击败该敌人后解锁对策记录')+source+'</div>'
  }).join('')+'</div>').join('');
  return '<div class="sub">余烬营地　 / 　讨伐图鉴</div><h2>怪物与首领图鉴</h2>'+sections+'<div class="note">已记录 '+seenTotal+' / '+allKeys.length+' 种敌人　·　击败敌人后自动解锁破绽与对策。</div>'+button('返回','pause')
 }
@@ -19763,7 +20494,7 @@ function saveNotice(error=''){
 function snapshot(){
  const data=home?parked:{enemies,chests,events,drops,stains,visited,position:{x:p.x,y:p.y}};
  let level=null;
- const stripEnemy=({detour,toward,towardPos,nextPath,recoil,foot,...rest})=>rest;
+ const stripEnemy=({detour,toward,towardPos,nextPath,recoil,foot,reposition,sidestepCD,...rest})=>rest;
  if(data)level={enemies:data.enemies.map(stripEnemy),chests:data.chests.map(({recent,...b})=>({...b,recentId:recent?.id})),events:data.events||[],stains:data.stains,drops:data.drops,visited:[...data.visited],position:data.position,route};
  const {gold,...hero}=p;
  if(p.act){
@@ -20286,6 +21017,7 @@ function dispatchGMCommand(raw){
   if(enemies.length>=1024)throw Error('已达到远征敌人上限');
   const k=Object.hasOwn(F,a1)?a1:!a1?'mimic':Object.keys(F).find(x=>F[x][0].includes(a1));
   if(!k)throw Error('未找到怪物 '+a1);
+  if(k==='warBanner')throw Error('战旗由同队有战友的灰烬旗手施放');
   const e=spawn(k,clamp(p.x+95,30,W-30),p.y);e.aggro=true;e.gmSpawn=true;
   ok('已在身旁生成 '+e.name+'（'+k+'）');return
  }
@@ -20803,6 +21535,12 @@ function decodeProgress(raw){
    valid(pt(e)&&pt(e.home)&&e.id===i&&Object.hasOwn(F,e.type)&&num(e.hp,-1e14,1e14)&&num(e.max,1,1e14)&&num(e.r,1,100));
    if(s.version>=8)valid(int(e.level,1)&&num(e.flee||0,0,10));
    if(e.baseR!==undefined)valid(num(e.baseR,0,1));
+   if(e.squadId!==undefined)valid(int(e.squadId,0,l.enemies.length-1)&&l.enemies[e.squadId]?.squadId===e.squadId&&!e.boss&&!e.summon&&e.type!=='mimic','小队编号无效');
+   for(const k of ['raidTime','reactionCD','pursuit','pursuitCD','alarmLock'])if(e[k]!==undefined)valid(num(e[k],0,30),'战术计时无效');
+   if(e.raidHits!==undefined)valid(int(e.raidHits,0,2));
+   if(e.returning!==undefined)valid(typeof e.returning==='boolean'&&!(e.returning&&e.aggro));
+   validEnemyGuard(e,valid,num,int);
+   validEnemySupport(e,l.enemies,valid,num,int);
    if(e.trapSlow!==undefined)valid(num(e.trapSlow,0,GR.backstepTrap.slow));
    if(e.plagueSlow!==undefined)valid(num(e.plagueSlow,0,.3));
    if(e.plagueDrain!==undefined)valid(typeof e.plagueDrain==='boolean');
@@ -21072,6 +21810,7 @@ function loadGame(){
  }
 }
 function restoreProgress(s){
+  resetTrail();
   cancelDrag();batch=null;pausedFromMenu=false;
   let level=s.level;
   mode=s.mode;modeChoice=s.modeChoice;worldTier=s.worldTier||0;unlockedWorldTier=s.unlockedWorldTier||0;worldTierChoice=clamp(s.worldTierChoice||0,0,unlockedWorldTier);covenantChoice=s.covenantChoice||[];activeCovenants=s.activeCovenants||[];loadouts=s.loadouts||[null,null,null];achievements=s.achievements||newAchievements();camp=Object.assign(newCamp(),s.camp||{});story=s.story||newStory();services=s.services||newServices();worldBubbles=[];dialogueState=null;pendingStoryQueue=[];bossRush=null;abyss=null;abyssResult=null;activeRift=null;bossHitTaken=false;flashLeft=s.flashLeft;pendingRelics=s.pendingRelics;clearFog(s.chartedTiles);
@@ -21410,7 +22149,7 @@ function frame(now){
 }
 const updateState={status:'idle',hasUpdate:false,local:null,remote:null,changedFiles:[],downloadBytes:0,progress:null,msg:'',appliedVersion:''};
 function updatePanelHTML(){
- const vi=window.sdcPlatform?.getVersionInfo?.()||{version:'0.32.8',build:3208,source:'web'};
+ const vi=window.sdcPlatform?.getVersionInfo?.()||{version:'0.33.0',build:3300,source:'web'};
  const kb=Math.max(1,Math.round((updateState.downloadBytes||0)/1024));
  let body='';
  if(updateState.status==='checking')body='<div class="note">正在连接更新服务器检查最新版本…</div>';
