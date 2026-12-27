@@ -625,12 +625,13 @@ await writeStyledWorkbook(resolve(TABLES, 'world.xlsx'), [
       { zh: '寻宝倍率', en: 'luck', type: 'float*', note: '【作用】掉落品质倍率' },
       { zh: '保底品质加权', en: 'minGradeBoost', type: 'int*', note: '【作用】大箱最低品质提升阶数' },
       { zh: '主题色', en: 'color', type: 'string*', note: '【作用】阶级主题色 HEX' },
-      { zh: '解锁说明', en: 'unlockTip', type: 'string*', note: '【作用】未解锁时的提示文案' }
+      { zh: '解锁说明', en: 'unlockTip', type: 'string*', note: '【作用】未解锁时的提示文案' },
+      { zh: '整箱保底', en: 'chestGuaranteeJson', type: 'json', note: '【作用】箱子边长 → 材料或收藏品的指定品质索引。空白表示无整箱保底，不改变单次判定。' }
     ],
     rows: [
       { id: 4101, tierIdx: 0, roman: 'Ⅰ', name: 'Ⅰ 阶 · 初临', short: 'Ⅰ 初临', life: 1, dmg: 1, luck: 1, minGradeBoost: 0, color: '#8ce8ca', unlockTip: '默认开放' },
       { id: 4102, tierIdx: 1, roman: 'Ⅱ', name: 'Ⅱ 阶 · 侵蚀', short: 'Ⅱ 侵蚀', life: 1.45, dmg: 1.25, luck: 1.3, minGradeBoost: 1, color: '#f7c46c', unlockTip: '在 Ⅰ 阶击败四首领解锁' },
-      { id: 4103, tierIdx: 2, roman: 'Ⅲ', name: 'Ⅲ 阶 · 永夜', short: 'Ⅲ 永夜', life: 2.15, dmg: 1.55, luck: 1.65, minGradeBoost: 2, color: '#ff7c6e', unlockTip: '在 Ⅱ 阶击败四首领解锁' }
+      { id: 4103, tierIdx: 2, roman: 'Ⅲ', name: 'Ⅲ 阶 · 永夜', short: 'Ⅲ 永夜', life: 2.15, dmg: 1.55, luck: 1.65, minGradeBoost: 2, color: '#ff7c6e', unlockTip: '在 Ⅱ 阶击败四首领解锁', chestGuaranteeJson: '{"5":3}' }
     ]
   },
   {
@@ -683,7 +684,8 @@ await writeStyledWorkbook(resolve(TABLES, 'locale.xlsx'), [
       { id: 1000001, code: 'camp_title', zh: '余烬营地 · 烬月城长街' },
       { id: 1000002, code: 'camp_hint_pc', zh: 'WASD 沿长街漫步 · 点击摊位或靠近按 G 交互' },
       { id: 1000003, code: 'camp_hint_touch', zh: '滑动摇杆漫步长街 · 点击摊位或传道堂交互' },
-      { id: 1000004, code: 'mercy_msg', zh: '至少别赤手空拳走进长夜。' }
+      { id: 1000004, code: 'mercy_msg', zh: '至少别赤手空拳走进长夜。' },
+      { id: 1000005, code: 'gm_chest_guarantee', zh: '整箱保底 · 至少 1 件{grade}材料或收藏品。上表只统计单次判定。' }
     ]
   }
 ]);

@@ -97,7 +97,8 @@ try{
  const beforeSim=await page.evaluate(()=>localStorage.getItem(GM_SAVE_KEY));
  await cli('sim boss 1000 50 3 2');
  assert.equal(await page.evaluate(()=>localStorage.getItem(GM_SAVE_KEY)),beforeSim,'simulation wrote to disk');
- assert.deepEqual(await page.evaluate(()=>[gmTab,career.level,available(),currentWeapon(),p.gear[0].plus,gmCombat.crit,gmLuckOverride]),['luck',60,61,'axe',9,'on',.5]);
+ // Since iteration E, Lv.1 grants a point. Simulation must preserve both unspent pools.
+ assert.deepEqual(await page.evaluate(()=>[gmTab,career.level,treePoints(),paragonPoints(),available(),currentWeapon(),p.gear[0].plus,gmCombat.crit,gmLuckOverride]),['luck',60,60,2,62,'axe',9,'on',.5]);
  await page.evaluate(()=>{
   panel('cloud');if(modal!=='gm')throw Error('cloud access');
   showImport(localStorage.getItem(SAVE_KEY),'backup');

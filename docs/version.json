@@ -1,18 +1,18 @@
 {
-  "version": "0.32.4",
-  "build": 3204,
-  "time": "2026-12-27T00:47:53.066Z",
-  "notes": "武器资源条仅保留刻度。太刀刀意满层时扫过金光，红色亮边和菱形光点持续到刀意消耗或衰减。",
+  "version": "0.32.5",
+  "build": 3205,
+  "time": "2026-12-27T13:44:30.982Z",
+  "notes": "永夜 5×5 宝箱每箱至少有一件传说材料或收藏品，金色符文和神话物品不抵保底。单次品质概率不变，GM 掉率模拟单独标明整箱保底。",
   "baseUrl": "https://18566268089.github.io/SDC/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "702f967726fefffef6b0aa54d3edb837ed9b02403eb5d46c405c9c6de8665348",
-      "size": 1239129
+      "sha256": "d1518a483192f686bb7d124a083c3ac6943da661fcabc3a3aa1e48662fcdeaa8",
+      "size": 1240666
     },
     {
       "path": "platform.js",
-      "sha256": "b2d0dd16861d65efd8f6da0d8f737134e9a4ca7ea1b0baf2c4a230cded5d558e",
+      "sha256": "ceb6ce3d5050f49401e36737621b3e2b81d9a92b27a1cb02b0db6531b8b94ba6",
       "size": 7173
     },
     {
@@ -42,8 +42,8 @@
     },
     {
       "path": "data/bundle.js",
-      "sha256": "6dbbf05ec2ba3c06f8a3b241b78e25b3d41d65599ad6343381d0dc0aea397e97",
-      "size": 115071
+      "sha256": "042a739c481d4c277ae4af14d724b3a330f7410269924c88b82b65d37eeff62c",
+      "size": 115289
     },
     {
       "path": "data/camp.json",
@@ -62,8 +62,8 @@
     },
     {
       "path": "data/locale.json",
-      "sha256": "4afd56ae136c69cb2166e8ef8bf2be77c476f6acd8f332e79605328399d298a1",
-      "size": 373
+      "sha256": "81e619def231ba66988a6762aad44fc2935baa13b0aec78ca881e05be1245c75",
+      "size": 510
     },
     {
       "path": "data/manifest.json",
@@ -82,8 +82,8 @@
     },
     {
       "path": "data/world.json",
-      "sha256": "906b7c2d50a5eeea4d10d4184a13983f0d4d7cc16271223c02b9d8fd5c9e9759",
-      "size": 3424
+      "sha256": "12a13206ed5d8d709217938674b89d320c947f532e83b09362d86cd329746b67",
+      "size": 3505
     },
     {
       "path": "assets/hero/hero_sheet.png",
