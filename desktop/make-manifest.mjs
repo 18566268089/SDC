@@ -1,8 +1,9 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const docsDir = resolve('d:/zhouh/SDC/SDC-pages/docs');
+const docsDir = fileURLToPath(new URL('../docs/', import.meta.url));
 const manifestPath = resolve(docsDir, 'version.json');
 const rootTracked = [
   'index.html',
@@ -26,7 +27,11 @@ function collectDataFiles(baseDir, prefix = 'data') {
   return out;
 }
 
-const tracked = [...rootTracked, ...collectDataFiles(docsDir)];
+const heroAssets = ['png','json','js'].map(ext => 'assets/hero/hero_sheet.'+ext);
+for (const name of heroAssets) {
+  if (!existsSync(resolve(docsDir,name))) throw Error('Missing ' + name + '. Run node scripts/install-hero.mjs first.');
+}
+const tracked = [...rootTracked, ...collectDataFiles(docsDir), ...heroAssets];
 
 let prev = { version: '0.28.1', build: 2801, notes: '版本更新' };
 if (existsSync(manifestPath)) {

@@ -1,18 +1,18 @@
 {
-  "version": "0.31.0",
-  "build": 3100,
-  "time": "2026-12-26T07:31:45.611Z",
-  "notes": "迭代 C 全量更新。开放 12 个技能、24 个铭文和九把进阶武器，新增双流派、条件解锁、旧档追溯与心愿共鸣。试武台和 GM 已支持全部 14 系武器。",
+  "version": "0.31.1",
+  "build": 3101,
+  "time": "2026-12-26T09:16:06.983Z",
+  "notes": "D-1 长剑动作试玩。待机、移动、翻滚、轻击首段和普通重击接入像素序列帧，按战斗时间同步武器和刀光。",
   "baseUrl": "https://18566268089.github.io/SDC/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "378e3bf0d624aefb9ac40fd219987235d2f6a9782e6a71a12027a82cb4945b22",
-      "size": 1181872
+      "sha256": "49a2b9d887f6f14269625f787fe11472b92a24d2b4b9a3e1b2ec56baf0bf4d60",
+      "size": 1192627
     },
     {
       "path": "platform.js",
-      "sha256": "1ff8934281cd1cd3de49a5f86e3b19b3080c92dcacb6ee8f249c535ca008942e",
+      "sha256": "dc4fb1a972106696a1e8031e8c071305630179e08034a25037752b43692f62bb",
       "size": 7173
     },
     {
@@ -84,6 +84,21 @@
       "path": "data/world.json",
       "sha256": "906b7c2d50a5eeea4d10d4184a13983f0d4d7cc16271223c02b9d8fd5c9e9759",
       "size": 3424
+    },
+    {
+      "path": "assets/hero/hero_sheet.png",
+      "sha256": "a57824f773d849bdb1a36cbe940c7aa7beb57dd27fe359832bc8c37a2f239e52",
+      "size": 33785
+    },
+    {
+      "path": "assets/hero/hero_sheet.json",
+      "sha256": "26ce3f35795528bf08fee2bb033b54dd1101744c4777125e7303cfbadd9efa0a",
+      "size": 47223
+    },
+    {
+      "path": "assets/hero/hero_sheet.js",
+      "sha256": "1a5c1a679e499c1ad40e6807d7e8edebe6581ddda267744d2f003e2eb5d7fc4a",
+      "size": 62441
     }
   ]
 }
