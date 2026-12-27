@@ -101,6 +101,36 @@ try{
   if(contents()!==stored)throw Error('chest items changed on reload');
   return {royal:boxes.length,cursed:1,reloaded:chests.length}
  });
+ const search=await page.evaluate(()=>{
+  leavePanel();
+  const durations=tiers.map(row=>row[2]);
+  function timedBox(kind,grades,multiplier){
+   const items=grades.map((g,gx)=>Object.assign(loot(kind==='corpse'?'ring':'leaf',g),{gx,known:false}));
+   const box={x:p.x,y:p.y,kind,size:5,chest:true,items,revealed:0,total:items.length,searched:false};
+   openBox(box);
+   if(opened!==box||Math.abs(searchSpeedMul()-multiplier)>1e-9)throw Error('search setup '+kind);
+   for(const [i,item] of items.entries()){
+    const seconds=durations[item.grade]/multiplier;
+    // Sample inside the 50% display interval to avoid rounding at its lower boundary.
+    searchStep(seconds*.505);
+    if(!el('scanText').textContent.endsWith('50%'))throw Error('progress '+item.grade);
+    searchStep(seconds*.495-.001);
+    if(item.known||box.revealed!==i)throw Error('early reveal '+item.grade);
+    searchStep(.002);
+    if(!item.known||box.revealed!==i+1)throw Error('late reveal '+item.grade)
+   }
+   if(!box.searched||searchNext())throw Error('search completion');
+   leavePanel()
+  }
+  timedBox('chest',[0,1,2,3,4],1);
+  timedBox('corpse',[3,4],1);
+  camp.watchtower=5;
+  timedBox('chest',[2,2,3,4],1.55);
+  bonus.scavenger=1;
+  timedBox('corpse',[3,4],1.8);
+  return durations
+ });
  assert.deepEqual(errors,[]);
- console.log('Royal chest guarantee, control chests and base odds',report,expedition)
+ console.log('Royal chest guarantee, control chests and base odds',report,expedition);
+ console.log('Search duration in seconds, corpse and speed bonuses OK',search)
 }finally{await browser.close()}

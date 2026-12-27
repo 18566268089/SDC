@@ -1,18 +1,18 @@
 {
-  "version": "0.32.5",
-  "build": 3205,
-  "time": "2026-12-27T13:44:30.982Z",
-  "notes": "永夜 5×5 宝箱每箱至少有一件传说材料或收藏品，金色符文和神话物品不抵保底。单次品质概率不变，GM 掉率模拟单独标明整箱保底。",
+  "version": "0.32.6",
+  "build": 3206,
+  "time": "2026-12-27T14:41:48.458Z",
+  "notes": "缩短宝箱和尸骸中各品质物品的搜索时间，传说和神话提速更多。原有搜索加成与掉落规则保持不变。",
   "baseUrl": "https://18566268089.github.io/SDC/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "d1518a483192f686bb7d124a083c3ac6943da661fcabc3a3aa1e48662fcdeaa8",
-      "size": 1240666
+      "sha256": "d21fa189d7cd08914819bd4a4aa790c1a7e97779d9b18bfe6364b5b999bc82ee",
+      "size": 1240662
     },
     {
       "path": "platform.js",
-      "sha256": "ceb6ce3d5050f49401e36737621b3e2b81d9a92b27a1cb02b0db6531b8b94ba6",
+      "sha256": "fca8bd406f7f60cd3c27a122e4d4a4bec572717fc3d9d61f49337891a3f56df7",
       "size": 7173
     },
     {
