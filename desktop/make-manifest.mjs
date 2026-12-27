@@ -31,7 +31,13 @@ const heroAssets = ['png','json','js'].map(ext => 'assets/hero/hero_sheet.'+ext)
 for (const name of heroAssets) {
   if (!existsSync(resolve(docsDir,name))) throw Error('Missing ' + name + '. Run node scripts/install-hero.mjs first.');
 }
-const tracked = [...rootTracked, ...collectDataFiles(docsDir), ...heroAssets];
+const b35Assets = ['frames.js', ...['sword','knife','sabre','spear','axe','arcaneBlade',
+  'katana','tollHammer','moonScythe','dualRevolvers','moonBow','abyssGrimoire',
+  'eclipseStaff','arcaneChakram'].map(w => w+'.png')].map(name => 'assets/b35/'+name);
+for (const name of b35Assets) {
+  if (!existsSync(resolve(docsDir, name))) throw Error('Missing '+name);
+}
+const tracked = [...rootTracked, ...collectDataFiles(docsDir), ...heroAssets, ...b35Assets];
 
 let prev = { version: '0.28.1', build: 2801, notes: '版本更新' };
 if (existsSync(manifestPath)) {

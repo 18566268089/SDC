@@ -1,18 +1,18 @@
 {
-  "version": "0.33.0",
-  "build": 3300,
-  "time": "2026-12-27T17:48:22.290Z",
-  "notes": "九境编队与同队警觉，新增灰烬旗手、幽灯祭师、守誓石像。加入举盾护卫、晶刺反击、追猎截路、高掩体遮挡与首领远端回应。",
+  "version": "0.33.1",
+  "build": 3301,
+  "time": "2026-12-27T18:11:20.975Z",
+  "notes": "B35 骑士与十四把武器动作更新。区分挥砍、突刺、钝击、弹道与法术命中，加入格挡、招架、翻滚反馈和分层音效。保留九境战斗规则及存档。",
   "baseUrl": "https://18566268089.github.io/SDC/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "c2bc8b883e3b80407a810cc807ef6951f887d8b62ea91ef0e74ea2727a5b8a1f",
-      "size": 1279742
+      "sha256": "6cd00a3e6c88a5cee73869b79b90242e56f0ff44b4fa9eb9617900163b332597",
+      "size": 1369039
     },
     {
       "path": "platform.js",
-      "sha256": "d298499613d02b7b8772cc30cbe6c447a266ed4d963074963af69b9e681d92ef",
+      "sha256": "e9c35a72dc0d8b32f936ec12195fd5d0bd0db7859aff5c7dcff3162c3312a595",
       "size": 7173
     },
     {
@@ -99,6 +99,81 @@
       "path": "assets/hero/hero_sheet.js",
       "sha256": "1a5c1a679e499c1ad40e6807d7e8edebe6581ddda267744d2f003e2eb5d7fc4a",
       "size": 62441
+    },
+    {
+      "path": "assets/b35/frames.js",
+      "sha256": "584b708a0f603fcf12e4de83adf0525aaadc4f7b31bb21b1d35a8df0f80b4c03",
+      "size": 3362195
+    },
+    {
+      "path": "assets/b35/sword.png",
+      "sha256": "caa4f1a0cc2929db77088521a7b03eaf3bee000b35f6a72c43139690fd09f58a",
+      "size": 1432618
+    },
+    {
+      "path": "assets/b35/knife.png",
+      "sha256": "07e5607bd210a99ae4ccb56c7fef9242f6a15144219544a25433aa27e2fcf45d",
+      "size": 1466229
+    },
+    {
+      "path": "assets/b35/sabre.png",
+      "sha256": "21d97cf37cd8960b6259d1eb3c069eebc0503df2094c3245db7d61dece6a79a2",
+      "size": 1607692
+    },
+    {
+      "path": "assets/b35/spear.png",
+      "sha256": "a04c4ae4e8c8806c38dbf8377089b01df50d37c19cf960c1b240caea8ce51b20",
+      "size": 1568214
+    },
+    {
+      "path": "assets/b35/axe.png",
+      "sha256": "b60f67c8a30f9d2fae6afdc4f55bda5e2f98403ba7df3d9a33921378d31a17ce",
+      "size": 1435132
+    },
+    {
+      "path": "assets/b35/arcaneBlade.png",
+      "sha256": "5435279e589ae448c00cb64735d10ae7065b234b1d71259c94bd9754350b9e87",
+      "size": 1601970
+    },
+    {
+      "path": "assets/b35/katana.png",
+      "sha256": "863cc4226d63a4105a93604260c6bbaa1dc2089862763f1f91646e22e3f13726",
+      "size": 1415826
+    },
+    {
+      "path": "assets/b35/tollHammer.png",
+      "sha256": "77cf277006c9229469b4075013bd49279302e3e7bce8b71241cde535cc704855",
+      "size": 1828625
+    },
+    {
+      "path": "assets/b35/moonScythe.png",
+      "sha256": "37198876ee67efa1b25a7e429d2fba767babe3b98ff085e66bbe29a7cec5fa11",
+      "size": 1688385
+    },
+    {
+      "path": "assets/b35/dualRevolvers.png",
+      "sha256": "4b2d577cbcc9b7efeda61c0d15a5b830d48a1ea6500c9b760db01be1212cb791",
+      "size": 1565199
+    },
+    {
+      "path": "assets/b35/moonBow.png",
+      "sha256": "d2efb6e169d1eb13f2518a71df7ed240735b22b8ad286eceb10fed2e8fa8c416",
+      "size": 1736090
+    },
+    {
+      "path": "assets/b35/abyssGrimoire.png",
+      "sha256": "a8ac0ca6410a76bd8ae1730d9e29f5b4b0225f024aaba84f62b679ec080aecb3",
+      "size": 1585218
+    },
+    {
+      "path": "assets/b35/eclipseStaff.png",
+      "sha256": "312634680a0b3fca208f095a88eafe06ff222158be5a5a251660573e4a76e2cd",
+      "size": 1575546
+    },
+    {
+      "path": "assets/b35/arcaneChakram.png",
+      "sha256": "20c51948ff6345e35b62c406ec6cd077dc58c8bb20af8234d66972fa9e111776",
+      "size": 1543553
     }
   ]
 }

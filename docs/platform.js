@@ -115,7 +115,7 @@
       if (isDesktop && typeof desk.getVersionSync === 'function') return desk.getVersionSync();
       if (isAndroid && andUpd && typeof andUpd.getVersionSync === 'function') return JSON.parse(andUpd.getVersionSync());
     } catch {}
-    return { version: '0.33.0', build: 3300, source: 'web', notes: '' };
+    return { version: '0.33.1', build: 3301, source: 'web', notes: '' };
   }
 
   async function checkUpdate(overrideBase = '') {
