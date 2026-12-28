@@ -1,5 +1,6 @@
 import ExcelJS from 'exceljs';
-import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs';
+import {validateEconomyTables} from './validate-economy-tables.mjs';
 import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -9,6 +10,9 @@ const DATA_DIR = resolve(ROOT, 'docs/data');
 
 const VALID_TYPE_RE = /^(int|float|string|bool|enum(?:<[A-Za-z0-9_]+>)?|int\[\]|float\[\]|string\[\]|pair\[\]|ref<[a-z][a-z0-9_]*>(?:\[\])?|json)\*?$/;
 const CAMEL_RE = /^[a-z][A-Za-z0-9_]*$/;
+// 0 is a real grade, material band, slot and province. Preserve intentional
+// blanks in the new tables without changing the defaults of any old sheets.
+const nullableInts = new Set(['item_base.grade','item_base.band','item_base.slot','relic_rule.zone']);
 
 function cellText(cell) {
   if (!cell || cell.value === null || cell.value === undefined) return '';
@@ -112,18 +116,15 @@ function parseCellValue(raw, typeSpec, enumAllowed, ctx) {
   throw new Error(`${ctx} 未知类型 ${typeSpec}`);
 }
 
-export async function exportAllTables() {
-  if (!existsSync(TABLES_DIR)) {
-    mkdirSync(TABLES_DIR, { recursive: true });
-    console.log(`[export-tables] 目录为空: ${TABLES_DIR}`);
-    return { workbooks: [], totalRows: 0 };
-  }
+export async function exportAllTables({tablesDir=TABLES_DIR,dataDir=DATA_DIR}={}) {
+  if (!existsSync(tablesDir)) throw Error('缺少配表源目录 '+tablesDir);
 
-  const files = readdirSync(TABLES_DIR)
+  const files = readdirSync(tablesDir)
     .filter(f => f.endsWith('.xlsx') && !f.startsWith('~$') && !f.startsWith('_'))
     .sort();
 
   const errors = [];
+  const sourceRows = new Map();
   const allSheets = new Map();       // sheetName -> { file, rows, idSet, cols }
   const workbookOutputs = new Map(); // wbName -> { sheetName: rows }
   const fkChecks = [];               // { targetTable, value, ctx }
@@ -131,7 +132,7 @@ export async function exportAllTables() {
   for (const file of files) {
     const wbName = basename(file, '.xlsx');
     const wb = new ExcelJS.Workbook();
-    await wb.xlsx.readFile(resolve(TABLES_DIR, file));
+    await wb.xlsx.readFile(resolve(tablesDir, file));
     const wbData = {};
 
     for (const ws of wb.worksheets) {
@@ -211,7 +212,8 @@ export async function exportAllTables() {
           const raw = cellText(row.getCell(col.c));
           const ctx = `[${file} / ${sheetName} / Row ${r} / ${col.en}]`;
           try {
-            const val = parseCellValue(raw, col.type, col.enumAllowed, ctx);
+            const val = col.type === 'int' && !raw.trim() && nullableInts.has(sheetName+'.'+col.en)
+              ? null : parseCellValue(raw, col.type, col.enumAllowed, ctx);
             obj[col.en] = val;
             if (col.refTarget) {
               if (col.refArray) {
@@ -237,6 +239,7 @@ export async function exportAllTables() {
           codeSet.add(obj.code);
         }
         rows.push(obj);
+        sourceRows.set(obj,r);
       }
 
       allSheets.set(sheetName, { file, rows, idSet, cols });
@@ -301,31 +304,40 @@ export async function exportAllTables() {
     }
   }
 
-  if (errors.length > 0) {
-    console.error(`\n❌ 导表校验失败，共 ${errors.length} 处错误：`);
-    for (const err of errors) console.error('  - ' + err);
-    process.exit(1);
-  }
+  if (!errors.length) errors.push(...validateEconomyTables(Object.fromEntries(workbookOutputs),sourceRows));
+  if (errors.length) throw Error(`导表校验失败，共 ${errors.length} 处错误\n  - `+errors.join('\n  - '));
 
-  mkdirSync(DATA_DIR, { recursive: true });
+  mkdirSync(dataDir, { recursive: true });
+  const output = new Map();
   const exportedNames = [];
   const bundleObj = {};
   let totalRows = 0;
 
   for (const [wbName, wbData] of workbookOutputs.entries()) {
-    const outJson = resolve(DATA_DIR, `${wbName}.json`);
-    writeFileSync(outJson, JSON.stringify(wbData), 'utf8');
+    output.set(wbName+'.json',JSON.stringify(wbData));
     exportedNames.push(wbName);
     bundleObj[wbName] = wbData;
     for (const arr of Object.values(wbData)) totalRows += arr.length;
   }
 
-  writeFileSync(resolve(DATA_DIR, 'manifest.json'), JSON.stringify({ tables: exportedNames }), 'utf8');
-  writeFileSync(
-    resolve(DATA_DIR, 'bundle.js'),
-    `window.__SDC_DATA__=${JSON.stringify(bundleObj)};\n`,
-    'utf8'
-  );
+  output.set('manifest.json', JSON.stringify({ tables: exportedNames }));
+  output.set('bundle.js', `window.__SDC_DATA__=${JSON.stringify(bundleObj)};\n`);
+  // Complete all validation and serialization before touching the last valid export.
+  const changed = [];
+  try {
+    for (const [name,text] of output) {
+      const path=resolve(dataDir,name), before=existsSync(path)?readFileSync(path):null;
+      if (before?.equals(Buffer.from(text))) continue;
+      changed.push({path,before});
+      writeFileSync(path,text,'utf8');
+    }
+  } catch (error) {
+    for (const {path,before} of changed.reverse()) {
+      if (before) writeFileSync(path,before);
+      else if (existsSync(path)) unlinkSync(path);
+    }
+    throw error;
+  }
 
   console.log(`✅ 导表校验通过：${exportedNames.length} 个工作簿（${allSheets.size} 张子表，共 ${totalRows} 行）-> docs/data/`);
   return { workbooks: exportedNames, totalRows };
@@ -333,5 +345,6 @@ export async function exportAllTables() {
 
 const isMain = process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url));
 if (isMain) {
-  await exportAllTables();
+  try { await exportAllTables(); }
+  catch (error) { console.error(error.message); process.exitCode=1; }
 }

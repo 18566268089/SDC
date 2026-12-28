@@ -149,17 +149,18 @@ if(import.meta.url===pathToFileURL(process.argv[1]).href)for(const touch of [fal
  events.push(supply);openEvent(supply);eventCommand('spring');check(supply.used&&p.hp>now,'no spring heal');
  const after=p.hp;openEvent(supply);eventCommand('spring');check(p.hp===after,'repeat spring');
  const shop={...supply,kind:'peddler',used:false};events.push(shop);mode=1;
- insert(loot('coin',0,200));p.pots=0;openEvent(shop);const cash=p.gold;
+ insert(loot('coin',0,Econ.active?200000:200));p.pots=0;openEvent(shop);const cash=p.gold;
  for(let i=0;i<5;i++)eventCommand('peddlerPot');
  eventCommand('peddlerScroll');
- check(!eventPanel().includes('回城卷轴')&&shop.exStock.peddlerPot===0&&cash-p.gold===56,'stock/scroll');
+ check(!eventPanel().includes('回城卷轴')&&shop.exStock.peddlerPot===0&&cash-p.gold===(Econ.active?56000:56),'stock/scroll');
  return {mobileTest,near,live,speed,liveInventory:true,blurPaused:true,shield:true,order:true,lock:true,shop:true,save:true}
 },touch)
 if(import.meta.url===pathToFileURL(process.argv[1]).href)await searchCheck(()=>{
+ readyToSave=false;if(Econ.enabled)Econ.switchMode(false);
  exLegacy=true;init();exLegacy=true;pendingStoryQueue=[];dialogueState=null;startExpedition();
  const box=chests[0];Object.assign(p,{x:box.x,y:box.y});notice=0;modal=null;
  openBox(box);searchStep(.1);const raw=snapshot();
- delete raw.exProfile;delete raw.exSearchLuck;raw.version=28;
+ delete raw.exProfile;delete raw.exSearchLuck;delete raw.economyVersion;raw.version=28;
  exLegacy=false;restoreProgress(decodeProgress(JSON.stringify(raw)));if(modal)leavePanel();
  openBox(chests[0]);const item=chests[0].items[0],before=item.progress;
  searchStep(.1);check(!exActive()&&modal==='chest'&&before>0&&item.progress>before,'legacy modal search');

@@ -29,8 +29,8 @@ await isolated(async(page,origin)=>{
   localStorage.removeItem(SAVE_KEY+'.before29');
   inspect(f.camp);
   ensure(localStorage.getItem(SAVE_KEY+'.before29')===f.camp,'backup');
-  ensure(replay().version===29&&services.salvageMail.length===16&&safe.level===1&&!safe.items.length,'mail or safe');
-  ensure(exProfile.pending.some(o=>o.count===99&&o.kind==='currency'),'coin');
+  ensure(replay().version===30&&replay().economyVersion===1&&services.salvageMail.length===16&&safe.level===1&&!safe.items.length,'mail or safe');
+  ensure(exProfile.pending.some(o=>o.count===99000&&o.kind==='currency'),'coin');
   exClaim();
   ensure([...p.bag,...vault.items].filter(o=>o.kind==='potion').reduce((n,o)=>n+o.count,0)===13,'stack total');
   const migrated=JSON.stringify(snapshot());inspect(migrated);ensure(services.salvageMail.length===16&&!exProfile.pending.length,'double migration');
@@ -43,7 +43,7 @@ await isolated(async(page,origin)=>{
   const bad=replay();bad.level.route.exMap.exits=[];ensure(invalid(bad),'accepted no exits');
   const duplicate=replay();duplicate.exProfile.pending.push(duplicate.hero.bag[0]);ensure(invalid(duplicate),'accepted duplicate');
   const currency=replay();currency.hero.bag.find(o=>o.kind==='currency').exLots[0].n++;ensure(invalid(currency),'accepted incorrect lot');
-  const real=JSON.stringify(snapshot());localStorage.setItem(SAVE_KEY,real);
+  ensure(saveGame({verify:true}),'commit before GM switch');
   const before=localStorage.getItem(SAVE_KEY);localStorage.setItem(GM_SAVE_KEY,f.camp);toggleGMMode();
   if(window.sdcPlatform.channel==='beta'){
    ensure(gmMode&&exProfile.pending.length&&localStorage.getItem(GM_SAVE_KEY+'.before29')===f.camp,'GM migration');
@@ -71,7 +71,7 @@ await isolated(async(page,origin)=>{
  await page.reload();
  const resumed=await page.evaluate(()=>[cycle,trip.id,exProfile.pending.length,route?.exMap?.stage,readyToSave]);
  assert.deepEqual(resumed,[4,result.ship,60,3,true]);
- console.log('v28 camp, field, reward, victory, quota failure, GM, v29 multi-night reload',result);
+ console.log('v28 camp, field, reward, victory, quota failure, GM, v30 multi-night reload',result);
  const transport=await page.evaluate(()=>{
   const previous=window.sdcCloud,platform=window.sdcPlatform,flags=exCfg('core');
   let bridge,cloud;

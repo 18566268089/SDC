@@ -31,7 +31,8 @@ export async function testExpedition(test,touch=false) {
  } finally {await browser.close()}
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))await testExpedition(()=>{
- empty();insert(loot('coin',0,100));exLegacy=true;startExpedition();exLegacy=false;exBegin();
+ const unit=Econ.active?1000:1;
+ empty();insert(loot('coin',0,100*unit));exLegacy=true;startExpedition();exLegacy=false;exBegin();
  bonus.goldGuard=4;
  const before=runStats().gold;
  const draw=Math.random;
@@ -41,17 +42,17 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))aw
   check(drops.length===1,'drop from player bag');
   if(manual){selectedDrop=drops[0];command('pickGround')}
   else for(let i=0;i<165;i++)updateDrops(1/60);
-  check(!drops.length&&p.gold===100&&runStats().gold===before&&!trip.flags.shield,'recycled coin awarded extra gold/stats/shield');
+  check(!drops.length&&p.gold===100*unit&&runStats().gold===before&&!trip.flags.shield,'recycled coin awarded extra gold/stats/shield');
  }
- const original={x:p.x,y:p.y,k:'coin',value:10,wait:0,age:1};
+ const original={x:p.x,y:p.y,k:'coin',value:10*unit,wait:0,age:1};
  drops=[original];updateDrops(1/60);
- check(p.gold===120&&trip.flags.shield>0&&runStats().gold===before+20,'first world pickup missing');
- drops=[{...original,gone:false,value:5}];selectedDrop=drops[0];command('pickGround');
- check(p.gold===130&&runStats().gold===before+30,'manual pickup must share world pickup rule');
+ check(p.gold===120*unit&&trip.flags.shield>0&&runStats().gold===before+20*unit,'first world pickup missing');
+ drops=[{...original,gone:false,value:5*unit}];selectedDrop=drops[0];command('pickGround');
+ check(p.gold===130*unit&&runStats().gold===before+30*unit,'manual pickup must share world pickup rule');
  Math.random=draw;
- check(exCargoValue(p.bag)===30,'principal counted as treasure');
- spend(12,false);check(exCargoValue(p.bag)===18,'new coins must be spent before principal');
- empty();story.ravenPresent=true;story.ravenHalfUsed=true;insert(loot('coin',0,10000));
+ check(exCargoValue(p.bag)===30*unit,'principal counted as treasure');
+ spend(12*unit,false);check(exCargoValue(p.bag)===18*unit,'new coins must be spent before principal');
+ empty();story.ravenPresent=true;story.ravenHalfUsed=true;insert(loot('coin',0,10000*unit));
  const offer=DB.byCode('raven_offer','box_relic'),expected=[];
  for(const wt of [0,1,2]){
   unlockedWorldTier=wt;
@@ -62,17 +63,17 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))aw
    if(row.code!=='box_relic')continue;
    const total=choices.reduce((s,c)=>s+c.weight,0);
    const avg=choices.reduce((n,c)=>n+c.weight*c.keys.reduce((s,k)=>s+round(basePrice(loot(k))*1.1),0)/c.keys.length,0)/total;
-   check(avg<row.gold,'collection premium makes blind boxes profitable: '+avg);
+   check(avg<row.gold*unit,'collection premium makes blind boxes profitable: '+avg);
    expected.push(avg.toFixed(2));
   }
  }
  panel('raven');buyRavenOffer(offer.id);
  const balance=p.gold,opened=p.bag.find(o=>o.kind==='relic');
- check(opened&&balance===10000-offer.gold,'purchase not charged exactly once');
+ check(opened&&balance===(10000-offer.gold)*unit,'purchase not charged exactly once');
  buyRavenOffer(offer.id);check(p.gold===balance,'repeat blind box');
  panel('merchant');check(sellItem(opened)&&!sellItem(opened),'repeat sale');
  const cash=p.gold;
  panel('raven');buyRavenOffer(offer.id);
  check(cash===p.gold,'reopening replenished stock');
- return {recycled:100,newGold:30,blindBoxEV:expected,price:offer.gold};
+ return {recycled:100*unit,newGold:30*unit,blindBoxEV:expected,price:offer.gold*unit};
 });

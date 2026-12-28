@@ -1,0 +1,194 @@
+// C3. Only the beta writer migrates saves. Old runs stay in their original unit.
+const ECO_GOLD_LIMIT=1e15-1; // matches the global scanner's strict < 1e15 bound
+const ecoExpected=new Map();
+const ecoImportText=new WeakMap();
+function ecoModeFor(s){return s.version===30&&s.economyVersion===1}
+function ecoAmount(n,signed=false){
+ if(!Number.isSafeInteger(n)||(!signed&&n<0)||Math.abs(n)>ECO_GOLD_LIMIT)
+  throw Error('金币金额超出安全范围，已保留原始存档');
+ return n
+}
+function ecoScale(n,signed=false){
+ const v=ecoAmount(n,signed),scale=Econ.gold(1);
+ if(Math.abs(v)>Math.floor(ECO_GOLD_LIMIT/scale))throw Error('旧金额换算后超出安全范围，已保留原始存档');
+ return ecoAmount(v*scale,signed)
+}
+function ecoFields(obj,keys){
+ if(!obj)return;
+ for(const k of keys)if(obj[k]!==undefined)obj[k]=ecoScale(obj[k],k==='net')
+}
+// Legacy insurance is already a priced promise. Revaluing the equipment must
+// not make a previously affordable recovery more expensive.
+function ecoRecoveryPrice(g){
+ return ecoScale(Math.max(16,Math.round(Econ.legacyPrice(g)*.2)))
+}
+function ecoReport(r){
+ if(!r)return;
+ ecoFields(r,['initialGold','gold','start','end','net','value','reward','loss','fees','lootVal','used','sales','purchases']);
+ for(const category of ['lost','retained','shipped','rewards'])for(const line of r[category]){
+  ecoFields(line,['value']);
+  if(line.key==='coin')ecoFields(line,['count']);
+  // shipped.fresh is money, retained.fresh is a quantity.
+  if(category==='shipped'||category==='retained'&&line.key==='coin')ecoFields(line,['fresh'])
+ }
+ if(r.order)r.order='旧金记录 · '+r.order
+}
+function ecoRelocate(list,w,h,pending){
+ for(const o of [...list]){
+  if(fits(list,o,o.gx,o.gy,w,h))continue;
+  const dest=locate(list,o,w,h);
+  if(dest)Object.assign(o,dest);
+  else{list.splice(list.indexOf(o),1);pending.push(o)}
+ }
+}
+function ecoRepairOrder(keys){
+ if(!keys)return;
+ const i=keys.indexOf('voidEye');
+ if(i<0)return;
+ const match=relicPools[4].find(key=>key!=='voidEye'&&!keys.includes(key));
+ if(!match)throw Error('旧订单没有合规的同品质藏品');
+ keys[i]=match
+}
+// Input has passed the original item/grid checks and all pre-v29 grants. Work
+// on a detached copy, retaining instance IDs, claims and original market stock.
+function ecoUpgradeCamp(input){
+ if(!Econ.enabled||!input.home||input.trip?.ex||input.version!==30||![0,1].includes(input.economyVersion))
+  throw Error('经济迁移须先按原规则结清在途远征');
+ const s=structuredClone(input);
+ if(ecoModeFor(s))return s;
+ const was=Econ.active;
+ try{
+  Econ.switchMode(true);
+  const profile=s.exProfile;
+  function convert(o){
+   if(!o)return;
+   if(o.kind==='currency'){
+    ecoFields(o,['count']);
+    for(const lot of o.exLots||[])ecoFields(lot,['n']);
+    if(!exCargoValidate(o))throw Error('货币来源与余额不符')
+   }
+   if(o.kind==='gear'){
+    // Legacy rolls could have been reforged or inherited. Do not infer
+    // birth quality from mutable stats or from a fabricated save field.
+    o.birthQuality=Econ.rule('neutral');o.birthLegacy=true;delete o.legacyRecoveryFee
+   }
+   ecoFields(o,['legacyPrice']);
+   if(o.key==='exTapestry'||o.key==='exMural'){
+    const row=Econ.meta(o.key);
+    o.w=o.turned?row.h:row.w;o.h=o.turned?row.w:row.h;
+    o.kind=catalog[o.key][4];o.grade=row.grade
+   }
+  }
+  for(const list of [s.hero.bag,s.hero.gear,s.safe.items,s.vault.items,s.vault.abyssPending,
+                     s.services.salvageMail,profile.pending])for(const o of list||[])convert(o);
+  for(const g of s.services.salvageMail)g.legacyRecoveryFee=ecoRecoveryPrice(g);
+  for(const [i,line] of s.stock.entries()){
+   convert(line.o);
+   line.cost=ecoAmount(i<2?ecoScale(line.cost):Econ.shopPrice(line.cost,price(line.o)))
+  }
+  for(const line of s.curios){convert(line.o);if(!line.sold)ecoRepairOrder(line.needs)}
+  ecoRepairOrder(s.vault.req?.keys);ecoRepairOrder(s.bagReq?.keys);
+  ecoRelocate(s.hero.bag,BW,s.BH,profile.pending);
+  ecoRelocate(s.safe.items,s.safe.level===2?3:SAFE_W,s.safe.level?2:1,profile.pending);
+  ecoRelocate(s.vault.items,VW,vaultRules.rows+vaultRules.addRows*s.vault.level,profile.pending);
+  for(const c of s.contracts)ecoFields(c,['rewardGold']);
+  for(const part of Object.values(s.story.contributed||{}))ecoFields(part,['gold']);
+  ecoFields(profile.cargo?.pending,['gold']);
+  ecoFields(s.trip.stats,['gold']);
+  ecoFields(s.chronicle,['bestLoot']);
+  for(const log of s.chronicle.logs)ecoFields(log,['value']);
+  ecoFields(profile,['bestNet']);ecoReport(profile.last);
+  s.economyVersion=1;
+  return decodeProgress(JSON.stringify(s))
+ }finally{Econ.switchMode(was)}
+}
+function ecoBackup(key,raw){
+ if(!raw)return;
+ const prev=localStorage.getItem(key);
+ if(prev===raw)return;
+ localStorage.setItem(key,raw);
+ if(localStorage.getItem(key)!==raw)throw Error('存档备份回读失败')
+}
+function ecoPreserveRaw(slot,raw,version){
+ if(version<29&&!localStorage.getItem(slot+'.before29'))ecoBackup(slot+'.before29',raw);
+ if(version<30&&!localStorage.getItem(slot+'.beforeEconomy'))ecoBackup(slot+'.beforeEconomy',raw)
+}
+// All C3 writers (including normal autosaves and the GM slot) compare against
+// the last string actually read. A storage event may still be queued.
+function ecoCommit(raw,forceDisk=true){
+ const slot=activeSaveKey();
+ if(!ecoExpected.has(slot)||localStorage.getItem(slot)!==ecoExpected.get(slot)){
+  readyToSave=false;throw Error('活动槽已由其他页面修改，请重新读取')
+ }
+ localStorage.setItem(slot,raw);
+ if(localStorage.getItem(slot)!==raw){
+  readyToSave=false;throw Error('本机存档回读失败，请重新核对活动槽和备份')
+ }
+ ecoExpected.set(slot,raw);
+ if(!gmMode)loadedSnapshot=raw;
+ // Storage is the commit point. A disk failure must never repeat a conversion.
+ try{window.sdcPlatform?.saveFile?.(slot,raw,forceDisk)}
+ catch(e){console.warn('本机已保存，平台同步待重试',e)}
+}
+function ecoAfterSettlement(raw){
+ if(!Econ.enabled||Econ.active||!home)return false;
+ const slot=activeSaveKey(),old=decodeProgress(raw);
+ ecoBackup(slot+'.beforeEconomy.settled',raw);
+ const next=ecoUpgradeCamp(old);
+ const nextRaw=JSON.stringify(next);
+ const storyQueue=pendingStoryQueue,summary=lastRunSummary,wasReady=readyToSave;
+ readyToSave=false;
+ try{
+  restoreProgress(next);
+  ecoCommit(nextRaw);
+  pendingStoryQueue=storyQueue;
+  if(summary&&!summary.ex)lastRunSummary=summary;
+  readyToSave=wasReady;saveTime=next.time;saveNotice();return true
+ }catch(e){
+  restoreProgress(old);pendingStoryQueue=storyQueue;lastRunSummary=summary;
+  readyToSave=wasReady&&localStorage.getItem(slot)===ecoExpected.get(slot);
+  throw e
+ }
+}
+// Called only on startup or a deliberate GM slot switch. The original bytes
+// are backed up before old gifts or grid migration are allowed to run.
+function ecoOpen(raw,data){
+ const slot=activeSaveKey();
+ const previousReady=readyToSave;
+ readyToSave=false;
+ try{
+  ecoPreserveRaw(slot,raw,data.version);
+  const granted=restoreProgress(data);
+  if(!Econ.active&&home)ecoAfterSettlement(JSON.stringify(snapshot()));
+  else if(data.version<SAVE_VERSION||granted||ecoExpected.get(slot)!==raw){
+   const serialized=JSON.stringify(snapshot());
+   decodeProgress(serialized);ecoCommit(serialized)
+  }
+  readyToSave=true;saveNotice()
+ }catch(e){readyToSave=previousReady;throw e}
+}
+function ecoInstall(target){
+ const previous=JSON.stringify(snapshot()),previousReady=readyToSave;
+ readyToSave=false;
+ try{
+  ecoBackup(BACKUP_KEY,previous);
+  const original=ecoImportText.get(target);
+  if(original)ecoBackup(activeSaveKey()+'.beforeEconomy.import',original);
+  init();restoreProgress(target);
+  const normalized=JSON.stringify(snapshot());
+  decodeProgress(normalized);
+  if(!Econ.active&&home)ecoAfterSettlement(normalized);
+  else ecoCommit(normalized);
+ }catch(error){
+  readyToSave=false;init();restoreProgress(JSON.parse(previous));
+  readyToSave=previousReady&&localStorage.getItem(activeSaveKey())===ecoExpected.get(activeSaveKey());
+  panel('pause');archiveMessage('导入失败，已保留原进度 · '+error.message,true);return false
+ }
+ incoming=null;readyToSave=true;saveTime=Date.now();saveNotice();
+ if(saveSource!=='github')window.sdcCloud?.github?.pause();
+ if(saveSource!=='cloud')window.sdcCloud?.detach();
+ if(modal==='pause')archiveMessage('已载入存档，继续游戏即可返回远征。');
+ if(home)toast('已导入存档 · 旧进度已备份',2.3);
+ sound('pack');
+ return true
+}

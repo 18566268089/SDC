@@ -158,11 +158,12 @@ try{
   check(campGold()===101&&abyssResult.gold===100&&!abyssResult.dust&&!abyssResult.erodeCore&&
    vault.abyssPending.length===3&&!vault.abyssPending.some(o=>o.key==='coin'),'部分到账和待领不符');
   fresh();fillPacks();startAbyss();
-  abyss.pot={gold:101,dust:17,erodeCore:2,nightCore:3,items:[loot('sword',4)]};
+  const unit=Econ.active?1000:1;
+  abyss.pot={gold:101*unit,dust:17,erodeCore:2,nightCore:3,items:[loot('sword',4)]};
   endRun(false);
   const consolation=decodeProgress(read()).vault.abyssPending;
-  check(consolation.length===2&&consolation.find(o=>o.key==='coin')?.count===30&&
-   consolation.find(o=>o.key==='dust')?.count===5&&abyssResult.lostGold===71,'阵亡保底与丢失部分混淆');
+  check(consolation.length===2&&consolation.find(o=>o.key==='coin')?.count===30*unit&&
+   consolation.find(o=>o.key==='dust')?.count===5&&abyssResult.lostGold===71*unit,'阵亡保底与丢失部分混淆');
 
   fresh();fillPacks();
   const weapon=cashout(),raw=read(),saved=decodeProgress(raw);

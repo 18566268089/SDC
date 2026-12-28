@@ -2,12 +2,15 @@
 (() => {
  'use strict';
  if(document.documentElement.dataset.incomplete)return;
+ // The test harness uses a disposable offline host. Neither sync backend
+ // should read credentials, start a timer, upload samples or hydrate a slot.
+ if(location.hostname==='sdc-economy.invalid')return;
  const channel=window.sdcPlatform?.channel;
  // A stale or missing platform script must never open the other channel's credentials.
  if(!['stable','beta'].includes(channel)||channel!==document.documentElement.dataset.channel)return;
  const beta=channel==='beta', suffix=beta?'.beta':'';
  const LINK='sdc.pages.sync.v1'+suffix, AUTH='sdc.pages.auth.v1'+suffix;
- const table=beta?'sdc_beta_saves':'sdc_saves', commit=beta?'sdc_beta_commit':'sdc_commit';
+ const table=beta?'sdc_beta_saves':'sdc_saves', commit=beta?'sdc_beta_commit_v30':'sdc_commit';
  const base = new URL('.',location.href);
  let client, user, remote, linked, pending, lastState, timer, interval=60000;
  let checkAgain=false, blocked=false, busy=false, configReady=false, loaded=false, conflict=false, confirm='', opening=true;
@@ -19,6 +22,8 @@
   if((data.channel==='beta')!==beta)throw Error('invalid-cloud');
   return data
  }
+ const units=data=>data?.version===30?data.economyVersion:0;
+ const differentUnits=(a,b)=>beta&&a&&b&&units(a)!==units(b);
  const stateOf = data => JSON.stringify({...data,time:0,t:0});
  const isFreshProgress = d => !d || (
   (d.career?.level||1)<=1 &&
@@ -136,7 +141,7 @@
   const copy=decodeCloud(row.payload);
   incoming=copy;saveSource='cloud';modal='import';installSave();
   if(incoming||!readyToSave){if(modal==='import')panel('pause');throw Error('storage')}
-  bind(row.revision);message='已载入云端进度，旧进度已在本机备份。';warn=false;
+  bind(row.revision,beta&&row.data.version<30);message='已载入云端进度，旧进度已在本机备份。';warn=false;
   if(home)toast('已读取云端进度 · 本机旧档已备份',3);
   else if(modal==='pause')archiveMessage(message)
  }
@@ -175,6 +180,9 @@
    say(row?'请比较本机与云端存档，选择要继续的进度。':'云端暂无存档，确认上传后将开启自动同步。');return
   }
   const localData=(()=>{try{return JSON.parse(rawSave()||'null')}catch{return null}})();
+  if(differentUnits(localData,row?.data)&&row.revision!==linked.revision){
+   conflict=true;say('云端与本机的经济版本不同，已暂停自动覆盖。请核对后选择进度。',true);return
+  }
   const localFresh=isFreshProgress(localData),remoteProgressed=!!row&&!isFreshProgress(row.data);
   if(row?.revision!==linked.revision){
    if(row&&(!linked.dirty||localFresh)&&(onCloud()||(!modal&&phase==='ready')||modal==='pause')){
@@ -191,6 +199,13 @@
   if(linked.dirty)await upload(linked.revision);else say('已同步　'+date(row.updated_at))
  }
  function problem(e){
+  if(beta&&e.code==='PGRST202'){
+   conflict=true;pending=null;
+   say('测试版云端尚未启用新版保护，自动写入已暂停。进度已保存在本机，可导出备份。',true);return
+  }
+  if(beta&&e.message==='beta economy downgrade'){
+   conflict=true;pending=null;say('云端已使用新经济，旧局请先回营结清，再核对两份进度。',true);return
+  }
   const missing=beta?'测试版邮箱云存档尚未启用，测试进度已保留在本机。':'云存档数据库尚未初始化。';
   const byCode={
    invalid_credentials:'邮箱或密码错误。',email_not_confirmed:'请先打开邮箱确认注册，再回来登录。',
@@ -308,7 +323,8 @@
  // Direct saves are opt-in. Only the fixed private repository may receive this session credential.
  function createGitHubPanel(){
   const repo='18566268089/SDC_backup', endpoint='https://api.github.com/repos/'+repo;
-  const path=beta?'saves/github-beta.json':'saves/github.json', file='/contents/'+path, branch='main';
+  const path=beta?'saves/github-beta-v30.json':'saves/github.json', file='/contents/'+path, branch='main';
+  const legacyPath='saves/github-beta.json';
   const shaOK=value=>typeof value==='string'&&/^[0-9a-f]{40}$/.test(value);
   let token='', record, operation, confirmGit='', notice='', failed=false;
   const active=()=>modal==='github'&&el('cloudBody');
@@ -557,7 +573,7 @@
    if(!safe())text(box,'本机存储不可用或其他标签页已更新，请刷新后重新连接。','alert');
    if(confirmGit&&safe()){
     const up=confirmGit==='upload';
-    text(box,up?(record?'确认使用本机进度覆盖 GitHub 存档？历史版本将保留在私有仓库。':'确认在私有仓库创建第一份存档？'):
+    text(box,up&&record?.legacy?'确认将本机进度写到新版位置？旧文件会保留。':up?(record?'确认使用本机进度覆盖 GitHub 存档？历史版本将保留在私有仓库。':'确认在私有仓库创建第一份存档？'):
      '确认用 GitHub 存档替换本机进度？会保留一份本地备份，并解除本机与邮箱存档的自动同步。','alert');
     actions(box,gitButton(up?'确认上传':'确认读取',()=>sync(confirmGit),true),
       gitButton('取消',()=>{confirmGit='';renderGit()}));return
@@ -578,17 +594,18 @@
    for(let i=0;i<bytes.length;i+=16384)binary+=String.fromCharCode(...bytes.subarray(i,i+16384));
    return btoa(binary)
   }
-  async function getRecord(request){
+  async function getRecord(request,source=path){
    let info;
-   try{info=await request(file+'?ref='+branch,undefined,'application/vnd.github.object+json')}
+   try{info=await request('/contents/'+source+'?ref='+branch,undefined,'application/vnd.github.object+json')}
    catch(e){
     if(e.message!=='404')throw e;
+    if(beta&&source===path)return getRecord(request,legacyPath);
     // A private file and an inaccessible branch can both return 404. A create never supplies a SHA.
     const head=await request('/branches/'+branch);
     if(head.name!==branch)fail('repo');
     return null
    }
-   if(info.type!=='file'||info.path!==path||!shaOK(info.sha)||!Number.isSafeInteger(info.size)||info.size<=0)fail('invalid');
+   if(info.type!=='file'||info.path!==source||!shaOK(info.sha)||!Number.isSafeInteger(info.size)||info.size<=0)fail('invalid');
    if(info.size>MAX_SAVE_BYTES)fail('size');
    // The Contents endpoint intentionally omits inline data for files larger than 1 MiB.
    const blob=info.encoding==='none'?await request('/git/blobs/'+info.sha):info;
@@ -598,7 +615,9 @@
     const bytes=new Uint8Array(binary.length);
     for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
     const raw=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
-    return {sha:info.sha,raw,data:decodeCloud(raw)}
+    const data=decodeCloud(raw);
+    if(beta&&source===path&&data.version!==30)fail('invalid');
+    return {sha:info.sha,raw,data,legacy:source!==path}
    }catch{fail('invalid')}
   }
   async function sync(action){
@@ -633,7 +652,7 @@
      if(wantAuto&&!automatic)setAuto(true)
     }
     const manual=action==='upload'||action==='download';
-    if(manual&&(previous===undefined||previous?.sha!==latest?.sha)){
+    if(manual&&(previous===undefined||previous?.sha!==latest?.sha||previous?.legacy!==latest?.legacy)){
      requireChoice('GitHub 进度刚刚发生变化。已刷新预览，请重新选择。');return
     }
     if(!manual&&!automatic){
@@ -647,6 +666,9 @@
     try{data=decodeCloud(raw)}catch{fail('storage')}
     const localState=stateOf(data),cloudState=latest&&stateOf(latest.data);
     if(!manual){
+     if(latest?.legacy||differentUnits(data,latest?.data)){
+      requireChoice('云端和本机的存档版本不同。旧文件仅供读取，请核对进度后选择读取或上传。');return
+     }
      const localFresh=isFreshProgress(data),remoteProgressed=!!latest&&!isFreshProgress(latest.data);
      if(latest&&localState===cloudState){
       bindGit(latest.sha);status('已同步 · '+date(latest.data.time));return
@@ -675,9 +697,12 @@
      }
     }
     if(action==='upload'){
-     if(latest&&cloudState===localState){bindGit(latest.sha);status('已同步 · 进度相同，无需重复提交。');return}
+     if(beta&&latest&&units(data)<units(latest.data)){
+      requireChoice('云端已使用新经济，旧局请先回营结清。');return
+     }
+     if(latest&&!latest.legacy&&cloudState===localState){bindGit(latest.sha);status('已同步 · 进度相同，无需重复提交。');return}
      const payload={branch,message:'save: update Ember Watch progress',content:encode(raw)};
-     if(latest)payload.sha=latest.sha;
+     if(latest&&!latest.legacy)payload.sha=latest.sha;
      pendingSig=localState;
      const result=await request(file,payload);
      if(!shaOK(result.content?.sha)||result.content.path!==path)fail('unknown');
@@ -688,7 +713,9 @@
      if(manual&&!active())return;
      incoming=decodeCloud(latest.raw);saveSource='github';modal='import';
      if(!installSave())fail('storage');
-     bindGit(latest.sha);status('已读取 GitHub 存档。');
+     bindGit(latest.sha,latest.legacy?cloudState:undefined);
+     if(latest.legacy)requireChoice('已读取旧版进度。核对后手动上传至新版位置，旧文件将保留。');
+     else status('已读取 GitHub 存档。');
      if(home)toast('已读取 GitHub 存档 · 本机旧进度已备份',3);
      else if(modal==='pause')archiveMessage('已读取 GitHub 存档，旧进度已备份。')
     }

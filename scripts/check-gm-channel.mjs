@@ -55,7 +55,20 @@ await isolated(async(page,origin)=>{
    await page.evaluate(()=>ensure(!gmMode&&!gmFlags.god&&activeSaveKey()===SAVE_KEY,'beta GM exit'));
    await page.keyboard.press('F8');
    await page.keyboard.press('x');
-   await page.evaluate(()=>ensure(gmMode&&modal==='gm','beta GM shortcuts'));
+   await page.evaluate(()=>{
+    ensure(gmMode&&modal==='gm','beta GM shortcuts');
+    const raw=localStorage.getItem(SAVE_KEY);
+    runGMCommand('vault 2');
+    const b=chests.find(q=>q.exVault),v=exVaultLock(b);
+    ensure(!home&&!modal&&worldTier===1&&b?.exVault.other?.items[0].key==='exUltimateCurio'&&v.clue&&!v.ready,'double display trial');
+    useNearby();
+    const proof=exSearchState;
+    ensure(proof?.exPlace===v.proof,'wrong trial position');
+    for(let i=0;!proof.searched&&i<proof.total;i++)exSearchTick(10);
+    exSearchStop();
+    ensure(v.ready&&saveGame({verify:true})&&!exCfg('treasure').treasureVaultEnabled&&localStorage.getItem(SAVE_KEY)===raw,'GM leaked or trial failed');
+    toggleGMMode();ensure(!gmMode&&home&&!exCfg('treasure').treasureVaultEnabled,'ordinary slot after trial')
+   });
   }
   console.log(channel+' GM channel checks passed');
  }

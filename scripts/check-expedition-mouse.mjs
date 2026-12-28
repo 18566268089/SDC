@@ -29,8 +29,8 @@ for(const touch of [false,true])await isolated(async page=>{
   await page.waitForFunction(()=>exHoveredBox===liveBox&&!el('interact').hidden,undefined,{timeout:3000});
   if(process.env.SDC_MOUSE_SHOT)await page.screenshot({path:process.env.SDC_MOUSE_SHOT});
   await page.mouse.click(...aim);
-  assert(await page.evaluate(()=>!exSearchState&&saveGame({forceDisk:true,verify:true})&&!saveError&&replay().version===29),'normal save after attack');
-  console.log('营地左键与真实远征宝箱悬停、攻击、v29 存档校验通过')
+  assert(await page.evaluate(()=>!exSearchState&&saveGame({forceDisk:true,verify:true})&&!saveError&&replay().version===30&&replay().economyVersion===1),'normal save after attack');
+  console.log('营地左键与真实远征宝箱悬停、攻击、v30 存档校验通过')
  }
  await page.evaluate(()=>{
   // Partial maps below deliberately have no original roster or loot ledger.

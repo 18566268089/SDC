@@ -3,15 +3,16 @@
 // route holds the actual topology, including routes placed before a save.
 let exMapCache=null,exMapPanel=false;
 function exMapTrack(){
- const key=trackedRelicKey(),z=province.get(key);
+ const key=trackedRelicKey(),z=exCustodyZone(key);
  if(!key)return null;
- const held=findRelicCopies(key).length>0,unavailable=worldTierChoice===0&&relicInfo[key][0]===4;
- const hint=held?'已持有，回营陈列':unavailable?'世界Ⅰ阶无法获得神话藏品':z==null?'全境均有机会':'推荐 '+expedition.zones[z][0];
- return {key,z,hint:catalog[key][1]+' · '+hint,eligible:z!=null&&!held&&!unavailable}
+ const held=findRelicCopies(key).length>0,unavailable=worldTierChoice===0&&exCustodyInfo(key)?.[0]===4;
+ const hint=held?(exCustodyDisplay(key)?'已持有，回营陈列':'已持有'):unavailable?'世界Ⅰ阶无法获得神话藏品':z==null?'全境均有机会':'推荐 '+expedition.zones[z][0];
+ return {key,z,hint:catalog[key][1]+' · '+hint,held,unavailable,eligible:z!=null&&!held&&!unavailable}
 }
 // Inspect only legal source categories, never this seed's hidden item rolls.
 function exMapHasSource(m,key,wt){
- const z=province.get(key),grade=relicInfo[key][0],pools=exCfg('search').pools;
+ const z=exCustodyZone(key),grade=exCustodyInfo(key)?.[0],pools=exCfg('search').pools;
+ if(Econ.active&&!exCustodyOrder(key))return m.version===3&&m.sites.some(a=>(z==null||a.z===z)&&exLootCanTrack(a,key,wt));
  const [, ,w,h]=catalog[key];
  if(wt===0&&grade===4)return false;
  return m.sites.some(a=>{
@@ -23,7 +24,7 @@ function exMapTrackHint(m){
  const track=exMapTrack();
  if(!track)return '';
  if(track.eligible&&m.version===2&&!m.zones.includes(track.z))return '本样图不含'+exMapSector(track.z)+'，请切回随机地图追踪';
- if(track.eligible&&m.zones.includes(track.z)&&!exMapHasSource(m,track.key,worldTierChoice))return catalog[track.key][1]+' · 产地箱型不符，试试Ⅰ阶';
+ if(!track.held&&!track.unavailable&&(track.eligible&&m.zones.includes(track.z)||Econ.active&&track.z==null)&&!exMapHasSource(m,track.key,worldTierChoice))return catalog[track.key][1]+(Econ.active?' · 本图缺少合适的搜点':' · 产地箱型不符，试试Ⅰ阶');
  return track.hint
 }
 function exMapPrepare(opts={}){
@@ -338,10 +339,12 @@ function exMapStart(){
   if(!audit.ok)throw Error('未通过路线成本检查 '+m.seed+' '+JSON.stringify(audit.error||audit.unreachable.length&&audit.unreachable||audit.violations).slice(0,200))
  }
  exMapDeploy(m);
+ exLootBegin(m);
  for(const site of m.sites){
   const box=exSearchSpawn(site);
   if(m.version>=2&&site.tag)box.exPlace=site.tag
  }
+ exLootCheckOrder(m);
  for(const ev of m.special)if(ev.kind!=='moon')exMapEvent(ev);
  // Consume only the preview. The active, fully materialised map is saved on
  // route; subsequent departures should not replay it unintentionally.
@@ -518,7 +521,8 @@ function exMapTargets(){
  const pending=point=>chests.some(b=>b.items.length&&(m.version===3?b.exPlace===point.tag:b.x===point.x&&b.y===point.y));
  if(order?.code==='survey'&&!order.survey&&m.survey.z===order.zone)markers.push({...m.survey,title:'调查'});
  if(order?.liner&&mode>0&&pending(m.cargo))markers.push({...m.cargo,title:'押运'});
- if(discovered(m.mural)&&pending(m.mural)&&(m.version!==3||chests.some(b=>b.exPlace==='mural'&&b.exSeen)))markers.push({...m.mural,title:'大件'});
+ if(m.lootVersion===1)exVaultMarkers(m,markers);
+ else if(discovered(m.mural)&&pending(m.mural)&&(m.version!==3||chests.some(b=>b.exPlace==='mural'&&b.exSeen)))markers.push({...m.mural,title:'大件'});
  if(m.moon){
   const moon=events.find(ev=>ev.exMapMoon&&!ev.used);
   if(moon)markers.push({...moon,title:'血月'})

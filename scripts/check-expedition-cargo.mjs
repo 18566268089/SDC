@@ -12,7 +12,11 @@ for(const touch of [false,true])await testExpedition(touch=>{
  const painting=loot('exMural',2);
  for(const turn of [false,true]){
   Object.assign(painting,shape(painting,turn));
-  check(!insert(painting,safe.items,3,2)&&!exCargoShip(painting),'large item bypass');
+  check(!exCargoShip(painting),'large item shipped');
+  if(Econ.active){
+   check(insert(painting,safe.items,3,2)&&painting.w===3&&painting.h===2,'new mural must fit after rotation');
+   safe.items.length=0
+  }else check(!insert(painting,safe.items,3,2),'old large item bypass');
  }
  for(const key of ['coin','exLiner']){
   const o=loot(key);check(!insert(o,safe.items,3,2)&&!exCargoShip(o),'forbidden item '+key);
@@ -70,7 +74,7 @@ for(const touch of [false,true])await testExpedition(touch=>{
  insert(liner);exCargoOutcome(true);home=true;
  const cost=exCfg('cargo').upgrade;
  check(!exCargoUpgrade(),'upgrade without payment');
- insert(loot('coin',0,cost.gold));insert(loot(cost.material,cost.grade,cost.count));
+ insert(loot('coin',0,cost.gold*(Econ.active?1000:1)));insert(loot(cost.material,cost.grade,cost.count));
  for(let i=0;i<cost.relicCount;i++)insert(loot(relicPools[cost.relicGrade][i]));
  check(exCargoUpgrade()&&safe.level===2&&p.gold===0&&!exCargoUpgrade(),'upgrade not unique');
  const capacity=exCargoSafeWidth()*safeRows();

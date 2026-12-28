@@ -49,6 +49,42 @@ function launch(){
      w.hide();
      await until(()=>document.hidden&&modal==='pause');
      data.background=await run(()=>({modal,hidden:document.hidden,waypoint,disk:JSON.parse(sdcDesktop.readSaveSync(SAVE_KEY)).waypoint}))
+    }else if(step==='economy'){
+     w.showInactive();await until(()=>!document.hidden);
+     data.economy=await run(()=>{
+      const check=(ok,msg)=>{if(!ok)throw Error(msg+' '+saveError)};
+      const player=trip.id;
+      toggleGMMode();check(gmMode&&home&&Econ.active,'GM profile');
+      runGMCommand('vault 2');
+      const box=chests.find(o=>o.exVault),lock=exVaultLock(box);
+      useNearby();const proof=exSearchState;
+      for(let i=0;!proof.searched&&i<proof.total;i++)exSearchTick(8);
+      exSearchStop();check(lock.ready,'credential');
+      Object.assign(p,{x:box.x,y:box.y,foot:{x:box.x,y:box.y}});
+      uncover();useNearby();exSearchTick(.12);
+      const gp={index:0,connected:true,buttons:Array.from({length:18},()=>({pressed:false})),axes:[0,0]};
+      Object.defineProperty(navigator,'getGamepads',{value:()=>[gp]});gpState.nextProbe=0;
+      const pad=i=>{
+       gp.buttons[i].pressed=true;pollGamepad(performance.now());
+       gp.buttons[i].pressed=false;pollGamepad(performance.now())
+      };
+      pad(14);exSearchTick(.09);exSearchStop();check(saveGame({verify:true,forceDisk:true}),'save');
+      const raw=sdcDesktop.readSaveSync(GM_SAVE_KEY);
+      check(raw===localStorage.getItem(GM_SAVE_KEY),'disk');
+      restoreProgress(decodeProgress(raw));leavePanel();useNearby();
+      const b=exSearchState;
+      check(b.exVault.page===1&&b.items[0].progress===.09&&b.exVault.other.items[0].progress===.12,'progress');
+      exSearchTick(8);pad(15);exSearchTick(8);
+      check(b.exVault.page===0&&rotateInPlace(b.items[0],b.items,4,4),'rotation');
+      pad(15);check(!exSearchState&&exFinish(true,'撤离'),'finish');
+      leavePanel();panel('merchant');
+      const item=p.bag.find(q=>q.key==='exUltimateCurio'),before=campGold();
+      check(item&&!sellItem(item)&&campGold()===before,'confirmation');
+      check(sellItem(item)&&campGold()-before===13140000,'sale');
+      leavePanel();toggleGMMode();
+      check(!gmMode&&trip.id===player&&!home,'normal profile changed');
+      return {version:SAVE_VERSION,search:[.12,.09],gamepad:'simulated',rotated:true,sale:13140000,restored:true}
+     })
     }else if(step==='missing'){
      data.protected=await run(()=>document.querySelector('#resourceError')?.innerText.includes('已暂停读写存档')&&!window.sdcCloud);
      data.intact=await w.webContents.executeJavaScript('localStorage.getItem('+JSON.stringify(process.env.SDC_KEY)+')===sdcDesktop.readSaveSync('+JSON.stringify(process.env.SDC_KEY)+')')
@@ -95,4 +131,5 @@ assert(missing.protected&&missing.intact);assert.equal(readFileSync(disk,'utf8')
 for(const step of ['cold','disk-only'])assert.deepEqual(boot(step).state,{
  ready:true,home:false,modal:'pause',seed:340808,entry:1,waypoint:background.waypoint,inside:true,diskCopy:true
 });
+assert.equal(boot('economy').economy.version,30);
 console.log(JSON.stringify({profile:'temporary',runs},null,2));

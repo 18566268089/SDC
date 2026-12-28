@@ -1,25 +1,25 @@
 {
   "channel": "beta",
-  "version": "0.34.5-beta.4",
-  "build": 3408,
-  "time": "2026-12-28T07:48:31.777Z",
-  "notes": "九境远征 · 修复桥岸、峡谷卡步和影步入墙。物资与调查点重叠时优先近处，手柄可在大地图标点。未发现的捷径与商队不再提前显示，增强离线进度保护。",
+  "version": "0.35.0-beta.1",
+  "build": 3501,
+  "time": "2026-12-28T13:26:45.716Z",
+  "notes": "珍宝与经济重构 · 金币与费用统一换算，新增 37 件藏品。探索大件、保险匣、带回记录与战报分账上线。旧局回营后升级。测试版 GM 营地可用 vault 1 或 vault 2 试走特殊宝库。",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "0f071d3626d987e4ca0f4830ab9c7f72bb8f194a2436ee92d49830f58fefad2e",
-      "size": 1451015
+      "sha256": "5d40f626801abe3da1dd074ab97a4042b66fd4e19698f61afb9d3447667114ff",
+      "size": 1470147
     },
     {
       "path": "platform.js",
-      "sha256": "36ba1552fcb73a8845cd9c665bbd2e53b7f8343f896b6a946fe4303a498c7d8b",
-      "size": 9127
+      "sha256": "3d1949fff1e5656f1033831ed49932a13afd20bceacd5f4c525cb3e2aedce1db",
+      "size": 11799
     },
     {
       "path": "cloud.js",
-      "sha256": "33ada041a11da0d1934a0091f929d56f56dbe3706628d778186ee9a25d09493f",
-      "size": 39086
+      "sha256": "e8a0dc9cad8ea265cbb08638640ab0dafb34416b70b417b8758230fe8f9f13ea",
+      "size": 40951
     },
     {
       "path": "cloud.css",
@@ -43,8 +43,8 @@
     },
     {
       "path": "data/bundle.js",
-      "sha256": "bb6d25500bbe7c1471eecfe698f6ebbbda1077bfa9bf39d93572d05ddaa9ed10",
-      "size": 125898
+      "sha256": "b9caf87088e99e5e6980fd286ef8020d47eb0feaa754b0695bf30b9f08f1516a",
+      "size": 202976
     },
     {
       "path": "data/camp.json",
@@ -53,8 +53,8 @@
     },
     {
       "path": "data/expedition.json",
-      "sha256": "9f90836fca38393fbc7356f2472c9bbc0d133d977a23e3cf5605860d7f712d2d",
-      "size": 9124
+      "sha256": "8e10f115b4ea7059a13f967f30f3af16da904e6a8f89f1e11fbea6877445fe90",
+      "size": 10909
     },
     {
       "path": "data/growth.json",
@@ -63,8 +63,8 @@
     },
     {
       "path": "data/item.json",
-      "sha256": "4d78390e61d4740890d539cea995e4c72ae7f1ad29d5b8278e31d48f78d68289",
-      "size": 23059
+      "sha256": "798df8b671ab43bd0278a4136cb3fa5a638cd9f4de3f5d1f98ae55de3ac05151",
+      "size": 98352
     },
     {
       "path": "data/locale.json",
@@ -93,13 +93,33 @@
     },
     {
       "path": "expedition/cargo.js",
-      "sha256": "6bbc732eacd5bfbb52e6b6f7925151f284aee32281ba8c1b7293ef8456dda8ec",
-      "size": 23726
+      "sha256": "63919f77f057c15fecc07742570cb8ee09006cc0115a1400c7fd0ad23a3a2a2b",
+      "size": 37500
     },
     {
       "path": "expedition/core.js",
-      "sha256": "5fa7ada4c1837fcf44f1c31cfb56559354568a99030f5136fed8b512edb0a11a",
-      "size": 22002
+      "sha256": "ebedc61123596e767c8bcb42647d0af9de139fad8b6cc5dad7d98c11ee574a49",
+      "size": 30340
+    },
+    {
+      "path": "expedition/custody.js",
+      "sha256": "1c53e890f6bc886993dc10ae7fecb061b10a74fcf2bfb36376758a5454e870a4",
+      "size": 3040
+    },
+    {
+      "path": "expedition/economy-save.js",
+      "sha256": "a536b0df22c519eeccdafe9347039aef4bb161997aa6f82f26b34b3413a1eacc",
+      "size": 8486
+    },
+    {
+      "path": "expedition/economy-trade.js",
+      "sha256": "b128c8a48e88011f9d2242dc003f12f45e6b9c364e065108165176504473b02d",
+      "size": 5357
+    },
+    {
+      "path": "expedition/economy.js",
+      "sha256": "94b60f76dc04f2e8e6998696f2778dbd7b69ac0be7d570e6cf461a1f5ac111c3",
+      "size": 9146
     },
     {
       "path": "expedition/landart.js",
@@ -113,8 +133,8 @@
     },
     {
       "path": "expedition/map.js",
-      "sha256": "13895599968dabf7e98617949d27f94935d74e024a86a85d89a24b6af67cad0d",
-      "size": 32187
+      "sha256": "6c9809325c3b855df6b0c21d2231c9dcc90b042dde1b286b55ed1512c35c8344",
+      "size": 32581
     },
     {
       "path": "expedition/mine.js",
@@ -133,18 +153,38 @@
     },
     {
       "path": "expedition/scouting.js",
-      "sha256": "d98d185a1077ab870128e988ff896f6a8c4e03b1e1db44e9e874460cc87d0e15",
-      "size": 4615
+      "sha256": "57a21995df5304db9c76c965f5874be1929fa2bd35e59380277d4037f53dce82",
+      "size": 4672
     },
     {
       "path": "expedition/search.js",
-      "sha256": "acdc0ee76eace3675bf207744b58c57d122994ebc2e298a8c09b400712264dfd",
-      "size": 26246
+      "sha256": "4fc4c9424f53cb2061d17bf85c1a6ea56c9318353741317c941f99c67896d3e7",
+      "size": 27483
     },
     {
       "path": "expedition/travel.js",
       "sha256": "bda900cef0ccf54d544f2249a78df379fa5025686eb28c77d72e81624fb40c31",
       "size": 7229
+    },
+    {
+      "path": "expedition/treasure-sites.js",
+      "sha256": "5367f443929a711c97afa125a4290c473ac6630fe772607afabae8f1fb369332",
+      "size": 5004
+    },
+    {
+      "path": "expedition/treasure-validation.js",
+      "sha256": "ad283255afe53110f4a43e77ff32d3a4a4fdfac993023fd80961533d289e2a93",
+      "size": 5665
+    },
+    {
+      "path": "expedition/treasure-vault.js",
+      "sha256": "ac1a3cc2694fb576c3ad23a3e284985dbd41deba94678fa733393d819579a8df",
+      "size": 3915
+    },
+    {
+      "path": "expedition/treasure.js",
+      "sha256": "4908aef172fb396c7a8b034ce9679f02ff6f3ac6bcc72dac98e3681b11f8942f",
+      "size": 7947
     },
     {
       "path": "expedition/trial.js",
@@ -153,8 +193,8 @@
     },
     {
       "path": "expedition/world.js",
-      "sha256": "d0890cd60da33a2f19c98e58eb4cc528df2ad13777aeb293f05d4554465313a5",
-      "size": 15120
+      "sha256": "51519217b459b4079ae2b363ab423ae771320c739062d9f65492d0f225c78ccd",
+      "size": 15273
     },
     {
       "path": "assets/hero/hero_sheet.png",

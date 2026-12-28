@@ -59,17 +59,17 @@ function exIntelControls(m){
  const tip='<div class="mHint">'+cfg.world.tips[m.form]+' · 靠近侦察旗补全情报</div>';
  if(!d.paid)return tip;
  const ids=m.zones.filter(z=>!exMapIntelligence(m,z).known);
- return tip+'<div class="mHint">购买本图情报 · 每区 '+d.price+' 金，换图失效</div><div class="mCovGrid">'+
-  ids.map(z=>button('购买 · '+exMapSector(z),'exmap-intel-'+z,false,campGold()<d.price)).join('')+'</div>'
+ return tip+'<div class="mHint">购买本图情报 · 每区 '+Econ.format(Econ.gold(d.price))+' 金，换图失效</div><div class="mCovGrid">'+
+  ids.map(z=>button('购买 · '+exMapSector(z),'exmap-intel-'+z,false,campGold()<Econ.gold(d.price))).join('')+'</div>'
 }
 function exIntelBuy(m,z){
  const d=exCfg('map').discoveries;
  if(!d.paid||!Number.isSafeInteger(d.price)||d.price<=0||exBusy||!home||m.version!==3||
-  exMapPreview()!==m||!m.zones.includes(z)||exMapIntelligence(m,z).known||campGold()<d.price)return false;
+  exMapPreview()!==m||!m.zones.includes(z)||exMapIntelligence(m,z).known||campGold()<Econ.gold(d.price))return false;
  const before=decodeProgress(JSON.stringify(snapshot()));
  exBusy=true;
  try{
-  if(!spend(d.price))throw Error('金币不足');
+  if(!spend(Econ.gold(d.price)))throw Error('金币不足');
   m.paid.push(z);exProfile.map.paid=m.paid.slice();
   if(!saveGame({forceDisk:true,exCommit:true}))throw Error('情报未保存');
   return true

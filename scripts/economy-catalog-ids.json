@@ -1,0 +1,70 @@
+{
+  "100001": [
+    "coin"
+  ],
+  "110001": [
+    "sword","knife","axe","spear","sabre","emberSword",
+    "uBloodCleaver","uEmberBlade","arcaneBlade","abyssGrimoire","katana","dualRevolvers",
+    "moonBow","eclipseStaff","tollHammer","moonScythe","arcaneChakram","wallSword",
+    "sandSabre","spinePike"
+  ],
+  "120001": [
+    "mail","plate","robe","helm","hood","crownHelm",
+    "ashVisor","frostCrown","boots","greaves","striders","galeBoots",
+    "emberTreads","gloves","gauntlets","wraps","bloodGrips","runicGloves",
+    "cinderMail","cinderHelm","ashBoots","cinderGrips","raiderMask","raiderGloves",
+    "uCrowMantle","uAegisCrown","uPhantomBoots","uAstralGauntlets","soulPlate","snowCoat",
+    "mossGreaves"
+  ],
+  "130001": [
+    "ring","pendant","brace","uGreedRing","uChronoCharm","orbitRing",
+    "prismDrop","muteBell"
+  ],
+  "210001": [
+    "gem","ingot","leaf","scale","ore","fang",
+    "silk","coal","dust","erodeCore","nightCore","coreIron",
+    "wax","starSand","sinew","prismOre","frostWood","slag",
+    "membrane","chimeOre","exEmber"
+  ],
+  "310001": [
+    "gateTag","lamp","bell","longFlag","idol","flint",
+    "compass","mirror","hour","nebulaOrb","pineResin","whistle",
+    "warHorn","snowBranch","frostHeart","furnaceTag","amberVial","firstIron",
+    "forgeCore","magmaEgg","starShard","scope","starChart","astrolabe",
+    "starSeed","marshReed","reedBoat","witchLantern","mireCrown","moonLotus",
+    "harmonica","bellClapper","mallet","harp","lastChime","blackMail",
+    "urn","funeralMask","veilKing","ashTome","scroll","silverComb",
+    "mask","crown","moonCrown","token","boneDice","chess",
+    "bannerSeal","nomadFlag","shell","conch","voidPrism","seven",
+    "voidEye","tablet","censer","chalice","sunChalice","sun",
+    "mineTag","frostLens","tear","keygem","heart","waxSeal",
+    "orb","oathBlade","scepter","seal","quill","brooch",
+    "fossil","statue","feather","exTapestry","exGuildScale","exBanquetPlatter",
+    "exClockworkStage","exMural","exKnightStatue","exDragonSkull","exRoyalCoffer","exRoyalFalconStaff",
+    "exPineSled","exBeastAntlers","exWhiteStagBough","exGateWinch","exLionKnockers","exEmberGateRelief",
+    "exFossilVein","exRawAmethyst","exMoltenHeart","exFuneralCandelabrum","exAncientSarcophagus","exNamelessWings",
+    "exStarPlate","exTwinTelescope","exFirstFallenStar","exCaravanPanniers","exDuneDrum","exHomewardVane",
+    "exFerryApothecary","exBogAmbergris","exLanternLotus","exGoldServingCart","exRoyalHarp","exLastKingsThrone",
+    "exCrystalSaw","exRiftTuningFork","exInvertedCrystalCity","exGildedArk","exDaylightTree","exUltimateCurio"
+  ],
+  "410001": [
+    "runeEmber","runeFrost","runeTempest","runeVamp","runeArcane","runeTitan",
+    "runeGreed","runeEclipse","runeEdge","runeThunder","runePlague","runeAegis"
+  ],
+  "510001": [
+    "bottle","home","furyPot","ironBalm","whetstone","compassScroll",
+    "flash","exLiner","exKey"
+  ],
+  "520001": [
+    "tomeShield","tomeAstral","tomeBlood","tomePlague","tomeMirror","bp_sword",
+    "bp_mail","bp_ring","bp_knife","bp_axe","bp_spear","bp_sabre",
+    "bp_plate","bp_robe","bp_pendant","bp_brace","bp_helm","bp_hood",
+    "bp_crownHelm","bp_ashVisor","bp_frostCrown","bp_boots","bp_greaves","bp_striders",
+    "bp_galeBoots","bp_emberTreads","bp_gloves","bp_gauntlets","bp_wraps","bp_bloodGrips",
+    "bp_runicGloves","bp_emberSword","bp_cinderMail","bp_cinderHelm","bp_ashBoots","bp_cinderGrips",
+    "bp_raiderMask","bp_raiderGloves","bp_arcaneBlade","bp_abyssGrimoire","bp_katana","bp_dualRevolvers",
+    "bp_moonBow","bp_eclipseStaff","bp_tollHammer","bp_moonScythe","bp_arcaneChakram","bp_wallSword",
+    "bp_soulPlate","bp_orbitRing","bp_sandSabre","bp_prismDrop","bp_snowCoat","bp_spinePike",
+    "bp_mossGreaves","bp_muteBell"
+  ]
+}

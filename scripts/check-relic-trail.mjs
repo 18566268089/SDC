@@ -1,32 +1,20 @@
-// Chrome, offline and isolated. Run from SDC-pages with playwright-core on NODE_PATH.
-// --sample compares 60 pairs of fresh expeditions instead of the short smoke run.
-import {createRequire} from 'node:module';
-import {resolve,sep} from 'node:path';
+// Exercise both real 3408 and the current beta, in disposable browser contexts.
 import assert from 'node:assert/strict';
-const {chromium}=createRequire(import.meta.url)('playwright-core');
-const browser=await chromium.launch({channel:process.env.SDC_BROWSER||'chrome'});
-const root=resolve('docs'),origin='https://sdc-relic-trail.invalid',errors=[];
-try{
- for(const touch of [false,true]){
-  const page=await browser.newPage(touch?{viewport:{width:844,height:390},hasTouch:true,isMobile:true}:{viewport:{width:1280,height:720}});
-  page.on('pageerror',e=>errors.push(e.stack));
-  await page.route('**/*',r=>{
-   const url=new URL(r.request().url()),path=resolve(root,url.pathname.slice(1));
-   if(url.origin!==origin||!path.startsWith(root+sep))return r.abort();
-   if(url.pathname==='/favicon.ico')return r.fulfill({status:204});
-   return r.fulfill({path})
-  });
-  await page.goto(origin+'/index.html');
+import {economyTest} from './economy-fixture.mjs';
+for(const history of [true,false])for(const touch of [false,true])await economyTest(async page=>{
+ console.log(history?'3408':'beta');
+ assert.equal(await page.evaluate(()=>snapshot().version),history?29:30);
+
   const result=await page.evaluate(samples=>{
    const check=(ok,msg)=>{if(!ok)throw Error(msg)};
    let state=712;
    Math.random=()=>((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296);
-   // This test compares pre-rolled chests on v28 maps, including their reserved slots.
+   // Compare legacy layouts under both economic rules. The v3 run below uses current map generation.
    init();exLegacy=true;pendingStoryQueue=[];dialogueState=null;
    check(!relicDistrictGuide(),'camp shows a route');
    startExpedition();
    check(J.localWeight===3&&J.localRelicWeight===6,'shared loot weight changed');
-   check(relicPools.flat().filter(k=>province.has(k)).length===48,'district coverage');
+   check(relicPools.flat().filter(k=>province.has(k)).length===(SAVE_VERSION===30?47:48),'district coverage');
    // Enumerate the two draws exactly, including a district with ID zero and no district.
    for(const z of [...expedition.zones.keys(),undefined])for(const pool of relicPools){
     const n=pool.length,l=pool.filter(k=>z!=null&&province.get(k)===z).length,total=n+5*l;
@@ -118,10 +106,24 @@ try{
    setTrackedRelic('gateTag');bossRush={};check(!relicDistrictGuide(),'boss rush should not guide');bossRush=null;
    abyss={};check(!relicDistrictGuide(),'abyss should not guide');abyss=null;
    check(boxState===JSON.stringify(chests),'mid-run selection changed a chest');
+   if(SAVE_VERSION===30){
+    empty();
+    check(setTrackedRelic('exLastKingsThrone')==='exLastKingsThrone','track new 4×4');
+    check(exMapTrack().unavailable&&!exMapTrack().eligible,'tier I promised myth');
+    worldTierChoice=unlockedWorldTier=1;
+    const m=exMapPrepare({form:'river',size:'medium',seed:340629,bonus:false});
+    check(m.prefer===7&&exMapHasSource(m,'exLastKingsThrone',1)&&!m.lootState,'eligible preview');
+    check(!exMapHasSource({...m,sites:m.sites.filter(q=>q.z!==7)},'exLastKingsThrone',1),'exclusive crossed regions');
+    check(!exMapHasSource({...m,sites:[{kind:'living',size:3,z:7}]},'exLastKingsThrone',1),'small box promised throne');
+    startExpedition();
+    const before=JSON.stringify(chests);
+    check(route.exMap.lootVersion===1&&relicDistrictGuide().z===7&&relicDistrictGuide().hint.includes('非必出'),'new district guidance');
+    setTrackedRelic('exUltimateCurio');
+    check(relicDistrictGuide().hint.includes('全境')&&JSON.stringify(chests)===before,'universal tracking rerolled');
+    check(replay().relicTrack==='exUltimateCurio','lost target');
+    summary.newMap=route.exMap.seed
+   }
    return summary
   },touch?1:process.argv.includes('--sample')?60:5);
   console.log(touch?'touch':'desktop',result);
-  await page.close()
- }
- assert.deepEqual(errors,[])
-}finally{await browser.close()}
+},{history,touch});

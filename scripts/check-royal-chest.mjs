@@ -1,19 +1,10 @@
-// Run from SDC-pages with playwright-core on NODE_PATH. No network or player saves.
-import {createRequire} from 'node:module';
-import {resolve,sep} from 'node:path';
-import {strict as assert} from 'node:assert';
-const {chromium}=createRequire(import.meta.url)('playwright-core');
-const browser=await chromium.launch({channel:process.env.SDC_BROWSER||'chrome'});
-const root=resolve('docs'),origin='https://sdc-chest.invalid',errors=[];
-try{
- const page=await browser.newPage();
- page.on('pageerror',e=>errors.push(e.stack));
- await page.route('**/*',r=>{
-  const url=new URL(r.request().url()),path=resolve(root,url.pathname.slice(1));
-  if(url.origin!==origin||!path.startsWith(root+sep))return r.abort();
-  return r.fulfill({path})
- });
- await page.goto(origin+'/index.html');
+// Exercise both real 3408 and the current beta, in disposable browser contexts.
+import assert from 'node:assert/strict';
+import {economyTest} from './economy-fixture.mjs';
+for(const history of [true,false])await economyTest(async page=>{
+ console.log(history?'3408':'beta');
+ assert.equal(await page.evaluate(()=>snapshot().version),history?29:30);
+
  const report=await page.evaluate(()=>{
   const check=(ok,msg)=>{if(!ok)throw Error(msg+' (world '+(worldTier+1)+', difficulty '+(mode+1)+')')};
   const gold=o=>o.grade===3&&(o.kind==='material'||o.kind==='relic');
@@ -86,8 +77,10 @@ try{
   }finally{Math.random=original;chestLootKinds.splice(0,chestLootKinds.length,...kinds)}
  });
  const expedition=await page.evaluate(()=>{
-  init();pendingStoryQueue=[];dialogueState=null;modal='';
-  unlockedWorldTier=worldTierChoice=2;modeChoice=2;startExpedition();
+  gmMode=false;init();pendingStoryQueue=[];dialogueState=null;leavePanel();
+  unlockedWorldTier=worldTierChoice=2;modeChoice=2;
+  exMapPrepare({form:'river',size:'medium',prefer:2,seed:340629,bonus:false});startExpedition();
+  if(home||route.exMap.version!==3||!!route.exMap.lootVersion!==(SAVE_VERSION===30))throw Error('wrong map mode '+saveError);
   const gold=o=>o.grade===3&&['material','relic'].includes(o.kind);
   const boxes=chests.filter(c=>c.kind==='chest'&&c.size===5);
   if(!boxes.length||!boxes.every(c=>c.items.some(gold)))throw Error('expedition chest');
@@ -130,7 +123,7 @@ try{
   timedBox('corpse',[3,4],1.8);
   return durations
  });
- assert.deepEqual(errors,[]);
+
  console.log('Royal chest guarantee, control chests and base odds',report,expedition);
  console.log('Search duration in seconds, corpse and speed bonuses OK',search)
-}finally{await browser.close()}
+},{history});

@@ -1,6 +1,6 @@
 (() => {
   const CHANNEL = 'beta';
-  const RELEASE = { version: '0.34.5-beta.4', build: 3408 };
+  const RELEASE = { version: '0.35.0-beta.1', build: 3501 };
   const CHANNEL_URLS = {
     stable: 'https://18566268089.github.io/SDC/',
     beta: 'https://18566268089.github.io/SDC/beta/'
@@ -9,6 +9,7 @@
   const cap = window.Capacitor || null;
   const andUpd = window.sdcAndroidUpdater || null;
   const isDesktop = !!desk;
+  const economyEnabled = CHANNEL === 'beta';
   const isAndroid = !!(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform() && cap.getPlatform?.() === 'android');
   const isNative = isDesktop || isAndroid;
   const canUpdate = isDesktop || (isAndroid && !!andUpd);
@@ -48,49 +49,111 @@
     try { return Number(JSON.parse(raw)?.time) || 0; } catch { return 0; }
   }
 
+  const blockedDisks = new Set();
   function hydrateSave(key) {
+    // Keep incompatible files untouched. If this is the only copy, never
+    // seed a first-run save over it. A separate valid local copy can continue.
+    function keepDisk() {
+      if (!economyEnabled) return;
+      blockedDisks.add(key);
+      return !!localStorage.getItem(key);
+    }
     if (isDesktop && typeof desk.readSaveSync === 'function') {
       try {
         const diskRaw = desk.readSaveSync(key);
         if (!diskRaw) return;
         const disk = JSON.parse(diskRaw);
-        if ((disk.channel === undefined ? 'stable' : disk.channel) !== CHANNEL || disk.game !== 'ember-watch') return;
+        if ((disk.channel === undefined ? 'stable' : disk.channel) !== CHANNEL || disk.game !== 'ember-watch') return keepDisk();
         const diskTime = parseTime(diskRaw);
-        if (!diskTime) return;
+        if (!diskTime) return keepDisk();
         const lsRaw = localStorage.getItem(key);
+        if (economyEnabled) {
+          // Timestamp alone cannot establish which currency a disk file uses.
+          // A valid existing slot wins cross-version conflicts, even when older.
+          const compatible = data => data.version === 30
+            ? data.economyVersion === 0 || data.economyVersion === 1
+            : Number.isInteger(data.version) && data.version <= 29 && data.economyVersion === undefined;
+          if (!compatible(disk)) return keepDisk();
+          if (lsRaw) {
+            const current = JSON.parse(lsRaw);
+            if (!compatible(current) || current.version !== disk.version ||
+                current.economyVersion !== disk.economyVersion ||
+                current.channel !== disk.channel) return keepDisk();
+          }
+          if (typeof decodeProgress !== 'function') return keepDisk();
+          decodeProgress(diskRaw);
+          blockedDisks.delete(key);
+        }
         if (!lsRaw || diskTime > parseTime(lsRaw)) {
           localStorage.setItem(key, diskRaw);
         }
       } catch (e) {
         console.warn('[platform] hydrateSave failed:', e);
+        return keepDisk();
       }
     }
   }
 
   let lastAndroidSaveAt = 0, pendingAndroidSave = null;
-  function flushAndroidSave(force = false) {
-    if (!isAndroid || !cap?.Plugins?.Filesystem || !pendingAndroidSave) return;
-    const now = performance.now();
-    if (!force && now - lastAndroidSaveAt < 15000) return;
-    const { key, raw } = pendingAndroidSave;
-    pendingAndroidSave = null;
-    lastAndroidSaveAt = now;
-    cap.Plugins.Filesystem.writeFile({
+  const androidSlots = new Map();
+  function writeAndroid({ key, raw }) {
+    return cap.Plugins.Filesystem.writeFile({
       path: 'emberwatch/' + key + '.json',
       data: raw,
       directory: 'DATA',
       encoding: 'utf8',
       recursive: true
-    }).catch(() => {});
+    });
+  }
+  // One writer per slot. The newest pending state supersedes older retries.
+  function flushAndroidSlot(slot, force) {
+    if (!slot.pending) return;
+    slot.force ||= force;
+    if (slot.writing || !slot.force && performance.now() - slot.at < 15000) return;
+    const current = slot.pending;
+    slot.pending = null;
+    slot.force = false;
+    slot.writing = true;
+    slot.at = performance.now();
+    Promise.resolve().then(() => writeAndroid(current)).then(() => {
+      slot.writing = false;
+      flushAndroidSlot(slot, false);
+    }, error => {
+      slot.writing = false;
+      console.warn('[platform] 本机已保存，Android 磁盘副本未同步', error);
+      if (slot.pending) flushAndroidSlot(slot, false);
+      else slot.pending = current;
+    });
+  }
+  function flushAndroidSave(force = false) {
+    if (!isAndroid || !cap?.Plugins?.Filesystem) return;
+    if (economyEnabled) {
+      for (const slot of androidSlots.values()) flushAndroidSlot(slot, force);
+      return;
+    }
+    if (!pendingAndroidSave) return;
+    const now = performance.now();
+    if (!force && now - lastAndroidSaveAt < 15000) return;
+    const current = pendingAndroidSave;
+    pendingAndroidSave = null;
+    lastAndroidSaveAt = now;
+    writeAndroid(current).catch(() => {});
   }
 
   function saveFile(key, raw, force = false) {
-    if (!raw) return;
+    if (!raw || blockedDisks.has(key)) return;
     if (isDesktop && typeof desk.writeSave === 'function') {
       try { desk.writeSave(key, raw); } catch (e) { console.warn('[platform] writeSave failed:', e); }
     } else if (isAndroid && cap?.Plugins?.Filesystem) {
-      pendingAndroidSave = { key, raw };
-      flushAndroidSave(force);
+      if (economyEnabled) {
+        if (!androidSlots.has(key)) androidSlots.set(key, { at: 0 });
+        const slot = androidSlots.get(key);
+        slot.pending = { key, raw };
+        flushAndroidSlot(slot, force);
+      } else {
+        pendingAndroidSave = { key, raw };
+        flushAndroidSave(force);
+      }
     }
   }
 
@@ -233,6 +296,7 @@
   window.sdcPlatform = {
     channel: CHANNEL,
     isBeta: CHANNEL === 'beta',
+    economyVersion: economyEnabled ? 1 : 0,
     otherChannelUrl: CHANNEL_URLS[CHANNEL === 'beta' ? 'stable' : 'beta'],
     env: isDesktop ? 'electron' : isAndroid ? 'android' : 'web',
     isDesktop,

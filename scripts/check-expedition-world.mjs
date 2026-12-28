@@ -26,20 +26,20 @@ await isolated(async page=>{
   panel('gate');commandClick('exmap-open');
   ensure(!el('panel').querySelector('[data-do^="exmap-intel-"]'),'unexpected paid UI');
   const unknown=first.zones.filter(z=>!exMapIntelligence(first,z).known);
-  const [a,b]=unknown,gold=campGold();
-  ensure(!exIntelBuy(first,a)&&gold>3,'unexpected payment');
+  const [a,b]=unknown,gold=campGold(),cost=Econ.active?3000:3;
+  ensure(!exIntelBuy(first,a)&&gold>cost,'unexpected payment');
   d.paid=true;d.price=3;panel('gate');
   commandClick('exmap-intel-'+a);
-  ensure(exMapIntelligence(first,a).known&&campGold()===gold-3&&!exIntelBuy(first,a),'paid reveal or duplicate charge');
+  ensure(exMapIntelligence(first,a).known&&campGold()===gold-cost&&!exIntelBuy(first,a),'paid reveal or duplicate charge');
   commandClick('exmap-entry-2');
-  ensure(first.entryIndex===2&&exMapIntelligence(first,a).known&&gold-campGold()===3,'entry charged twice');
+  ensure(first.entryIndex===2&&exMapIntelligence(first,a).known&&gold-campGold()===cost,'entry charged twice');
   const storage=Storage.prototype.setItem,raw=localStorage.getItem(SAVE_KEY);
   try{
    Storage.prototype.setItem=function(key,val){if(key===SAVE_KEY)throw Error('quota');return storage.call(this,key,val)};
    ensure(!exIntelBuy(first,b),'failed write became purchase')
   }finally{Storage.prototype.setItem=storage}
   const again=exMapPreview();
-  ensure(localStorage.getItem(SAVE_KEY)===raw&&campGold()===gold-3&&exMapIntelligence(again,a).known&&!exMapIntelligence(again,b).known,'non-atomic payment');
+  ensure(localStorage.getItem(SAVE_KEY)===raw&&campGold()===gold-cost&&exMapIntelligence(again,a).known&&!exMapIntelligence(again,b).known,'non-atomic payment');
   ensure(!exIntelBuy(again,a),'reload repeated charge');
   matrix.paid=gold-campGold();d.paid=false;d.price=0;
   reset();

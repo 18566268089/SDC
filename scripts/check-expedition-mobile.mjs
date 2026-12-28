@@ -84,7 +84,7 @@ try{
  assert.deepEqual(boot,{offline:true,touch:true,env:'android',channel:'beta',key:beta,ready:true,seed:341899,mapVersion:3,back:true});
  report.boot=boot;
  await page.locator('#panel [data-do="depart"]').tap();
- const background=await page.evaluate(()=>{
+ const background=await page.evaluate(async()=>{
   if(home||!route?.exMap)throw Error('touch departure failed '+modal);
   begin();const m=route.exMap;
   const s=m.plots.sites.find(site=>site.tag==='plot-1'),b=chests.find(c=>c.exPlace===s.tag);
@@ -97,6 +97,8 @@ try{
   const before=mobileProbe.writes.length;
   for(let i=0;i<7;i++)step(1/60);
   mobileProbe.life(true);
+  // A forced write drains asynchronously after the preceding per-slot writer.
+  await new Promise(resolve=>setTimeout(resolve,0));
   const raw=localStorage.getItem(SAVE_KEY),saved=decodeProgress(raw);
   const files=mobileProbe.writes,latest=files.at(-1),savedBox=saved.level.chests.find(c=>c.id===b.id);
   const result={before,after:files.length,pause:modal,room:exPlotInside(m.plots,p.x,p.y),
@@ -128,10 +130,11 @@ try{
   assert.deepEqual(errors,[]);return actual
  }
  await page.reload();report.resumed=await resumed();
- report.failedMirror=await page.evaluate(()=>{
+ report.failedMirror=await page.evaluate(async()=>{
   mobileProbe.fail=true;
   const ok=saveGame({forceDisk:true,verify:true});
   window.dispatchEvent(new Event('pagehide'));
+  await new Promise(resolve=>setTimeout(resolve,0));
   const files=mobileProbe.writes;
   return {ok,rejected:files.filter(f=>f.rejected).length,paths:[...new Set(files.map(f=>f.path))],
    fallback:localStorage.getItem(SAVE_KEY)===files.at(-1).data,protected:mobileProbe.protected()}

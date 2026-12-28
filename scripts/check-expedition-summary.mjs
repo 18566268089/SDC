@@ -2,29 +2,30 @@ import {isolated} from './expedition-fixture.mjs';
 import assert from 'node:assert/strict';
 await isolated(async page=>{
  const samples=await page.evaluate(()=>{
-  const cases=[];
+  const cases=[],modern=Econ.active,unit=modern?1000:1;
   for(const win of [true,false]){
    init();p.bag=[];vault.items=[];
-   const original=loot('sword');insert(original);equip(original);insert(loot('coin',0,100));
-   exMapPrepare({size:'small',seed:10001});useGate();spend(20);
+   const original=loot('sword');insert(original);equip(original);insert(loot('coin',0,100*unit));
+   exMapPrepare({size:'small',seed:10001});useGate();spend(20*unit);
    const o=exCargoMark(loot('scale',0,10),'search',2);
-   ensure(price(o)===80&&insert(o),'80 cargo');
+   ensure(price(o)===(modern?12000:80)&&insert(o),'cargo value');
    const newGear=exCargoMark(loot('knife',3),'search',2);
-   ensure(price(newGear)===40&&insert(newGear)&&equip(newGear),'40 new weapon');
+   if(modern)newGear.birthQuality=0;
+   ensure(price(newGear)===(modern?48000:40)&&insert(newGear)&&equip(newGear),'new weapon');
    ensure(p.bag.includes(original),'original returned to bag');
    defeat(enemies.find(e=>e.boss));dock();
-   // Use the design example's 10 gold fee only inside this fixture.
+   // Old design example charges 10. In C3 the 8,000 minimum applies.
    const cfg=exCfg('core'),old=cfg.shipRate;
    cfg.shipRate=.125;
    commandClick('ex-ship');commandClick('ex-pick-'+o.id);
-   ensure(exQuote().fee===10,'quote');commandClick('ex-deep');
+   ensure(exQuote().fee===(modern?8000:10),'quote');commandClick('ex-deep');
    cfg.shipRate=old;
-   ensure(p.gold===70&&cycle===2&&vault.items.some(v=>v.id===o.id)&&trip.ex.gear.includes(original.id),'shipping');
+   ensure(p.gold===(modern?72000:70)&&cycle===2&&vault.items.some(v=>v.id===o.id)&&trip.ex.gear.includes(original.id),'shipping');
    restoreProgress(replay());leavePanel();
    if(win){dock();commandClick('ex-home')}
    else{lastHit='狼王';p.hp=0;endRun(false)}
    const r=exProfile.last;
-   ensure(!exRetry&&r.loss===(win?0:110)&&r.net===(win?90:-20),'incorrect balance '+JSON.stringify(r));
+   ensure(!exRetry&&r.loss===(win?0:modern?120000:110)&&r.net===(modern?(win?32000:-88000):win?90:-20),'incorrect balance '+JSON.stringify(r));
    ensure(win?p.gear[0].id===newGear.id:p.gear[0].id===original.id&&!exItems().some(i=>i.id===newGear.id),'wrong gear survived');
    const available=exValue(exItems());
    cases.push([r.net,r.loss,exTotal(r.shipped)]);
@@ -51,6 +52,6 @@ await isolated(async page=>{
   commandClick('ex-retry');ensure(!exRetry&&chronicle.deaths===1,'death replay');replay();
   return cases
  });
- assert.deepEqual(samples,[[90,0,80],[-20,110,80]]);
+ assert.deepEqual(samples,await page.evaluate(()=>Econ.active)?[[32000,0,12000],[-88000,120000,12000]]:[[90,0,80],[-20,110,80]]);
  console.log('Settlement [net, loss, delivered]',samples,'full-vault, retry and replay OK')
 })

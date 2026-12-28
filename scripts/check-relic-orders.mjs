@@ -1,22 +1,10 @@
-// Run in SDC-pages with playwright-core on NODE_PATH. A fresh browser context
-// serves the local build only. No server, external requests or player saves.
-import { createRequire } from 'node:module';
-import { resolve, sep } from 'node:path';
+// Exercise both real 3408 and the current beta, in disposable browser contexts.
 import assert from 'node:assert/strict';
-const { chromium } = createRequire(import.meta.url)('playwright-core');
-const browser = await chromium.launch({channel:process.env.SDC_BROWSER || 'chrome'});
-const errors=[];
-try {
- for(const touch of [false,true]){
-  const root=resolve('docs'),origin='https://sdc-relic-orders.invalid';
-  const page=await browser.newPage(touch?{viewport:{width:844,height:390},hasTouch:true,isMobile:true}:{viewport:{width:1280,height:720}});
-  page.on('pageerror',e=>errors.push(e.stack));
-  await page.route('**/*',route=>{
-   const url=new URL(route.request().url()),path=resolve(root,url.pathname.slice(1));
-   if(url.origin!==origin||!path.startsWith(root+sep))return route.abort();
-   return route.fulfill({path})
-  });
-  await page.goto(origin+'/index.html');
+import {economyTest} from './economy-fixture.mjs';
+for(const history of [true,false])for(const touch of [false,true])await economyTest(async page=>{
+ console.log(history?'3408':'beta');
+ assert.equal(await page.evaluate(()=>snapshot().version),history?29:30);
+
   await page.evaluate(()=>{
    let seed=41305;
    Math.random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
@@ -36,7 +24,7 @@ try {
    const [w,b,v,g]=relicPools,all=Object.keys(relicInfo),check=checkOrder;
    const patterns=['00','000','001','0011','00112','00112','1123'];
    const recipe=row=>row.needs.map(k=>relicInfo[k][0]).join('');
-   const rounds=300;
+   const rounds=300,unit=SAVE_VERSION===30?1000:1;
    let mythic=0,ready=0;
    emptyCamp();
    for(let i=0;i<rounds;i++){
@@ -49,6 +37,7 @@ try {
      check(special?unlockedWorldTier===2&&orders[7].o.grade===4:recipe(orders[7])==='1223','extra bounty');
      if(special)mythic++
     }
+    if(unit===1000)check(!names.includes('voidEye'),'special relic in ordinary order');
     check(names.length===new Set(names).size,'repeated missing name with empty inventory')
    }
    check(mythic>0,'missing mythic order');
@@ -74,7 +63,7 @@ try {
    deposit(w[0]);deposit(b[0]);deposit(b[0],'vault');
    check(pickRecipe([0,0,1]).includes(b[0]),'unsafe singleton displaced a safe higher grade');
    emptyCamp();
-   discoveredRelics=[w[0]];deposit(w[0]);deposit(w[1]);deposit(w[1],'vault');insert(loot('coin',0,500));
+   discoveredRelics=[w[0]];deposit(w[0]);deposit(w[1]);deposit(w[1],'vault');check(insert(loot('coin',0,500*unit)),'wallet');
    const preRoll=JSON.parse(JSON.stringify(snapshot()));preRoll.curios=[];
    p.bag.length=0;vault.items=[];
    restoreProgress(decodeProgress(JSON.stringify(preRoll)));
@@ -88,7 +77,7 @@ try {
    const sold=signature(curios[0]);
    for(const fee of [33,66,110]){
     const before=campGold();orderButton('refresh').click();
-    check(campGold()===before-fee&&signature(curios[0])===sold,'refresh reopened sold order or mischarged')
+    check(campGold()===before-fee*unit&&signature(curios[0])===sold,'refresh reopened sold order or mischarged')
    }
    const ledger=curios.map(signature).join();
    restoreProgress(decodeProgress(JSON.stringify(snapshot())));
@@ -127,8 +116,6 @@ try {
     checkOrder(curioIndex===1&&curioPicks[0]===originalPick&&orderButton('track-1').getAttribute('aria-pressed')===String(on),'selection lost on track')
    },active)
   }
-  await page.close();
- }
- assert.deepEqual(errors,[]);
+
  console.log('古物商订单、旧单恢复、满包保护、售出状态、鼠标和触屏追踪通过。');
-} finally { await browser.close() }
+},{history,touch});

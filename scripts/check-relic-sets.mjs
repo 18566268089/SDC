@@ -1,20 +1,11 @@
-// Run from SDC-pages with playwright-core on NODE_PATH. No live site or real player saves.
-import { strict as assert } from 'node:assert';
-import { createRequire } from 'node:module';
-import { resolve,sep } from 'node:path';
-const {chromium}=createRequire(import.meta.url)('playwright-core');
-const browser=await chromium.launch({channel:process.env.SDC_BROWSER||'chrome',headless:true});
-try{
- const touch=process.argv.includes('--touch');
- const page=await browser.newPage(touch?{viewport:{width:844,height:390},hasTouch:true,isMobile:true}:{viewport:{width:1280,height:720}});
- const root=resolve('docs'),origin='https://sdc-relic-sets.invalid',errors=[];
- page.on('pageerror',e=>{errors.push(e.message);console.error(e.stack)});
- await page.route('**/*',route=>{
-  const url=new URL(route.request().url()),path=resolve(root,url.pathname.slice(1));
-  if(url.origin!==origin||!path.startsWith(root+sep))return route.abort();
-  return route.fulfill({path})
- });
- await page.goto(origin+'/index.html');
+// Exercise both real 3408 and the current beta, in disposable browser contexts.
+import assert from 'node:assert/strict';
+import {economyTest} from './economy-fixture.mjs';
+const touch=process.argv.includes('--touch');
+for(const history of [true,false])await economyTest(async page=>{
+ console.log(history?'3408':'beta');
+ assert.equal(await page.evaluate(()=>snapshot().version),history?29:30);
+
  page.setDefaultTimeout(4500);
  const report=await page.evaluate(()=>{
   init();pendingStoryQueue=[];dialogueState=null;leavePanel();
@@ -42,10 +33,10 @@ try{
   check(read({...withAll,relicTrack:keys[0]}).relicTrack===null,'stale target');
   check(setTrackedRelic(keys[0])===null,'tracking exhibited relic');
   for(const k of keys){
-   const o=loot(k);check(price(o)===Math.round(basePrice(o)*110/100),'wrong premium '+k)
+   const o=loot(k);check(price(o)===(SAVE_VERSION===30&&k==='voidEye'?5000000:Math.round(basePrice(o)*110/100)),'wrong premium '+k)
   }
   panel('gallery');
-  check(document.querySelectorAll('.relicIndex button').length===15,'missing group');
+  check(document.querySelectorAll('.relicIndex button').length===(SAVE_VERSION===30?17:15),'missing group');
   check(document.querySelector('.relicStory').textContent===relicSets[0].story,'missing story');
   const q=s=>document.querySelector(s);
   for(let i=0;i<15;i++){
@@ -76,7 +67,7 @@ try{
  await cmd('relicClear');
  assert.equal(await page.evaluate(()=>trackedRelicKey()),null);
  await cmd('relicView-types');
- assert.equal(await page.locator('.relicIndex button').count(),4);
+ assert.equal(await page.locator('.relicIndex button').count(),history?4:6);
  await cmd('relicView-milestones');
  assert.equal(await page.locator('.milestoneBar>div').count(),5);
  await cmd('relicView-sets');
@@ -95,7 +86,7 @@ try{
   trackedRelicKey(),snapshot().relicTrack,discoveredRelics.length,findRelicCopies('gateTag').map(c=>c.where),
   !!document.querySelector('.relicStory'),galleryView,galleryFilter,price(p.bag[0]),price(loot('quill'))===basePrice(loot('quill')),
   el('panel').scrollHeight<=el('panel').clientHeight+2
- ]),[null,null,5,['bag','safe'],true,'sets','all',10,true,true]);
+ ]),[null,null,5,['bag','safe'],true,'sets','all',history?10:4400,true,true]);
  await page.evaluate(()=>{
   restoreProgress(decodeProgress(JSON.stringify(snapshot())));
   if(!relicSetComplete(relicSets[0]))throw Error('lost completion');
@@ -109,6 +100,6 @@ try{
  assert.match(await page.locator('.relicFilters').innerText(),/全境可寻/);
  await press('.relicFoot [data-do="back"]');
  assert.equal(await page.evaluate(()=>modal),'pause');
- assert.deepEqual(errors,[]);
- console.log({touch,...report,save:'v28',donation:'ok',field:'ok'})
-}finally{await browser.close()}
+
+ console.log({touch,...report,save:history?'v29':'v30',donation:'ok',field:'ok'})
+},{history,touch});

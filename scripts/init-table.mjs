@@ -41,7 +41,14 @@ export async function writeStyledWorkbook(outPath, sheets) {
   const wb = new ExcelJS.Workbook();
   wb.creator = 'EmberWatch Table Pipeline';
   wb.created = new Date();
+  appendStyledSheets(wb, sheets);
+  mkdirSync(dirname(outPath), { recursive: true });
+  await wb.xlsx.writeFile(outPath);
+  return outPath;
+}
 
+// Existing workbooks can gain a sheet without rebuilding their earlier tabs.
+export function appendStyledSheets(wb, sheets) {
   for (const spec of sheets) {
     const ws = wb.addWorksheet(spec.name, {
       views: [{ state: 'frozen', xSplit: 1, ySplit: 3 }]
@@ -122,10 +129,6 @@ export async function writeStyledWorkbook(outPath, sheets) {
       row.height = Math.max(20, maxLines * 16 + 4);
     });
   }
-
-  mkdirSync(dirname(outPath), { recursive: true });
-  await wb.xlsx.writeFile(outPath);
-  return outPath;
 }
 
 // CLI entry: node scripts/init-table.mjs <tableName> [sheetName]

@@ -54,13 +54,25 @@ try{
   }
   mimicArt=paint;
   abyssMutators.splice(0,abyssMutators.length,...pool);
-  init();startExpedition();
+  // 旧路线保证生成宝箱怪。v3 地图按种子布怪，用实际生成入口单独检验交互。
+  init();exLegacy=true;startExpedition();
   const normal=enemies.find(e=>e.type==='mimic');
   check(normal&&enemiesUp().includes(normal),'普通远征宝箱怪未立即出场');
   damage(normal,1,0,0);
   const flee=normal.flee;
   enemyStep(normal,1/120);
-  check(normal.alive&&normal.flee>0&&normal.flee<flee,'普通远征宝箱怪受击后未逃跑')
+  check(normal.alive&&normal.flee>0&&normal.flee<flee,'普通远征宝箱怪受击后未逃跑');
+  init();exLegacy=false;
+  exMapPrepare({size:'medium',form:'river',seed:340629});startExpedition();
+  check(route.exMap?.version===3,'未进入常规 v3 地图');
+  const anchor=enemies.find(e=>!e.boss&&!e.elite),wild=spawn('mimic',anchor.x,anchor.y);
+  check(enemiesUp().includes(wild),'v3 宝箱怪未立即出场');
+  damage(wild,1,0,0);
+  const before=wild.flee;
+  enemyStep(wild,1/120);
+  check(wild.hp<wild.max&&wild.flee>0&&wild.flee<before,'v3 宝箱怪受击或逃跑异常');
+  const goods=drops.length;
+  defeat(wild);check(!wild.alive&&drops.length>goods,'v3 宝箱怪击杀后未掉落')
  });
  assert.deepEqual(errors,[]);
  console.log('深渊第 3、5 层出场、锁定、轻击、逃跑、结算与继续下潜正常，普通远征宝箱怪正常。')
