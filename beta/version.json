@@ -1,19 +1,19 @@
 {
   "channel": "beta",
-  "version": "0.34.5-beta.1",
-  "build": 3405,
-  "time": "2026-12-28T03:50:35.030Z",
-  "notes": "测试版首发。与正式版分开热更、分开存档，可手动导入正式档副本。仅测试版可用 GM，GM 使用独立存档。",
+  "version": "0.34.5-beta.2",
+  "build": 3406,
+  "time": "2026-12-28T04:53:27.761Z",
+  "notes": "九境远征 · 河流矿坑试玩。通过选图与入口进入中型六区，尝试木桥、石桥和浅滩，探索矿工住宅与双门仓库。已有远征继续原地图。",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "8bdc9f8fe23b0a6b907946c9beedc049ef50b5b31297ef22cfe9dc469c142c52",
-      "size": 1443278
+      "sha256": "b90fe8d0b3ed34dec6a560209b9fabcef2beee886b1a47910eea3f78f771cc9f",
+      "size": 1444947
     },
     {
       "path": "platform.js",
-      "sha256": "c5d909d7c0c1423f8a84b140435ead5f2673cfeb2bc0baca0536223b6d3cddc6",
+      "sha256": "bb6405bcd0163208255299e43aa887bb4cd7cd35b0cfc458b48e722eace358f5",
       "size": 9127
     },
     {
@@ -43,8 +43,8 @@
     },
     {
       "path": "data/bundle.js",
-      "sha256": "5d48317049fdd76f05f5cbd3704ecb68ca0b337661d450f39d2d0cfb5c2d1004",
-      "size": 122777
+      "sha256": "b44f875cd9894d3950d790ee26d1abb24466cb6068b0c21a8351501bce50b585",
+      "size": 123613
     },
     {
       "path": "data/camp.json",
@@ -53,8 +53,8 @@
     },
     {
       "path": "data/expedition.json",
-      "sha256": "727e139fa3060daaedaed424d55b29f434acbed5bd4f9a8636d6f4607248a958",
-      "size": 6003
+      "sha256": "af30a1692f8b9a679fcce3dcbe17f47c81ba2f154db400d80ba67461ac3e2234",
+      "size": 6839
     },
     {
       "path": "data/growth.json",
@@ -98,18 +98,33 @@
     },
     {
       "path": "expedition/core.js",
-      "sha256": "ffb9e5164d52e42ad6b7d034f885b47f60a007d11a56fde9dcd646cee01499a0",
-      "size": 21232
+      "sha256": "18fb02180aae3d322c3095edac84dcf0c357812d6ee74be8271faa21420c6f9e",
+      "size": 21602
     },
     {
       "path": "expedition/map.js",
-      "sha256": "4dc9332bf3a0f8f6de3c0f4bb121d49432cf26d666c27b923056b14c787b02cf",
-      "size": 27813
+      "sha256": "2b17304044804a6022dfc6695fa1fda28134ea1a35f4e9c75c4cdd40e2801bec",
+      "size": 29983
+    },
+    {
+      "path": "expedition/mine.js",
+      "sha256": "7d8bad5be1bb93dc1c4da6150f8ea5e6352014f123c47e5391baecd8658109a8",
+      "size": 19027
+    },
+    {
+      "path": "expedition/river.js",
+      "sha256": "059cd8593ada60795768b50363863327b82830eeeaa18a7481eb50e377e6d526",
+      "size": 8547
     },
     {
       "path": "expedition/search.js",
-      "sha256": "53a2655acc5b8e3ed4de0314d9bdcc61e87ec3e490176731da42efb03a938161",
-      "size": 26206
+      "sha256": "acdc0ee76eace3675bf207744b58c57d122994ebc2e298a8c09b400712264dfd",
+      "size": 26246
+    },
+    {
+      "path": "expedition/trial.js",
+      "sha256": "9bb745f72356e9e65af8339ece6fde592ab225402f66e050605ccfd3ddfa42f7",
+      "size": 11463
     },
     {
       "path": "assets/hero/hero_sheet.png",

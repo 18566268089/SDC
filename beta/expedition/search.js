@@ -188,10 +188,10 @@ function exSearchStop(){
  exScanHide();el('interact').hidden=true
 }
 function exSearchNear(box){
- return range(p,box)<=expedition.chestRange&&inSight(box)&&lineClear(p,box)&&combatSight(p,box)
+ return range(p,box)<=expedition.chestRange&&exTrialVisible(box)&&inSight(box)&&lineClear(p,box)&&combatSight(p,box)
 }
 function exSearchVisible(b){
- return !!b.items.length&&range(p,b)<=expedition.chestRange*3&&nearScreen(b,0)&&inSight(b)&&lineClear(p,b)&&combatSight(p,b)
+ return !!b.items.length&&range(p,b)<=expedition.chestRange*3&&nearScreen(b,0)&&exTrialVisible(b)&&inSight(b)&&lineClear(p,b)&&combatSight(p,b)
 }
 function exSearchHighlight(){
  if(!chests.some(exSearchVisible))return false;
