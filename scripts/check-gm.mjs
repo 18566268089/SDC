@@ -21,7 +21,7 @@ try{
  page.setDefaultTimeout(4700);
  // Simulate a cloud response that was requested before the profile switch.
  if(!touch){
-  await page.addInitScript(()=>localStorage.setItem('sdc.pages.sync.v1',JSON.stringify({user:'fixture',revision:1,dirty:false})));
+  await page.addInitScript(()=>localStorage.setItem('sdc.pages.sync.v1.beta',JSON.stringify({user:'fixture',revision:1,dirty:false})));
   await page.route(origin+'/config.json',r=>r.fulfill({json:{supabaseUrl:'https://'+'a'.repeat(20)+'.supabase.co',publishableKey:'sb_publishable_fixture'}}));
   await page.route(origin+'/supabase-2.121.0.js',r=>r.fulfill({contentType:'application/javascript',body:`
    window.reads=0;window.writes=0;
@@ -45,6 +45,12 @@ try{
  };
  const start=await page.evaluate(()=>{
   init();pendingStoryQueue=[];dialogueState=null;
+  // Four kings, the roaming option and the old rift belong to pre-v29 routes.
+  window.startLegacyTrip=()=>{
+   exLegacy=true;
+   try{startExpedition()}finally{exLegacy=false}
+   if(exActive()||route.exMap||enemies.filter(e=>e.boss).length!==4)throw Error('legacy four-king fixture')
+  };
   window.cloudEvents=[];
   const old=window.sdcCloud;
   window.sdcCloud={...old,saved(data){cloudEvents.push(['save',gmMode,data.hero.bag.length]);old?.saved(data)},
@@ -108,7 +114,7 @@ try{
  assert.equal(await page.locator('[data-do="cloud"],[data-do="import"],[data-do="undo"],[data-do="confirm"]').count(),0);
  await press('[data-do="gmconsole"]');
  await page.evaluate(()=>{
-  leavePanel();startExpedition();panel('gm');runGMCommand('spawn lord');runGMCommand('killall');
+  leavePanel();startLegacyTrip();panel('gm');runGMCommand('spawn lord');runGMCommand('killall');
   if(slain!==4)throw Error('GM boss altered progress');
   drop({x:W/2,y:241},'coin',313);
   decodeProgress(JSON.stringify(snapshot()));saveGame();
@@ -121,7 +127,7 @@ try{
   return [gmMode,home,drops.length,enemies.length,el('radar').hidden,el('guide').hidden,p.gold,weaponLevel(),gmCombat.crit,gmLuckOverride,localStorage.getItem(BACKUP_KEY),cloudEvents.some(([k,gm])=>k==='save'&&gm)]
  }),[false,true,0,0,true,true,start[3],1,'auto',null,'formal-backup',false]);
  const state=await page.evaluate(()=>{
-  startExpedition();p.gear[4]=loot('uPhantomBoots',4);
+  startLegacyTrip();p.gear[4]=loot('uPhantomBoots',4);
   const ev=events.find(x=>x.kind==='rift');if(!ev)throw Error('missing rift');
   activeRift={ev,left:8.25,wave2:false};bossHitTaken=true;xpFrac=.625;
   p.act={k:'roll',age:0,total:H.dodge,a:0,phantomSeen:new Set([enemies[0]])};
@@ -132,7 +138,7 @@ try{
   if(!gmMode||!p.gear[0]||p.gear[0].plus!==9||weaponLevel('sword')!==5||weaponBranch('knife')!=='B'||slain!==4)throw Error('GM readback');
   panel('gm');runGMCommand('branch all B');
   if(weaponBranch('axe')!=='B'||home)throw Error('forced field switch');
-  leavePanel();startExpedition();panel('gm');runGMCommand('win');
+  leavePanel();startLegacyTrip();panel('gm');runGMCommand('win');
   document.querySelector('[data-do="roam"]').click();panel('gm');runGMCommand('killall');
   if(slain!==4||!finished)throw Error('boss progress after GM win');
   decodeProgress(JSON.stringify(snapshot()));
@@ -149,6 +155,26 @@ try{
   localStorage.setItem(GM_SAVE_KEY,'damaged GM data');toggleGMMode();
   return gmMode&&home&&Object.keys(localStorage).some(k=>k.startsWith(GM_SAVE_KEY+'.unreadable.')&&localStorage.getItem(k)==='damaged GM data')
  }),true,'bad GM save was not preserved');
+ await page.evaluate(()=>{
+  // Current maps have a variable number of kings. Only occupied seats grant seals.
+  exMapPrepare({size:'small',seed:364});startExpedition();panel('gm');
+  if(!exActive()||!route.exMap.bosses.length)throw Error('missing current expedition');
+  const id=trip.id,seats=route.exMap.bosses.slice(),normal=localStorage.getItem(SAVE_KEY);
+  runGMCommand('spawn lord');
+  const summoned=enemies.find(e=>e.gmSpawn&&e.boss);
+  if(!summoned)throw Error('missing summoned king');
+  summoned.hp=0;defeat(summoned,false);
+  if(slain||trip.ex.seals||trip.ex.earned||exProfile.crowns[worldTier].length)throw Error('summon advanced current map');
+  runGMCommand('killall');
+  const cleared=()=>slain===seats.length&&trip.ex.seals===slain&&trip.ex.earned===slain&&
+   seats.every(z=>exProfile.crowns[worldTier].includes(z)&&enemies.some(e=>e.exSeat===z&&e.exClaimed&&!e.alive));
+  if(!cleared()||finished||!saveGame({forceDisk:true,verify:true}))throw Error('current GM map or seal count');
+  if(localStorage.getItem(SAVE_KEY)!==normal)throw Error('current GM map changed ordinary save');
+  toggleGMMode();
+  if(gmMode||exActive()||!activeRift)throw Error('legacy profile missing after GM expedition');
+  toggleGMMode();
+  if(!gmMode||!exActive()||trip.id!==id||route.exMap.seed!==364||!cleared())throw Error('GM expedition readback')
+ });
  assert.deepEqual(errors,[]);
  console.log('GM shell, mastery, profile isolation and expedition resume passed · '+(touch?'844x390 touch':'1280x720 desktop'));
  await page.close()
