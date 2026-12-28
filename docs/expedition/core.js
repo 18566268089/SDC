@@ -56,10 +56,10 @@ function exDefeat(e){
 function exExitAt(){
  if(!exActive())return null;
  const rad=exCfg('core').exitRadius;
- const q=route.exMap.exits.find(v=>range(p,v)<=rad);
+ const q=route.exMap.exits.find(v=>range(p,v)<=rad&&exTrialReach(v));
  if(q)return {kind:'fixed',x:q.x,y:q.y};
- if(!mode&&range(p,route.entry)<=rad)return {kind:'entry',x:route.entry.x,y:route.entry.y};
- const ev=events.find(o=>o.kind==='rift'&&o.exReady&&range(p,o)<=rad);
+ if(!mode&&range(p,route.entry)<=rad&&exTrialReach(route.entry))return {kind:'entry',x:route.entry.x,y:route.entry.y};
+ const ev=events.find(o=>o.kind==='rift'&&o.exReady&&range(p,o)<=rad&&exTrialReach(o));
  return ev?{kind:'rift',x:ev.x,y:ev.y}:null
 }
 function exUseExit(){
@@ -76,7 +76,7 @@ function exUseExit(){
 function exExitTick(dt){
  const q=trip.ex.exit;
  if(!q)return false;
- if(range(p,q)>exCfg('core').exitRadius){
+ if(range(p,q)>exCfg('core').exitRadius||!exTrialReach(q)){
   trip.ex.exit=null;toast('已离开撤离范围 · 读秒取消',1.5);return false
  }
  q.left-=dt;
@@ -90,7 +90,7 @@ function exDrawExits(){
  const rad=exCfg('core').exitRadius;
  for(const q of [...route.exMap.exits,...(mode?[]:[route.entry])]){
   if(!nearScreen(q,rad+24))continue;
-  const entry=q===route.entry,inside=range(q,p)<=rad,active=trip.ex.exit;
+  const entry=q===route.entry,inside=range(q,p)<=rad&&exTrialReach(q),active=trip.ex.exit;
   const col=entry?'#ffd588':'#8bffdc';
   oval(q.x,q.y,rad,rad*depth,inside?'#65edc730':'#65edc714');
   ring(q.x,q.y,rad,rad*depth,col);
@@ -345,7 +345,8 @@ function exValidate(s,valid,num,int,item){
  }
  const a=s.exProfile;
  valid(object(a)&&object(a.map)&&int(a.bestNet,0,1e14)&&a.crowns?.length===3&&list(a.crowns,l=>distinct(l,z=>[0,2,6,7].includes(z))),'区域首领进度无效');
- valid(a.map.size===undefined||['small','medium','large'].includes(a.map.size));
+ valid(a.map.river===undefined||a.map.river===true&&a.map.size==='medium'&&a.map.sample===false&&int(a.map.returnSeed,0,4294967295)&&a.map.seed!==undefined,'河流样图选择无效');
+  valid(a.map.size===undefined||['small','medium','large'].includes(a.map.size));
  if(a.map.seed!==undefined)valid(int(a.map.seed,0,4294967295)&&int(a.map.entryIndex,0,2)&&int(a.map.prefer,-1,8)&&
   distinct(a.map.zonesRequired,zone)&&a.map.zonesRequired.length<=1&&[a.map.orderSurvey,a.map.orderRelic,a.map.bossRequired].every(z=>z==null||zone(z)),'出征准备无效');
  valid(Array.isArray(a.pending)&&exCargoValidateProfile(a.cargo,x?.cargo),'待领或委托记录无效');
@@ -367,6 +368,7 @@ function exValidate(s,valid,num,int,item){
    num(x.seconds,0,1e12)&&int(x.highest,0,s.unlockedWorldTier)&&x.seals+x.spent===x.earned&&x.spent===s.cycle-1&&
    list(x.shipped,o=>row(o)&&int(o.fresh,0,1e14))&&distinct(x.areas,zone)&&distinct(x.weapons,k=>Object.hasOwn(weaponFamilies,k))&&
    distinct(x.gear,k=>int(k,1,s.serial-1))&&x.gear.length<=GEAR_SLOTS&&x.cargo,'王印或出征清单无效');
+  if(m.version===2)valid(exTrialEntities(s.level),'矿区物资或室内状态无效');
   valid(exMapValidatePatrol(s.level.enemies),'巡逻状态无效');
   const bosses=s.level.enemies.filter(e=>e.exSeat!==undefined);
   valid(bosses.length===m.bosses.length&&distinct(bosses.map(e=>e.exSeat),z=>m.bosses.includes(z))&&

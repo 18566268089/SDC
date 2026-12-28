@@ -66,7 +66,9 @@ try{
    click('save');
    check(saveError&&read()===previous&&saveTime===before&&!el('panel').textContent.includes('进度已保存'),'写入失败仍显示成功或覆盖旧档')
   }finally{Storage.prototype.setItem=setItem}
-  write();click('back');startExpedition();el('pause').click();click('pview-settings');write();
+  write();click('back');startExpedition();el('pause').click();click('pview-settings');
+  check(!buttonFor('save')&&buttonFor('export')&&!buttonFor('export').disabled,'设置页的存档操作有误');
+  click('pview-root');write();
   localStorage.setItem(BACKUP_KEY,read());
   for(const enter of [startAbyss,startBossRush]){
    fresh();enter();el('pause').click();
@@ -74,9 +76,9 @@ try{
    for(const settings of [false,true]){
     if(settings)click('pview-settings');
     const save=buttonFor('save');
-    check(save?.disabled&&el('panel').textContent.includes('无法保存'),enter.name+' 未禁用保存或未说明原因');
+    check((settings?!save:save?.disabled)&&el('panel').textContent.includes('无法保存'),enter.name+' 未禁用保存或未说明原因');
     check(buttonFor('cloud').disabled&&(!settings||['export','import','undo'].every(k=>buttonFor(k).disabled)),'特殊挑战仍可生成无效存档或备份');
-    save.click();
+    if(save)save.click();
     check(saveGame()===false&&read()===raw&&saveTime===time&&!el('panel').textContent.includes('进度已保存'),enter.name+' 误写存档或误报成功')
    }
    click('pview-root');click('back');

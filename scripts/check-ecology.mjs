@@ -25,6 +25,9 @@ async function open(baseline=false){
  assert.equal(await page.evaluate(()=>typeof alertEncounter),baseline?'undefined':'function');
  await page.evaluate(()=>{
   let seed=712;Math.random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+  // This synthetic arena replaces the entire enemy list, including all regional bosses.
+  // Use the classic map so its save is consistent. Older comparison builds predate exLegacy.
+  if(typeof exLegacy!=='undefined')exLegacy=true;
   init();pendingStoryQueue=[];dialogueState=null;startExpedition();
   window.arena=(weapon='moonBow')=>{
    phase='play';modal=null;gmMode=true;gmCombatReset();gmCombat.crit='off';hitstop=0;

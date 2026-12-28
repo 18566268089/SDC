@@ -23,6 +23,10 @@ try{
    const state=save();alter(state.level.enemies);
    try{decodeProgress(JSON.stringify(state));return false}catch{return true}
   };
+  // This synthetic arena replaces the entire enemy list, including all regional bosses.
+  exLegacy=true;
+  let state=712;
+  Math.random=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296);
   init();pendingStoryQueue=[];dialogueState=null;startExpedition();gmMode=true;
   const reset=()=>{
    phase='play';modal=null;enemies=[];walls=[];relief.fill(LAND);fx=[];labels=[];particles=[];orbs=[];drops=[];stains=[];dummy=null;
