@@ -103,7 +103,7 @@ const camp=await legacySnapshot(migrationSample);
 await economyTest(async page=>{
  const report=await page.evaluate(raw=>{
   const old=JSON.parse(raw),normal=localStorage.getItem(SAVE_KEY);
-  check(replay().version===30&&!window.sdcCloud,'isolation disabled');
+  check(replay().version===31&&!window.sdcCloud,'isolation disabled');
   localStorage.setItem(GM_SAVE_KEY,raw);
   toggleGMMode();
   check(gmMode&&p.gold===123000&&localStorage.getItem(GM_SAVE_KEY+'.beforeEconomy')===raw,'GM migration');

@@ -29,14 +29,14 @@ for(const touch of [false,true])await isolated(async page=>{
   await page.waitForFunction(()=>exHoveredBox===liveBox&&!el('interact').hidden,undefined,{timeout:3000});
   if(process.env.SDC_MOUSE_SHOT)await page.screenshot({path:process.env.SDC_MOUSE_SHOT});
   await page.mouse.click(...aim);
-  assert(await page.evaluate(()=>!exSearchState&&saveGame({forceDisk:true,verify:true})&&!saveError&&replay().version===30&&replay().economyVersion===1),'normal save after attack');
-  console.log('营地左键与真实远征宝箱悬停、攻击、v30 存档校验通过')
+  assert(await page.evaluate(()=>!exSearchState&&saveGame({forceDisk:true,verify:true})&&!saveError&&replay().version===31&&replay().economyVersion===1),'normal save after attack');
+  console.log('营地左键与真实远征宝箱悬停、攻击、v31 存档校验通过')
  }
  await page.evaluate(()=>{
   // Partial maps below deliberately have no original roster or loot ledger.
   exCfg('map').world.enabled=false; // This open-air fixture deliberately disables the departure commit.
   readyToSave=false;init();pendingStoryQueue=[];dialogueState=null;
-  exMapPrepare({size:'small',seed:364});startExpedition();
+  exMapPrepare({size:'small',seed:364});startExpeditionNow();
   enemies=[];events=[];orbs=[];chests=[];notice=hitstop=0;
   p.gear[0]=loot('axe');resetWeaponState();
   exCfg('search').times.fill(30);

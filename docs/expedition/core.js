@@ -14,6 +14,7 @@ function exBlank(){return {map:{},cargo:{},crowns:[[],[],[]],pending:[],bestNet:
 function exReset(){
  exDock=null;exRetry=false;
  exProfile=exBlank();
+ if(M5_ENABLED&&Econ.active)exProfile.priest=[];
  if(typeof exSearchRestore==='function')exSearchRestore(null);
 }
 function exEnabled(){return !exLegacy&&!bossRush&&!abyss&&!gmTraining&&(home?!!exCfg('core')?.enabled:!!trip?.ex)}
@@ -22,8 +23,10 @@ function exItems(){return [...p.bag,...p.gear.filter(Boolean),...safe.items]}
 function exValue(items){return items.reduce((n,o)=>n+price(o),0)}
 function exBegin(){
  trip.id=max(trip.id,(exProfile.last?.id||0)+1);
- trip.ex={gear:p.gear.filter(Boolean).map(o=>o.id),start:exValue(exItems()),cargo:{},seals:0,earned:0,spent:0,highest:unlockedWorldTier,fees:0,shipped:[],exit:null,areas:[],
+ trip.ex={start:exValue(exItems()),cargo:{},seals:0,earned:0,spent:0,highest:unlockedWorldTier,fees:0,shipped:[],exit:null,areas:[],
   xp:0,regular:0,elite:0,seconds:0,searched:0,mastery:exMastery(),weapons:career.unlockedWeapons.slice(),gold:p.gold};
+ if(M5_ENABLED&&Econ.active)exBeginRisk(trip.ex);
+ else trip.ex.gear=p.gear.filter(Boolean).map(o=>o.id);
  if(Econ.active)trip.ex.ledgerVersion=1;
  if(typeof exCargoBegin==='function')exCargoBegin();
 }
@@ -158,7 +161,7 @@ function exDeposit(o){
  exProfile.pending.push(o);return false
 }
 function exClaim(){
- if(!home||!exProfile.pending.length)return;
+ if(!home||exRetry||!exProfile.pending.length)return;
  const n=exProfile.pending.length;
  exProfile.pending=exProfile.pending.filter(o=>{
   const cap=exCargoLimit(o);
@@ -203,6 +206,7 @@ function exAdvance(){
     line.fresh=Econ.ratio(line.value,line.freshCount,line.count)
    }else line.fresh=exCargoValue([o]);
    x.shipped.push(line);
+   if(x.riskVersion)exReleaseRisk(x,o.id);
    exSearchPaid(o,o.count);removeItem(p.bag,o);exDeposit(o)
   }
   x.fees+=q.fee;x.seals--;x.spent++;exAccumulate();exSearchLeave(true);
@@ -269,12 +273,17 @@ function exSettleLedger(r,x,order,first){
 function exSettle(win,reason){
  const x=trip.ex;
  exAccumulate();
- const keep=new Set(x.gear),lost=[],retained=[],order=exCargoOutcome(win);
+ const recovery=!win&&x.riskVersion?exPlanDeath(x,trip.id,p.bag,p.gear):null;
+ const keep=new Set(x.gear),lost=recovery?.lost||[],retained=[],order=exCargoOutcome(win);
  const memo=(o,where)=>{
   retained.push({...exDescribe(o),where,fresh:exFreshCount(o)});
   exSearchPaid(o,o.count)
  };
- if(!win){
+ if(recovery){
+  p.bag=recovery.coins;p.gear.fill(null);p.new=0;p.pots=0;
+  exProfile.priest.push(...recovery.entries);
+  pendingRelics=[]
+ }else if(!win){
   const exposed=[...p.bag,...p.gear.filter(Boolean)];
   p.bag=[];p.gear.fill(null);p.new=0;p.pots=0;
   for(const o of exposed){
@@ -301,6 +310,8 @@ function exSettle(win,reason){
   used:x.cargo.used||0,sales:x.cargo.sales||0,purchases:x.cargo.purchases||0,xp:x.xp,mastery:exMastery()-x.mastery,
   unlocked:career.unlockedWeapons.filter(k=>!x.weapons.includes(k)),seats:exProfile.crowns[worldTier].length,
   promotion:unlockedWorldTier>x.highest,protected:exItems().filter(o=>keep.has(o.id)).length};
+ if(x.riskVersion)Object.assign(r,{riskVersion:x.riskVersion,held:recovery?.held||[],
+  heldValue:recovery?.heldValue||0,mercyLost:recovery?.mercyLost||0});
  if(x.ledgerVersion===1)exSettleLedger(r,x,order,first);
  exProfile.bestNet=max(exProfile.bestNet,net);
  recordRun(result,lootVal,r.elapsed);checkAchievements();
@@ -335,7 +346,7 @@ function exLedgerHeader(r){
  return '<div class="note exLedger"><div class="exIncome">'+
   metric(dead?'保住的新收获估值':'新收获估值',fmt(r.lootVal))+metric('净收益',sign(r.net))+metric('可用金币变化',sign(r.cashDelta))+'</div>'+
   (highlight?'<strong class="exHighlight">✦ '+highlight+'</strong><br>':'')+
-  (dead?'实际损失 '+fmt(r.loss)+' 金　·　未兑现 '+(r.earned-r.spent)+' 印　·　保住原装 '+r.protected+' 件<br>':'')+
+  (dead?r.riskVersion?exRiskReportLine(r):'实际损失 '+fmt(r.loss)+' 金　·　未兑现 '+(r.earned-r.spent)+' 印　·　'+(exPriestEnabled()?exRiskText('past_gear'):'保住原装')+' '+r.protected+' 件<br>':'')+
   (best?'最高价值实物 · '+best.name+'　'+fmt(best.value)+' 金　·　'+best.where+'<br>':'')+
   '随身 '+fmt(r.value)+' ＋ 已寄 '+fmt(exTotal(r.shipped))+' ＋ 奖励 '+fmt(r.reward)+' − 出发 '+fmt(r.start)+'<br>'+
   '王印　获得 '+r.earned+'　深入消耗 '+r.spent+'　兑现 '+r.redeemed+'　·　区域首领 '+r.seats+'/4'+(r.promotion?' · 新世界阶已解锁':'')+
@@ -350,14 +361,16 @@ function exSummaryHTML(r){
  return '<div class="sub">'+worldTiers[r.wt].short+' · '+modes[r.mode].name+'　 / 　第 '+r.cycle+' 夜　'+r.stage+' · '+expedition.zones[r.zone][0]+'</div>'+
   '<h2>'+(dead?'阵亡 · '+r.reason:r.reason+' · 撤离成功')+'</h2>'+
   (ledger?exLedgerHeader(r):'<div class="note"><strong style="color:'+(r.net<0?'#ffa48c':'#94f3c3')+'">净收益 '+net+' 金</strong>　最高 +'+Econ.format(exProfile.bestNet)+'　·　新收获估值 '+Econ.format(r.lootVal)+'<br>'+
-  (dead?'丢失 '+Econ.format(r.loss)+' 金 · 未兑现 '+(r.earned-r.spent)+' 印 · 保住原装 '+r.protected+' 件<br>':'')+
+  (dead?'丢失 '+Econ.format(r.loss)+' 金 · 未兑现 '+(r.earned-r.spent)+' 印 · '+(exPriestEnabled()?exRiskText('past_gear'):'保住原装')+' '+r.protected+' 件<br>':'')+
   '随身 '+Econ.format(r.value)+' ＋ 已寄 '+Econ.format(exTotal(r.shipped))+' ＋ 奖励 '+Econ.format(r.reward)+' − 出发 '+Econ.format(r.start)+'<br>'+
   '王印　获得 '+r.earned+'　深入 −'+r.spent+'　兑现 '+r.redeemed+'　·　区域首领 '+r.seats+'/4'+(r.promotion?' · 新世界阶已解锁':'')+'<br>'+r.order+'</div>')+
-  button('回到营地','back',true)+button('再次出征','ex-again')+(pending?button('入仓待领 ×'+pending,'ex-claim'):'')+
+  (M5_ENABLED&&Econ.active?'<small class="risk">'+(!r.riskVersion?exRiskText('past')+' · ':'')+exRiskText('next')+' · '+exRiskPreview()+'</small><br>':'')+
+  exSummaryActions(r)+(pending?button('入仓待领 ×'+pending,'ex-claim'):'')+
   '<div class="note">'+duration(r.elapsed)+' · 探索 '+r.areas.length+' 区 · 搜索 '+r.searched+' 箱 · 普通 '+r.regular+' / 精英 '+r.elite+' / 首领 '+r.earned+
   '<br>经验 +'+r.xp+' · 武器熟练 +'+r.mastery+(r.unlocked.length?' · 解锁 '+r.unlocked.map(k=>weaponFamilies[k].name).join('、'):'')+
   (best?'<br>最高价值收获 · '+best.name+'　'+Econ.format(best.value)+' 金':'')+
-  (dead?'<details'+(ledger&&mobile?'':' open')+'><summary>实际损失 · '+Econ.format(r.loss)+' 金</summary>'+exList(r.lost)+'</details>':'')+
+  (dead&&r.riskVersion?exRiskDetails(r):'')+
+  (dead?'<details'+(ledger&&mobile?'':' open')+'><summary>'+(r.riskVersion?exRiskText('lost'):'实际损失')+' · '+Econ.format(r.loss)+' 金</summary>'+exList(r.lost)+'</details>':'')+
   '<details><summary>保留资产 · 穿戴、行囊与保险匣</summary>'+exList(r.retained,o=>o.where+(o.fresh?' · 新 '+Econ.format(o.fresh):'')+'　')+'</details>'+
   '<details><summary>寄送、王印与收支明细</summary>随身金币 '+Econ.format(r.initialGold)+' → '+Econ.format(r.gold)+' · 售出 '+Econ.format(r.sales)+' · 购入 '+Econ.format(r.purchases)+' · 消耗估值 '+Econ.format(r.used)+' · 寄费 '+Econ.format(r.fees)+
   (ledger?'<br>结算时王印金币已入仓 '+Econ.format(r.credited)+' 金'+(r.orderValue?' · 委托待领估值 '+Econ.format(r.orderValue)+' 金（含金币 '+Econ.format(r.orderGold)+'）':'')+
@@ -366,13 +379,16 @@ function exSummaryHTML(r){
 }
 function exAction(raw){
  if(!raw.startsWith('ex-'))return false;
- if(exBusy)return true;
+ if(exBusy||exRetry&&raw!=='ex-retry'&&raw!=='ex-download')return true;
  if(raw==='ex-claim'){exClaim();return true}
  if(raw==='ex-review'&&home&&exProfile.last){lastRunSummary=exProfile.last;panel('summary');return true}
  if(home&&modal==='summary'){
   if(raw==='ex-download')downloadProgress();
-  if(raw==='ex-retry'&&exRetry){exRetry=!saveGame({forceDisk:true});panel('summary')}
-  if(raw==='ex-again'&&!exRetry){pendingStoryQueue=[];leavePanel();useGate()}
+  if(raw==='ex-retry'&&exRetry){exRetry=!saveGame({forceDisk:true,exCommit:true});panel('summary')}
+  if(raw==='ex-again'&&!exRetry){
+   if(exPriestEnabled())exAfterSummary(useGate);
+   else{pendingStoryQueue=[];leavePanel();useGate()}
+  }
  }else if(exActive()&&modal==='retreat'){
   if(raw==='ex-pin'){const v=exNearestExit();if(v)waypoint={x:v.x,y:v.y};leavePanel();updateRadar();if(!v)toast('暂无法估算路线，请查看地图')}
   if(raw==='ex-scroll')readScroll();
@@ -416,7 +432,7 @@ function exValidate(s,valid,num,int,item){
  const list=(a,test)=>Array.isArray(a)&&a.every(test);
  const distinct=(a,test)=>list(a,test)&&new Set(a).size===a.length;
  const zone=z=>int(z,0,8);
- const modern=s.version===30&&s.economyVersion===1;
+ const modern=ecoModeFor(s);
  const moneyMax=modern?ECO_GOLD_LIMIT:1e14;
  const fields=(o,names)=>names.every(k=>int(o[k],0,1e14));
  const funds=(o,names)=>names.every(k=>int(o[k],0,moneyMax));
@@ -438,8 +454,10 @@ function exValidate(s,valid,num,int,item){
   distinct(a.map.zonesRequired,zone)&&a.map.zonesRequired.length<=1&&[a.map.orderSurvey,a.map.orderRelic,a.map.bossRequired].every(z=>z==null||zone(z)),'出征准备无效');
  valid(Array.isArray(a.pending)&&exCargoValidateProfile(a.cargo,x?.cargo),'待领或委托记录无效');
  for(const o of a.pending){item(o);valid(o.exLots===undefined||exCargoValidate(o))}
+ exValidateRisk(s,valid,int,item);
  if(a.last){
   const r=a.last;
+  exValidateRiskReport(s,r,valid,int,row);
   valid(r.ex===true&&['death','extract'].includes(r.result)&&int(r.id,0,1e14)&&zone(r.zone)&&int(r.wt,0,2)&&int(r.mode,0,2)&&
    list(r.unlocked,k=>Object.hasOwn(weaponFamilies,k))&&list(r.areas,zone)&&[r.lost,r.retained,r.rewards,r.shipped].every(arr=>list(arr,row))&&
    funds(r,['initialGold','gold','start','end','value','reward','loss','lootVal'])&&fields(r,['cycle','elapsed','earned','spent','redeemed'])&&
@@ -450,7 +468,7 @@ function exValidate(s,valid,num,int,item){
   // Pre-C3 reports and the first local M2 samples lack the cash ledger.
   // Never re-price those snapshots from the current item definitions.
   if(r.ledgerVersion!==undefined||r.cashDelta!==undefined){
-   const lines=[...r.retained,...r.shipped,...r.lost,...r.rewards],win=r.result==='extract';
+   const lines=[...r.retained,...r.shipped,...r.lost,...r.rewards,...(r.held||[])],win=r.result==='extract';
    valid(modern&&r.ledgerVersion===1&&ids(lines)&&lines.every(o=>o.key!=='coin'||o.count===o.value)&&
     r.shipped.every(shipment)&&r.retained.every(o=>int(o.fresh,0,o.count)&&['保险匣','穿戴','行囊'].includes(o.where))&&
     r.rewards.every(o=>typeof o.pending==='boolean')&&funds(r,['orderValue','orderGold','credited','fees','sales','purchases','used'])&&
@@ -460,7 +478,7 @@ function exValidate(s,valid,num,int,item){
     r.gold===exTotal(r.retained.filter(o=>o.key==='coin'))&&r.initialGold<=r.start&&
     r.credited===exTotal(r.rewards.filter(o=>o.key==='coin'&&!o.pending))&&
     r.cashDelta===r.gold-r.initialGold+r.credited&&r.spent===r.cycle-1&&r.earned>=r.spent&&
-    (win?r.redeemed===r.earned-r.spent&&!r.lost.length:!r.redeemed&&!r.reward&&!r.gold&&!r.highlight),
+    (win?r.redeemed===r.earned-r.spent&&!r.lost.length:!r.redeemed&&!r.reward&&(r.riskVersion===EX_RISK_VERSION||!r.gold)&&!r.highlight),
     '战报的实物、现金或奖励明细不一致');
    valid(['','first','wealth','record'].includes(r.highlight)&&
     (r.highlight==='first'?Econ.special(r.firstSpecial)&&[...r.retained,...r.shipped].some(o=>o.key===r.firstSpecial&&o.fresh):r.firstSpecial==='')&&
@@ -477,7 +495,7 @@ function exValidate(s,valid,num,int,item){
   valid(funds(x,['start','gold','fees'])&&fields(x,['earned','spent','seals','mastery','xp','regular','elite','searched'])&&
    num(x.seconds,0,1e12)&&int(x.highest,0,s.unlockedWorldTier)&&x.seals+x.spent===x.earned&&x.spent===s.cycle-1&&
    list(x.shipped,o=>row(o)&&int(o.fresh,0,moneyMax))&&distinct(x.areas,zone)&&distinct(x.weapons,k=>Object.hasOwn(weaponFamilies,k))&&
-   distinct(x.gear,k=>int(k,1,s.serial-1))&&x.gear.length<=GEAR_SLOTS&&x.cargo,'王印或出征清单无效');
+   (s.version===31||distinct(x.gear,k=>int(k,1,s.serial-1))&&x.gear.length<=GEAR_SLOTS)&&x.cargo,'王印或出征清单无效');
   if(x.ledgerVersion!==undefined)valid(modern&&x.ledgerVersion===1&&!x.cargo.result&&int(x.opened??0,0,1e10)&&
    ids(x.shipped)&&x.shipped.every(shipment)&&x.gold<=x.start,'在途寄送账本不一致');
   if(m.version===3){

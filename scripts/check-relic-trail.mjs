@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {economyTest} from './economy-fixture.mjs';
 for(const history of [true,false])for(const touch of [false,true])await economyTest(async page=>{
  console.log(history?'3408':'beta');
- assert.equal(await page.evaluate(()=>snapshot().version),history?29:30);
+ assert.equal(await page.evaluate(()=>snapshot().version),history?29:31);
 
   const result=await page.evaluate(samples=>{
    const check=(ok,msg)=>{if(!ok)throw Error(msg)};
@@ -14,7 +14,7 @@ for(const history of [true,false])for(const touch of [false,true])await economyT
    check(!relicDistrictGuide(),'camp shows a route');
    startExpedition();
    check(J.localWeight===3&&J.localRelicWeight===6,'shared loot weight changed');
-   check(relicPools.flat().filter(k=>province.has(k)).length===(SAVE_VERSION===30?47:48),'district coverage');
+   check(relicPools.flat().filter(k=>province.has(k)).length===(SAVE_VERSION===31?47:48),'district coverage');
    // Enumerate the two draws exactly, including a district with ID zero and no district.
    for(const z of [...expedition.zones.keys(),undefined])for(const pool of relicPools){
     const n=pool.length,l=pool.filter(k=>z!=null&&province.get(k)===z).length,total=n+5*l;
@@ -106,7 +106,7 @@ for(const history of [true,false])for(const touch of [false,true])await economyT
    setTrackedRelic('gateTag');bossRush={};check(!relicDistrictGuide(),'boss rush should not guide');bossRush=null;
    abyss={};check(!relicDistrictGuide(),'abyss should not guide');abyss=null;
    check(boxState===JSON.stringify(chests),'mid-run selection changed a chest');
-   if(SAVE_VERSION===30){
+   if(SAVE_VERSION===31){
     empty();
     check(setTrackedRelic('exLastKingsThrone')==='exLastKingsThrone','track new 4×4');
     check(exMapTrack().unavailable&&!exMapTrack().eligible,'tier I promised myth');

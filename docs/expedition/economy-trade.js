@@ -5,7 +5,7 @@ function economyTrade({take=[],fee=0,make,bagOnly=false}){
  const original=[p.bag,vault.items],firstId=serial;
  const all=new Map(original.flat().map(o=>[o.id,o])),counts=new Map();
  for(const [o,n] of take){
-  if(!o||all.get(o.id)!==o||!o.known||!Number.isSafeInteger(n)||n<=0)return null;
+  if(!o||all.get(o.id)!==o||!o.known||Econ.mercy(o)||!Number.isSafeInteger(n)||n<=0)return null;
   const total=(counts.get(o.id)||0)+n;
   if(total>o.count)return null;
   counts.set(o.id,total)

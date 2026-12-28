@@ -273,9 +273,11 @@ app.whenReady().then(() => {
   ipcMain.on('sdc:readSaveSync', (event, key) => {
     try {
       const p = safeSavePath(key);
-      event.returnValue = p && fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : null;
-    } catch {
-      event.returnValue = null;
+      event.returnValue = p ? fs.readFileSync(p, 'utf8') : '';
+    } catch (error) {
+      // Only an absent file may create a fresh slot. Signal other I/O failures
+      // as an unreadable copy so a beta renderer will suspend disk writes.
+      event.returnValue = error.code === 'ENOENT' ? null : '';
     }
   });
 

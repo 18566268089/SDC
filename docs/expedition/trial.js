@@ -16,7 +16,9 @@ function exTrialDepart(){
  let restore;
  try{
   const m=exMapPreview();
-  if(m.version===3?!exWorldValidate(exLandRoute(m)):m.version!==2||!exRiverValidate(exRiverRoute(m)))throw Error('预览已变更');
+  // Older saved briefings use v1. Their final route is checked by the save decoder.
+  const oldPlan=M5_ENABLED&&Econ.active&&m.version===1;
+  if(!oldPlan&&(m.version===3?!exWorldValidate(exLandRoute(m)):m.version!==2||!exRiverValidate(exRiverRoute(m))))throw Error('预览已变更');
   restore=decodeProgress(JSON.stringify(snapshot()));
   exBusy=true;
   startExpeditionNow();
@@ -26,7 +28,7 @@ function exTrialDepart(){
   console.warn('未能进入远征地图',err);
   if(restore)restoreProgress(restore);
   exMapCache=null;exMapPanel=false;
-  toast('本次出征未保存，已留在营地。请检查存档空间或重新规划。',3);
+  toast(M5_ENABLED&&saveError?.includes(exRiskText('capacity'))?exRiskText('capacity'):'本次出征未保存，已留在营地。请检查存档空间或重新规划。',3);
   return false
  }finally{exBusy=false}
 }

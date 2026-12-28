@@ -4,7 +4,7 @@ import {economyTest} from './economy-fixture.mjs';
 const touch=process.argv.includes('--touch');
 for(const history of [true,false])await economyTest(async page=>{
  console.log(history?'3408':'beta');
- assert.equal(await page.evaluate(()=>snapshot().version),history?29:30);
+ assert.equal(await page.evaluate(()=>snapshot().version),history?29:31);
 
  page.setDefaultTimeout(4500);
  const report=await page.evaluate(()=>{
@@ -33,10 +33,10 @@ for(const history of [true,false])await economyTest(async page=>{
   check(read({...withAll,relicTrack:keys[0]}).relicTrack===null,'stale target');
   check(setTrackedRelic(keys[0])===null,'tracking exhibited relic');
   for(const k of keys){
-   const o=loot(k);check(price(o)===(SAVE_VERSION===30&&k==='voidEye'?5000000:Math.round(basePrice(o)*110/100)),'wrong premium '+k)
+   const o=loot(k);check(price(o)===(SAVE_VERSION===31&&k==='voidEye'?5000000:Math.round(basePrice(o)*110/100)),'wrong premium '+k)
   }
   panel('gallery');
-  check(document.querySelectorAll('.relicIndex button').length===(SAVE_VERSION===30?17:15),'missing group');
+  check(document.querySelectorAll('.relicIndex button').length===(SAVE_VERSION===31?17:15),'missing group');
   check(document.querySelector('.relicStory').textContent===relicSets[0].story,'missing story');
   const q=s=>document.querySelector(s);
   for(let i=0;i<15;i++){
@@ -101,5 +101,5 @@ for(const history of [true,false])await economyTest(async page=>{
  await press('.relicFoot [data-do="back"]');
  assert.equal(await page.evaluate(()=>modal),'pause');
 
- console.log({touch,...report,save:history?'v29':'v30',donation:'ok',field:'ok'})
+ console.log({touch,...report,save:history?'v29':'v31',donation:'ok',field:'ok'})
 },{history,touch});

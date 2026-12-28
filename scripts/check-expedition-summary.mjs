@@ -1,6 +1,6 @@
 import {isolated} from './expedition-fixture.mjs';
 import assert from 'node:assert/strict';
-await isolated(async page=>{
+for(const revision of ['ce793f7',null])await isolated(async page=>{
  const samples=await page.evaluate(()=>{
   const cases=[],modern=Econ.active,unit=modern?1000:1;
   for(const win of [true,false]){
@@ -20,17 +20,24 @@ await isolated(async page=>{
    commandClick('ex-ship');commandClick('ex-pick-'+o.id);
    ensure(exQuote().fee===(modern?8000:10),'quote');commandClick('ex-deep');
    cfg.shipRate=old;
-   ensure(p.gold===(modern?72000:70)&&cycle===2&&vault.items.some(v=>v.id===o.id)&&trip.ex.gear.includes(original.id),'shipping');
+   ensure(p.gold===(modern?72000:70)&&cycle===2&&vault.items.some(v=>v.id===o.id)&&(trip.ex.riskVersion?trip.ex.recoverable.some(q=>q.itemId===original.id):trip.ex.gear.includes(original.id)),'shipping');
    restoreProgress(replay());leavePanel();
    if(win){dock();commandClick('ex-home')}
    else{lastHit='狼王';p.hp=0;endRun(false)}
    const r=exProfile.last;
-   ensure(!exRetry&&r.loss===(win?0:modern?120000:110)&&r.net===(modern?(win?32000:-88000):win?90:-20),'incorrect balance '+JSON.stringify(r));
-   ensure(win?p.gear[0].id===newGear.id:p.gear[0].id===original.id&&!exItems().some(i=>i.id===newGear.id),'wrong gear survived');
+   if(r.riskVersion===1&&!win){
+    ensure(!exRetry&&r.loss===48000&&r.gold===72000&&r.net===-16000-price(original),'M5 balance '+JSON.stringify(r));
+    ensure(!p.gear[0]&&!exItems().some(o=>o.id===newGear.id)&&exProfile.priest.length===1&&exProfile.priest[0].item.id===original.id,'wrong custody')
+   }else{
+    ensure(!exRetry&&r.loss===(win?0:modern?120000:110)&&r.net===(modern?(win?32000:-88000):win?90:-20),'incorrect balance '+JSON.stringify(r));
+    ensure(win?p.gear[0].id===newGear.id:p.gear[0].id===original.id&&!exItems().some(i=>i.id===newGear.id),'wrong gear survived');
+   }
    const available=exValue(exItems());
-   cases.push([r.net,r.loss,exTotal(r.shipped)]);
+   cases.push([r.net+(r.heldValue||0),r.loss,exTotal(r.shipped)]);
    commandClick('ex-again');
-   ensure(!home&&trip.ex.start===available&&trip.ex.gear.includes(p.gear[0].id)&&!trip.ex.shipped.length,'quick restart');
+   for(let i=0;dialogueState&&i<5;i++)advanceDialogue(true);
+   ensure(!home&&trip.ex.start===available&&!trip.ex.shipped.length,'quick restart');
+   ensure(trip.ex.riskVersion?(win?trip.ex.recoverable.some(q=>q.itemId===newGear.id):!trip.ex.recoverable.length):trip.ex.gear.includes(p.gear[0].id),'registered gear');
    replay()
   }
   init();vault.items=[];
@@ -52,6 +59,6 @@ await isolated(async page=>{
   commandClick('ex-retry');ensure(!exRetry&&chronicle.deaths===1,'death replay');replay();
   return cases
  });
- assert.deepEqual(samples,await page.evaluate(()=>Econ.active)?[[32000,0,12000],[-88000,120000,12000]]:[[90,0,80],[-20,110,80]]);
- console.log('Settlement [net, loss, delivered]',samples,'full-vault, retry and replay OK')
-})
+ assert.deepEqual(samples,!revision?[[32000,0,12000],[-16000,48000,12000]]:await page.evaluate(()=>Econ.active)?[[32000,0,12000],[-88000,120000,12000]]:[[90,0,80],[-20,110,80]]);
+ console.log('Settlement [net + held, loss, delivered]',samples,'full-vault, retry and replay OK')
+},false,revision)

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {economyTest} from './economy-fixture.mjs';
 for(const history of [true,false])for(const touch of [false,true])await economyTest(async page=>{
  console.log(history?'3408':'beta');
- assert.equal(await page.evaluate(()=>snapshot().version),history?29:30);
+ assert.equal(await page.evaluate(()=>snapshot().version),history?29:31);
 
   await page.evaluate(()=>{
    let seed=41305;
@@ -24,7 +24,7 @@ for(const history of [true,false])for(const touch of [false,true])await economyT
    const [w,b,v,g]=relicPools,all=Object.keys(relicInfo),check=checkOrder;
    const patterns=['00','000','001','0011','00112','00112','1123'];
    const recipe=row=>row.needs.map(k=>relicInfo[k][0]).join('');
-   const rounds=300,unit=SAVE_VERSION===30?1000:1;
+   const rounds=300,unit=SAVE_VERSION===31?1000:1;
    let mythic=0,ready=0;
    emptyCamp();
    for(let i=0;i<rounds;i++){

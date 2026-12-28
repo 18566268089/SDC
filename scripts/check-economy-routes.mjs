@@ -241,6 +241,9 @@ function exercise({options,candidate,sweep=false}){
    relics:picks,large:takenBig,left:leftBig,special:special.map(o=>o.key),result:r.result}
  }finally{exMapPrepare=prep;Math.random=original}
 }
+// M5 replays this same route without running the M4 CLI or touching its archive.
+export {exercise,jobs};
+if(import.meta.main){
 async function sweep(){
  return economyTest(async page=>{
   await page.evaluate(()=>{step=()=>{}});
@@ -397,3 +400,4 @@ if(!quick)writeFileSync(directory+'/routes.json',JSON.stringify(report)+'\n');
 console.table(Object.fromEntries(Object.entries(stats.candidate).map(([k,g])=>[k,{n:g.n,net:g.net?.p50,cash:g.cash?.p50,
  funds:g.available?.p50,cover:g.supplyCoverPct,sec:g.elapsedSeconds?.p50,over:g.overBudget,walk:g.fallbackLegs}])));
 console.log('T12 paired',report.pairedLayouts,'unit parity',report.unitParity,'detour median',report.comparisons.candidate.netDelta.p50);
+}

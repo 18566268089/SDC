@@ -425,7 +425,8 @@ function exMapGateBody(m,wt,d,seals,diff,cov){
  return '<div class="mBody"><div class="waxRow">'+seals+'</div><div class="mHint" style="color:'+wt.color+'">'+wt.name+' · 掉率 ×'+wt.luck+'</div>'+
   '<div class="diffRow">'+diff+'</div>'+cov+
   '<div class="mHint" style="color:'+(modeChoice?'#ffbe8c':'#98ebd0')+'">'+exMapRetreatHint()+'</div>'+
-  button(scale+' · '+entry+'　'+picker,'exmap-open')+(hint?'<div class="mHint">◇ '+hint+'</div>':'')+exCargoGate(m)+'</div>'+
+  button(scale+' · '+entry+'　'+picker,'exmap-open')+(hint?'<div class="mHint">◇ '+hint+'</div>':'')+exCargoGate(m)+
+  (M5_ENABLED&&Econ.active?exPriestEstimate():'')+'</div>'+
   button('⚔ 出征 '+wt.short+' · '+d.name,'depart',true)
 }
 function exMapSketch(m){
@@ -480,6 +481,7 @@ function exMapBriefing(m){
    (tracking?'<div class="mHint">◇ '+exMapTrackHint(m)+'</div>':m.version===3?'':'<div class="mHint">富集提高资源潜力，危险由守备单独表示。</div>')+
     '<div class="mHint" style="color:#f1c995">'+exMapCrowns()+'</div>'+
     '<div class="mHint" style="color:#ffbe8c">'+exMapRetreatHint()+'</div>'+
+    (M5_ENABLED&&Econ.active?exPriestEstimate():'')+
     exCargoGate(m)+
    '</div></div>'+button('返回圣坛','exmap-close')+button('从 '+exMapSector(m.entries[m.entryIndex].z)+' 出发','depart',true)
 }

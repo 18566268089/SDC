@@ -29,7 +29,7 @@ await isolated(async(page,origin)=>{
   localStorage.removeItem(SAVE_KEY+'.before29');
   inspect(f.camp);
   ensure(localStorage.getItem(SAVE_KEY+'.before29')===f.camp,'backup');
-  ensure(replay().version===30&&replay().economyVersion===1&&services.salvageMail.length===16&&safe.level===1&&!safe.items.length,'mail or safe');
+  ensure(replay().version===31&&replay().economyVersion===1&&services.salvageMail.length===16&&safe.level===1&&!safe.items.length,'mail or safe');
   ensure(exProfile.pending.some(o=>o.count===99000&&o.kind==='currency'),'coin');
   exClaim();
   ensure([...p.bag,...vault.items].filter(o=>o.kind==='potion').reduce((n,o)=>n+o.count,0)===13,'stack total');
@@ -71,7 +71,7 @@ await isolated(async(page,origin)=>{
  await page.reload();
  const resumed=await page.evaluate(()=>[cycle,trip.id,exProfile.pending.length,route?.exMap?.stage,readyToSave]);
  assert.deepEqual(resumed,[4,result.ship,60,3,true]);
- console.log('v28 camp, field, reward, victory, quota failure, GM, v30 multi-night reload',result);
+ console.log('v28 camp, field, reward, victory, quota failure, GM, v31 multi-night reload',result);
  const transport=await page.evaluate(()=>{
   const previous=window.sdcCloud,platform=window.sdcPlatform,flags=exCfg('core');
   let bridge,cloud;

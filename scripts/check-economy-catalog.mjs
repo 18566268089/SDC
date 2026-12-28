@@ -36,7 +36,35 @@ for(const [book,sheets] of Object.entries(books)){
   const prior=JSON.parse(execFileSync('git',['show',old.commit+':docs/data/'+book+'.json']));
   for(const [name,rows] of Object.entries(prior)){
     const current=name==='expedition_rules'?sheets[name].filter(x=>x.section!=='treasure'):sheets[name];
-    assert.deepEqual(current,rows,'旧子表变化 '+name);
+    if(name==='ui_text'){
+      // All pre-C3 strings still have to match. Only the M5 suffix may be new.
+      const recovery=["m5_held","m5_saved","m5_lost","m5_forfeit","m5_sell","m5_covered","m5_mercy"].concat(
+        ["m5_warning","m5_estimate","m5_past","m5_safe_exit","m5_capacity","m5_mercy_lost","m5_next"],
+        ["m5_redeem","m5_relief","m5_visit","m5_empty","m5_keep","m5_loan","m5_coin",
+         "m5_old_loss","m5_old_next","m5_classic","m5_classic_knife",
+         "m5_mail","m5_cancel_gear","m5_coverage","m5_loan_offer",
+         "m5_past_gear","m5_declined","m5_unsaved","m5_rebuild",
+         "m5_saved_fee","m5_equipped","m5_cash_hint","m5_recover_all","m5_return_one",
+         "m5_review_all","m5_save_failure","m5_paused"]);
+      const added=current.slice(rows.length);
+      assert.deepEqual(added.map(o=>o.code),recovery);
+      assert(added.every((o,i)=>o.id===rows.at(-1).id+i+1&&o.zh?.trim()));
+      assert.deepEqual(current.slice(0,rows.length),rows,'旧子表变化 '+name);
+    }else {
+      // Only these story / rebuild strings change. Prices, IDs and conditions stay frozen.
+      const textChanges={
+        600322:['story_dialogue','text','随身剩下的[[gold:金币]]还在。你带出去的装备若落在战场，我会替你收着，按[[gold:营地卖价]]就能赎回。'],
+        600323:['story_dialogue','text','手边没武器，就来我这里[[gold:免费挑一把]]。新找到的好东西记得放进保险匣，或趁早寄回。'],
+        600712:['story_dialogue','text','贵重物品可以放进[[gold:守夜库房]]。出发前也别忘了整理保险匣，给路上的好东西留点位置。'],
+        1003001:['npc_bubble','text','出发前，记得给保险匣留点空位。'],
+        1003:['npc_rebuild','desc','修复后库房总管·巴顿入驻，开放安全仓库与保险匣升级。']
+      };
+      for(const row of rows){
+        const edit=textChanges[row.id];
+        if(edit?.[0]===name)row[edit[1]]=edit[2];
+      }
+      assert.deepEqual(current,rows,'旧子表变化 '+name);
+    }
   }
 }
 

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {economyTest} from './economy-fixture.mjs';
 for(const history of [true,false])await economyTest(async page=>{
  console.log(history?'3408':'beta');
- assert.equal(await page.evaluate(()=>snapshot().version),history?29:30);
+ assert.equal(await page.evaluate(()=>snapshot().version),history?29:31);
 
  const report=await page.evaluate(()=>{
   const check=(ok,msg)=>{if(!ok)throw Error(msg+' (world '+(worldTier+1)+', difficulty '+(mode+1)+')')};
@@ -80,7 +80,7 @@ for(const history of [true,false])await economyTest(async page=>{
   gmMode=false;init();pendingStoryQueue=[];dialogueState=null;leavePanel();
   unlockedWorldTier=worldTierChoice=2;modeChoice=2;
   exMapPrepare({form:'river',size:'medium',prefer:2,seed:340629,bonus:false});startExpedition();
-  if(home||route.exMap.version!==3||!!route.exMap.lootVersion!==(SAVE_VERSION===30))throw Error('wrong map mode '+saveError);
+  if(home||route.exMap.version!==3||!!route.exMap.lootVersion!==(SAVE_VERSION===31))throw Error('wrong map mode '+saveError);
   const gold=o=>o.grade===3&&['material','relic'].includes(o.kind);
   const boxes=chests.filter(c=>c.kind==='chest'&&c.size===5);
   if(!boxes.length||!boxes.every(c=>c.items.some(gold)))throw Error('expedition chest');

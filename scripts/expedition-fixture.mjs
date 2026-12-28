@@ -1,8 +1,9 @@
+import {execFileSync} from 'node:child_process';
 import {createRequire} from 'node:module';
 import {resolve,sep} from 'node:path';
 import assert from 'node:assert/strict';
 const {chromium}=createRequire(import.meta.url)('playwright-core');
-export async function isolated(test,touch=false){
+export async function isolated(test,touch=false,revision=null){
  const browser=await chromium.launch({channel:process.env.SDC_BROWSER||'chrome'});
  try{
   const root=resolve('docs'),origin='https://sdc-ex-test.invalid',errors=[];
@@ -12,6 +13,10 @@ export async function isolated(test,touch=false){
   await page.route('**/*',route=>{
    const url=new URL(route.request().url()),path=resolve(root,url.pathname.slice(1));
    if(url.origin!==origin||!path.startsWith(root+sep))return route.abort();
+   if(revision&&/\.(js|html|json)$/.test(path)){
+    const body=execFileSync('git',['show',revision+':docs/'+url.pathname.slice(1)],{maxBuffer:16e6});
+    return route.fulfill({body,contentType:path.endsWith('.js')?'application/javascript':path.endsWith('.html')?'text/html':'application/json'})
+   }
    return route.fulfill({path})
   });
   await page.addInitScript(()=>{

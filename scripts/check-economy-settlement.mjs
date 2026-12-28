@@ -7,10 +7,11 @@ import {mkdirSync} from 'node:fs';
 const shots=process.argv.includes('--shots'),folder='../docs/reviews/C3-M3';
 if(shots)mkdirSync(folder,{recursive:true});
 
-for(const touch of [false,true]){
- const result=await economyTest(async page=>{
+import {beforeM5Test} from './m5-fixture.mjs';
+for(const historical of [true,false])for(const touch of [false,true]){
+ const result=await (historical?beforeM5Test:economyTest)(async page=>{
   const capture=async name=>{
-   if(shots)await page.screenshot({path:folder+'/settlement-'+name+'-'+(touch?'touch':'desktop')+'.png',animations:'disabled'})
+   if(shots&&!historical)await page.screenshot({path:folder+'/settlement-'+name+'-'+(touch?'touch':'desktop')+'.png',animations:'disabled'})
   };
   const click=async action=>{
    const el=page.locator('#panel [data-do="'+action+'"]');
@@ -132,12 +133,17 @@ for(const touch of [false,true]){
    exAction('ex-retry');exAction('ex-retry');
    check(!exRetry&&chronicle.deaths===1&&chronicle.extracts===0&&exProfile.last.id===r.id,'death duplicated');
    check(r.result==='death'&&!r.highlight&&!r.reward&&!r.redeemed&&r.earned===2&&!exProfile.cargo.pending,'death paid');
-   check(r.retained.length===1&&r.retained[0].where==='保险匣'&&r.shipped.length===1&&!campGold(),'custody');
-   check(r.loss===105600&&r.lost.length===2&&r.fees===16000&&!r.orderValue,'loss should count wallet and two ore');
+   if(r.riskVersion===1){
+    check(r.retained.length===2&&r.retained.some(o=>o.where==='保险匣')&&r.shipped.length===1&&campGold()===104000,'M5 retained money');
+    check(r.loss===1600&&r.lost.length===1&&r.lost[0].key==='ore'&&!r.held.length&&r.fees===16000&&!r.orderValue,'M5 lost goods')
+   }else{
+    check(r.retained.length===1&&r.retained[0].where==='保险匣'&&r.shipped.length===1&&!campGold(),'custody');
+    check(r.loss===105600&&r.lost.length===2&&r.fees===16000&&!r.orderValue,'loss should count wallet and two ore');
+   }
    check(exProfile.returned.includes('chess')&&chronicle.bestLoot===0,'death incorrectly counted as extraction');
    return [r.loss,r.net,r.lootVal,r.cashDelta]
   });
-  assert.deepEqual(death,[105600,80000,200000,-120000]);
+  assert.deepEqual(death,historical?[105600,80000,200000,-120000]:[1600,184000,200000,-16000]);
   const deathLayer=page.locator('#b35Death');
   if(await deathLayer.count()){
    await deathLayer.dispatchEvent('pointerdown');

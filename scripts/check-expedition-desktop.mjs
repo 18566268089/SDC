@@ -15,6 +15,13 @@ mkdirSync(profile);
 function launch(){
  const {app,session}=require('electron'),fs=require('node:fs');
  const {SDC_TEST_PROFILE:profile,SDC_RESULT:out,SDC_STEP:step}=process.env;
+ if(step==='read-error'){
+  const read=fs.readFileSync;
+  fs.readFileSync=function(file,...args){
+   if(String(file).endsWith('emberWatch.camp.v22.beta.json'))throw Object.assign(Error('test disk read denied'),{code:'EACCES'});
+   return read.call(this,file,...args)
+  }
+ }
  app.setPath('userData',profile);app.setPath('sessionData',profile);
  app.whenReady().then(()=>session.defaultSession.webRequest.onBeforeRequest((d,done)=>done({cancel:/^https?:/.test(d.url)})));
  app.on('browser-window-created',(_,w)=>{
@@ -85,6 +92,28 @@ function launch(){
       check(!gmMode&&trip.id===player&&!home,'normal profile changed');
       return {version:SAVE_VERSION,search:[.12,.09],gamepad:'simulated',rotated:true,sale:13140000,restored:true}
      })
+    }else if(step==='death'||step==='redeem'||step==='verify'){
+     data.priest=await w.webContents.executeJavaScript('('+function(step){
+      const check=(ok,msg)=>{if(!ok)throw Error(msg+' '+saveError)};
+      check(!gmMode&&readyToSave&&SAVE_VERSION===31,'v31 expected');
+      if(step==='death'){
+       check(!home&&trip.ex.riskVersion===1,'contract');
+       leavePanel();p.hp=0;endRun(false);
+       check(!exRetry&&home&&exProfile.priest.length&&campGold()===120000,'death');
+      }else if(step==='redeem'){
+       check(home&&exProfile.priest.length&&campGold()===120000,'cold recovery');
+       const offer=exRedeemQuote('all');
+       check(offer.ok&&exRedeemCommit(offer).ok&&!exRedeemCommit(offer).ok,'payment')
+      }
+      const raw=sdcDesktop.readSaveSync(SAVE_KEY);
+      check(home&&raw===localStorage.getItem(SAVE_KEY),'disk out of sync');
+      const result={gold:campGold(),held:exProfile.priest.map(q=>q.item.id),
+       paid:exProfile.last.heldValue,returned:p.bag.filter(o=>o.kind==='gear').map(o=>o.id),deaths:chronicle.deaths};
+      if(step!=='verify'){readyToSave=false;localStorage.removeItem(SAVE_KEY)}
+      return result
+     }.toString()+')('+JSON.stringify(step)+')')
+    }else if(step==='read-error'){
+     data.protected=await run(()=>!readyToSave&&saveError.includes('磁盘')&&!saveGame()&&!localStorage.getItem(SAVE_KEY))
     }else if(step==='missing'){
      data.protected=await run(()=>document.querySelector('#resourceError')?.innerText.includes('已暂停读写存档')&&!window.sdcCloud);
      data.intact=await w.webContents.executeJavaScript('localStorage.getItem('+JSON.stringify(process.env.SDC_KEY)+')===sdcDesktop.readSaveSync('+JSON.stringify(process.env.SDC_KEY)+')')
@@ -128,8 +157,18 @@ const disk=join(profile,'saves',key+'.json'),before=readFileSync(disk,'utf8');
 assert.equal(JSON.parse(before).level.route.exMap.seed,340808);
 const missing=boot('missing',key);
 assert(missing.protected&&missing.intact);assert.equal(readFileSync(disk,'utf8'),before);
-for(const step of ['cold','disk-only'])assert.deepEqual(boot(step).state,{
+for(const step of ['cold','disk-only']){
+ if(step==='disk-only'){
+  const preserved=readFileSync(disk,'utf8');
+  assert(boot('read-error').protected);assert.equal(readFileSync(disk,'utf8'),preserved)
+ }
+ assert.deepEqual(boot(step).state,{
  ready:true,home:false,modal:'pause',seed:340808,entry:1,waypoint:background.waypoint,inside:true,diskCopy:true
-});
-assert.equal(boot('economy').economy.version,30);
+ });
+}
+assert.equal(boot('economy').economy.version,31);
+const lost=boot('death').priest,paid=boot('redeem').priest;
+assert(lost.paid>0&&lost.deaths===1&&lost.held.length);
+assert.deepEqual(paid,{gold:lost.gold-lost.paid,held:[],paid:lost.paid,returned:lost.held,deaths:1});
+assert.deepEqual(boot('verify').priest,paid);
 console.log(JSON.stringify({profile:'temporary',runs},null,2));

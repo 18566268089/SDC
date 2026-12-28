@@ -2,6 +2,7 @@ import {isolated} from './expedition-fixture.mjs';
 import assert from 'node:assert/strict';
 for(const touch of [false,true])await isolated(async page=>{
  const results=await page.evaluate(()=>{
+  const unit=Econ.active?1000:1;
   for(let difficulty=0;difficulty<3;difficulty++){
    init();modeChoice=difficulty;exMapPrepare({size:'small',prefer:1,seed:392+difficulty});useGate();
    ensure(route.exMap.zones.includes(1),'missing preference');
@@ -13,7 +14,7 @@ for(const touch of [false,true])await isolated(async page=>{
     useNearby();ensure(trip.ex.exit?.kind==='entry','entry');exExitTick(5);
     ensure(home&&exProfile.last.net===0&&exProfile.last.lootVal===0,'entry profit');
     init();startExpedition();readScroll();recallStep(8);
-    ensure(home&&exProfile.last.net===-6,'scroll cost');init();startExpedition()
+    ensure(home&&exProfile.last.net===-6*unit&&exProfile.last.used===6*unit,'scroll cost');init();startExpedition()
    }
    const n=enemies.length;
    visit(route.exMap.exits[0]);useNearby();p.guard=true;p.hp-=1;exExitTick(1);
@@ -41,7 +42,7 @@ for(const touch of [false,true])await isolated(async page=>{
   enemies.filter(e=>e.boss).slice(0,3).forEach(defeat);
   const prev=trip.id;
   dock();commandClick('ex-ship');commandClick('ex-reset');
-  ensure(trip.ex.seals===3&&p.gold===120,'cancel charge');
+  ensure(trip.ex.seals===3&&p.gold===120*unit,'cancel charge');
   const write=Storage.prototype.setItem;
   Storage.prototype.setItem=()=>{throw Error('quota test')};
   try{ensure(!exAdvance(),'advanced without persistence')}finally{Storage.prototype.setItem=write}

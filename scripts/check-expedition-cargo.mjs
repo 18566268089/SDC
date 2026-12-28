@@ -25,7 +25,9 @@ for(const touch of [false,true])await testExpedition(touch=>{
  check(insert(loot('bottle',0,7)),'split potions');
  const stacks=p.bag.filter(o=>o.key==='bottle');
  check(stacks.length>1&&stacks.every(o=>o.count<=exCargoLimit(o))&&stacks.reduce((n,o)=>n+o.count,0)===7,'stacking');
- const other=loot('knife');insert(other);check(equip(other)&&trip.ex.gear.includes(sword.id)&&!trip.ex.gear.includes(other.id),'swap leaked protection');
+ const other=loot('knife');insert(other);check(equip(other)&&(trip.ex.riskVersion?
+  trip.ex.recoverable.length===1&&trip.ex.recoverable[0].itemId===sword.id:
+  trip.ex.gear.includes(sword.id)&&!trip.ex.gear.includes(other.id)),'swap leaked protection');
  const ore=p.bag.find(o=>o.key==='ore');
  check(!exCargoProgress().done,'old items counted');
  insert(exCargoMark(loot('ore',0,2),'search',1));

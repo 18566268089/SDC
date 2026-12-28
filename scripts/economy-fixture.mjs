@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 const {chromium}=createRequire(import.meta.url)('playwright-core');
 const root=resolve('docs'), baseline='d5eae60';
 const types={js:'application/javascript',html:'text/html',css:'text/css',json:'application/json'};
-export async function economyTest(fn,{legacy=false,history=false,touch=false,raw=null,headed=false,seed=41305,modify}={}){
+export async function economyTest(fn,{legacy=false,history=false,revision=history?baseline:null,touch=false,raw=null,headed=false,seed=41305,modify}={}){
  const browser=await chromium.launch({channel:process.env.SDC_BROWSER||'chrome',headless:!headed});
  const origin='https://sdc-economy'+(history?'-history':legacy?'-old':'')+'.invalid', errors=[];
  try {
@@ -19,7 +19,7 @@ export async function economyTest(fn,{legacy=false,history=false,touch=false,raw
    try{
     const contentType=types[rel.split('.').at(-1)];
     if(!contentType)return route.fulfill({path:file});
-    let data=history?execFileSync('git',['show',baseline+':docs/'+rel],{maxBuffer:16e6}):readFileSync(file);
+    let data=revision?execFileSync('git',['show',revision+':docs/'+rel],{maxBuffer:16e6}):readFileSync(file);
     // Exercise the actual legacy channel policy in the same source tree.
     if(legacy&&!history){
      if(rel==='index.html')data=data.toString().replace('data-channel="beta"','data-channel="stable"');

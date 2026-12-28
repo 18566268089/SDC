@@ -59,7 +59,7 @@ async function run(){
   const inspect=()=>page.evaluate(before=>{
    check(readyToSave&&home&&!saveError&&Econ.active,'startup failed: '+saveError);
    const s=decodeProgress(localStorage.getItem(SAVE_KEY)),r=s.exProfile.last;
-   check(s.version===30&&s.economyVersion===1&&s.game==='ember-watch','wrong version');
+   check(s.version===31&&s.economyVersion===1&&s.game==='ember-watch','wrong version');
    check(localStorage.getItem(SAVE_KEY+'.beforeEconomy')===before,'original v29 bytes lost');
    check(s.hero.bag[0].count===123000&&s.hero.bag[0].exLots.map(l=>l.n).join()==='23000,100000','cash lots');
    check(s.vault.abyssPending[0].count===88000,'pending coin');

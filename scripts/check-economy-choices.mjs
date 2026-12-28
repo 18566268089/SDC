@@ -4,9 +4,11 @@ import assert from 'node:assert/strict';
 import {mkdirSync,writeFileSync} from 'node:fs';
 import {economyTest} from './economy-fixture.mjs';
 
+import {beforeM5Test} from './m5-fixture.mjs';
 const report={};
 const run=(fn,input)=>economyTest(page=>page.evaluate(fn,input));
-report.mercy=await run(()=>{
+// The threshold and automatic knife belong to the 3501 client. The new selectable relief is covered in check-m5-mercy.
+report.mercy=await beforeM5Test(page=>page.evaluate(()=>{
  const giftAt=n=>{
   empty();p.gear[0]=null;check(insert(loot('coin',0,n)),'mercy funds');
   return applyBankruptcyMercy()
@@ -38,7 +40,7 @@ report.mercy=await run(()=>{
   removeItem(p.bag,knife)
  }
  return cycles
-});
+}));
 assert.deepEqual(report.mercy,[1,2,3].map(death=>({death,gold:0,materials:0})));
 console.log('T12 mercy',report.mercy);
 

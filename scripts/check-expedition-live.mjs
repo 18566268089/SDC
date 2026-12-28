@@ -35,10 +35,11 @@ for(const touch of [false,true])await isolated(async page=>{
   init();pendingStoryQueue=[];dialogueState=null;
   // The synthetic box replaces the complete field manifest. Use the v1 open-air fixture.
   exCfg('map').world.enabled=false;
+  p.bag=[];safe.level=2;safe.items=[];
   exMapPrepare({size:'small',seed:364});startExpedition();
   for(const e of enemies)e.delay=30;
   events=[];orbs=[];chests=[];notice=hitstop=0;
-  visit(route.exMap.sites[0]);resetInput();p.bag=[];safe.level=2;safe.items=[];
+  visit(route.exMap.sites[0]);resetInput();
   const item=(key,gx,gy)=>Object.assign(loot(key),{gx,gy});
   const items=[item('ore',0,0),item('mail',2,1),item('leaf',4,4)];
   window.box=exSearchPrepare({x:p.x+12,y:p.y,size:5,kind:'chest',chest:true,prop:true,id:0,revealed:0,searched:false,items},{fixed:true,purpose:'production'});
