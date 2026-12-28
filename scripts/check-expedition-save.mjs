@@ -45,8 +45,11 @@ await isolated(async(page,origin)=>{
   const currency=replay();currency.hero.bag.find(o=>o.kind==='currency').exLots[0].n++;ensure(invalid(currency),'accepted incorrect lot');
   const real=JSON.stringify(snapshot());localStorage.setItem(SAVE_KEY,real);
   const before=localStorage.getItem(SAVE_KEY);localStorage.setItem(GM_SAVE_KEY,f.camp);toggleGMMode();
-  ensure(gmMode&&exProfile.pending.length&&localStorage.getItem(GM_SAVE_KEY+'.before29')===f.camp,'GM migration');
-  toggleGMMode();ensure(!gmMode&&exActive()&&JSON.stringify(exProfile.pending)===JSON.stringify(JSON.parse(before).exProfile.pending)&&JSON.parse(before).trip.id===trip.id,'GM isolation');
+  if(window.sdcPlatform.channel==='beta'){
+   ensure(gmMode&&exProfile.pending.length&&localStorage.getItem(GM_SAVE_KEY+'.before29')===f.camp,'GM migration');
+   toggleGMMode()
+  }else ensure(!gmMode&&localStorage.getItem(GM_SAVE_KEY)===f.camp&&!localStorage.getItem(GM_SAVE_KEY+'.before29'),'stable opened GM save');
+  ensure(!gmMode&&exActive()&&JSON.stringify(exProfile.pending)===JSON.stringify(JSON.parse(before).exProfile.pending)&&JSON.parse(before).trip.id===trip.id,'GM isolation');
   readyToSave=false;init();localStorage.removeItem(SAVE_KEY+'.before29');localStorage.setItem(SAVE_KEY,f.camp);
   const orig=Storage.prototype.setItem;
   Storage.prototype.setItem=()=>{throw Error('quota')};
@@ -72,7 +75,7 @@ await isolated(async(page,origin)=>{
  const transport=await page.evaluate(()=>{
   const previous=window.sdcCloud,platform=window.sdcPlatform,flags=exCfg('core');
   let bridge,cloud;
-  window.sdcPlatform={saveFile:(key,raw,force)=>{bridge={key,raw,force}}};
+  window.sdcPlatform={...platform,saveFile:(key,raw,force)=>{bridge={key,raw,force}}};
   window.sdcCloud={saved:data=>{cloud=JSON.stringify(data)},github:{pause(){},connected(){return false}},draw(){},detach(){},stale(){}};
   ensure(saveGame({forceDisk:true})&&bridge.force&&bridge.raw===cloud,'platform and cloud snapshot differ');
   const id=trip.id;

@@ -1,12 +1,23 @@
 // SDC v0.13 · Local-first saves. Only the game's snapshot goes over the wire.
 (() => {
  'use strict';
- const LINK = 'sdc.pages.sync.v1', AUTH = 'sdc.pages.auth.v1';
+ const channel=window.sdcPlatform?.channel;
+ // A stale or missing platform script must never open the other channel's credentials.
+ if(!['stable','beta'].includes(channel)||channel!==document.documentElement.dataset.channel)return;
+ const beta=channel==='beta', suffix=beta?'.beta':'';
+ const LINK='sdc.pages.sync.v1'+suffix, AUTH='sdc.pages.auth.v1'+suffix;
+ const table=beta?'sdc_beta_saves':'sdc_saves', commit=beta?'sdc_beta_commit':'sdc_commit';
  const base = new URL('.',location.href);
  let client, user, remote, linked, pending, lastState, timer, interval=60000;
  let checkAgain=false, blocked=false, busy=false, configReady=false, loaded=false, conflict=false, confirm='', opening=true;
  let message='正在检查云存档配置…', warn=false;
  const rawSave=()=>localStorage.getItem(SAVE_KEY);
+ // Only manual imports may bring an unmarked legacy save into beta.
+ function decodeCloud(raw){
+  const data=decodeProgress(raw);
+  if((data.channel==='beta')!==beta)throw Error('invalid-cloud');
+  return data
+ }
  const stateOf = data => JSON.stringify({...data,time:0,t:0});
  const isFreshProgress = d => !d || (
   (d.career?.level||1)<=1 &&
@@ -70,7 +81,7 @@
    form.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();form.requestSubmit()}});
    actions(form,login,signup,button('返回','back'));box.append(form);
    text(box,'目前仅支持项目团队邮箱注册。请使用独立的游戏密码（至少 8 位）。其他玩家可使用暂停菜单里的导入和导出。','quiet');
-   text(box,'首次登录请先核对进度。启用同步后，存档将保存到 Supabase，由维护者的私有仓库定期备份。存档不含账号密码。','quiet');
+   text(box,beta?'测试版使用独立云存档，不会同步正式版进度。首次登录请先核对进度。':'首次登录请先核对进度。启用同步后，存档将保存到 Supabase，由维护者的私有仓库定期备份。存档不含账号密码。','quiet');
    return
   }
   const safe=!blocked&&readyToSave;
@@ -111,17 +122,17 @@
   clearTimeout(timer);timer=null;draw()
  }
  async function read(){
-  const {data,error}=await client.from('sdc_saves').select('revision,updated_at,request_id,payload').eq('user_id',user.id).maybeSingle();
+  const {data,error}=await client.from(table).select('revision,updated_at,request_id,payload').eq('user_id',user.id).maybeSingle();
   if(error)throw error;
   if(data){
-   try{data.data=decodeProgress(data.payload)}catch{throw Error('invalid-cloud')}
+   try{data.data=decodeCloud(data.payload)}catch{throw Error('invalid-cloud')}
   }
   return data
  }
  function apply(row,automatic=false){
   requireSafe();
   if(!row||(!automatic&&!onCloud()))return;
-  const copy=decodeProgress(row.payload);
+  const copy=decodeCloud(row.payload);
   incoming=copy;saveSource='cloud';modal='import';installSave();
   if(incoming||!readyToSave){if(modal==='import')panel('pause');throw Error('storage')}
   bind(row.revision);message='已载入云端进度，旧进度已在本机备份。';warn=false;
@@ -130,11 +141,11 @@
  }
  async function upload(expected){
   requireSafe();
-  const raw=rawSave();decodeProgress(raw);
+  const raw=rawSave();decodeCloud(raw);
   if(new Blob([raw]).size>MAX_SAVE_BYTES)throw Error('size');
   const state=stateOf(JSON.parse(raw)),request=crypto.randomUUID();
   pending={request,state,expected};
-  const {data,error}=await client.rpc('sdc_commit',{p_expected:expected,p_request:request,p_payload:raw});
+  const {data,error}=await client.rpc(commit,{p_expected:expected,p_request:request,p_payload:raw});
   if(error)throw error;
   requireSafe();
   if(!pending||pending.request!==request)return;
@@ -179,14 +190,15 @@
   if(linked.dirty)await upload(linked.revision);else say('已同步　'+date(row.updated_at))
  }
  function problem(e){
+  const missing=beta?'测试版邮箱云存档尚未启用，测试进度已保留在本机。':'云存档数据库尚未初始化。';
   const byCode={
    invalid_credentials:'邮箱或密码错误。',email_not_confirmed:'请先打开邮箱确认注册，再回来登录。',
    email_address_not_authorized:'目前仅支持项目团队邮箱注册，可继续使用本机存档。',weak_password:'密码强度不足，请使用更长的密码。',over_email_send_rate_limit:'邮件发送过于频繁，请稍后再试。',
    user_already_exists:'该邮箱已注册，请登录。',signup_disabled:'此项目暂未开放注册。',
-   '42501':'当前账号没有存档访问权限。',PGRST202:'云存档数据库尚未初始化。',PGRST205:'云存档数据库尚未初始化。'
+   '42501':'当前账号没有存档访问权限。',PGRST202:missing,PGRST205:missing
   };
-  const byMessage={storage:'本机存储异常或已被另一标签页更新，请刷新。',size:'当前存档过大，已保留本机进度。','invalid-cloud':'云端文件损坏或版本过高，已暂停同步。'};
-  if(e.message==='invalid-cloud'){conflict=true;loaded=false}
+  const byMessage={storage:'本机存储异常或已被另一标签页更新，请刷新。',size:'当前存档过大，已保留本机进度。','invalid-cloud':'存档损坏、版本过高或渠道不匹配，已暂停同步。'};
+  if(e.message==='invalid-cloud'||byCode[e.code]===missing){conflict=true;loaded=false}
   say(byMessage[e.message]||byCode[e.code]||(/email address not authorized/i.test(e.message)?byCode.email_address_not_authorized:'')||(e.status===429?'请求较频繁，请稍后重试。':'云端暂时不可用，本机进度已保留。请检查网络或重新登录。'),true)
  }
  async function job(work){
@@ -295,7 +307,7 @@
  // Direct saves are opt-in. Only the fixed private repository may receive this session credential.
  function createGitHubPanel(){
   const repo='18566268089/SDC_backup', endpoint='https://api.github.com/repos/'+repo;
-  const path='saves/github.json', file='/contents/'+path, branch='main';
+  const path=beta?'saves/github-beta.json':'saves/github.json', file='/contents/'+path, branch='main';
   const shaOK=value=>typeof value==='string'&&/^[0-9a-f]{40}$/.test(value);
   let token='', record, operation, confirmGit='', notice='', failed=false;
   const active=()=>modal==='github'&&el('cloudBody');
@@ -303,14 +315,14 @@
   const status=(msg,bad=false)=>{notice=msg;failed=bad};
   const fail=code=>{throw Error(code)};
   // Only the encrypted credential and a non-exportable browser key go into IndexedDB.
-  const PREF='sdc.github.sync.v1', storeName='credentials', slot='SDC_backup';
+  const PREF='sdc.github.sync.v1'+suffix, storeName='credentials', slot='SDC_backup';
   let automatic=false, remembered=false, wantRemember=false, wantAuto=false, validated=false;
   let loading=false, locked=false, anchor=null, signature='', retryTimer, epoch=0;
   let retryNeeded=false, needsChoice=false, storageHint='', pendingSig='';
   const canConnect=()=>location.protocol==='https:'||['localhost','127.0.0.1'].includes(location.hostname);
   async function credential(mode,value){
    const db=await new Promise((resolve,reject)=>{
-    const r=indexedDB.open('sdc.ember.credentials',1);
+    const r=indexedDB.open('sdc.ember.credentials'+suffix,1);
     r.onupgradeneeded=()=>r.result.createObjectStore(storeName);
     r.onsuccess=()=>resolve(r.result);r.onblocked=r.onerror=()=>reject(Error('storage'))
    });
@@ -585,7 +597,7 @@
     const bytes=new Uint8Array(binary.length);
     for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
     const raw=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
-    return {sha:info.sha,raw,data:decodeProgress(raw)}
+    return {sha:info.sha,raw,data:decodeCloud(raw)}
    }catch{fail('invalid')}
   }
   async function sync(action){
@@ -631,7 +643,7 @@
     if((!background||modal==='pause'&&phase==='play')&&!saveGame())fail('storage');
     if(!safe())fail('storage');
     const raw=rawSave();let data;
-    try{data=decodeProgress(raw)}catch{fail('storage')}
+    try{data=decodeCloud(raw)}catch{fail('storage')}
     const localState=stateOf(data),cloudState=latest&&stateOf(latest.data);
     if(!manual){
      const localFresh=isFreshProgress(data),remoteProgressed=!!latest&&!isFreshProgress(latest.data);
@@ -673,7 +685,7 @@
     }else if(action==='download'&&latest){
      if(busy)fail('busy');
      if(manual&&!active())return;
-     incoming=decodeProgress(latest.raw);saveSource='github';modal='import';
+     incoming=decodeCloud(latest.raw);saveSource='github';modal='import';
      if(!installSave())fail('storage');
      bindGit(latest.sha);status('已读取 GitHub 存档。');
      if(home)toast('已读取 GitHub 存档 · 本机旧进度已备份',3);
@@ -686,7 +698,7 @@
      '404':'无法访问 SDC_backup 或 main 分支，请检查令牌授权范围。',
      '409':'另一设备可能已提交新进度，请刷新后重新选择。','422':'GitHub 未接受本次写入，请刷新后核对版本和权限。',
      '429':'GitHub 请求过于频繁，请稍后再试。',repo:'目标仓库不匹配或已公开，已停止连接。',
-     storage:'本机进度尚未安全保存，已停止操作。',invalid:'云端文件损坏或格式不支持，已停止覆盖。',
+      storage:'本机进度尚未安全保存，已停止操作。',invalid:'云端文件损坏、格式不支持或渠道不匹配，已停止覆盖。',
      size:'存档超过游戏的大小限制，已停止操作。',busy:'邮箱同步尚未结束，请稍后再试。'
     };
     if(['401','repo'].includes(e.message)){await forget(errors[e.message]);return}

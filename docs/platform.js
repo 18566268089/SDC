@@ -1,4 +1,10 @@
 (() => {
+  const CHANNEL = 'stable';
+  const RELEASE = { version: '0.34.4', build: 3404 };
+  const CHANNEL_URLS = {
+    stable: 'https://18566268089.github.io/SDC/',
+    beta: 'https://18566268089.github.io/SDC/beta/'
+  };
   const desk = window.sdcDesktop || null;
   const cap = window.Capacitor || null;
   const andUpd = window.sdcAndroidUpdater || null;
@@ -6,6 +12,10 @@
   const isAndroid = !!(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform() && cap.getPlatform?.() === 'android');
   const isNative = isDesktop || isAndroid;
   const canUpdate = isDesktop || (isAndroid && !!andUpd);
+  // A stale script or misplaced Pages tree must never open a different profile.
+  if (document.documentElement.dataset.channel !== CHANNEL ||
+      (!isNative && location.hostname === '18566268089.github.io' &&
+       (location.pathname.startsWith('/SDC/beta/') !== (CHANNEL === 'beta')))) return;
 
   let desktopFull = false;
   if (isDesktop && typeof desk.isFullscreenSync === 'function') {
@@ -43,6 +53,8 @@
       try {
         const diskRaw = desk.readSaveSync(key);
         if (!diskRaw) return;
+        const disk = JSON.parse(diskRaw);
+        if ((disk.channel === undefined ? 'stable' : disk.channel) !== CHANNEL || disk.game !== 'ember-watch') return;
         const diskTime = parseTime(diskRaw);
         if (!diskTime) return;
         const lsRaw = localStorage.getItem(key);
@@ -115,10 +127,10 @@
       if (isDesktop && typeof desk.getVersionSync === 'function') return desk.getVersionSync();
       if (isAndroid && andUpd && typeof andUpd.getVersionSync === 'function') return JSON.parse(andUpd.getVersionSync());
     } catch {}
-    return { version: '0.34.3', build: 3403, source: 'web', notes: '' };
+    return { ...RELEASE, source: 'web', notes: '' };
   }
 
-  async function checkUpdate(overrideBase = '') {
+  async function nativeCheck(overrideBase) {
     if (isDesktop && typeof desk.checkUpdate === 'function') {
       return desk.checkUpdate(overrideBase || undefined);
     }
@@ -132,7 +144,29 @@
     return { ok: false, error: '当前环境不支持客户端热更新' };
   }
 
-  async function applyUpdate(overrideBase = '') {
+  async function checkUpdate(target = CHANNEL) {
+    if (!Object.hasOwn(CHANNEL_URLS, target)) return { ok: false, error: '未知更新渠道' };
+    const base = CHANNEL_URLS[target];
+    try {
+      const result = await nativeCheck(base);
+      if (!result?.ok) return result;
+      const m = result.remote;
+      if (m?.channel !== target || m.baseUrl !== base || !Number.isSafeInteger(m.build) ||
+          typeof m.version !== 'string' || !Array.isArray(m.files) ||
+          !['index.html', 'platform.js', 'cloud.js'].every(path => m.files.some(f => f.path === path))) {
+        return { ok: false, error: '更新清单与所选渠道不符，请稍后重试' };
+      }
+      if (target === CHANNEL && m.build <= RELEASE.build) result.hasUpdate = false;
+      if (target !== CHANNEL && !result.hasUpdate) return { ok: false, error: '目标渠道暂不可用' };
+      return result;
+    } catch (e) { return { ok: false, error: e.message }; }
+  }
+
+  async function applyUpdate(target = CHANNEL) {
+    const checked = await checkUpdate(target);
+    if (!checked?.ok) return checked;
+    if (!checked.hasUpdate) return { ok: false, error: '当前已是最新版本' };
+    const overrideBase = CHANNEL_URLS[target];
     if (isDesktop && typeof desk.applyUpdate === 'function') {
       return desk.applyUpdate(overrideBase || undefined);
     }
@@ -197,6 +231,9 @@
   }
 
   window.sdcPlatform = {
+    channel: CHANNEL,
+    isBeta: CHANNEL === 'beta',
+    otherChannelUrl: CHANNEL_URLS[CHANNEL === 'beta' ? 'stable' : 'beta'],
     env: isDesktop ? 'electron' : isAndroid ? 'android' : 'web',
     isDesktop,
     isAndroid,

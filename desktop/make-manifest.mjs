@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -44,25 +45,51 @@ if (existsSync(manifestPath)) {
   try { prev = { ...prev, ...JSON.parse(readFileSync(manifestPath, 'utf8')) }; } catch {}
 }
 
-const version = process.argv[2] || prev.version || '0.28.1';
-const build = Number(process.argv[3] || prev.build || 2801);
-const notes = process.argv[4] || prev.notes || '版本更新';
+const args = process.argv.slice(2);
+const stable = args.at(-1) === '--stable';
+if (stable) args.pop();
+const channel = stable ? 'stable' : 'beta';
+const branch = execFileSync('git', ['branch', '--show-current'], {cwd: docsDir, encoding:'utf8'}).trim();
+if (branch !== (stable ? 'main' : 'beta')) throw Error('默认只在 beta 生成测试版。正式版需在 main 明确使用 --stable。');
+const version = args[0] || prev.version;
+const build = Number(args[1] || prev.build);
+const notes = args[2] || prev.notes;
+if (args.length > 3 || !(stable ? /^\d+\.\d+\.\d+$/ : /^\d+\.\d+\.\d+-beta\.\d+$/).test(version)
+    || !Number.isSafeInteger(build) || build <= 0)
+  throw Error('用法 node scripts/make-manifest.mjs <x.y.z-beta.N 或 x.y.z> <构建号> "更新说明" [--stable]');
+for (const name of tracked) if (!existsSync(resolve(docsDir,name))) throw Error('Missing '+name);
+
+// Stamp the runtime, web title, cache keys and manifest from the same release.
+function replaceOnce(text, re, value) {
+  if (!re.test(text)) throw Error('Missing release marker: ' + re);
+  return text.replace(re, value);
+}
+const platformPath = resolve(docsDir,'platform.js'), htmlPath = resolve(docsDir,'index.html');
+let platform = readFileSync(platformPath,'utf8'), html = readFileSync(htmlPath,'utf8');
+platform = replaceOnce(platform,/const CHANNEL = '(stable|beta)';/, "const CHANNEL = '" + channel + "';");
+platform = replaceOnce(platform,/const RELEASE = \{ version: '[^']+', build: \d+ \};/,
+  "const RELEASE = { version: '" + version + "', build: " + build + " };");
+html = replaceOnce(html,/data-channel="(stable|beta)"/,'data-channel="'+channel+'"');
+html = replaceOnce(html,/ ｜ [^<]*<\/title>/,' ｜ '+(stable?'正式版':'测试版')+' v'+version+'</title>');
+html = html.replace(/((?:src|href)="\.\/[^"?]+\.(?:js|css)\?v=)\d+"/g,(_,url)=>url+build+'"');
+writeFileSync(platformPath, platform);
+writeFileSync(htmlPath, html);
 
 const files = [];
 for (const rel of tracked) {
   const full = resolve(docsDir, rel);
-  if (!existsSync(full)) continue;
   const buf = readFileSync(full);
   const sha256 = createHash('sha256').update(buf).digest('hex');
   files.push({ path: rel, sha256, size: statSync(full).size });
 }
 
 const manifest = {
+  channel,
   version,
   build,
   time: new Date().toISOString(),
   notes,
-  baseUrl: 'https://18566268089.github.io/SDC/',
+  baseUrl: 'https://18566268089.github.io/SDC/' + (stable ? '' : 'beta/'),
   files
 };
 

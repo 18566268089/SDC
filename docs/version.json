@@ -1,24 +1,25 @@
 {
-  "version": "0.34.3",
-  "build": 3403,
-  "time": "2026-12-28T03:23:02.860Z",
-  "notes": "远征鼠标操作优化。左键轻击、右键重击，瞄准宝箱或遗骸时也能连续攻击。靠近后悬停选箱，用交互键（默认 G）或鼠标中键搜索、触发奇遇和撤离。",
+  "channel": "stable",
+  "version": "0.34.4",
+  "build": 3404,
+  "time": "2026-12-28T03:47:08.757Z",
+  "notes": "正式版保留原有进度并关闭 GM。营地暂停后可在试炼设置的版本与渠道中切换测试版，两版独立热更、独立存档。",
   "baseUrl": "https://18566268089.github.io/SDC/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "5aa6b2798e5c2cc3eed4a41ecb06b703c12bda72dc9be60e6b249ccbc7786691",
-      "size": 1440942
+      "sha256": "bbc11d7405b6cd8ab16e53d4160832664ad129771d843158ec1b5d6a36df6d0b",
+      "size": 1443273
     },
     {
       "path": "platform.js",
-      "sha256": "1474fd131492049851b76c23899aa4370afaadb764e5fad8d126c063ff9a4b7d",
-      "size": 7173
+      "sha256": "43fae35431550bb2cbf5b80cdcb3bf98fcd8fe9950087e57639524941178c091",
+      "size": 9122
     },
     {
       "path": "cloud.js",
-      "sha256": "4b9b9d91cf95188f3e0b2306070b14d69eed3e3912bc0d8d2d62a8ae78271051",
-      "size": 38178
+      "sha256": "18094c44df40388fae6f9aa97f535e09d3ff3a1dcc5cba5a64cf63b338a6a672",
+      "size": 39030
     },
     {
       "path": "cloud.css",
