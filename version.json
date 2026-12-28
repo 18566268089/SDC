@@ -1,0 +1,205 @@
+{
+  "channel": "stable",
+  "version": "0.34.4",
+  "build": 3404,
+  "time": "2026-12-28T03:47:08.757Z",
+  "notes": "正式版保留原有进度并关闭 GM。营地暂停后可在试炼设置的版本与渠道中切换测试版，两版独立热更、独立存档。",
+  "baseUrl": "https://18566268089.github.io/SDC/",
+  "files": [
+    {
+      "path": "index.html",
+      "sha256": "bbc11d7405b6cd8ab16e53d4160832664ad129771d843158ec1b5d6a36df6d0b",
+      "size": 1443273
+    },
+    {
+      "path": "platform.js",
+      "sha256": "43fae35431550bb2cbf5b80cdcb3bf98fcd8fe9950087e57639524941178c091",
+      "size": 9122
+    },
+    {
+      "path": "cloud.js",
+      "sha256": "18094c44df40388fae6f9aa97f535e09d3ff3a1dcc5cba5a64cf63b338a6a672",
+      "size": 39030
+    },
+    {
+      "path": "cloud.css",
+      "sha256": "023a892e82b2815d279392e41134b0e9f772eadcb52600c88270edd2d2e983ac",
+      "size": 3698
+    },
+    {
+      "path": "config.json",
+      "sha256": "8ccfec9d62a63d316e39f12c0609a9bfdca505e8c33c338683dde728d2c7ac83",
+      "size": 180
+    },
+    {
+      "path": "recordings.json",
+      "sha256": "12d06ed0c9fbfad2c84b5e99558139e6d3ce9270185db17e1de0aa2425fe4635",
+      "size": 4754283
+    },
+    {
+      "path": "supabase-2.121.0.js",
+      "sha256": "4ec3b7e87b1e41c3b11e62ff3a5a066bb8f35cc18a9f06ea97e03ed58952b782",
+      "size": 223499
+    },
+    {
+      "path": "data/bundle.js",
+      "sha256": "5d48317049fdd76f05f5cbd3704ecb68ca0b337661d450f39d2d0cfb5c2d1004",
+      "size": 122777
+    },
+    {
+      "path": "data/camp.json",
+      "sha256": "d1f5b35b917e22195a732dde5e8a935d9dfa3985b8d3cb4bd105d0adbf7118a3",
+      "size": 7440
+    },
+    {
+      "path": "data/expedition.json",
+      "sha256": "727e139fa3060daaedaed424d55b29f434acbed5bd4f9a8636d6f4607248a958",
+      "size": 6003
+    },
+    {
+      "path": "data/growth.json",
+      "sha256": "9c521ab8133a44de991c0d2e93c59890aa607b4ed9213a55c740744f0b3e99dc",
+      "size": 62772
+    },
+    {
+      "path": "data/item.json",
+      "sha256": "4d78390e61d4740890d539cea995e4c72ae7f1ad29d5b8278e31d48f78d68289",
+      "size": 23059
+    },
+    {
+      "path": "data/locale.json",
+      "sha256": "81e619def231ba66988a6762aad44fc2935baa13b0aec78ca881e05be1245c75",
+      "size": 510
+    },
+    {
+      "path": "data/manifest.json",
+      "sha256": "2fc8a34ad8d0e5758db69fc2f77d04b45f400176282604e7bf0b751b415618ba",
+      "size": 79
+    },
+    {
+      "path": "data/npc.json",
+      "sha256": "ad9c165f9be4a5103f60f58b9458b7537d8ed502ed0419453a08bed98323e484",
+      "size": 7136
+    },
+    {
+      "path": "data/story.json",
+      "sha256": "4d609f9ca41eac585bcf3fcf2d9574c152f08943fba07918955389ea75c19585",
+      "size": 10783
+    },
+    {
+      "path": "data/world.json",
+      "sha256": "c4f19656f064988b97040c133856aa87d1bc77e597069136fb3def9aa7b31bff",
+      "size": 4976
+    },
+    {
+      "path": "expedition/cargo.js",
+      "sha256": "e35f50f2776f6c2fc8b03d1ebe0f5d553ca2579e0369b7e64fce9f3f1b545cce",
+      "size": 23688
+    },
+    {
+      "path": "expedition/core.js",
+      "sha256": "ffb9e5164d52e42ad6b7d034f885b47f60a007d11a56fde9dcd646cee01499a0",
+      "size": 21232
+    },
+    {
+      "path": "expedition/map.js",
+      "sha256": "4dc9332bf3a0f8f6de3c0f4bb121d49432cf26d666c27b923056b14c787b02cf",
+      "size": 27813
+    },
+    {
+      "path": "expedition/search.js",
+      "sha256": "53a2655acc5b8e3ed4de0314d9bdcc61e87ec3e490176731da42efb03a938161",
+      "size": 26206
+    },
+    {
+      "path": "assets/hero/hero_sheet.png",
+      "sha256": "a57824f773d849bdb1a36cbe940c7aa7beb57dd27fe359832bc8c37a2f239e52",
+      "size": 33785
+    },
+    {
+      "path": "assets/hero/hero_sheet.json",
+      "sha256": "26ce3f35795528bf08fee2bb033b54dd1101744c4777125e7303cfbadd9efa0a",
+      "size": 47223
+    },
+    {
+      "path": "assets/hero/hero_sheet.js",
+      "sha256": "1a5c1a679e499c1ad40e6807d7e8edebe6581ddda267744d2f003e2eb5d7fc4a",
+      "size": 62441
+    },
+    {
+      "path": "assets/b35/frames.js",
+      "sha256": "584b708a0f603fcf12e4de83adf0525aaadc4f7b31bb21b1d35a8df0f80b4c03",
+      "size": 3362195
+    },
+    {
+      "path": "assets/b35/sword.png",
+      "sha256": "caa4f1a0cc2929db77088521a7b03eaf3bee000b35f6a72c43139690fd09f58a",
+      "size": 1432618
+    },
+    {
+      "path": "assets/b35/knife.png",
+      "sha256": "07e5607bd210a99ae4ccb56c7fef9242f6a15144219544a25433aa27e2fcf45d",
+      "size": 1466229
+    },
+    {
+      "path": "assets/b35/sabre.png",
+      "sha256": "21d97cf37cd8960b6259d1eb3c069eebc0503df2094c3245db7d61dece6a79a2",
+      "size": 1607692
+    },
+    {
+      "path": "assets/b35/spear.png",
+      "sha256": "a04c4ae4e8c8806c38dbf8377089b01df50d37c19cf960c1b240caea8ce51b20",
+      "size": 1568214
+    },
+    {
+      "path": "assets/b35/axe.png",
+      "sha256": "b60f67c8a30f9d2fae6afdc4f55bda5e2f98403ba7df3d9a33921378d31a17ce",
+      "size": 1435132
+    },
+    {
+      "path": "assets/b35/arcaneBlade.png",
+      "sha256": "5435279e589ae448c00cb64735d10ae7065b234b1d71259c94bd9754350b9e87",
+      "size": 1601970
+    },
+    {
+      "path": "assets/b35/katana.png",
+      "sha256": "863cc4226d63a4105a93604260c6bbaa1dc2089862763f1f91646e22e3f13726",
+      "size": 1415826
+    },
+    {
+      "path": "assets/b35/tollHammer.png",
+      "sha256": "77cf277006c9229469b4075013bd49279302e3e7bce8b71241cde535cc704855",
+      "size": 1828625
+    },
+    {
+      "path": "assets/b35/moonScythe.png",
+      "sha256": "37198876ee67efa1b25a7e429d2fba767babe3b98ff085e66bbe29a7cec5fa11",
+      "size": 1688385
+    },
+    {
+      "path": "assets/b35/dualRevolvers.png",
+      "sha256": "4b2d577cbcc9b7efeda61c0d15a5b830d48a1ea6500c9b760db01be1212cb791",
+      "size": 1565199
+    },
+    {
+      "path": "assets/b35/moonBow.png",
+      "sha256": "d2efb6e169d1eb13f2518a71df7ed240735b22b8ad286eceb10fed2e8fa8c416",
+      "size": 1736090
+    },
+    {
+      "path": "assets/b35/abyssGrimoire.png",
+      "sha256": "a8ac0ca6410a76bd8ae1730d9e29f5b4b0225f024aaba84f62b679ec080aecb3",
+      "size": 1585218
+    },
+    {
+      "path": "assets/b35/eclipseStaff.png",
+      "sha256": "312634680a0b3fca208f095a88eafe06ff222158be5a5a251660573e4a76e2cd",
+      "size": 1575546
+    },
+    {
+      "path": "assets/b35/arcaneChakram.png",
+      "sha256": "20c51948ff6345e35b62c406ec6cd077dc58c8bb20af8234d66972fa9e111776",
+      "size": 1543553
+    }
+  ]
+}
