@@ -1,19 +1,19 @@
 {
   "channel": "beta",
-  "version": "0.34.5-beta.2",
-  "build": 3406,
-  "time": "2026-12-28T04:53:27.761Z",
-  "notes": "九境远征 · 河流矿坑试玩。通过选图与入口进入中型六区，尝试木桥、石桥和浅滩，探索矿工住宅与双门仓库。已有远征继续原地图。",
+  "version": "0.34.5-beta.3",
+  "build": 3407,
+  "time": "2026-12-28T07:13:49.789Z",
+  "notes": "九境远征 · 四种地形随机生成，小中大三档规模。探索九境聚落和王庭暗格，靠近侦察旗获知守备与物资，按实际通路寻找出口。原有在途地图可继续。",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "b90fe8d0b3ed34dec6a560209b9fabcef2beee886b1a47910eea3f78f771cc9f",
-      "size": 1444947
+      "sha256": "9db9174d3700aa7d3d885c6561d600339c7fcb60c76204813db9217469ef2829",
+      "size": 1446383
     },
     {
       "path": "platform.js",
-      "sha256": "bb6405bcd0163208255299e43aa887bb4cd7cd35b0cfc458b48e722eace358f5",
+      "sha256": "ce44145fc8345363d5739b4885dfbe0276aba2beea6722c77abfe489f2feb060",
       "size": 9127
     },
     {
@@ -43,8 +43,8 @@
     },
     {
       "path": "data/bundle.js",
-      "sha256": "b44f875cd9894d3950d790ee26d1abb24466cb6068b0c21a8351501bce50b585",
-      "size": 123613
+      "sha256": "bb6d25500bbe7c1471eecfe698f6ebbbda1077bfa9bf39d93572d05ddaa9ed10",
+      "size": 125898
     },
     {
       "path": "data/camp.json",
@@ -53,8 +53,8 @@
     },
     {
       "path": "data/expedition.json",
-      "sha256": "af30a1692f8b9a679fcce3dcbe17f47c81ba2f154db400d80ba67461ac3e2234",
-      "size": 6839
+      "sha256": "9f90836fca38393fbc7356f2472c9bbc0d133d977a23e3cf5605860d7f712d2d",
+      "size": 9124
     },
     {
       "path": "data/growth.json",
@@ -93,18 +93,28 @@
     },
     {
       "path": "expedition/cargo.js",
-      "sha256": "e35f50f2776f6c2fc8b03d1ebe0f5d553ca2579e0369b7e64fce9f3f1b545cce",
-      "size": 23688
+      "sha256": "6bbc732eacd5bfbb52e6b6f7925151f284aee32281ba8c1b7293ef8456dda8ec",
+      "size": 23726
     },
     {
       "path": "expedition/core.js",
-      "sha256": "18fb02180aae3d322c3095edac84dcf0c357812d6ee74be8271faa21420c6f9e",
-      "size": 21602
+      "sha256": "da1504e0ea67acf08ae89e6032444f6afdd505f863c6a7f8e025f27a92cec97b",
+      "size": 21906
+    },
+    {
+      "path": "expedition/landart.js",
+      "sha256": "ac6a03f8a8f44492e73aed611e79c9c927fb6da8152c08f6cfbc845fc14b7a5f",
+      "size": 9639
+    },
+    {
+      "path": "expedition/landforms.js",
+      "sha256": "dfdcff6b57baac190c6d4801831c20509f340241303e6411105ed082e0f2b703",
+      "size": 8646
     },
     {
       "path": "expedition/map.js",
-      "sha256": "2b17304044804a6022dfc6695fa1fda28134ea1a35f4e9c75c4cdd40e2801bec",
-      "size": 29983
+      "sha256": "13895599968dabf7e98617949d27f94935d74e024a86a85d89a24b6af67cad0d",
+      "size": 32187
     },
     {
       "path": "expedition/mine.js",
@@ -112,9 +122,19 @@
       "size": 19027
     },
     {
+      "path": "expedition/plots.js",
+      "sha256": "97400f5c4fba95fd3265144910fdfa2ff07200ab13a4d98b607543d89a54d87e",
+      "size": 18700
+    },
+    {
       "path": "expedition/river.js",
       "sha256": "059cd8593ada60795768b50363863327b82830eeeaa18a7481eb50e377e6d526",
       "size": 8547
+    },
+    {
+      "path": "expedition/scouting.js",
+      "sha256": "d98d185a1077ab870128e988ff896f6a8c4e03b1e1db44e9e874460cc87d0e15",
+      "size": 4615
     },
     {
       "path": "expedition/search.js",
@@ -122,9 +142,19 @@
       "size": 26246
     },
     {
+      "path": "expedition/travel.js",
+      "sha256": "b05658fcbbbbab556b87d8981abcd9a542fb418ebb2137ccb3c97f6e676c2add",
+      "size": 7265
+    },
+    {
       "path": "expedition/trial.js",
-      "sha256": "9bb745f72356e9e65af8339ece6fde592ab225402f66e050605ccfd3ddfa42f7",
-      "size": 11463
+      "sha256": "e14ef823fdfdea720fd1f5d54422a0a247e98592fbad4c7e4d0ce118bb78a77b",
+      "size": 11817
+    },
+    {
+      "path": "expedition/world.js",
+      "sha256": "a695c4a21b3f54dd6ea08154a6bb67ad8f176c95cd35e0ae4cbddf14982f0f08",
+      "size": 13998
     },
     {
       "path": "assets/hero/hero_sheet.png",

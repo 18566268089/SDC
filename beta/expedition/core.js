@@ -101,10 +101,10 @@ function exDrawExits(){
  }
 }
 function exRetreatHTML(){
- const q=exExitAt(),near=route.exMap.exits.slice().sort((a,b)=>range(p,a)-range(p,b))[0];
+ const q=exExitAt(),near=exNearestExit();
  const scroll=!mode&&p.bag.some(o=>o.kind==='return');
  return '<div class="sub">第 '+cycle+' 夜　 / 　王印 '+trip.ex.seals+'</div><h2>选择撤离方式</h2>'+
-  '<div class="note">固定出口 · 最近 '+round(range(p,near)/10)+' 米。守住光圈 '+exCfg('core').exitSeconds[mode]+' 秒后可以回营或深入。裂隙需抵御追兵。<br>'+
+  '<div class="note">'+exExitHint(near)+'。守住光圈 '+exCfg('core').exitSeconds[mode]+' 秒后可以回营或深入。裂隙需抵御追兵。<br>'+
   (mode?'困难和地狱不能原路返回或使用回城卷轴。':'原入口读秒后直接回营。卷轴施法时移动或受击会中断。')+'</div>'+
   button('标记最近出口','ex-pin',!q)+(q?button('启动撤离','ex-start',true,!!activeRift):'')+
   (!mode?button('使用回城卷轴','ex-scroll',false,!scroll||!!activeRift||!!trip.ex.exit):'')+button('继续探索','back')
@@ -296,7 +296,7 @@ function exAction(raw){
   if(raw==='ex-retry'&&exRetry){exRetry=!saveGame({forceDisk:true});panel('summary')}
   if(raw==='ex-again'&&!exRetry){pendingStoryQueue=[];leavePanel();useGate()}
  }else if(exActive()&&modal==='retreat'){
-  if(raw==='ex-pin'){const v=route.exMap.exits.slice().sort((a,b)=>range(p,a)-range(p,b))[0];waypoint={x:v.x,y:v.y};leavePanel();updateRadar()}
+  if(raw==='ex-pin'){const v=exNearestExit();if(v)waypoint={x:v.x,y:v.y};leavePanel();updateRadar();if(!v)toast('暂无法估算路线，请查看地图')}
   if(raw==='ex-scroll')readScroll();
   if(raw==='ex-start'){leavePanel();exUseExit()}
  }else if(exActive()&&modal==='exDock'&&exDock){
@@ -346,7 +346,10 @@ function exValidate(s,valid,num,int,item){
  const a=s.exProfile;
  valid(object(a)&&object(a.map)&&int(a.bestNet,0,1e14)&&a.crowns?.length===3&&list(a.crowns,l=>distinct(l,z=>[0,2,6,7].includes(z))),'区域首领进度无效');
  valid(a.map.river===undefined||a.map.river===true&&a.map.size==='medium'&&a.map.sample===false&&int(a.map.returnSeed,0,4294967295)&&a.map.seed!==undefined,'河流样图选择无效');
-  valid(a.map.size===undefined||['small','medium','large'].includes(a.map.size));
+ if(a.map.generation!==undefined)valid(a.map.generation===3&&!a.map.sample&&!a.map.river&&a.map.seed!==undefined&&
+  distinct(a.map.paid,zone)&&(a.map.form===undefined||exForms.includes(a.map.form))&&
+  (a.map.bonus===undefined||typeof a.map.bonus==='boolean'),'地形或情报选择无效');
+ valid(a.map.size===undefined||['small','medium','large'].includes(a.map.size));
  if(a.map.seed!==undefined)valid(int(a.map.seed,0,4294967295)&&int(a.map.entryIndex,0,2)&&int(a.map.prefer,-1,8)&&
   distinct(a.map.zonesRequired,zone)&&a.map.zonesRequired.length<=1&&[a.map.orderSurvey,a.map.orderRelic,a.map.bossRequired].every(z=>z==null||zone(z)),'出征准备无效');
  valid(Array.isArray(a.pending)&&exCargoValidateProfile(a.cargo,x?.cargo),'待领或委托记录无效');
@@ -368,6 +371,7 @@ function exValidate(s,valid,num,int,item){
    num(x.seconds,0,1e12)&&int(x.highest,0,s.unlockedWorldTier)&&x.seals+x.spent===x.earned&&x.spent===s.cycle-1&&
    list(x.shipped,o=>row(o)&&int(o.fresh,0,1e14))&&distinct(x.areas,zone)&&distinct(x.weapons,k=>Object.hasOwn(weaponFamilies,k))&&
    distinct(x.gear,k=>int(k,1,s.serial-1))&&x.gear.length<=GEAR_SLOTS&&x.cargo,'王印或出征清单无效');
+  if(m.version===3)valid(exWorldEntities(s.level),'地块物资或事件异常');
   if(m.version===2)valid(exTrialEntities(s.level),'矿区物资或室内状态无效');
   valid(exMapValidatePatrol(s.level.enemies),'巡逻状态无效');
   const bosses=s.level.enemies.filter(e=>e.exSeat!==undefined);

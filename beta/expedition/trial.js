@@ -16,14 +16,14 @@ function exTrialDepart(){
  let restore;
  try{
   const m=exMapPreview();
-  if(m.version!==2||!exRiverValidate(exRiverRoute(m)))throw Error('预览已变更');
+  if(m.version===3?!exWorldValidate(exLandRoute(m)):m.version!==2||!exRiverValidate(exRiverRoute(m)))throw Error('预览已变更');
   restore=decodeProgress(JSON.stringify(snapshot()));
   exBusy=true;
   startExpeditionNow();
   if(!saveGame({forceDisk:true,exCommit:true}))throw Error('出征存档写入失败');
   return true
  }catch(err){
-  console.warn('未进入河流样图',err);
+  console.warn('未能进入远征地图',err);
   if(restore)restoreProgress(restore);
   exMapCache=null;exMapPanel=false;
   toast('本次出征未保存，已留在营地。请检查存档空间或重新规划。',3);
@@ -57,14 +57,14 @@ function exTrialTerrain(r){
  relief=v.floorMap;landCols=v.cols;exTrialRoadMask=v.roads;glimmers=[]
 }
 function exTrialRoad(x,y){return exTrialRoadMask?.[floor(y/bankSize)*landCols+floor(x/bankSize)]===1}
-function exTrialPreflight(m,{cols:stride,floorMap}){
+function exTrialPreflight(m,{cols:stride,floorMap},publicOnly=false){
  const cols=Math.ceil(W/11),rows=Math.ceil((MAXY-MINY+1)/7),free=new Uint8Array(cols*rows);
- const onLand=(x,y)=>floorMap[floor(y/bankSize)*stride+floor(x/bankSize)]!==RIVER;
+ const onLand=(x,y)=>dry(floorMap[floor(y/bankSize)*stride+floor(x/bankSize)]);
  for(let i=0;i<free.length;i++){
   const x=i%cols*11+5,y=MINY+floor(i/cols)*7+3;
   free[i]=x>=21&&x<=W-21&&y<=MAXY&&onLand(x,y)&&onLand(x-12,y)&&onLand(x+12,y)&&onLand(x,y-8)&&onLand(x,y+8)
  }
- const blockers=m.mine.walls.concat(m.buildings.map(a=>({x:a.x,y:a.y-26,r:17})));
+ const blockers=m.version===3?m.plots.walls.concat(m.land.walls||[]):m.mine.walls.concat(m.buildings.map(a=>({x:a.x,y:a.y-26,r:17})));
  for(const o of blockers){
   const h=o.r+15;
   for(let y=max(0,floor((o.y-MINY-h*depth)/7));y<rows&&MINY+y*7<=o.y+h*depth;y++){
@@ -73,9 +73,9 @@ function exTrialPreflight(m,{cols:stride,floorMap}){
    }
   }
  }
- return exTrialFlood(m,cols,free)
+ return exTrialFlood(m,cols,free,publicOnly)&&(m.version!==3||exWorldPasses(m,{cols,free}))
 }
-function exTrialFlood(m,cols,free){
+function exTrialFlood(m,cols,free,publicOnly=false){
  const seen=new Uint8Array(free.length),queue=new Int32Array(free.length);
  // Do not snap a blocked door to the far side of a wall.
  const near=a=>{
@@ -95,13 +95,14 @@ function exTrialFlood(m,cols,free){
    seen[j]=1;queue[end++]=j
   }
  }
+ if(m.version===3)return exWorldPoints(m,publicOnly).every(a=>seen[near(a)]===1);
  return [...m.entries,...m.exits,...m.areas,...m.special,...m.sites,...m.mine.doors,
   ...m.mine.path,m.survey,m.cargo,m.mural,...m.passes].every(a=>seen[near(a)]===1)
 }
 // A global flood could reach the other bank via another crossing. Force
 // each individual passage to support a full traverse inside its own strip.
-function exTrialCrossing(q,radius){
- const {free,cols}=nav;
+function exTrialCrossing(q,radius,grid=nav){
+ const {free,cols}=grid;
  const low=Math.ceil((q.y-radius-MINY-3)/7),high=floor((q.y+radius-MINY-3)/7);
  const left=floor((q.left-10)/11),right=Math.ceil((q.right+10)/11);
  const seen=new Set(),queue=[];
@@ -130,13 +131,14 @@ function exTrialEntities(level){
   b.x===s.x&&b.y===s.y&&b.exSearch?.zone===s.z&&b.exSearch.purpose===s.kind&&b.size===s.size))
 }
 function exTrialVisible(o){
+ if(route?.exMap?.version===3)return exWorldVisible(o,route.exMap);
  const mine=route?.exMap?.mine;
  if(!mine)return true;
  const room=exMineInside(mine,o.x,o.y);
  return !room||room===exMineInside(mine,p.x,p.y)&&exTrialLine(p,o)
 }
 function exTrialReach(o){
- return route?.exMap?.version!==2||exTrialVisible(o)&&lineClear(p,o)&&combatSight(p,o)
+ return !(route?.exMap?.version>=2)||exTrialVisible(o)&&lineClear(p,o)&&combatSight(p,o)
 }
 function exTrialLine(u,v){
  const dx=v.x-u.x,dy=(v.y-u.y)/depth,d2=dx*dx+dy*dy;

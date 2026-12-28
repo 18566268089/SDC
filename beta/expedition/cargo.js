@@ -275,6 +275,7 @@ function exCargoMap(){
   o.known=false;
   const c={x:pos.x,y:pos.y,z:pos.z,chest:true,kind:'chest',prop:true,items:[o],total:1,size:cfg.largeBox,searched:false,revealed:0,id:chests.length};
   if(typeof exSearchPrepare==='function')exSearchPrepare(c,{fixed:true,purpose:'cargo'});
+  if(m.version===3)c.exPlace=pos.tag;
   chests.push(c)
  };
  const mural=m.size==='sample'||m.sample||Math.random()<cfg.muralChance;

@@ -34,7 +34,8 @@ function exMapPrepare(opts={}){
  const bound=order?.bound&&['survey','relic','forge'].includes(order.code)?order.zone:null;
  const preferred=opts.prefer??(tracking?.eligible?tracking.z:previous.prefer);
  const choice={
-  ...(river?{river:true}:{}),
+  ...(river?{river:true}:!demo&&cfg.world?.enabled?{generation:3,paid:opts.paid||[],
+    ...(opts.form?{form:opts.form}:{}),...(typeof opts.bonus==='boolean'?{bonus:opts.bonus}:{})}:{}),
   size:river?'medium':demo?.size||(Object.hasOwn(cfg.sizes,opts.size)?opts.size:'small'),
   seed:(demo?.seed??opts.seed??(river?cfg.layout.trialSeed:Math.floor(Math.random()*4294967296)))>>>0,
   prefer:Number.isInteger(preferred)&&preferred>=0&&preferred<expedition.zones.length?preferred:-1,
@@ -54,8 +55,9 @@ function exMapPrepare(opts={}){
 function exMapPreview(){
  const choice=exProfile.map;
  if(!Number.isInteger(choice?.seed))return exMapPrepare({size:choice?.size,prefer:choice?.prefer});
+ if(choice.generation===3&&!exCfg('map').world?.enabled)return exMapPrepare({...choice,paid:[]});
  if(choice.river&&!exCfg('map').layout?.enabled)return exMapPrepare({...choice,seed:choice.returnSeed,river:false});
- if(home&&!choice.sample&&!choice.river&&choice.tracked!==(trackedRelicKey()||'')){
+ if(home&&!choice.sample&&!choice.river&&!choice.paid?.length&&choice.tracked!==(trackedRelicKey()||'')){
   return exMapPrepare({size:choice.size,seed:choice.seed,entryIndex:choice.entryIndex})
  }
  if(exMapCache?.choice!==choice)exMapCache={choice,m:exMapPlan(choice)};
@@ -85,6 +87,8 @@ function exMapPlan(choice){
  const n=zones.length,bosses=zones.filter(royal),candidates=mix(zones);
  const deposits=demo?[demo.deposit]:candidates.slice(0,spec.rich);
  const surveyZone=demo?.survey??choice.orderSurvey??candidates.find(z=>!royal(z)),muralZone=demo?.survey??choice.orderRelic??mix(zones)[0];
+ if(choice.generation===3)return exWorldPlan(choice,{zones,bosses,deposits,surveyZone,muralZone,order:mix(zones),
+  dangers:zones.map(z=>royal(z)?2:int(0,2))});
  const origin=next()*TAU,orientation=next()<.5?1:-1;
  const areas=zones.map((z,i)=>{
   const theta=origin+orientation*TAU*(i+(next()-.5)*.12)/n,scale=.94+next()*.12;
@@ -145,6 +149,7 @@ function exMapPlan(choice){
  return m
 }
 function exMapRoute(m){
+ if(m.version===3)return {...exLandRoute(m),number:++runNumber};
  if(m.version===2)return {...exRiverRoute(m),number:++runNumber};
  const point=q=>({x:q.x,y:q.y}),main=m.areas.map(point),links=[],arms=[],hubs=[],all=[];
  function edge(knots,width,mode){
@@ -173,6 +178,7 @@ function exMapRoute(m){
  return {exMap:m,terrainSeed:m.seed,main,spine,arms,links,all,hubs,anchors,crossings:[],entry:point(m.entries[m.entryIndex]),number:++runNumber}
 }
 function exMapValidate(r){
+ if(r?.exMap?.version===3)return exWorldValidate(r);
  if(r?.exMap?.version===2)return exRiverValidate(r);
  const m=r?.exMap,spec=exCfg('map')?.sizes[m?.size];
  if(!m||m.version!==1||!spec||!Number.isInteger(m.seed)||m.seed<0||m.seed>4294967295||r.terrainSeed!==m.seed||
@@ -209,6 +215,7 @@ function exMapValidatePatrol(list){
  })
 }
 function exMapReserved(m,x,y){
+ if(m.version===3)return exWorldReserve(m,x,y);
  const point={x,y};
  if(m.version===2&&(exMineReserved(m.mine,x,y)||exTrialPatrolReserve(m,x,y)||m.passes.some(a=>abs(y-a.y)<90&&x>a.left-95&&x<a.right+95)||
   [...m.sites,m.cargo,m.mural].some(q=>range(q,point)<90)))return true;
@@ -269,6 +276,7 @@ function exMapConnected(m){
   safeFoot(a.x,a.y,9)&&seen[navCell(a)]&&zoneAt(a.x,a.y)===a.z)
 }
 function exMapLanes(m){
+ if(m.version===3)return exWorldLanes(m);
  if(m.version===2){
   walls.push(...m.mine.walls);
   sceneryProps.push(...exMineProps(m.mine))
@@ -288,6 +296,7 @@ function exMapEvent(a){
  events.push(ev);return ev
 }
 function exMapDeploy(m){
+ if(m.version===3)return exWorldDeploy(m);
  if(m.version===2)return exTrialDeploy(m);
  const choose=nightRoster(),config=exCfg('map'),rows=DB.all('enemy_spawn');
  const offset=(a,r,v=0)=>({x:round(a.x+r*cos(a.theta)-v*sin(a.theta)),y:round(a.y+(r*sin(a.theta)+v*cos(a.theta))*depth)});
@@ -324,10 +333,14 @@ function exMapStart(){
  slain=winDelay=0;finished=false;activeEvent=visibleEvent=activeRift=recall=null;
  terrain(exMapRoute(m));
  Object.assign(p,route.entry);p.foot={...route.entry};p.face=p.x>W/2?-1:1;
+ if(m.version===3){
+  const audit=exTravelAudit(m);
+  if(!audit.ok)throw Error('未通过路线成本检查 '+m.seed+' '+JSON.stringify(audit.error||audit.unreachable.length&&audit.unreachable||audit.violations).slice(0,200))
+ }
  exMapDeploy(m);
  for(const site of m.sites){
   const box=exSearchSpawn(site);
-  if(m.version===2&&site.tag)box.exPlace=site.tag
+  if(m.version>=2&&site.tag)box.exPlace=site.tag
  }
  for(const ev of m.special)if(ev.kind!=='moon')exMapEvent(ev);
  // Consume only the preview. The active, fully materialised map is saved on
@@ -339,6 +352,7 @@ function exMapStageName(){
 }
 function exMapTick(dt){
  const m=route?.exMap;if(!m||home||!Number.isFinite(dt)||dt<=0)return;
+ if(m.version===3)exWorldScout(m);
  const cfg=exCfg('map'),starts=cfg.sizes[m.size].stages;
  m.clock+=dt;
  while(m.stage<starts.length&&m.clock>=starts[m.stage]){
@@ -385,7 +399,7 @@ function exMapWalk(e,dt){
 }
 function exMapIntelligence(m,z,field=false){
  const cfg=exCfg('map'),amount=min(m.zones.length-1,cfg.intel[field?mode:modeChoice])+campBonus().bossReveal;
- const known=m.order.slice(0,amount).includes(z)||field&&visited.has(z);
+ const known=m.order.slice(0,amount).includes(z)||field&&visited.has(z)||!!m.paid?.includes(z)||!!m.intel?.includes(z);
  const area=m.areas.find(a=>a.z===z);
  return {known,loot:known?(area.rich?'富集':'普通'):'未知',risk:known?cfg.dangerNames[area.danger]:'未知'}
 }
@@ -403,7 +417,7 @@ function exMapRetreatHint(){
 }
 function exMapGateBody(m,wt,d,seals,diff,cov){
  const scale=m.version===2?exCfg('map').layout.label:exCfg('map').sizes[m.size].name;
- const picker=m.version!==2&&exCfg('map').layout?.enabled?'选图与入口 · 河流试玩 ›':'选图与入口 ›';
+ const picker=m.version===3?exCfg('map').world.names[m.form]+' · 选图与入口 ›':'选图与入口 ›';
  const entry=exMapSector(m.entries[m.entryIndex].z),hint=exMapTrackHint(m);
  return '<div class="mBody"><div class="waxRow">'+seals+'</div><div class="mHint" style="color:'+wt.color+'">'+wt.name+' · 掉率 ×'+wt.luck+'</div>'+
   '<div class="diffRow">'+diff+'</div>'+cov+
@@ -412,6 +426,7 @@ function exMapGateBody(m,wt,d,seals,diff,cov){
   button('⚔ 出征 '+wt.short+' · '+d.name,'depart',true)
 }
 function exMapSketch(m){
+ if(m.version===3)return exLandSketch(m);
  if(m.version===2)return exTrialSketch(m);
  const dot=a=>round(a.x)+','+round(a.y),line=(q,b,col)=>'<line x1="'+q.x+'" y1="'+q.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke="'+col+'" stroke-width="15"/>';
  const zone=z=>m.areas.find(a=>a.z===z);
@@ -447,7 +462,7 @@ function exMapBriefing(m){
   const info=exMapIntelligence(m,q.z);
   return item('entry-'+i,(i+1)+' · '+exMapSector(q.z)+'<br>物资'+info.loot+' · 守备'+info.risk,m.entryIndex===i)
  }).join('');
- const play=river?'河流分岸 · ':m.sample?'样图 · ':cfg.sizes[m.size].name+' · ';
+ const play=m.version===3?cfg.world.names[m.form]+' · ':river?'河流分岸 · ':m.sample?'样图 · ':cfg.sizes[m.size].name+' · ';
  return campNav()+'<div class="sub">九境远征　 / 　'+modes[modeChoice].name+' · '+worldTiers[worldTierChoice].short+'</div><h2>规划远征</h2>'+
   '<div class="expeditionPlan" style="display:grid;grid-template-columns:2fr 1fr;gap:1cqw">'+
    '<div class="mBody" style="background:#100e19;border:1px solid #59444a">'+
@@ -455,10 +470,11 @@ function exMapBriefing(m){
     exMapSketch(m)+'<div class="diffRow">'+entry+'</div>'+
    '</div>'+
    '<div class="mBody"><div class="diffRow">'+chips+'</div>'+
-    (cfg.layout?.enabled?'<div class="diffRow trialToggle">'+item('river',cfg.layout.label+(river?'　✓':'　›'),river)+'</div>':'')+
+    (cfg.layout?.enabled?'<div class="diffRow trialToggle">'+item('river','固定样图 · '+cfg.layout.label+(river?'　✓':'　›'),river)+'</div>':'')+
     (river?'<div class="mHint">'+cfg.layout.trialDescription+'</div><div class="mHint">已选独立样图 · 点上方规模切回随机地图</div>':
     '<div class="mHint" style="color:#ffd782">指定一个地区 · 仅保证入图</div><div class="mCovGrid">'+item('prefer-any','自由探索',m.prefer===-1&&!m.sample)+targets+'</div>')+
-    '<div class="mHint">'+(tracking?'◇ '+exMapTrackHint(m):'富集提高资源潜力，危险由守备单独表示。')+'</div>'+
+    (m.version===1&&cfg.world?.enabled?'<div class="mHint">保留旧简报 · 点击上方规模启用随机地形</div>':exIntelControls(m))+
+   (tracking?'<div class="mHint">◇ '+exMapTrackHint(m)+'</div>':m.version===3?'':'<div class="mHint">富集提高资源潜力，危险由守备单独表示。</div>')+
     '<div class="mHint" style="color:#f1c995">'+exMapCrowns()+'</div>'+
     '<div class="mHint" style="color:#ffbe8c">'+exMapRetreatHint()+'</div>'+
     exCargoGate(m)+
@@ -471,6 +487,11 @@ function exMapCommand(raw){
   return false
  }
  const [,op,value]=raw.split('-'),m=exMapPreview(),cfg=exCfg('map');
+ if(op==='intel'){if(exMapPanel)exIntelBuy(m,Number(value));panel('gate');return true}
+ if(m.paid?.length&&['river','size','prefer'].includes(op)){
+  if(op==='size'&&m.size===value||op==='prefer'&&m.prefer===(value==='any'?-1:Number(value)))return true;
+  if(!window.confirm('更改出征计划后，本图已购情报失效。确认换图？'))return true
+ }
  if(op==='open')exMapPanel=true;
  else if(op==='close')exMapPanel=false;
  else if(op==='river'&&exCfg('map').layout?.enabled){
@@ -483,15 +504,21 @@ function exMapCommand(raw){
  }else if(op==='prefer'||op==='size'){
   const size=op==='size'&&Object.hasOwn(cfg.sizes,value)?value:m.size;
   const prefer=op==='prefer'?(value==='any'?-1:Number(value)):m.prefer;
-  exMapPrepare({size,prefer,seed:m.version===2?exProfile.map.returnSeed:m.seed,entryIndex:m.entryIndex})
+  try{exMapPrepare({size,prefer,seed:m.version===2?exProfile.map.returnSeed:m.seed,entryIndex:m.entryIndex})}
+  catch(err){console.warn('出征计划未更改',err);toast('当前地形不可用，已保留原计划');return true}
  }else return true;
  panel('gate');sound('arrange');saveSoon();return true
 }
 function exMapTargets(){
  const m=route.exMap,order=trip.ex?.cargo,markers=[];
+ if(m.version===3){
+  for(const o of m.scouts)if(!m.scanned.includes(o.z)&&discovered(o))markers.push({...o,title:'侦察'});
+  for(const o of [m.bonus,m.outpost])if(o&&m.discoveries.includes(o.kind))markers.push({...o,title:exCfg('map').discoveries.labels[o.kind]})
+ }
+ const pending=point=>chests.some(b=>b.items.length&&(m.version===3?b.exPlace===point.tag:b.x===point.x&&b.y===point.y));
  if(order?.code==='survey'&&!order.survey&&m.survey.z===order.zone)markers.push({...m.survey,title:'调查'});
- if(order?.liner&&mode>0&&chests.some(box=>box.x===m.cargo.x&&box.y===m.cargo.y&&box.items.length))markers.push({...m.cargo,title:'押运'});
- if(discovered(m.mural)&&chests.some(box=>box.x===m.mural.x&&box.y===m.mural.y&&box.items.length))markers.push({...m.mural,title:'大件'});
+ if(order?.liner&&mode>0&&pending(m.cargo))markers.push({...m.cargo,title:'押运'});
+ if(discovered(m.mural)&&pending(m.mural)&&(m.version!==3||chests.some(b=>b.exPlace==='mural'&&b.exSeen)))markers.push({...m.mural,title:'大件'});
  if(m.moon){
   const moon=events.find(ev=>ev.exMapMoon&&!ev.used);
   if(moon)markers.push({...moon,title:'血月'})
@@ -510,7 +537,7 @@ function exMapPaint(full,X,Y){
   const x=X(a),y=Y(a),color=a.title==='血月'?'#ff706d':'#ffc176';
   if(!full){ring(x,y,3,3,color);continue}
   c.save();c.font='bold 9px Microsoft YaHei';c.textAlign='center';
-  rect(x-13,y-18,26,12,'#0c0917e0');c.fillStyle=color;c.fillText(a.title,x,y-9);c.restore();
+  const w=c.measureText(a.title).width+8;rect(x-w/2,y-18,w,12,'#0c0917e0');c.fillStyle=color;c.fillText(a.title,x,y-9);c.restore();
   ring(x,y,7,7,color,0,TAU,2)
  }
 }
@@ -522,7 +549,7 @@ function exMapAtlas(m,trail){
   return '<span style="left:'+clamp(a.x/W*100,8,92)+'%;top:'+clamp((a.y-MINY)/(MAXY-MINY)*100-8,4,95)+'%;font-size:1cqw;letter-spacing:0;background:#0a0618c9">'+
    exMapSector(a.z)+'　<b style="color:'+(a.rich&&intel.known?'#ffcb75':'#c2bdbc')+'">'+title+'</b></span>'
  }).join('');
- return '<h2 class="trailTitle">第 '+cycle+' 夜 · '+exMapStageName()+(trail?'<span class="trailHint">◇ '+trail.hint+'</span>':'')+'</h2>'+
+ return '<h2 class="trailTitle">第 '+cycle+' 夜 · '+(m.version===3?exCfg('map').world.names[m.form]+' · ':'')+exMapStageName()+(trail?'<span class="trailHint">◇ '+trail.hint+'</span>':'')+'</h2>'+
   '<div id="mapPane"><canvas id="atlas" width="528" height="280"></canvas>'+anchors+'</div>'+
   '<div id="legend"><span style="color:#72ffcc">◆ 固定出口</span><span style="color:#5effe3">◎ 裂隙</span><span style="color:#ffd17c">▣ 搜索点</span><span style="color:#ff8580">● 首领 '+slain+' / '+m.bosses.length+'</span><span>探索 '+visited.size+' / '+m.zones.length+'</span><span>王印 '+trip.ex.seals+'</span></div>'+
   '<small>地区标注物资与守备 · 点击出口或已探区域标点 · '+(mode?'请走固定出口或裂隙':'原入口仅回营')+'</small>'
