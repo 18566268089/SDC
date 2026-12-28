@@ -1,6 +1,6 @@
 # 024　九境远征采用四套地形母版和局部地块组合
 
-**状态**　P2 · C1 的 M0–M2 已接入测试版 v0.34.5-beta.2（3406），待试玩。M3–M6 留待后续。基线 `11ca860`。延续 [019](019-expedition-v29.md) 的一夜一图与 [021](021-live-loot.md)、[022](022-expedition-mouse.md) 的实时搜刮和输入规则。
+**状态**　P2 · C1 的 M0–M2 于 v0.34.5-beta.2（3406）交付，M3–M5 接入测试版 v0.34.5-beta.3（3407）。M6 候选验收待后续。基线 `11ca860`。延续 [019](019-expedition-v29.md) 的一夜一图与 [021](021-live-loot.md)、[022](022-expedition-mouse.md) 的实时搜刮和输入规则。
 
 ## 背景
 
@@ -23,5 +23,14 @@
 - [河岸与路网](../docs/expedition/river.js)、[矿区与门洞](../docs/expedition/mine.js) 写入 v2 地图快照。出征前校验通路，落地后按最终碰撞检查三个过河点与所有关键点，写入失败恢复上一状态。旧夜继续读 v1。整档沿用 v29，旧客户端无法读取 v2，禁止用退回旧客户端的方式回滚。
 - 测试回退时将 `design/tables/expedition.xlsx` 的 `expedition_rules` 中 `map.layout.enabled` 设为 `false`，重新导表，用更高测试构建号发布。保留 v1/v2 读档和矿坑资源，已进入样图的玩家可以完成本夜。
 - 复查用 `node scripts/check-expedition-layout.mjs` 和 `node scripts/check-expedition-river.mjs --matrix`。旧战斗测试会清空首领，改在经典模式构造空场。远征的首领完整性仍由真实出征和存档回归检查。门口战斗、两条取货路线的风险差距和触屏手感待人工验收。
+
+## 四套地形与九境聚落 · M3–M5
+
+- 常规出征沿用规模、目标、入口和委托选择。用种子选地形，再组合两侧地区与地块。切换入口不换图。已生成的 v1 营地预览保留，重新选规模可启用新地形。v2 河流样图仍可单独选择。后续新夜继续保留规模、任务区和难度，不继承本夜情报。
+- [地形](../docs/expedition/landforms.js)、[聚落](../docs/expedition/plots.js) 与 [本夜快照](../docs/expedition/world.js) 共同生成版本 3。户型按整套预制，王室宝库设独立侧翼与纹章暗格，和户外共享世界时钟与战利品记录。增加可选探索点时移动预留散点，岛和矿道不参与必需通路校验。过河点与隘口另按各自宽度检查。发现前按公开地形绘制地图和估算出口。
+- [路线成本](../docs/expedition/travel.js) 在最终通行格上按地面倍率计算。从相同交互站位对照去程与最近合法回程。普通允许原入口，困难与地狱只计固定出口。出征审核只跑一次，提示复用反向路径结果。保留未发现区域，玩家只能得到出口位置和估算距离。
+- 数据在 `design/tables/expedition.xlsx` 的 `map.world / landforms / discoveries / travel / plots`。本次四地形等权。**【待确认】** 彩蛋权重、建筑密度与短路线阈值由策划按测试结果确定。现版 `travel.enforce=false`，短路线只报告，不可达仍拒绝。免费走访和侦察旗启用，付费情报 `discoveries.paid=false`、价格为零，在隔离测试档验证原子扣款及失败回退。定价前不向玩家收费。
+- 若要停用常规新地形，关闭 `map.world.enabled`，重新导表，以更高的测试构建号发布。保留 v1、v2、v3 资源与读取逻辑，已进场玩家继续本夜。仅停用 v2 样图时仍用 `map.layout.enabled`。两者独立。
+- 复核命令为 `node scripts/check-expedition-world.mjs`。分项可另跑 `check-expedition-landforms`、`check-expedition-plots`、`check-expedition-travel` 和 `check-expedition-world-save`。原有自建空场搜刮用例显式使用 v1。真实 v3 入场、开箱、隐藏点、委托和存档校验由上述用例覆盖。
 
 策划与开发详稿位于工作区的 `docs/design/SDC-九境远征地图生成设计文档.md` 和 `docs/plan/SDC-九境远征地图生成开发方案.md`。它们与示意图均不随游戏热更。

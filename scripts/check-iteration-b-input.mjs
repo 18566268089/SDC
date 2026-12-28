@@ -25,6 +25,10 @@ try{
   await page.evaluate(()=>{
    init();pendingStoryQueue=[];dialogueState=null;modal='';home=true;
    p.gear.fill(null);p.gear[0]=loot('axe',0,1,0);
+   // Both the aim point and sparring target are to the right. A v3 east
+   // entry would put the mouse behind the hero, with the foe against the edge.
+   const map=exMapPrepare({size:'medium',seed:340717});
+   map.entryIndex=exProfile.map.entryIndex=map.entries.findIndex(a=>a.x<W/2);
    startExpedition();enemies=[];phase='play';modal='';el('veil').hidden=true;render();hud();
   });
   const cdp=await page.context().newCDPSession(page);

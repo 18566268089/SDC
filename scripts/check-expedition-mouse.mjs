@@ -34,6 +34,7 @@ for(const touch of [false,true])await isolated(async page=>{
  }
  await page.evaluate(()=>{
   // Partial maps below deliberately have no original roster or loot ledger.
+  exCfg('map').world.enabled=false; // This open-air fixture deliberately disables the departure commit.
   readyToSave=false;init();pendingStoryQueue=[];dialogueState=null;
   exMapPrepare({size:'small',seed:364});startExpedition();
   enemies=[];events=[];orbs=[];chests=[];notice=hitstop=0;

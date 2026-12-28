@@ -33,6 +33,8 @@ for(const touch of [false,true])await isolated(async page=>{
  };
  await page.evaluate(()=>{
   init();pendingStoryQueue=[];dialogueState=null;
+  // The synthetic box replaces the complete field manifest. Use the v1 open-air fixture.
+  exCfg('map').world.enabled=false;
   exMapPrepare({size:'small',seed:364});startExpedition();
   for(const e of enemies)e.delay=30;
   events=[];orbs=[];chests=[];notice=hitstop=0;

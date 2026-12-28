@@ -21,6 +21,8 @@ export async function searchCheck(check,touch=false){
    let state=364;
    Math.random=()=>((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296);
    init();pendingStoryQueue=[];dialogueState=null;
+   // These artificial inventories intentionally replace all real sites and events.
+   exCfg('map').world.enabled=false;
    startExpedition();pendingStoryQueue=[];dialogueState=null;
    window.worldEnemies=enemies;
    phase='play';modal=null;home=false;enemies=[];chests=[];events=[];orbs=[];hitstop=0;notice=0;

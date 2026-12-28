@@ -117,7 +117,7 @@ async function checkRiver(page){
    ensure(exMapPreview().entryIndex===index&&summary(exMapPreview())===before,'entry rerolled trial')
   }
   commandClick('exmap-size-small');
-  ensure(exMapPreview().version===1&&exMapPreview().seed===330615,'trial silently rerolled camp seed');
+  ensure(exMapPreview().version===3&&exMapPreview().seed===330615,'trial silently rerolled camp seed');
   commandClick('exmap-river');commandClick('exmap-entry-0');
   commandClick('exCargo-open');commandClick('exCargo-back');
   ensure(summary(exMapPreview())===before,'job board rerolled layout');
@@ -289,9 +289,9 @@ async function checkRiver(page){
   ensure(json(route.exMap)===oldMap&&json(snapshot().level.chests)===oldLoot,'failed night rerolled field');
   commandClick('ex-deep');
   ensure(trip.id===oldTrip&&cycle===2&&trip.ex.seals===0&&trip.ex.spent===1,'night retry charged twice');
-  ensure(route.exMap.version===1&&route.exMap.size==='medium'&&route.exMap.survey.z===surveyZone,'night did not resume normal map or lost contract');
+  ensure(route.exMap.version===3&&route.exMap.size==='medium'&&route.exMap.survey.z===surveyZone,'night did not resume normal map or lost contract');
   restore();
-  report.rollback=['camp commit','next night commit','retry v2 to v1'];
+  report.rollback=['camp commit','next night commit','retry v2 to v3'];
 
   // Exercise normal combat and movement helpers at real warehouse thresholds.
   fresh();exMapPrepare(opts);startExpedition();begin();
@@ -378,10 +378,10 @@ async function checkRiver(page){
    commandClick('ex-home');
    ensure(home&&exProfile.last?.result==='extract','trial report missing');
    restoreProgress(decodeProgress(camp));leavePanel();
-   ensure(exMapPreview().version===1,'disabled trial accepted cached preview');
+   ensure(exMapPreview().version===3,'disabled trial accepted cached preview');
    panel('gate');commandClick('exmap-open');
    ensure(!el('panel').querySelector('[data-do="exmap-river"]'),'disabled trial control still visible');
-   commandClick('depart');ensure(route.exMap.version===1,'disabled trial used for a new trip')
+   commandClick('depart');ensure(route.exMap.version===3,'disabled trial used for a new trip')
   }finally{config.enabled=true}
   return report
  });
