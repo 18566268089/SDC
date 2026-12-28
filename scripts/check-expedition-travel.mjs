@@ -97,6 +97,8 @@ function scene(cols,rows){
  const cols=110,floorMap=new Uint8Array(cols*7);
  for(let i=0;i<7;i++)floorMap[i*cols+at(2).x]=1;
  api.exLandSurface=()=>({cols,floorMap});
+ // The synthetic mask models a point per cell, with no space for a hero footprint.
+ api.exLandLane=(mask,stride,x,y)=>mask[y*stride+x]===0;
  m.bonus={kind:'tunnel'};
  assert.equal(api.exTravelExit(m).x,at(9).x,'undiscovered shortcut leaked');
  m.discoveries.push('tunnel');

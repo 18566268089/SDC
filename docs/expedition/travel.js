@@ -11,7 +11,7 @@ const exTravel=(()=>{
   for(let i=0;i<n;i++){
    if(!free[i])continue;
    const q=navPoint(i);
-   if(mask&&!dry(mask.floorMap[Math.floor(q.y/bankSize)*mask.cols+Math.floor(q.x/bankSize)]))continue;
+   if(mask&&!exLandLane(mask.floorMap,mask.cols,q.x,q.y))continue;
    // q is a plain footpoint, never the equipped player. A half-step on
    // each material makes reverse and forward edge weights identical.
    half[i]=.5/terrainRate(q)

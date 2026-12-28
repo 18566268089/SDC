@@ -160,6 +160,26 @@ function exLandRoute(m){
 
 // No actor state, loot or canvas reads. The public mask removes the secret
 // passage and island, so path suggestions cannot disclose an undiscovered POI.
+// Read every tile crossed by the foot axes. Testing only the endpoints
+// can jump over one water tile where a sloping bank meets a bridge.
+function exLandFoot(mask,cols,x,y,r){
+ const cx=floor(x/bankSize),row=floor(y/bankSize)*cols;
+ const right=row+floor((x+r)/bankSize),bottom=floor((y+r*.6)/bankSize)*cols+cx;
+ for(let i=row+floor((x-r)/bankSize);i<=right;i++)if(!dry(mask[i]))return false;
+ for(let i=floor((y-r*.6)/bankSize)*cols+cx;i<=bottom;i+=cols)if(!dry(mask[i]))return false;
+ return true
+}
+// Two adjacent navigation centres must also allow the intermediate step.
+// A conservative footprint covers diagonal shore corners between centres.
+function exLandLane(mask,cols,x,y){
+ if(x<21||x>W-21||y<MINY||y>MAXY)return false;
+ const left=floor((x-12)/bankSize),right=floor((x+12)/bankSize);
+ const bottom=floor((y+7.2)/bankSize)*cols;
+ for(let row=floor((y-7.2)/bankSize)*cols;row<=bottom;row+=cols){
+  for(let i=row+left;i<=row+right;i++)if(!dry(mask[i]))return false
+ }
+ return true
+}
 function exLandSurface(r,publicOnly=false){
  const m=r.exMap,s=bankSize,cols=Math.ceil(W/s),size=cols*Math.ceil((MAXY+80)/s);
  const floorMap=new Uint8Array(size),roads=new Uint8Array(size),bonus=publicOnly?null:m.bonus;

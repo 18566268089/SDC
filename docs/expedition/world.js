@@ -157,6 +157,7 @@ function exWorldLanes(m){
  const props=exPlotProps(m.plots);
  for(const a of m.scouts)props.push({...a,kind:'signal',prop:true});
  if(m.outpost)props.push({...m.outpost,kind:'outpost',prop:true});
+ if(m.bonus?.kind==='caravan')props.push({...m.bonus,prop:true});
  const valid=()=>exTrialFlood(m,nav.cols,nav.free)&&exWorldPasses(m)&&exMapConnected(m);
  walls.push(...solids);sceneryProps.push(...props);buildLanes();
  if(!valid()){
@@ -248,8 +249,27 @@ function exWorldValidate(r){
   return Object.keys(rr).every(k=>['exMap','number'].includes(k)||exWorldSame(rr[k],r[k]))
  }catch{return false}
 }
+// Validate against the incoming snapshot, even if the active map is different.
+// Do not impose a navigation-cell margin on legal positions near doors or shores.
+function exWorldPosition(level,hero){
+ const {position:q,route:r}=level,m=r.exMap;
+ if(!q||q.x!==hero.x||q.y!==hero.y)return false;
+ const {floorMap,cols}=exLandSurface(r);
+ const legal=o=>o&&Number.isFinite(o.x)&&Number.isFinite(o.y)&&o.x>=21&&o.x<=W-21&&o.y>=MINY&&o.y<=MAXY&&
+  dry(floorMap[floor(o.y/bankSize)*cols+floor(o.x/bankSize)])&&
+  !m.plots.walls.some(w=>range(o,w)<w.r)&&!(m.land.walls||[]).some(w=>range(o,w)<w.r);
+ if(legal(q))return true;
+ // Build 3407 could autosave on the exact frame Shadow Step landed in
+ // cover. Recover the last legal footpoint without replaying the strike.
+ const a=hero.act,prev=hero.foot;
+ if(a?.k!=='dash'||a.skId!=='shadowStep'||a.hit!==true||!legal(prev))return false;
+ q.x=hero.x=prev.x;q.y=hero.y=prev.y;
+ return true
+}
 function exWorldEntities(level){
  const m=level.route.exMap,boxes=level.chests;
+ const expected=[m.survey,...m.special.filter(q=>q.kind!=='moon'||m.moon)];
+ if(level.events.length!==expected.length)return false;
  const ids=new Set(m.sites.map(q=>q.tag).concat(['liner','mural']));
  const tags=boxes.filter(b=>b.exPlace).map(b=>b.exPlace);
  if(boxes.some(b=>b.exSeen!==undefined&&typeof b.exSeen!=='boolean'))return false;
@@ -261,6 +281,6 @@ function exWorldEntities(level){
  return m.sites.every(q=>{
   const placed=boxes.filter(b=>b.exPlace===q.tag);
   return placed.length===1&&placed[0].x===q.x&&placed[0].y===q.y&&placed[0].exSearch?.zone===q.z&&placed[0].exSearch.purpose===q.kind
- })&&[m.survey,...m.special.filter(q=>q.kind!=='moon'||m.moon)].every(q=>
-  level.events.filter(e=>e.x===q.x&&e.y===q.y&&(q.kind==='moon'?e.exMapMoon:e.kind===q.kind)).length===1)
+ })&&expected.every(q=>
+  level.events.filter(e=>e.x===q.x&&e.y===q.y&&(q.kind==='moon'?e.exMapMoon===true&&e.kind==='cursed':!e.exMapMoon&&e.kind===q.kind)).length===1)
 }

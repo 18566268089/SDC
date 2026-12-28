@@ -1,6 +1,6 @@
 # 024　九境远征采用四套地形母版和局部地块组合
 
-**状态**　P2 · C1 的 M0–M2 于 v0.34.5-beta.2（3406）交付，M3–M5 接入测试版 v0.34.5-beta.3（3407）。M6 候选验收待后续。基线 `11ca860`。延续 [019](019-expedition-v29.md) 的一夜一图与 [021](021-live-loot.md)、[022](022-expedition-mouse.md) 的实时搜刮和输入规则。
+**状态**　P2 · C1 的 M0–M2 于 v0.34.5-beta.2（3406）交付，M3–M5 接入测试版 v0.34.5-beta.3（3407）。M6 自动回归对应 v0.34.5-beta.4（3408），保留设备及玩家验收。基线 `11ca860`。延续 [019](019-expedition-v29.md) 的一夜一图与 [021](021-live-loot.md)、[022](022-expedition-mouse.md) 的实时搜刮和输入规则。
 
 ## 背景
 
@@ -32,5 +32,13 @@
 - 数据在 `design/tables/expedition.xlsx` 的 `map.world / landforms / discoveries / travel / plots`。本次四地形等权。**【待确认】** 彩蛋权重、建筑密度与短路线阈值由策划按测试结果确定。现版 `travel.enforce=false`，短路线只报告，不可达仍拒绝。免费走访和侦察旗启用，付费情报 `discoveries.paid=false`、价格为零，在隔离测试档验证原子扣款及失败回退。定价前不向玩家收费。
 - 若要停用常规新地形，关闭 `map.world.enabled`，重新导表，以更高的测试构建号发布。保留 v1、v2、v3 资源与读取逻辑，已进场玩家继续本夜。仅停用 v2 样图时仍用 `map.layout.enabled`。两者独立。
 - 复核命令为 `node scripts/check-expedition-world.mjs`。分项可另跑 `check-expedition-landforms`、`check-expedition-plots`、`check-expedition-travel` 和 `check-expedition-world-save`。原有自建空场搜刮用例显式使用 v1。真实 v3 入场、开箱、隐藏点、委托和存档校验由上述用例覆盖。
+
+## M6 兼容、地图边界与输入
+
+- 种子 `330615` 的木桥边缘会漏掉一格深水，峡谷 `0` 和 `330615` 的两个相邻落脚点之间也会卡住。v3 移动逐格看脚底，预检、寻路和隐藏通道的公共路线统一按矩形足迹判断。导航按障碍包围盒标记局部网格。v1 和 v2 保留旧障碍裁剪，旧矿坑网格用真实快照逐格比对。
+- 环湖 `340646` 的调查点与散落物同时进入交互范围。v3 保留撤离优先，其他目标优先近处，同距优先事件。手柄在大地图用方向键轮换已显示目标，A 标记或取消，B 返回。手柄与指针沿用大地图显隐条件。隐藏水道用公开地形吸附，商队留在现场绘制，发现后才加地图标识。
+- 继续使用整档 v29。v3 检查事件与预期点位一一对应，角色与在途坐标一致，排除实墙、深水和深渊。影步改为检查两侧落点与视线。3407 的影步命中帧若已落墙，限该动作恢复上一合法脚点，保留命中状态。关键模块缺失时在读取存档前停止启动和云同步，保留本地进度并提供重载入口。
+- 从 `SDC-pages/` 分别运行 `node scripts/check-expedition-名称.mjs`，名称为 `boundaries`、`interiors`、`routes`、`controls`、`visibility`、`stress`、`performance`、`desktop` 和 `mobile`。历史夹具依赖 3407 源提交 `1bf1ada`。桌面测试使用 Windows Electron 及独立临时目录。移动测试用 Chrome 横屏触控与模拟桥。工作区留有 `docs/reviews/v0.34.5-beta.4/README.md` 和原始证据。
+- 仅进入测试渠道。Android 真机、实体手柄、盲玩选路与战斗预警可读性仍待人工复核。性能为同机观测，未制定放行线。沿用上述独立开关及升构建号回退方案，保留三版地图读取，付费情报与短路线拦截继续关闭。
 
 策划与开发详稿位于工作区的 `docs/design/SDC-九境远征地图生成设计文档.md` 和 `docs/plan/SDC-九境远征地图生成开发方案.md`。它们与示意图均不随游戏热更。

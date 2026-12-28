@@ -1,25 +1,25 @@
 {
   "channel": "beta",
-  "version": "0.34.5-beta.3",
-  "build": 3407,
-  "time": "2026-12-28T07:13:49.789Z",
-  "notes": "九境远征 · 四种地形随机生成，小中大三档规模。探索九境聚落和王庭暗格，靠近侦察旗获知守备与物资，按实际通路寻找出口。原有在途地图可继续。",
+  "version": "0.34.5-beta.4",
+  "build": 3408,
+  "time": "2026-12-28T07:48:31.777Z",
+  "notes": "九境远征 · 修复桥岸、峡谷卡步和影步入墙。物资与调查点重叠时优先近处，手柄可在大地图标点。未发现的捷径与商队不再提前显示，增强离线进度保护。",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "9db9174d3700aa7d3d885c6561d600339c7fcb60c76204813db9217469ef2829",
-      "size": 1446383
+      "sha256": "0f071d3626d987e4ca0f4830ab9c7f72bb8f194a2436ee92d49830f58fefad2e",
+      "size": 1451015
     },
     {
       "path": "platform.js",
-      "sha256": "ce44145fc8345363d5739b4885dfbe0276aba2beea6722c77abfe489f2feb060",
+      "sha256": "36ba1552fcb73a8845cd9c665bbd2e53b7f8343f896b6a946fe4303a498c7d8b",
       "size": 9127
     },
     {
       "path": "cloud.js",
-      "sha256": "18094c44df40388fae6f9aa97f535e09d3ff3a1dcc5cba5a64cf63b338a6a672",
-      "size": 39030
+      "sha256": "33ada041a11da0d1934a0091f929d56f56dbe3706628d778186ee9a25d09493f",
+      "size": 39086
     },
     {
       "path": "cloud.css",
@@ -98,18 +98,18 @@
     },
     {
       "path": "expedition/core.js",
-      "sha256": "da1504e0ea67acf08ae89e6032444f6afdd505f863c6a7f8e025f27a92cec97b",
-      "size": 21906
+      "sha256": "5fa7ada4c1837fcf44f1c31cfb56559354568a99030f5136fed8b512edb0a11a",
+      "size": 22002
     },
     {
       "path": "expedition/landart.js",
-      "sha256": "ac6a03f8a8f44492e73aed611e79c9c927fb6da8152c08f6cfbc845fc14b7a5f",
-      "size": 9639
+      "sha256": "742334d43117f15c4247f365c2538ec20f6adacc6bd9b2cf76a99c1c6286b053",
+      "size": 9730
     },
     {
       "path": "expedition/landforms.js",
-      "sha256": "dfdcff6b57baac190c6d4801831c20509f340241303e6411105ed082e0f2b703",
-      "size": 8646
+      "sha256": "510a25df3db0231082fa7d6aa59fca90d31b9ccc70d00659bf55380803a3172e",
+      "size": 9643
     },
     {
       "path": "expedition/map.js",
@@ -143,18 +143,18 @@
     },
     {
       "path": "expedition/travel.js",
-      "sha256": "b05658fcbbbbab556b87d8981abcd9a542fb418ebb2137ccb3c97f6e676c2add",
-      "size": 7265
+      "sha256": "bda900cef0ccf54d544f2249a78df379fa5025686eb28c77d72e81624fb40c31",
+      "size": 7229
     },
     {
       "path": "expedition/trial.js",
-      "sha256": "e14ef823fdfdea720fd1f5d54422a0a247e98592fbad4c7e4d0ce118bb78a77b",
-      "size": 11817
+      "sha256": "c4c91278444e814d01659a57cba4168ba4d8516a0414674ade68a436a0598d77",
+      "size": 11869
     },
     {
       "path": "expedition/world.js",
-      "sha256": "a695c4a21b3f54dd6ea08154a6bb67ad8f176c95cd35e0ae4cbddf14982f0f08",
-      "size": 13998
+      "sha256": "d0890cd60da33a2f19c98e58eb4cc528df2ad13777aeb293f05d4554465313a5",
+      "size": 15120
     },
     {
       "path": "assets/hero/hero_sheet.png",

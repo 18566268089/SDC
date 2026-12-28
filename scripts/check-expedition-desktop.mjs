@@ -1,0 +1,98 @@
+// Windows-only offline smoke test. Run native main/preload against a private
+// userData area. A separate process per boot keeps renderer state independent.
+import {execFileSync} from 'node:child_process';
+import {copyFileSync,mkdirSync,mkdtempSync,readFileSync,writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {dirname,join,resolve} from 'node:path';
+import assert from 'node:assert/strict';
+const root=mkdtempSync(join(tmpdir(),'sdc-offline-')),profile=join(root,'profile');
+const exe=resolve('desktop/node_modules/electron/dist/electron.exe');
+const manifest=JSON.parse(readFileSync('docs/version.json','utf8')),runs=[];
+const env={...process.env};delete env.ELECTRON_RUN_AS_NODE;
+mkdirSync(profile);
+
+// This function is serialized as a CommonJS launcher next to the copied main.js.
+function launch(){
+ const {app,session}=require('electron'),fs=require('node:fs');
+ const {SDC_TEST_PROFILE:profile,SDC_RESULT:out,SDC_STEP:step}=process.env;
+ app.setPath('userData',profile);app.setPath('sessionData',profile);
+ app.whenReady().then(()=>session.defaultSession.webRequest.onBeforeRequest((d,done)=>done({cancel:/^https?:/.test(d.url)})));
+ app.on('browser-window-created',(_,w)=>{
+  w.show=()=>{};w.setOpacity(0);w.setSkipTaskbar(true);w.setFocusable(false);
+  const run=fn=>w.webContents.executeJavaScript('('+fn.toString()+')()');
+  const until=async fn=>{
+   for(let n=0;n<50;n++){
+    if(await run(fn))return;
+    await new Promise(done=>setTimeout(done,50))
+   }
+   throw Error('timeout '+fn+' '+JSON.stringify(await run(()=>[document.hidden,modal,phase,home])))
+  };
+  w.webContents.once('did-finish-load',async()=>{
+   const data={step,electron:process.versions.electron};
+   try{
+    Object.assign(data,await run(()=>({url:location.href,env:sdcPlatform.env,beta:sdcPlatform.isBeta,build:sdcPlatform.getVersionInfo().build})));
+    if(step==='fresh'){
+     w.showInactive();
+     await until(()=>!document.hidden);
+     data.key=await run(()=>{
+      if(!readyToSave||!home||!sdcPlatform.isBeta)throw Error('fresh beta required');
+      leavePanel();pendingStoryQueue=[];dialogueState=null;
+      exMapPrepare({seed:340808,size:'large',form:'canyon',bonus:true,entryIndex:1});
+      if(!startExpedition())throw Error('departure '+saveError);
+      const b=chests.find(o=>o.exPlace==='plot-7');
+      Object.assign(p,{x:b.x,y:b.y,foot:{x:b.x,y:b.y}});
+      uncover();begin();updateRadar();
+      if(!saveGame({forceDisk:true,verify:true}))throw Error(saveError);
+      waypoint={x:route.exMap.exits[0].x,y:route.exMap.exits[0].y};
+      return SAVE_KEY
+     });
+     w.hide();
+     await until(()=>document.hidden&&modal==='pause');
+     data.background=await run(()=>({modal,hidden:document.hidden,waypoint,disk:JSON.parse(sdcDesktop.readSaveSync(SAVE_KEY)).waypoint}))
+    }else if(step==='missing'){
+     data.protected=await run(()=>document.querySelector('#resourceError')?.innerText.includes('已暂停读写存档')&&!window.sdcCloud);
+     data.intact=await w.webContents.executeJavaScript('localStorage.getItem('+JSON.stringify(process.env.SDC_KEY)+')===sdcDesktop.readSaveSync('+JSON.stringify(process.env.SDC_KEY)+')')
+    }else{
+     data.state=await run(()=>({ready:readyToSave,home,modal,seed:route.exMap?.seed,entry:route.exMap?.entryIndex,waypoint,
+      inside:!!exPlotInside(route.exMap.plots,p.x,p.y),diskCopy:sdcDesktop.readSaveSync(SAVE_KEY)===localStorage.getItem(SAVE_KEY)}));
+     if(step==='cold')await run(()=>{readyToSave=false;localStorage.removeItem(SAVE_KEY)})
+    }
+   }catch(e){data.error=e.stack}
+   fs.writeFileSync(out,JSON.stringify(data));
+   app.exit()
+  })
+ });
+ require('./main.js')
+}
+function fixture(id,missing=false){
+ const dir=join(root,id);mkdirSync(dir);
+ for(const file of ['main.js','preload.js'])copyFileSync('desktop/'+file,join(dir,file));
+ for(const file of ['version.json',...manifest.files.map(f=>f.path)]){
+  if(missing&&file==='expedition/world.js')continue;
+  const dst=join(dir,'www',file);mkdirSync(dirname(dst),{recursive:true});copyFileSync('docs/'+file,dst)
+ }
+ const launcher=join(dir,'launch.cjs');
+ writeFileSync(launcher,'('+launch.toString()+')()');
+ return launcher
+}
+const normal=fixture('normal'),broken=fixture('missing',true);
+function boot(step,key=''){
+ const out=join(root,step+'.json');
+ execFileSync(exe,['--user-data-dir='+profile,step==='missing'?broken:normal],{
+  env:{...env,SDC_TEST_PROFILE:profile,SDC_STEP:step,SDC_RESULT:out,SDC_KEY:key},timeout:18000,windowsHide:true});
+ const data=JSON.parse(readFileSync(out,'utf8'));
+ assert(!data.error,data.error);assert.equal(data.url,'app://ember/index.html');
+ assert.equal(data.env,'electron');assert.equal(data.build,manifest.build);assert(data.beta);
+ runs.push(data);return data
+}
+const {key,background}=boot('fresh');
+assert.match(key,/beta/);assert(background.hidden&&background.waypoint);
+assert.deepEqual(background.disk,background.waypoint);
+const disk=join(profile,'saves',key+'.json'),before=readFileSync(disk,'utf8');
+assert.equal(JSON.parse(before).level.route.exMap.seed,340808);
+const missing=boot('missing',key);
+assert(missing.protected&&missing.intact);assert.equal(readFileSync(disk,'utf8'),before);
+for(const step of ['cold','disk-only'])assert.deepEqual(boot(step).state,{
+ ready:true,home:false,modal:'pause',seed:340808,entry:1,waypoint:background.waypoint,inside:true,diskCopy:true
+});
+console.log(JSON.stringify({profile:'temporary',runs},null,2));
