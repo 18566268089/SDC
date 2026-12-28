@@ -1,20 +1,20 @@
 {
-  "channel": "stable",
-  "version": "0.34.4",
-  "build": 3404,
-  "time": "2026-12-28T03:47:08.757Z",
-  "notes": "正式版保留原有进度并关闭 GM。营地暂停后可在试炼设置的版本与渠道中切换测试版，两版独立热更、独立存档。",
-  "baseUrl": "https://18566268089.github.io/SDC/",
+  "channel": "beta",
+  "version": "0.34.5-beta.1",
+  "build": 3405,
+  "time": "2026-12-28T03:50:35.030Z",
+  "notes": "测试版首发。与正式版分开热更、分开存档，可手动导入正式档副本。仅测试版可用 GM，GM 使用独立存档。",
+  "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "bbc11d7405b6cd8ab16e53d4160832664ad129771d843158ec1b5d6a36df6d0b",
-      "size": 1443273
+      "sha256": "8bdc9f8fe23b0a6b907946c9beedc049ef50b5b31297ef22cfe9dc469c142c52",
+      "size": 1443278
     },
     {
       "path": "platform.js",
-      "sha256": "43fae35431550bb2cbf5b80cdcb3bf98fcd8fe9950087e57639524941178c091",
-      "size": 9122
+      "sha256": "c5d909d7c0c1423f8a84b140435ead5f2673cfeb2bc0baca0536223b6d3cddc6",
+      "size": 9127
     },
     {
       "path": "cloud.js",
