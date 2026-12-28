@@ -1,9 +1,9 @@
 // Classic script. The live search cursor is deliberately transient. All durable
 // state (original order, locked rolls, elapsed time) travels with the container.
 'use strict';
-let exSearchState=null,exSearchLuck,exSearchGlow=0;
+let exSearchState=null,exSearchLuck,exSearchGlow=0,exHoveredBox=null;
 function exSearchRestore(raw){
- exSearchStop();exSearchGlow=0;
+ exSearchStop();exSearchGlow=0;exHoveredBox=null;
  exSearchLuck=raw||{credit:0,epic:0,legend:0,claims:{}}
 }
 function exSearchLeave(carry=false){
@@ -200,18 +200,22 @@ function exSearchHighlight(){
 function exSearchOutline(o){
  if(!o.items.length)return;
  const target=exSearchState===o||!exSearchState&&visibleChest===o&&!visibleEvent;
- if(target&&exSearchNear(o)||exSearchGlow>t&&exSearchVisible(o)){
+ const hovered=exHoveredBox===o&&mouse.field&&!modal&&!exSearchState&&pointsAtBox(o)&&exSearchVisible(o);
+ if(hovered)glow(o.x,o.y-8,35,'#fff2b2',.35);
+ if(hovered||target&&exSearchNear(o)||exSearchGlow>t&&exSearchVisible(o)){
   ring(o.x,o.y,26,9,'#fff2b2',0,TAU,2);
   glint(o.x,o.y-33,4+sin(t*6),'#fff3bd')
  }
 }
-function exSearchRadar(box,ev,trigger){
+function exSearchRadar(box,ev,trigger,exit){
  if(exSearchState){exSearchPrompt();return}
- if(exExitAt()||ev||notice>0||modal||recall)return;
- const prefix=mobile?'':gpState.connected?'↓ ':keyName('KeyG')+'  ';
+ if(exit||ev||notice>0||modal||recall)return;
+ const prefix=fieldInteractPrefix();
  if(box?.exSearch){
   const action=box.searched?'查看':box.exSearch.purpose==='loose'?'拾取':box.exSearch.locked?'开锁':box.revealed||box.items.some(o=>o.progress)?'继续搜索':'搜索';
   trigger.textContent=prefix+action+'　'+cacheTitle(box)
+ }else if(exHoveredBox){
+  trigger.hidden=false;trigger.textContent=cacheTitle(exHoveredBox)+'　靠近后按 '+prefix+'交互'
  }else if(!guideTarget&&chests.some(exSearchVisible)){
   trigger.hidden=false;trigger.textContent=prefix+'高亮附近物资'
  }

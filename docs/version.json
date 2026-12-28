@@ -1,18 +1,18 @@
 {
-  "version": "0.34.2",
-  "build": 3402,
-  "time": "2026-12-28T03:03:10.092Z",
-  "notes": "远征实时开箱 · 宝箱、保险匣与背包并排显示。边搜边拿，整理时战斗继续，可随时收起背包。",
+  "version": "0.34.3",
+  "build": 3403,
+  "time": "2026-12-28T03:23:02.860Z",
+  "notes": "远征鼠标操作优化。左键轻击、右键重击，瞄准宝箱或遗骸时也能连续攻击。靠近后悬停选箱，用交互键（默认 G）或鼠标中键搜索、触发奇遇和撤离。",
   "baseUrl": "https://18566268089.github.io/SDC/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "8b49517019dc59ec73e246e96fc195105162692a213c665c07a0fc4fab823a26",
-      "size": 1439422
+      "sha256": "5aa6b2798e5c2cc3eed4a41ecb06b703c12bda72dc9be60e6b249ccbc7786691",
+      "size": 1440942
     },
     {
       "path": "platform.js",
-      "sha256": "5bb4dbb8c751231f3aa1fc30ef1399221d28c0d8f69cfb1c40ef47fd71d00d68",
+      "sha256": "1474fd131492049851b76c23899aa4370afaadb764e5fad8d126c063ff9a4b7d",
       "size": 7173
     },
     {
@@ -107,8 +107,8 @@
     },
     {
       "path": "expedition/search.js",
-      "sha256": "8d06e30aef7ee1a9bc3e39bfe2b302e4b16f12d90da531ebd4dcbbff962a0a5c",
-      "size": 25916
+      "sha256": "53a2655acc5b8e3ed4de0314d9bdcc61e87ec3e490176731da42efb03a938161",
+      "size": 26206
     },
     {
       "path": "assets/hero/hero_sheet.png",
