@@ -37,6 +37,7 @@ function exSearchPaid(o,count=o.count){
 }
 function exSearchDiscover(box,o){
  const s=exSearchLuck,c=s.claims[o.id],cfg=exCfg('search'),slot=box.exSearch.slots[o.id];
+ if(slot.treasure)exLootMark(o.id,'seen');
  if(!slot.earn)return;
  if(c){
   c.shown=true;c.held*=1-cfg.firstShare;c.epic=c.legend=0;
@@ -74,7 +75,7 @@ function exSearchGrade(size,legal,slot,shapeOdds){
 // P(footprint | grade, district). The original weighted grade draw fixes a
 // footprint, not a reward. Condition the later roll on that same local pool.
 function exSearchShapeOdds(keys,z){
- return keys.reduce((n,k)=>n+(province.get(k)===z?J.localRelicWeight:1),0)
+ return keys.reduce((n,k)=>n+exTreasureWeight(k,z),0)
 }
 function exSearchLock(box,o){
  const meta=box.exSearch,slot=meta.slots[o.id],s=exSearchLuck,cfg=exCfg('search');
@@ -109,7 +110,7 @@ function exSearchLock(box,o){
  slot.seconds=cfg.times[o.grade]*(meta.quick?cfg.quick:1)/searchSpeedMul();
  return slot
 }
-function exSearchPrepare(box,{fixed=false,purpose='cargo',zone=zoneAt(box.x,box.y),bonusItem=null}={}){
+function exSearchPrepare(box,{fixed=false,purpose='cargo',zone=zoneAt(box.x,box.y),bonusItem=null,guarantee:required=null,medical=null,treasure=null}={}){
  if(box.exSearch)return box;
  const quick=['medical','key','loose'].includes(purpose)||box.size===3&&purpose!=='corpse';
  const full=!quick&&!['corpse','cargo'].includes(purpose);
@@ -117,12 +118,12 @@ function exSearchPrepare(box,{fixed=false,purpose='cargo',zone=zoneAt(box.x,box.
  box.items.sort((a,b)=>a.gy-b.gy||a.gx-b.gx);
  box.total=box.items.length;
  const guarantee=full&&chestGuarantee(box.size,worldTier);
- const reserved=full&&guarantee!=null&&box.items.find(o=>o.grade===guarantee&&['relic','material'].includes(o.kind));
+ const reserved=required||full&&guarantee!=null&&box.items.find(o=>o.grade===guarantee&&['relic','material'].includes(o.kind));
  for(const o of box.items){
   o.known=false;o.progress=0;
   if(!o.exLots)exCargoMark(o,'search',zone);
   meta.order.push(o.id);
-  const earn=!fixed&&o!==bonusItem&&o!==reserved&&purpose!=='key'&&!(purpose==='medical'&&o===box.items[0]);
+  const earn=!fixed&&o!==bonusItem&&o!==reserved&&o!==treasure&&purpose!=='key'&&!(purpose==='medical'&&o===(medical||box.items[0]));
   const locked=!earn||!['gear','material','relic','rune','plan'].includes(o.kind);
   const supply=!!(earn&&locked&&o.kind!=='currency'&&exCfg('search').pools[purpose]?.includes(o.key));
   meta.slots[o.id]={fixed:locked,earn,supply,seconds:0}
@@ -143,9 +144,10 @@ function exSearchSeed(kind,size,z,compact){
   return loot(pickLocalRelic(choices.length?choices:nonRed,z))
  }
  if(kind==='rune')return loot(pick(runePool()));
- return loot(kind,0,kind==='coin'?rndInt(6,13)*(rollTier(size)+1):1)
+ return loot(kind,0,kind==='coin'?Econ.gold(rndInt(6,13)*(rollTier(size)+1)):1)
 }
-function exSearchSpawn({x,y,z=zoneAt(x,y),kind,size=4,rich=false}){
+function exSearchSpawn(site){
+ let {x,y,z=zoneAt(x,y),kind,size=4,rich=false}=site;
  if(kind==='corpse')return exSearchPrepare(makeCorpse(x,y,rich),{purpose:kind,zone:z});
  const cfg=exCfg('search'),pool=cfg.pools[kind].filter(k=>mode===0||k!=='home');
  if(['medical','key','loose'].includes(kind))size=3;
@@ -174,6 +176,9 @@ function exSearchSpawn({x,y,z=zoneAt(x,y),kind,size=4,rich=false}){
   if(cell)box.items.push(Object.assign(bonusItem,cell,{known:false}))
  }
  chests.push(box);
+ if(Econ.active&&route?.exMap?.lootVersion===1&&site.tag&&exCfg('treasure').treasureSources.includes(kind)){
+  return exLootPack(box,site,reserve<0?null:box.items[reserve],bonusItem)
+ }
  return exSearchPrepare(box,{purpose:kind,zone:z,bonusItem})
 }
 function exSearchNext(box){
@@ -212,7 +217,7 @@ function exSearchRadar(box,ev,trigger,exit){
  if(exit||ev||notice>0||modal||recall)return;
  const prefix=fieldInteractPrefix();
  if(box?.exSearch){
-  const action=box.searched?'查看':box.exSearch.purpose==='loose'?'拾取':box.exSearch.locked?'开锁':box.revealed||box.items.some(o=>o.progress)?'继续搜索':'搜索';
+  const action=box.exVault&&!exVaultLock(box)?.opened?'开锁':box.searched?'查看':box.exSearch.purpose==='loose'?'拾取':box.exSearch.locked?'开锁':box.revealed||box.items.some(o=>o.progress)?'继续搜索':'搜索';
   trigger.textContent=prefix+action+'　'+cacheTitle(box)
  }else if(exHoveredBox){
   trigger.hidden=false;trigger.textContent=cacheTitle(exHoveredBox)+'　靠近后按 '+prefix+'交互'
@@ -300,8 +305,17 @@ function exScanDrawBag(){
 }
 function exScanDraw(box,current){
  const initial=exScan.hidden;
- el('exScanTitle').textContent=cacheTitle(box);
- el('exScanCount').textContent=box.revealed+'/'+box.total;
+ const pair=box.exVault?.other;
+ el('exScanTitle').textContent=pair?exVaultText().title:cacheTitle(box);
+ const counter=el('exScanCount');
+ counter.textContent=pair?(box.exVault.page+1)+'/2':box.revealed+'/'+box.total;
+ counter.title=(pair?'展位':'已搜索')+' '+counter.textContent;
+ const flip=el('exVaultFlip');
+ flip.hidden=!box.exVault?.other?.items.length;
+ if(!flip.hidden){
+  flip.textContent=(gpState.connected?'← ':'')+exVaultText().other;
+  flip.title=exVaultText().other+(gpState.connected?'　←':mobile?'':'　PageDown')
+ }
  const take=el('exScanAll');
  take.disabled=!box.items.some(o=>o.known);
  take.textContent=current?'拿取已发现':'全部拿取';
@@ -334,7 +348,7 @@ function exScanCanEdit(){
 }
 function exScanChanged(){
  exScanClearPick();saveSoon();
- if(!exSearchState.items.length){exSearchStop();return}
+ if(!exSearchState.items.length){if(!exVaultFlip(exSearchState))exSearchStop();return}
  exSearchPrompt(true)
 }
 function exScanTake(){
@@ -435,7 +449,8 @@ function exScanAction(btn){
  if(btn.id==='exScanClose'){exSearchStop();return}
  if(btn.id==='exScanBag'){exSearchManage();return}
  if(drag||!exScanCanEdit())return;
- if(btn.id==='exScanAll')exScanTake();
+ if(btn.id==='exVaultFlip')exVaultFlip(exSearchState);
+ else if(btn.id==='exScanAll')exScanTake();
  else if(btn.id==='exScanSort'){
   if(sortPack()){sound('arrange');exScanChanged()}
   else toast('未找到更紧凑的摆放方式，已保留原位')
@@ -446,6 +461,8 @@ function exScanAction(btn){
 }
 function exSearchFinish(box){
  box.searched=true;
+ if(Econ.active)exVaultProof(box);
+ if(box.exVault&&exVaultCount(box)){saveSoon();return}
  if(box.exSearch.full){
   runStats().chests++;trip.ex.searched++;alchemyRefill();
   if(bonus.scavenger>=3){heal(stat('hp')*perkRate('scavenger','heal'));restoreSt(stamina())}
@@ -491,15 +508,16 @@ function exSearchBegin(box){
  exSearchStop();
  const meta=box.exSearch;
  if(!exSearchCan(box)){toast('停下后再搜索',1);return}
+ if(box.exVault&&!exVaultOpen(box))return;
  if(box.searched){begin();exScanOpen(box);return}
  if(meta.locked){
   const key=p.bag.find(o=>o.known&&!o.locked&&o.key==='exKey');
   if(!key||!exCargoUse(key)){toast('行囊中需要 '+catalog.exKey[1],1.3);return}
   meta.locked=false
  }
- begin();notice=0;el('toast').hidden=true;
+ begin();if(!box.exVault){notice=0;el('toast').hidden=true}
  if(meta.purpose==='loose'){exSearchLoot(box);return}
- if(meta.full&&!box.scavenged){
+ if(meta.full&&!box.exVault&&!box.scavenged){
   box.scavenged=true;talentLoot(box);
   if(Math.random()<perkRate('scavenger','chance'))drop(box,'gear',loot('dust'));
   if(Math.random()<perkRate('scavenger','upgrade'))drop(box,'gear',loot(pick(runePool())))
@@ -509,14 +527,15 @@ function exSearchBegin(box){
  sound('unlatch');exScanOpen(box);saveSoon()
 }
 function exSearchShop(ev){
- return Object.entries(exCfg('search').stocks).map(([cmd,[k,cost,start]])=>{
+ return Object.entries(exCfg('search').stocks).map(([cmd,[k,old,start]])=>{
+  const cost=Econ.gold(old);
   if(mode!==0&&k==='home')return '';
   const left=ev.exStock?.[cmd]??start;
-  return button('购买'+catalog[k][1]+' ×1（'+cost+' 金）<small>'+(left?'余 '+left+' 件':'售罄')+'</small>','ev-'+cmd,false,!left||p.gold<cost)
+  return button('购买'+catalog[k][1]+' ×1（'+Econ.format(cost)+' 金）<small>'+(left?'余 '+left+' 件':'售罄')+'</small>','ev-'+cmd,false,!left||p.gold<cost)
  }).join('')
 }
 function exSearchBuy(ev,act){
- const [key,cost,start]=exCfg('search').stocks[act];
+ const [key,old,start]=exCfg('search').stocks[act],cost=Econ.gold(old);
  const left=ev.exStock?.[act]??start;
  if(ev.kind!=='peddler'||!left||p.gold<cost||mode!==0&&key==='home')return;
  const pot=key==='bottle'&&p.pots<maxPots();
@@ -547,10 +566,11 @@ function exSearchValid(raw,level,valid,num,int){
  const cfg=exCfg('search'),s=raw.exSearchLuck,hidden=new Map(),dict=v=>v&&typeof v==='object'&&!Array.isArray(v);
  if(!s&&!level?.route?.exMap)return;
  valid(dict(s)&&num(s.credit,0,cfg.cap+.00001)&&int(s.epic,0)&&int(s.legend,0)&&dict(s.claims),'探索记录无效');
- for(const b of level?.chests||[]){
+ exLootValidate(raw,level,valid,num,int);
+ for(const b of exVaultPages(level?.chests||[])){
   const m=b.exSearch;
   if(!m&&!level.route?.exMap)continue;
-  valid(m&&Object.hasOwn(cfg.names,m.purpose)&&int(m.zone,0,8)&&typeof m.full==='boolean'&&typeof m.quick==='boolean'&&typeof m.locked==='boolean','搜索来源无效');
+  valid(m&&(Object.hasOwn(cfg.names,m.purpose)||m.purpose==='vault'&&level.route?.exMap?.lootVersion===1)&&int(m.zone,0,8)&&typeof m.full==='boolean'&&typeof m.quick==='boolean'&&typeof m.locked==='boolean','搜索来源无效');
   valid(Array.isArray(m.order)&&int(b.total,1,b.size*b.size)&&m.order.length===b.total&&new Set(m.order).size===b.total&&dict(m.slots)&&Object.keys(m.slots).length===b.total,'搜索顺序无效');
   valid(int(b.revealed,0,b.total)&&b.searched===(b.revealed===b.total)&&(!m.locked||m.purpose==='locked'&&!b.revealed),'搜索标记无效');
   for(const [i,id] of m.order.entries()){

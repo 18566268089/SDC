@@ -270,10 +270,12 @@ function exWorldEntities(level){
  const m=level.route.exMap,boxes=level.chests;
  const expected=[m.survey,...m.special.filter(q=>q.kind!=='moon'||m.moon)];
  if(level.events.length!==expected.length)return false;
- const ids=new Set(m.sites.map(q=>q.tag).concat(['liner','mural']));
+ const modern=m.lootVersion===1;
+ if(modern&&!Array.isArray(m.lootState?.vaults))return false;
+ const ids=new Set(m.sites.map(q=>q.tag).concat(['liner',...(modern?m.lootState.vaults.map(v=>v.tag):['mural'])]));
  const tags=boxes.filter(b=>b.exPlace).map(b=>b.exPlace);
  if(boxes.some(b=>b.exSeen!==undefined&&typeof b.exSeen!=='boolean'))return false;
- if(!tags.includes('mural')||tags.some(k=>!ids.has(k))||new Set(tags).size!==tags.length)return false;
+ if((!modern&&!tags.includes('mural'))||tags.some(k=>!ids.has(k))||new Set(tags).size!==tags.length)return false;
  for(const q of [m.cargo,m.mural]){
   const b=boxes.find(b=>b.exPlace===q.tag);
   if(b&&(b.exSearch?.purpose!=='cargo'||b.x!==q.x||b.y!==q.y))return false
