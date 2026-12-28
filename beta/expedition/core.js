@@ -371,7 +371,10 @@ function exValidate(s,valid,num,int,item){
    num(x.seconds,0,1e12)&&int(x.highest,0,s.unlockedWorldTier)&&x.seals+x.spent===x.earned&&x.spent===s.cycle-1&&
    list(x.shipped,o=>row(o)&&int(o.fresh,0,1e14))&&distinct(x.areas,zone)&&distinct(x.weapons,k=>Object.hasOwn(weaponFamilies,k))&&
    distinct(x.gear,k=>int(k,1,s.serial-1))&&x.gear.length<=GEAR_SLOTS&&x.cargo,'王印或出征清单无效');
-  if(m.version===3)valid(exWorldEntities(s.level),'地块物资或事件异常');
+  if(m.version===3){
+   valid(exWorldEntities(s.level),'地块物资或事件异常');
+   valid(exWorldPosition(s.level,s.hero),'角色位置与地形或在途记录不符')
+  }
   if(m.version===2)valid(exTrialEntities(s.level),'矿区物资或室内状态无效');
   valid(exMapValidatePatrol(s.level.enemies),'巡逻状态无效');
   const bosses=s.level.enemies.filter(e=>e.exSeat!==undefined);

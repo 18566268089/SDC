@@ -62,7 +62,8 @@ function exTrialPreflight(m,{cols:stride,floorMap},publicOnly=false){
  const onLand=(x,y)=>dry(floorMap[floor(y/bankSize)*stride+floor(x/bankSize)]);
  for(let i=0;i<free.length;i++){
   const x=i%cols*11+5,y=MINY+floor(i/cols)*7+3;
-  free[i]=x>=21&&x<=W-21&&y<=MAXY&&onLand(x,y)&&onLand(x-12,y)&&onLand(x+12,y)&&onLand(x,y-8)&&onLand(x,y+8)
+  free[i]=x>=21&&x<=W-21&&y<=MAXY&&(m.version===3?exLandLane(floorMap,stride,x,y):
+   onLand(x,y)&&onLand(x-12,y)&&onLand(x+12,y)&&onLand(x,y-8)&&onLand(x,y+8))
  }
  const blockers=m.version===3?m.plots.walls.concat(m.land.walls||[]):m.mine.walls.concat(m.buildings.map(a=>({x:a.x,y:a.y-26,r:17})));
  for(const o of blockers){

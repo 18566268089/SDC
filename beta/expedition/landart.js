@@ -169,7 +169,10 @@ function exLandPaint(m){
    rect(x-2,y-21,5,7,'#9cf7cf');glow(x,y-20,24,'#7affda',.6)
   }
  }
- if(b?.kind==='caravan')local(b.x+33,b.y-12,1,()=>{
+}
+// Keep the caravan on the live scenery layer. The atlas gets a marker on discovery.
+function exCaravanDraw(b){
+ local(b.x+33,b.y-12,1,()=>{
   oval(0,1,40,10,'#100d1ba0');rect(-35,-14,64,14,'#704035');
   poly(ink,-35,-13,-28,-38,14,-38,30,-13);
   poly('#b68f68',-32,-15,-26,-36,13,-36,26,-15);

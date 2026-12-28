@@ -1,6 +1,7 @@
 // SDC v0.13 · Local-first saves. Only the game's snapshot goes over the wire.
 (() => {
  'use strict';
+ if(document.documentElement.dataset.incomplete)return;
  const channel=window.sdcPlatform?.channel;
  // A stale or missing platform script must never open the other channel's credentials.
  if(!['stable','beta'].includes(channel)||channel!==document.documentElement.dataset.channel)return;
