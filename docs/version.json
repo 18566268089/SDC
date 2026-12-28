@@ -1,18 +1,18 @@
 {
-  "version": "0.34.1",
-  "build": 3401,
-  "time": "2026-12-27T21:19:06.844Z",
-  "notes": "半屏实时开箱 · 右侧显示容器与逐件搜索进度。可随时展开背包整理，搜完自动打开。中断后保留进度。",
+  "version": "0.34.2",
+  "build": 3402,
+  "time": "2026-12-28T03:03:10.092Z",
+  "notes": "远征实时开箱 · 宝箱、保险匣与背包并排显示。边搜边拿，整理时战斗继续，可随时收起背包。",
   "baseUrl": "https://18566268089.github.io/SDC/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "4ccc0f647ac61cfc83a73bd1a20051776cc791529d262d15cb932c24be134739",
-      "size": 1434434
+      "sha256": "8b49517019dc59ec73e246e96fc195105162692a213c665c07a0fc4fab823a26",
+      "size": 1439422
     },
     {
       "path": "platform.js",
-      "sha256": "5a6f6907e752acca3b3aedbc05cc0962d02ea21a644b8f883519f1ceb315b597",
+      "sha256": "5bb4dbb8c751231f3aa1fc30ef1399221d28c0d8f69cfb1c40ef47fd71d00d68",
       "size": 7173
     },
     {
@@ -107,8 +107,8 @@
     },
     {
       "path": "expedition/search.js",
-      "sha256": "341bb832a78dd9b658c6ac9255458bd6b0f8deaadb695570dc56012ea05b043c",
-      "size": 19520
+      "sha256": "8d06e30aef7ee1a9bc3e39bfe2b302e4b16f12d90da531ebd4dcbbff962a0a5c",
+      "size": 25916
     },
     {
       "path": "assets/hero/hero_sheet.png",

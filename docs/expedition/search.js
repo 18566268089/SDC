@@ -219,74 +219,229 @@ function exSearchRadar(box,ev,trigger){
 function exSearchCan(box){
  return !home&&p.hp>0&&!recall&&!trip.ex?.exit&&!p.act&&!p.guard&&walkVector().len<=.05&&exSearchNear(box)
 }
-function exSearchPanel(box){
- opened=box;selected=null;message='';errorMsg=false;panel('chest')
+// The combat scene owns the live view. Keep the cursor, fold state and
+// drag gestures out of the save.
+const exScan=document.getElementById('exScan');
+let exScanCursor=null,exScanPct=-1,exScanCenter=160,exScanBagDirty=false,exScanPick=null;
+function exScanClearPick(){
+ exScanPick=null;
+ exScan.querySelector('.picked')?.classList.remove('picked');
+ el('exScanTip').hidden=true;el('exScanTip').replaceChildren()
+}
+function exScanHide(){
+ if(drag?.live)cancelDrag();
+ exScanClearPick();
+ exScan.hidden=true;stage.classList.remove('exScanning');
+ exScanCursor=null;exScanPct=-1
+}
+function exScanFrame(){
+ if(!exScan.hidden&&stage.clientWidth)exScanCenter=round(320*exScan.offsetLeft/stage.clientWidth)
+}
+function exScanSetPack(expand){
+ const toggle=el('exScanBag'),action=expand?'收起背包':'展开背包';
+ el('exScanPack').hidden=!expand;exScan.classList.toggle('folded',!expand);
+ toggle.setAttribute('aria-expanded',expand);
+ toggle.setAttribute('aria-label',action);
+ toggle.title=action+(gpState.connected?'　↓':mobile?'':'　'+keyName('KeyB')+' / '+keyName('KeyG'));
+ exScanFrame()
 }
 function exSearchManage(){
  if(!exSearchState||modal)return false;
- if(!exSearchCan(exSearchState)){exSearchStop();return false}
- exSearchPanel(exSearchState);return true
+ if(!exSearchCan(exSearchState)){exSearchStop();return true}
+ if(drag?.live)cancelDrag();
+ exScanClearPick();exScanSetPack(el('exScanPack').hidden);return true
 }
-// Presentation only. Never copy a hidden item's name, grade, art or future
-// search time into the DOM. The inventory dialog handles all transfers.
-const exScan=document.getElementById('exScan');
-let exScanCursor=null,exScanPct=-1;
-function exScanHide(){
- exScan.hidden=true;
- stage.classList.remove('exScanning');
- exScanCursor=null;exScanPct=-1
+function exScanOpen(box){
+ exSearchState=box;bagPage=0;
+ exScanSetPack(true);exSearchPrompt()
+}
+function exScanItem(tile){
+ const id=Number(tile?.dataset.item);
+ if(!id||!exSearchState||modal)return;
+ const o=exSearchState.items.find(q=>q.id===id)||p.bag.find(q=>q.id===id)||safe.items.find(q=>q.id===id);
+ return o?.known?o:null
+}
+function exScanBoard(id,title,items,w,h,current){
+ el(id).outerHTML=gridHTML(items,w,h,id);
+ const grid=el(id);
+ grid.setAttribute('aria-label',title);
+ for(const tile of grid.querySelectorAll('.tile')){
+  tile.removeAttribute('title');
+  if(id==='exScanGrid'){
+   const hidden=tile.classList.contains('locked');
+   tile.classList.add('exScanTile',hidden?'unknown':'known');
+   // Unknown slots expose only their footprint. No hidden name, art or grade.
+   if(hidden){
+    tile.textContent='?';
+    if(Number(tile.dataset.item)===current?.id){
+     tile.classList.add('active');tile.setAttribute('role','progressbar');
+     tile.setAttribute('aria-label','搜索中')
+    }
+   }
+  }
+  if(exScanPick?.o.id===Number(tile.dataset.item))tile.classList.add('picked');
+  if(drag?.live&&drag.moved&&drag.o.id===Number(tile.dataset.item))tile.classList.add('holding')
+ }
+ fillArt(grid)
+}
+function exScanDrawBag(){
+ const used=list=>list.reduce((n,o)=>n+o.w*o.h,0);
+ const w=exCargoSafeWidth(),h=safeRows();
+ el('exScanSafeCount').textContent=used(safe.items)+'/'+w*h;
+ el('exScanCapacity').textContent=used(p.bag)+'/'+BW*BH;
+ exScanBoard('exScanSafeGrid','保险匣',safe.items,w,h);
+ exScanBoard('exScanBagGrid','背包',p.bag,BW,BH);
+ el('exScanPages').innerHTML=pageBarHTML('bag',bagPage,bagPages());
+ exScanBagDirty=false
 }
 function exScanDraw(box,current){
- const grid=el('exScanGrid'),log=el('exScanLoot');
- grid.style.setProperty('--n',box.size);grid.replaceChildren();log.replaceChildren();
+ const initial=exScan.hidden;
  el('exScanTitle').textContent=cacheTitle(box);
- el('exScanCount').textContent='已发现 '+box.revealed+' / '+box.total;
- el('exScanStep').textContent='搜索中　'+current.w+'×'+current.h;
- el('exScanBag').textContent='整理背包'+(gpState.connected?'　↓':mobile?'':'　'+keyName('KeyB')+' / '+keyName('KeyG'));
- const recent=[],byId=new Map(box.items.map(o=>[o.id,o]));
- for(const id of box.exSearch.order){
-  const o=byId.get(id);
-  if(!o)continue;
-  const tile=document.createElement('div');
-  tile.className='exScanTile '+(o.known?'known':o===current?'unknown active':'unknown');
-  tile.style.gridArea=(o.gy+1)+' / '+(o.gx+1)+' / span '+o.h+' / span '+o.w;
-  tile.setAttribute('role','img');
-  if(o.known){
-   const name=itemName(o)+(o.count>1?' ×'+o.count:'');
-   tile.setAttribute('aria-label',name);tile.title=name;
-   tile.style.setProperty('--quality',itemColor(o));
-   tile.append(treasureIcon(o.key));
-   if(o.count>1){
-    const amount=document.createElement('small');amount.textContent=o.count;tile.append(amount)
-   }
-   const line=document.createElement('div');
-   line.textContent=name;line.style.color=itemColor(o);line.title=name;recent.unshift(line)
-  }else{
-   tile.textContent='?';
-   tile.setAttribute('aria-label',(o===current?'搜索中':'未辨识')+' · '+o.w+'×'+o.h)
-  }
-  grid.append(tile)
+ el('exScanCount').textContent=box.revealed+'/'+box.total;
+ const take=el('exScanAll');
+ take.disabled=!box.items.some(o=>o.known);
+ take.textContent=current?'拿取已发现':'全部拿取';
+ take.title=take.textContent+(gpState.connected?'　→':mobile?'':'　'+keyName('KeyT'));
+ exScanBoard('exScanGrid','容器物品',box.items,box.size,box.size,current);
+ if(initial){
+  if(!exScan.querySelector('#exScanPack canvas'))exScan.querySelector('#exScanPack header').prepend(icon('bag'));
+  exScanDrawBag();exScan.hidden=false;stage.classList.add('exScanning');exScanFrame()
  }
- if(recent.length)log.append(...recent.slice(0,4));
- else log.textContent=box.revealed?'已发现的物品已取走':'等待揭晓';
  exScanCursor=current;exScanPct=-1;
- exScan.hidden=false;stage.classList.add('exScanning')
+ if(drag?.live&&drag.moved)drawDrag(drag.last)
 }
-exScan.querySelector('#exScanClose').onclick=()=>exSearchStop();
-exScan.querySelector('#exScanBag').onclick=()=>exSearchManage();
-exScan.oncontextmenu=e=>e.preventDefault();
-function exSearchPrompt(){
- const box=exSearchState,o=box&&!modal&&exSearchNext(box);
- if(!o)return;
+function exSearchPrompt(refresh=false){
+ const box=exSearchState;
+ if(!box||modal)return;
+ const o=box.searched?null:exSearchNext(box);
  if(!el('interact').hidden)el('interact').hidden=true;
- if(exScanCursor!==o)exScanDraw(box,o);
+ if(refresh||exScan.hidden||exScanCursor!==o)exScanDraw(box,o);
+ if(refresh||exScanBagDirty)exScanDrawBag();
+ if(!o)return;
  const v=floor(unit(o.progress/box.exSearch.slots[o.id].seconds)*100);
  if(exScanPct===v)return;
  exScanPct=v;exScan.style.setProperty('--scanFill',v+'%');
- el('exScanPercent').textContent=v+'%'
+ exScan.querySelector('.active')?.setAttribute('aria-valuenow',v)
+}
+function exScanCanEdit(){
+ if(!exSearchState||modal)return false;
+ if(!exSearchCan(exSearchState)){exSearchStop();return false}
+ return true
+}
+function exScanChanged(){
+ exScanClearPick();saveSoon();
+ if(!exSearchState.items.length){exSearchStop();return}
+ exSearchPrompt(true)
+}
+function exScanTake(){
+ if(drag||!exScanCanEdit())return;
+ const {count,remain}=takeRevealed(exSearchState);
+ if(remain)toast('背包空间不足，剩余 '+remain+' 件留在原处');
+ if(count)exScanChanged()
+}
+function exScanTip(tile,o){
+ const tip=el('exScanTip'),inBag=p.bag.includes(o);
+ const info=o.kind==='gear'?gearStat(o)+' · 评分 '+gearScore(o):itemClass(o);
+ const action=inBag?'存入保险匣':'拿入背包';
+ tip.innerHTML='<b style="color:'+itemColor(o)+'">'+itemName(o)+(o.count>1?' ×'+o.count:'')+'</b>'+
+  info+' · '+o.w+'×'+o.h+' · '+salePrice(o)+
+  '<small>'+(inBag&&!exCargoSafe(o)?'无法存入保险匣':'双击'+action)+(o.w!==o.h&&!mobile?' · 右键旋转':'')+'</small>';
+ tip.hidden=false;
+ // Place the tip on the opposite side of the hovered tile, including in the
+ // rotated portrait viewport. All offsets below are local to the game stage.
+ const rect=tile.getBoundingClientRect();
+ const pt=pointerPos({clientX:rect.left+rect.width/2,clientY:rect.top+rect.height/2});
+ const x=pt.x/640*stage.clientWidth-exScan.offsetLeft,y=pt.y/360*stage.clientHeight;
+ const gap=tile.offsetHeight/2+6;
+ tip.style.left=clamp(x-tip.offsetWidth/2,4-exScan.offsetLeft,exScan.clientWidth-tip.offsetWidth-4)+'px';
+ tip.style.top=(y>stage.clientHeight/2?y-gap-tip.offsetHeight:y+gap)-exScan.offsetTop+exScan.offsetHeight*(mobile?0:.5)+'px'
+}
+exScan.onpointerover=e=>{
+ if(drag||e.pointerType==='touch')return;
+ const tile=e.target.closest('.tile'),o=exScanItem(tile);
+ if(o)exScanTip(tile,o);else el('exScanTip').hidden=true
+};
+exScan.onpointerleave=e=>{if(e.pointerType!=='touch')el('exScanTip').hidden=true};
+exScan.onpointerdown=e=>{
+ e.stopPropagation();
+ if(e.button!==0||drag||!exScanCanEdit())return;
+ const btn=e.target.closest('button');
+ if(btn){
+  if(e.pointerType==='touch')btn.setPointerCapture(e.pointerId);
+  return
+ }
+ const tile=e.target.closest('.tile'),o=exScanItem(tile),g=gridAt(e);
+ if(!o||!g){
+  const picked=exScanPick?.o;
+  exScanClearPick();
+  if(!tile&&picked&&g){
+   if(moveTo(picked,{...g,cell:{gx:g.x,gy:g.y}},exSearchState))exScanChanged();
+   else toast('该位置无法放下')
+  }
+  return
+ }
+ drag={live:true,o,ax:g.x-o.gx,ay:g.y-o.gy,x:e.clientX,y:e.clientY,id:e.pointerId,turn:false,moved:false,last:e,size:g.node.clientWidth/g.w};
+ // The current item may be revealed mid-drag. Capture on the stable parent.
+ exScan.setPointerCapture(e.pointerId);e.preventDefault()
+};
+function exScanDrop(e){
+ if(!exScanCanEdit()){cancelDrag();return}
+ const {o,moved}=drag,box=exSearchState;
+ const target=moved&&destination(e);
+ cancelDrag();
+ if(moved){
+  exScanClearPick();
+  if(target?.valid&&moveTo(o,target,box))exScanChanged();
+  else toast(target?.items===safe.items?'保险匣无法放入，已保留原位':'无法放置，已保留原位');
+  return
+ }
+ const tile=exScan.querySelector('[data-item="'+o.id+'"]');
+ if(exScanItem(tile)!==o)return;
+ const now=performance.now(),quick=exScanPick?.o===o&&now-exScanPick.at<360;
+ exScanClearPick();
+ if(quick){
+  const inBag=p.bag.includes(o);
+  const to=inBag?{items:safe.items,w:exCargoSafeWidth(),h:safeRows()}:{items:p.bag,w:BW,h:BH};
+  if(moveTo(o,to,box))exScanChanged();
+  else toast(inBag?'保险匣无法放入，已保留原位':spaceFailMsg(o));
+  return
+ }
+ exScanPick={o,at:now};tile.classList.add('picked');exScanTip(tile,o)
+}
+exScan.onlostpointercapture=e=>{if(drag?.live&&drag.id===e.pointerId)cancelDrag()};
+exScan.oncontextmenu=e=>{
+ e.preventDefault();
+ const o=exScanItem(e.target.closest('.tile')),g=gridAt(e);
+ if(!o||!g||drag||!exScanCanEdit()||o.w===o.h)return;
+ if(rotateInPlace(o,g.items,g.w,g.h)){sound('arrange');exScanChanged()}
+ else toast('转向空间不足')
+};
+// Browsers can suppress the next compatibility click after a touch drag.
+// Accept a release inside the original button, plus keyboard activation.
+exScan.onpointerup=e=>{
+ if(e.pointerType!=='touch'||drag)return;
+ const btn=e.target.closest('button');
+ if(btn?.hasPointerCapture(e.pointerId)&&btn.contains(document.elementFromPoint(e.clientX,e.clientY))){
+  openingTap=true;exScanAction(btn)
+ }
+};
+exScan.onclick=e=>exScanAction(e.target.closest('button'));
+function exScanAction(btn){
+ if(!btn||btn.disabled)return;
+ if(btn.id==='exScanClose'){exSearchStop();return}
+ if(btn.id==='exScanBag'){exSearchManage();return}
+ if(drag||!exScanCanEdit())return;
+ if(btn.id==='exScanAll')exScanTake();
+ else if(btn.id==='exScanSort'){
+  if(sortPack()){sound('arrange');exScanChanged()}
+  else toast('未找到更紧凑的摆放方式，已保留原位')
+ }else if(btn.dataset.cmd==='bagPrev'||btn.dataset.cmd==='bagNext'){
+  bagPage=clamp(bagPage+(btn.dataset.cmd==='bagNext'?1:-1),0,bagPages()-1);
+  exScanClearPick();exScanDrawBag()
+ }
 }
 function exSearchFinish(box){
- box.searched=true;exSearchStop();
+ box.searched=true;
  if(box.exSearch.full){
   runStats().chests++;trip.ex.searched++;alchemyRefill();
   if(bonus.scavenger>=3){heal(stat('hp')*perkRate('scavenger','heal'));restoreSt(stamina())}
@@ -298,6 +453,7 @@ function exSearchTick(dt){
  const box=exSearchState;
  if(!box||modal||document.hidden)return;
  if(!exSearchCan(box)){exSearchStop();return}
+ if(box.searched){exSearchPrompt();return}
  const o=exSearchNext(box),slot=box.exSearch.slots[o.id];
  o.progress=min(slot.seconds,o.progress+dt);
  searchPulse-=dt;
@@ -308,7 +464,7 @@ function exSearchTick(dt){
   sound('uncover'+o.grade,p.x);
   label(p.x,p.y-66,'发现 '+o.name,itemColor(o),11);
   const next=exSearchNext(box);
-  if(!next){exSearchFinish(box);exSearchPanel(box);return}
+  if(!next){exSearchFinish(box);exSearchPrompt();return}
   exSearchLock(box,next);saveSoon()
  }
  exSearchPrompt()
@@ -330,8 +486,8 @@ function exSearchBegin(box){
  if(exSearchState===box){exSearchManage();return}
  exSearchStop();
  const meta=box.exSearch;
- if(box.searched){exSearchPanel(box);return}
  if(!exSearchCan(box)){toast('停下后再搜索',1);return}
+ if(box.searched){begin();exScanOpen(box);return}
  if(meta.locked){
   const key=p.bag.find(o=>o.known&&!o.locked&&o.key==='exKey');
   if(!key||!exCargoUse(key)){toast('行囊中需要 '+catalog.exKey[1],1.3);return}
@@ -344,9 +500,9 @@ function exSearchBegin(box){
   if(Math.random()<perkRate('scavenger','chance'))drop(box,'gear',loot('dust'));
   if(Math.random()<perkRate('scavenger','upgrade'))drop(box,'gear',loot(pick(runePool())))
  }
- exSearchState=box;searchPulse=.32;
+ searchPulse=.32;
  exSearchLock(box,exSearchNext(box));
- sound('unlatch');exSearchPrompt();saveSoon()
+ sound('unlatch');exScanOpen(box);saveSoon()
 }
 function exSearchShop(ev){
  return Object.entries(exCfg('search').stocks).map(([cmd,[k,cost,start]])=>{

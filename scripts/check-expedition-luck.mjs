@@ -2,7 +2,9 @@ import {searchCheck} from './check-expedition-search.mjs';
 await searchCheck(()=>{
  const cfg=exCfg('search');
  const finish=box=>{
-  exSearchTick(10);check(modal==='chest'&&opened===box,'missing completed search inventory');leavePanel()
+  exSearchTick(10);
+  check(box.searched&&!modal&&exSearchState===box&&!el('exScan').hidden,'missing completed search inventory');
+  exSearchStop()
  };
  function material(){
   const b=testBox('production',3);

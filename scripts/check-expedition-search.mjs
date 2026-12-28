@@ -57,19 +57,25 @@ if(import.meta.url===pathToFileURL(process.argv[1]).href)for(const touch of [fal
   check(r.width>0&&r.height>0&&r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight+1,'control clipped '+id)
  }
  const live=[Math.ceil(bounds.width),Math.ceil(bounds.height)];
- const count=cls=>scan.querySelectorAll('.exScanTile.'+cls).length;
+ const count=cls=>el('exScanGrid').querySelectorAll('.exScanTile.'+cls).length;
+ const pack=()=>!!el('exScanPack').getClientRects().length;
+ const insured=()=>!!el('exScanSafe').getClientRects().length;
+ check(pack()&&insured(),'missing live inventory');
  check(count('unknown')===items.length&&!count('known'),'unknown footprints');
- check(!scan.textContent.includes(first.name),'item name visible before reveal');
+ check(!el('exScanGrid').innerHTML.includes(first.name),'item name visible before reveal');
  const calm={x:p.x+26,y:p.y,alive:true,r:4,hp:10,delay:0};
  check(!minionTarget(p,70,[calm])&&minionTarget(p,70,[calm,{...calm,aggro:true}])?.aggro,'summon woke patrol');
  const before=elapsed;
  for(let i=0;i<12;i++)step(1/60);
  const at=first.progress;
  check(at>0&&elapsed>before&&!first.known,'simulation did not advance');
- interact();check(modal==='chest'&&opened===box&&!visible(),'manage');
- const paused=elapsed;
- step(.2);searchStep(.2);check(first.progress===at&&paused===elapsed,'managed search advanced');
- leavePanel();step(.02);check(first.progress>at&&visible(),'resume');
+ const toggle=()=>mobileTest?el('exScanBag').click():interact();
+ toggle();check(!modal&&visible()&&!pack()&&insured(),'collapse bag');
+ const collapsed=elapsed;
+ step(.02);check(first.progress>at&&elapsed>collapsed,'collapsed inventory paused search');
+ toggle();check(!modal&&visible()&&pack()&&insured(),'expand bag');
+ const expanded=first.progress;
+ step(.02);check(first.progress>expanded&&visible(),'expanded inventory paused search');
  window.dispatchEvent(new Event('blur'));const hidden=first.progress;step(.1);check(modal==='pause'&&first.progress===hidden,'background time');leavePanel();
  const locked=JSON.stringify(first);
  keys.add('KeyD');step(.02);keys.delete('KeyD');
@@ -82,7 +88,7 @@ if(import.meta.url===pathToFileURL(process.argv[1]).href)for(const touch of [fal
  step(.02);check(!exSearchState&&!visible()&&!first.known&&p.hp===hp&&!orbs.length,'shielded last hit');
  openBox(box);exSearchTick(.02);
  check(first.known&&box.revealed===1,'reveal');
- check(visible()&&count('known')===1&&count('unknown')===items.length-1&&!modal,'premature full window or stale tile');
+ check(visible()&&count('known')===1&&count('unknown')===items.length-1&&!modal,'stale tile');
  box.items.reverse();check(exSearchNext(box)===items[1],'order changed');
  exSearchStop();chests=[];
  const door=testBox('locked');openBox(door);check(!exSearchState&&door.exSearch.locked,'no key');
@@ -96,11 +102,16 @@ if(import.meta.url===pathToFileURL(process.argv[1]).href)for(const touch of [fal
   pad.buttons[i]={pressed:true};pollGamepad(performance.now()+3000);
   pad.buttons[i]={pressed:false};pollGamepad(performance.now()+3000)
  };
- tap(13);check(exSearchState&&!modal,'pad start');tap(13);check(modal==='chest','pad manage');tap(1);
- delete navigator.getGamepads;pollGamepad(performance.now()+4000);
- check(!modal,'pad resume');step(.03);
+ tap(13);check(exSearchState===door&&!modal&&pack(),'pad start');
+ tap(13);check(!modal&&!pack()&&insured(),'pad collapse');
+ tap(13);check(!modal&&pack(),'pad expand');
+ tap(15);check(!modal&&exSearchState===door&&door.items.length===door.total,'pad took unknown item');
+ check(!modal&&visible(),'pad resume');step(.03);
  const snap=()=>{enemies=worldEnemies;const s=JSON.stringify(snapshot());enemies=[];return s};
  const saved=snap(),state=JSON.stringify(door.items);
+ exSearchTick(10);tap(15);
+ check(!modal&&door.revealed===1&&door.items.length===door.total-1&&door.items.every(o=>!o.known),'pad did not take only the revealed item');
+ delete navigator.getGamepads;pollGamepad(performance.now()+4000);
  restoreProgress(decodeProgress(saved));check(!exSearchState&&modal==='pause','reload auto started');
  enemies=[];leavePanel();openBox(chests[0]);check(JSON.stringify(chests[0].items)===state&&exSearchState,'reload rerolled');
  const speed=[];
@@ -116,18 +127,22 @@ if(import.meta.url===pathToFileURL(process.argv[1]).href)for(const touch of [fal
  const complete=b=>{
   openBox(b);
   for(let i=0;i<b.total;i++){
-   check(!modal&&visible(),'early bag '+b.exSearch.purpose);
+   check(!modal&&visible()&&pack(),'missing bag '+b.exSearch.purpose);
    exSearchTick(10)
   }
-  check(b.searched&&!exSearchState&&!visible(),'did not finish');
-  check(modal==='chest'&&opened===b&&el('bagGrid')&&el('chestGrid'),'no automatic inventory '+b.exSearch.purpose);
-  leavePanel()
+  check(b.searched&&exSearchState===b&&!modal&&visible()&&pack()&&insured(),'no completed inventory '+b.exSearch.purpose);
+  check(!count('unknown')&&count('known')===b.total,'missing final tile');
+  const old=elapsed;
+  step(.02);check(elapsed>old&&b.revealed===b.total&&exSearchState===b,'paused or repeated final reveal');
+  exSearchStop()
  };
  p.hp=stat('hp')*.4;const hurtHp=p.hp;
  complete(testBox('medical'));complete(testBox('living',3));check(p.hp===hurtHp&&runStats().chests===stats,'small drawer bonus');
  const full=testBox('production',4);complete(full);
  check(p.hp>hurtHp&&runStats().chests===stats+1,'full chest reward');
- const now=p.hp;openBox(full);leavePanel();check(p.hp===now&&runStats().chests===stats+1,'repeat reward');
+ const now=p.hp;openBox(full);
+ check(!modal&&visible()&&pack()&&exSearchState===full,'completed inventory not live on reopen');
+ exSearchStop();check(p.hp===now&&runStats().chests===stats+1,'repeat reward');
  const supply={x:p.x+8,y:p.y,kind:'spring',used:false,event:true,prop:true};
  events.push(supply);openEvent(supply);eventCommand('spring');check(supply.used&&p.hp>now,'no spring heal');
  const after=p.hp;openEvent(supply);eventCommand('spring');check(p.hp===after,'repeat spring');
@@ -136,7 +151,7 @@ if(import.meta.url===pathToFileURL(process.argv[1]).href)for(const touch of [fal
  for(let i=0;i<5;i++)eventCommand('peddlerPot');
  eventCommand('peddlerScroll');
  check(!eventPanel().includes('回城卷轴')&&shop.exStock.peddlerPot===0&&cash-p.gold===56,'stock/scroll');
- return {mobileTest,near,live,speed,paused:true,shield:true,order:true,lock:true,shop:true,save:true}
+ return {mobileTest,near,live,speed,liveInventory:true,blurPaused:true,shield:true,order:true,lock:true,shop:true,save:true}
 },touch)
 if(import.meta.url===pathToFileURL(process.argv[1]).href)await searchCheck(()=>{
  exLegacy=true;init();exLegacy=true;pendingStoryQueue=[];dialogueState=null;startExpedition();
