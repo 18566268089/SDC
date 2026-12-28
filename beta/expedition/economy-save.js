@@ -2,7 +2,7 @@
 const ECO_GOLD_LIMIT=1e15-1; // matches the global scanner's strict < 1e15 bound
 const ecoExpected=new Map();
 const ecoImportText=new WeakMap();
-function ecoModeFor(s){return s.version===30&&s.economyVersion===1}
+function ecoModeFor(s){return (s.version===30||s.version===31&&M5_ENABLED)&&s.economyVersion===1}
 function ecoAmount(n,signed=false){
  if(!Number.isSafeInteger(n)||(!signed&&n<0)||Math.abs(n)>ECO_GOLD_LIMIT)
   throw Error('金币金额超出安全范围，已保留原始存档');
@@ -52,10 +52,11 @@ function ecoRepairOrder(keys){
 // Input has passed the original item/grid checks and all pre-v29 grants. Work
 // on a detached copy, retaining instance IDs, claims and original market stock.
 function ecoUpgradeCamp(input){
- if(!Econ.enabled||!input.home||input.trip?.ex||input.version!==30||![0,1].includes(input.economyVersion))
+ if(!Econ.enabled||!input.home||input.trip?.ex||(input.version!==30&&!(M5_ENABLED&&input.version===31&&ecoModeFor(input)))||![0,1].includes(input.economyVersion))
   throw Error('经济迁移须先按原规则结清在途远征');
  const s=structuredClone(input);
- if(ecoModeFor(s))return s;
+ if(M5_ENABLED&&input.version===30){s.version=31;s.exProfile.priest=[]}
+ if(ecoModeFor(input))return decodeProgress(JSON.stringify(s));
  const was=Econ.active;
  try{
   Econ.switchMode(true);
@@ -102,14 +103,22 @@ function ecoUpgradeCamp(input){
   return decodeProgress(JSON.stringify(s))
  }finally{Econ.switchMode(was)}
 }
+function ecoWrite(key,raw){
+ try{localStorage.setItem(key,raw)}
+ catch(error){
+  if(M5_ENABLED&&error?.name==='QuotaExceededError')throw Error(exRiskText('capacity'));
+  throw error
+ }
+}
 function ecoBackup(key,raw){
  if(!raw)return;
  const prev=localStorage.getItem(key);
  if(prev===raw)return;
- localStorage.setItem(key,raw);
+ ecoWrite(key,raw);
  if(localStorage.getItem(key)!==raw)throw Error('存档备份回读失败')
 }
 function ecoPreserveRaw(slot,raw,version){
+ if(M5_ENABLED&&version===30&&!localStorage.getItem(slot+'.beforeM5'))ecoBackup(slot+'.beforeM5',raw);
  if(version<29&&!localStorage.getItem(slot+'.before29'))ecoBackup(slot+'.before29',raw);
  if(version<30&&!localStorage.getItem(slot+'.beforeEconomy'))ecoBackup(slot+'.beforeEconomy',raw)
 }
@@ -120,7 +129,7 @@ function ecoCommit(raw,forceDisk=true){
  if(!ecoExpected.has(slot)||localStorage.getItem(slot)!==ecoExpected.get(slot)){
   readyToSave=false;throw Error('活动槽已由其他页面修改，请重新读取')
  }
- localStorage.setItem(slot,raw);
+ ecoWrite(slot,raw);
  if(localStorage.getItem(slot)!==raw){
   readyToSave=false;throw Error('本机存档回读失败，请重新核对活动槽和备份')
  }

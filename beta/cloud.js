@@ -1,5 +1,5 @@
 // SDC v0.13 · Local-first saves. Only the game's snapshot goes over the wire.
-(() => {
+(async() => {
  'use strict';
  if(document.documentElement.dataset.incomplete)return;
  // The test harness uses a disposable offline host. Neither sync backend
@@ -9,8 +9,14 @@
  // A stale or missing platform script must never open the other channel's credentials.
  if(!['stable','beta'].includes(channel)||channel!==document.documentElement.dataset.channel)return;
  const beta=channel==='beta', suffix=beta?'.beta':'';
+ // Android may still be restoring a disk-only save. Read the local link,
+ // install event handlers and connect only after that slot has been chosen.
+ if(beta&&window.sdcPlatform.startup){
+  try{await window.sdcPlatform.startup}catch{return}
+ }
  const LINK='sdc.pages.sync.v1'+suffix, AUTH='sdc.pages.auth.v1'+suffix;
- const table=beta?'sdc_beta_saves':'sdc_saves', commit=beta?'sdc_beta_commit_v30':'sdc_commit';
+ const table=beta?'sdc_beta_saves':'sdc_saves', commit=beta?'sdc_beta_commit_v31':'sdc_commit';
+ const oldTrip='本局沿用旧版存档，已保存在本机。请先回营结清，再同步新版进度。';
  const base = new URL('.',location.href);
  let client, user, remote, linked, pending, lastState, timer, interval=60000;
  let checkAgain=false, blocked=false, busy=false, configReady=false, loaded=false, conflict=false, confirm='', opening=true;
@@ -20,16 +26,19 @@
  function decodeCloud(raw){
   const data=decodeProgress(raw);
   if((data.channel==='beta')!==beta)throw Error('invalid-cloud');
+  if(beta)ecoImportText.set(data,raw);
   return data
  }
- const units=data=>data?.version===30?data.economyVersion:0;
+ const units=data=>data?.economyVersion??0;
  const differentUnits=(a,b)=>beta&&a&&b&&units(a)!==units(b);
+ const differentFormat=(a,b)=>beta&&a&&b&&a.version!==b.version;
  const stateOf = data => JSON.stringify({...data,time:0,t:0});
  const isFreshProgress = d => !d || (
   (d.career?.level||1)<=1 &&
   (d.runNumber||0)===0 &&
   (d.kills||0)===0 &&
   (d.chronicle?.runs||0)===0 &&
+  (!beta||(!d.exProfile?.priest?.length&&!d.trip?.ex)) &&
   (d.vault?.items?.length||0)===0 &&
   (d.vault?.abyssPending?.length||0)===0 &&
   (d.discoveredRelics?.length||0)===0 &&
@@ -141,13 +150,16 @@
   const copy=decodeCloud(row.payload);
   incoming=copy;saveSource='cloud';modal='import';installSave();
   if(incoming||!readyToSave){if(modal==='import')panel('pause');throw Error('storage')}
-  bind(row.revision,beta&&row.data.version<30);message='已载入云端进度，旧进度已在本机备份。';warn=false;
+  bind(row.revision,beta&&row.data.version<31);message='已载入云端进度，旧进度已在本机备份。';warn=false;
   if(home)toast('已读取云端进度 · 本机旧档已备份',3);
   else if(modal==='pause')archiveMessage(message)
  }
  async function upload(expected){
   requireSafe();
-  const raw=rawSave();decodeCloud(raw);
+  const raw=rawSave(),local=decodeCloud(raw);
+  if(beta&&local.version!==31){
+   conflict=true;pending=null;say(oldTrip,true);return
+  }
   if(new Blob([raw]).size>MAX_SAVE_BYTES)throw Error('size');
   const state=stateOf(JSON.parse(raw)),request=crypto.randomUUID();
   pending={request,state,expected};
@@ -183,6 +195,9 @@
   if(differentUnits(localData,row?.data)&&row.revision!==linked.revision){
    conflict=true;say('云端与本机的经济版本不同，已暂停自动覆盖。请核对后选择进度。',true);return
   }
+  if(differentFormat(localData,row?.data)&&(row.revision!==linked.revision||!linked.dirty)){
+   conflict=true;say('云端与本机的存档版本不同，已暂停自动覆盖。请核对后选择进度。',true);return
+  }
   const localFresh=isFreshProgress(localData),remoteProgressed=!!row&&!isFreshProgress(row.data);
   if(row?.revision!==linked.revision){
    if(row&&(!linked.dirty||localFresh)&&(onCloud()||(!modal&&phase==='ready')||modal==='pause')){
@@ -205,6 +220,9 @@
   }
   if(beta&&e.message==='beta economy downgrade'){
    conflict=true;pending=null;say('云端已使用新经济，旧局请先回营结清，再核对两份进度。',true);return
+  }
+  if(beta&&e.message==='beta save downgrade'){
+   conflict=true;pending=null;say('云端已有新版进度，已停止旧版覆盖。请升级后核对存档。',true);return
   }
   const missing=beta?'测试版邮箱云存档尚未启用，测试进度已保留在本机。':'云存档数据库尚未初始化。';
   const byCode={
@@ -323,8 +341,8 @@
  // Direct saves are opt-in. Only the fixed private repository may receive this session credential.
  function createGitHubPanel(){
   const repo='18566268089/SDC_backup', endpoint='https://api.github.com/repos/'+repo;
-  const path=beta?'saves/github-beta-v30.json':'saves/github.json', file='/contents/'+path, branch='main';
-  const legacyPath='saves/github-beta.json';
+  const path=beta?'saves/github-beta-v31.json':'saves/github.json', file='/contents/'+path, branch='main';
+  const economyPath='saves/github-beta-v30.json',legacyPath='saves/github-beta.json';
   const shaOK=value=>typeof value==='string'&&/^[0-9a-f]{40}$/.test(value);
   let token='', record, operation, confirmGit='', notice='', failed=false;
   const active=()=>modal==='github'&&el('cloudBody');
@@ -599,7 +617,8 @@
    try{info=await request('/contents/'+source+'?ref='+branch,undefined,'application/vnd.github.object+json')}
    catch(e){
     if(e.message!=='404')throw e;
-    if(beta&&source===path)return getRecord(request,legacyPath);
+    if(beta&&source===path)return getRecord(request,economyPath);
+    if(beta&&source===economyPath)return getRecord(request,legacyPath);
     // A private file and an inaccessible branch can both return 404. A create never supplies a SHA.
     const head=await request('/branches/'+branch);
     if(head.name!==branch)fail('repo');
@@ -616,7 +635,7 @@
     for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
     const raw=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
     const data=decodeCloud(raw);
-    if(beta&&source===path&&data.version!==30)fail('invalid');
+    if(beta&&(source===path?data.version!==31:source===economyPath?data.version!==30:data.version>=30))fail('invalid');
     return {sha:info.sha,raw,data,legacy:source!==path}
    }catch{fail('invalid')}
   }
@@ -666,7 +685,7 @@
     try{data=decodeCloud(raw)}catch{fail('storage')}
     const localState=stateOf(data),cloudState=latest&&stateOf(latest.data);
     if(!manual){
-     if(latest?.legacy||differentUnits(data,latest?.data)){
+     if(latest?.legacy||differentFormat(data,latest?.data)||differentUnits(data,latest?.data)){
       requireChoice('云端和本机的存档版本不同。旧文件仅供读取，请核对进度后选择读取或上传。');return
      }
      const localFresh=isFreshProgress(data),remoteProgressed=!!latest&&!isFreshProgress(latest.data);
@@ -697,8 +716,8 @@
      }
     }
     if(action==='upload'){
-     if(beta&&latest&&units(data)<units(latest.data)){
-      requireChoice('云端已使用新经济，旧局请先回营结清。');return
+     if(beta&&data.version!==31){
+      requireChoice(oldTrip);return
      }
      if(latest&&!latest.legacy&&cloudState===localState){bindGit(latest.sha);status('已同步 · 进度相同，无需重复提交。');return}
      const payload={branch,message:'save: update Ember Watch progress',content:encode(raw)};
@@ -706,7 +725,7 @@
      pendingSig=localState;
      const result=await request(file,payload);
      if(!shaOK(result.content?.sha)||result.content.path!==path)fail('unknown');
-     record={sha:result.content.sha,raw,data};
+     record={sha:result.content.sha,raw,data,legacy:false};
      bindGit(record.sha,localState);status('已上传到 GitHub · '+date(data.time))
     }else if(action==='download'&&latest){
      if(busy)fail('busy');

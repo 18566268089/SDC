@@ -1,6 +1,6 @@
 (() => {
   const CHANNEL = 'beta';
-  const RELEASE = { version: '0.35.0-beta.1', build: 3501 };
+  const RELEASE = { version: '0.35.0-beta.2', build: 3502 };
   const CHANNEL_URLS = {
     stable: 'https://18566268089.github.io/SDC/',
     beta: 'https://18566268089.github.io/SDC/beta/'
@@ -50,6 +50,29 @@
   }
 
   const blockedDisks = new Set();
+  // Read each native beta slot once before boot. A missing file is a fresh
+  // install. An unreadable or unsupported file must not be overwritten.
+  const androidDisk = new Map();
+  function prepareSaves(keys) {
+    const fs = isAndroid && cap?.Plugins?.Filesystem;
+    if (!economyEnabled || !fs || typeof fs.readFile !== 'function') return null;
+    return Promise.all(keys.map(async key => {
+      let timer;
+      try {
+        const file = await Promise.race([
+          fs.readFile({ path: 'emberwatch/' + key + '.json', directory: 'DATA', encoding: 'utf8' }),
+          new Promise((_, reject) => { timer = setTimeout(() => reject(Error('磁盘读取超时')), 5000); })
+        ]);
+        if (typeof file?.data !== 'string' || !file.data) throw Error('无效的磁盘副本');
+        androidDisk.set(key, file.data);
+      } catch (e) {
+        if (e?.code !== 'OS-PLUG-FILE-0008' && !/does not exist|no such file/i.test(e?.message || '')) {
+          blockedDisks.add(key);
+          console.warn('[platform] 保留未能读取的 Android 存档', e);
+        }
+      } finally { clearTimeout(timer); }
+    }));
+  }
   function hydrateSave(key) {
     // Keep incompatible files untouched. If this is the only copy, never
     // seed a first-run save over it. A separate valid local copy can continue.
@@ -58,10 +81,13 @@
       blockedDisks.add(key);
       return !!localStorage.getItem(key);
     }
-    if (isDesktop && typeof desk.readSaveSync === 'function') {
+    if (isAndroid && blockedDisks.has(key)) return keepDisk();
+    if ((isDesktop && typeof desk.readSaveSync === 'function') || androidDisk.has(key)) {
       try {
-        const diskRaw = desk.readSaveSync(key);
-        if (!diskRaw) return;
+        const diskRaw = isDesktop ? desk.readSaveSync(key) : androidDisk.get(key);
+        androidDisk.delete(key);
+        if (diskRaw == null) return;
+        if (!diskRaw) return keepDisk();
         const disk = JSON.parse(diskRaw);
         if ((disk.channel === undefined ? 'stable' : disk.channel) !== CHANNEL || disk.game !== 'ember-watch') return keepDisk();
         const diskTime = parseTime(diskRaw);
@@ -70,18 +96,31 @@
         if (economyEnabled) {
           // Timestamp alone cannot establish which currency a disk file uses.
           // A valid existing slot wins cross-version conflicts, even when older.
-          const compatible = data => data.version === 30
+          const compatible = data => data.version === 31 ? data.economyVersion === 1
+            : data.version === 30
             ? data.economyVersion === 0 || data.economyVersion === 1
             : Number.isInteger(data.version) && data.version <= 29 && data.economyVersion === undefined;
-          if (!compatible(disk)) return keepDisk();
-          if (lsRaw) {
-            const current = JSON.parse(lsRaw);
-            if (!compatible(current) || current.version !== disk.version ||
-                current.economyVersion !== disk.economyVersion ||
-                current.channel !== disk.channel) return keepDisk();
-          }
-          if (typeof decodeProgress !== 'function') return keepDisk();
+          if (!compatible(disk) || typeof decodeProgress !== 'function') return keepDisk();
           decodeProgress(diskRaw);
+          if (lsRaw !== null && lsRaw !== diskRaw) {
+            try {
+              const current = JSON.parse(lsRaw);
+              if (!current || !compatible(current) || current.version !== disk.version ||
+                  current.economyVersion !== disk.economyVersion ||
+                  current.channel !== disk.channel) return keepDisk();
+              decodeProgress(lsRaw);
+            } catch {
+              // Archive an unreadable local slot before using a verified native
+              // copy. Never replace a future version or a different channel.
+              const backup = key + '.unreadable.' + Date.now();
+              localStorage.setItem(backup, lsRaw);
+              if (localStorage.getItem(backup) !== lsRaw || localStorage.getItem(key) !== lsRaw) return false;
+              localStorage.setItem(key, diskRaw);
+              if (localStorage.getItem(key) !== diskRaw) return false;
+              blockedDisks.delete(key);
+              return true;
+            }
+          }
           blockedDisks.delete(key);
         }
         if (!lsRaw || diskTime > parseTime(lsRaw)) {
@@ -303,6 +342,8 @@
     isAndroid,
     isNative,
     canUpdate,
+    saveVersion: economyEnabled ? 31 : 29,
+    prepareSaves,
     hydrateSave,
     saveFile,
     haptic,

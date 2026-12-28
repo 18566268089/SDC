@@ -64,7 +64,8 @@ function exCargoUse(o,n=1){
 function exCargoPurchase(cost){
  if(exCargoField())trip.ex.cargo.purchases+=cost
 }
-function exCargoSafeWidth(){return safe.level>=2?3:SAFE_W}
+function exCargoSafeWidthFor(level){return level>=2?3:SAFE_W}
+function exCargoSafeWidth(){return exCargoSafeWidthFor(safe.level)}
 function exCargoLimit(o){return exCfg('cargo')?.stack?.[o.kind]||Infinity}
 function exCargoSafe(o){
  if(!o||!o.known)return false;
@@ -77,9 +78,15 @@ function exCargoShip(o){
  return !!o?.known&&!Econ.mercy(o)&&!['currency','escort','seal'].includes(o.kind)&&
   (Econ.active?!Econ.meta(o.key)?.relic?.large:o.kind!=='treasure')
 }
-function exCargoProtected(o){return !!o&&exCargoField()&&trip.ex.gear.includes(o.id)}
+function exCargoProtected(o){
+ if(!o||!exCargoField())return false;
+ const x=trip.ex;
+ return x.riskVersion?x.recoverable.some(q=>q.itemId===o.id):x.gear.includes(o.id)
+}
 function exCargoRelease(o){
- if(exCargoProtected(o))trip.ex.gear=trip.ex.gear.filter(id=>id!==o.id)
+ if(!exCargoProtected(o))return;
+ if(trip.ex.riskVersion)exReleaseRisk(trip.ex,o.id);
+ else trip.ex.gear=trip.ex.gear.filter(id=>id!==o.id)
 }
 function exCargoStackable(o){
  return ['currency','material','potion','plan','temper','core','tonic','tome','rune','return','flash','key','forgemat'].includes(o.kind)
@@ -105,7 +112,10 @@ function exCargoInsert(o,items,width,height,cell){
   if(!exCargoSafe(o))return false;
   width=exCargoSafeWidth();height=safeRows()
  }
- if(Econ.active&&o.kind==='currency'&&!Econ.validGold(items.reduce((n,it)=>n+(it.kind==='currency'?it.count:0),o.count)))return false;
+ if(Econ.active&&o.kind==='currency'){
+  if(!Econ.validGold(items.reduce((n,it)=>n+(it.kind==='currency'?it.count:0),o.count)))return false;
+  if((items===p.bag||items===vault.items)&&!p.bag.includes(o)&&!vault.items.includes(o)&&!exRiskCashFits(o.count))return false
+ }
  const limit=exCargoLimit(o),merges=[];
  let remaining=o.count;
  if(exCargoStackable(o))for(const target of items){
@@ -183,13 +193,21 @@ function exCargoSell(goods,total){
  if(Econ.active){
   const eligible=exCargoPeddlerItems();
   if(!goods.length||new Set(goods).size!==goods.length||goods.some(o=>!eligible.includes(o))||
-    !Econ.validGold(total+p.gold)||total!==goods.reduce((n,o)=>n+exPeddlerValue(o),0))return false
+    !exRiskCashFits(total)||!Econ.validGold(total+p.gold)||total!==goods.reduce((n,o)=>n+exPeddlerValue(o),0)){
+   confirmDropId=0;
+   return false
+  }
  }
- const protectedItem=goods.find(exCargoProtected);
- if(protectedItem&&confirmDropId!==protectedItem.id){
-  // The panel clears this on navigation. Never serialize a pending confirmation.
-  confirmDropId=protectedItem.id;
-  toast('含出征装备，出售将失去保护。再次点击确认出售',2.5);return false
+ const originals=goods.filter(exCargoProtected);
+ if(originals.length){
+  // Scope the confirmation to the whole offer. A pending drop is never a sale.
+  const risk=trip.ex.riskVersion;
+  const key=risk?'sell:'+trip.id+':'+total+':'+goods.map(o=>o.id+'/'+o.count).join(','):originals[0].id;
+  if(confirmDropId!==key){
+   confirmDropId=key;
+   toast(risk?exRiskText('sell',{count:originals.length}):'含出征装备，出售将失去保护。再次点击确认出售',2.5);
+   return false
+  }
  }
  confirmDropId=0;
  let fresh=0;
@@ -475,7 +493,7 @@ function exCargoBarton(mailCards){
  const expand=safe.level===2?'<div class="note">守夜保险匣已扩至 3 × 2 格。</div>':safe.level===0?
   button(safeUpgradeCost()?'先扩至四格 · '+Econ.format(safeUpgradeCost())+' 金':'先免费扩至四格','exCargo-four',true,campGold()<safeUpgradeCost()):deliver;
  return campNav()+'<div class="sub">库房总管 · 巴顿</div><h2>守夜保险匣</h2><div class="note">'+cfg.linerPolicy+'<br>交付需要 '+requirements+'。</div>'+expand+
-  ((services.salvageMail?.length||0)?'<h3>旧版打捞邮件</h3><div class="note">旧件仍可按原费用取回。新远征保护离营时穿戴的原件，无需投保。</div><div class="npcGrid3">'+mailCards+'</div>':'')+button('返回库房','exCargo-vault')
+  ((services.salvageMail?.length||0)?'<h3>旧版打捞邮件</h3><div class="note">'+(exPriestEnabled()?exRiskText('mail'):'旧件仍可按原费用取回。新远征保护离营时穿戴的原件，无需投保。')+'</div><div class="npcGrid3">'+mailCards+'</div>':'')+button('返回库房','exCargo-vault')
 }
 function exCargoCommand(raw){
  if(!raw?.startsWith('exCargo-')||!home||!exEnabled())return false;
