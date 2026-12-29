@@ -8,16 +8,10 @@
 #panel .usv-choice .ue-piece{width:93%;height:76%}
 /* Fit differently shaped sprites into the same transparent target, keeping their base on the shelf. */
 .usv-shelf .ue-art,.usv-take .ue-art{overflow:clip;overflow-clip-margin:.6cqw}
-.usv-shelf .ue-display{transform:translateY(var(--rise,3%)) scale(var(--scale,1.13))}
-[data-trade-page=brew] .usv-choice{--scale:1.21;--rise:4%}
-[data-trade-page=brew] [data-idx="2"]{--scale:1.32}
-[data-trade-page=brew] [data-idx="4"]{--scale:1.32;--rise:6%}
-[data-station=raven] [data-idx="0"]{--scale:1.71;--rise:1%}
-[data-station=raven] [data-idx="1"]{--scale:1.42;--rise:3%}
-[data-station=raven] [data-idx="2"]{--scale:1.55;--rise:5%}
-[data-station=raven] [data-idx="3"]{--scale:1.5;--rise:3%}
-[data-station=raven] [data-idx="4"]{--scale:1.2;--rise:0%}
-.usv-take .ue-display{transform:scale(1.33) translateY(-4%)}
+.usv-shelf .ue-display{width:min(108cqw,108cqh)}
+[data-station=raven] [data-idx="0"] .ue-display{width:min(104cqw,142cqh)}
+[data-station=raven] [data-idx="4"] .ue-display{width:min(100cqw,96cqh)}
+.usv-take .ue-display{width:min(110cqw,118cqh)}
 .usv-sold .ue-art{opacity:.44;filter:grayscale(.72)}
 .usv-label{
  position:absolute;bottom:0;left:50%;transform:translateX(-50%);padding:.16cqw .4cqw;white-space:nowrap;
@@ -43,7 +37,7 @@
 [data-trade-page=trans] [data-idx="2"] .ue-art>*{filter:hue-rotate(74deg)}
 [data-trade-page=trans] [data-idx="3"] .ue-art>*{filter:hue-rotate(213deg)}
 .usv-bench,.usv-empty{
- position:absolute;left:30%;bottom:5%;width:57%;height:27%;pointer-events:none;
+ position:absolute;left:23%;bottom:5%;width:60%;height:21.5%;pointer-events:none;
  display:flex;align-items:center;justify-content:space-evenly;color:var(--u-ink);
  font:700 1.5cqw/1.3 var(--u-title);text-shadow:0 1px 2px #080615,0 0 6px #080615
 }
@@ -53,13 +47,13 @@
 #panel .usv-take small{color:var(--u-ink);font:600 1.28cqw/1.4 var(--u-title)}
 .usv-empty{bottom:2%;height:16%}
 #panel[data-station=raven] .usv-choice{width:21%;height:24%}
-#panel[data-station=raven] .usv-choice[data-idx="0"]{width:27%}
-[data-station=raven] .usv-choice{--y:32.6%}
+#panel[data-station=raven] .usv-choice[data-idx="0"]{width:24%}
+[data-station=raven] .usv-choice{--y:35.5%}
 [data-station=raven] .usv-choice[data-idx="0"]{--x:31%}
 [data-station=raven] .usv-choice[data-idx="1"]{--x:56%}
 [data-station=raven] .usv-choice[data-idx="2"]{--x:78%}
-[data-station=raven] .usv-choice[data-idx="3"]{--x:41%;--y:56.6%}
-[data-station=raven] .usv-choice[data-idx="4"]{--x:67%;--y:56.6%}
+[data-station=raven] .usv-choice[data-idx="3"]{--x:40%;--y:58.5%}
+[data-station=raven] .usv-choice[data-idx="4"]{--x:67%;--y:58.5%}
 /* Keep payment and disclosure fixed when switching previews, even on double taps. */
 .usv-quote{
  display:grid;grid-template-rows:minmax(0,1fr) 4.64cqw 3.65cqw;gap:1.06cqw;padding-bottom:4.6cqw;
@@ -100,5 +94,4 @@
  .usv-open .ue-balance{margin:0}
  .usv-odds{margin:.24cqw 0 .36cqw}
  .usv-price{font-size:1.58cqw}
- [data-station=raven] [data-idx="0"]{--scale:1.75}
 }

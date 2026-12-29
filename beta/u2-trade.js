@@ -3,16 +3,17 @@
 const U2Trade=(()=>{
  const active=()=>['merchant','antiquary','alchemy','raven'].includes(modal);
  const esc=s=>U2UI.escape(s),fmt=n=>Econ.format(n);
- const icon=k=>'<span class="ue-icon"><span data-sprite="'+esc(k)+'"></span></span>';
+ const icon=k=>k==='coin'?'<span class="ue-icon ue-coin" aria-hidden="true"></span>':
+  '<span class="ue-icon"><span data-sprite="'+esc(k)+'"></span></span>';
  const price=n=>'<span class="ue-price">'+icon('coin')+fmt(n)+'</span>';
- // Each sheet contains four columns and four rows. Only the display uses
- // large sprites. The stock, the player inventory and trade ids stay intact.
+ // The four-column sheets are built by scripts/shop-pixels. Aliases apply only to the display.
  const sprites=new Map();
  function sheet(name,keys){
-  keys.split(' ').forEach((key,i)=>sprites.set(key,'<span class="ue-display ue-'+name+'" style="background-position:'+((i%4)*100/3)+'% '+(Math.floor(i/4)*100/3)+'%"></span>'))
+  const cells=keys.split(' '),rows=cells.length/4;
+  cells.forEach((key,i)=>sprites.set(key,'<span class="ue-display ue-'+name+'" style="background-size:400% '+(rows*100)+'%;background-position:'+((i%4)*100/3)+'% '+(Math.floor(i/4)*100/(rows-1))+'%"></span>'))
  }
  sheet('wares','home flash dust bottle furyPot ironBalm whetstone compassScroll tomePlague ingot scale token box_weapon box_armor box_rune box_relic');
- sheet('relics','taboo_blood bp_axe scroll coreIron frostWood tomeShield nightCore erodeCore ingotRaw fang silk coal ore wax starSand sinew');
+ sheet('relics','taboo_blood blueprint scroll coreIron frostWood tomeShield nightCore erodeCore ingotRaw fang silk coal ore wax starSand sinew harmonica quill shell blackMail');
  sheet('equipment','sword spear sabre axe helm plate gauntlets greaves pendant ring uCrowMantle boots prismOre membrane slag chimeOre');
  sheet('arsenal','knife arcaneBlade katana tollHammer moonScythe dualRevolvers moonBow abyssGrimoire eclipseStaff arcaneChakram gem leaf tomeAstral tomeBlood tomeMirror hood');
  // Regional and unique gear may share a silhouette, never its identity or stats.
@@ -23,7 +24,8 @@ const U2Trade=(()=>{
  }))for(const k of variants.split(' '))silhouettes.set(k,base);
  function art(item){
   const k=typeof item==='object'?item.key:item;
-  return '<span class="ue-art" aria-hidden="true">'+(sprites.get(k)||sprites.get(silhouettes.get(k)||family(k))||icon(k))+'</span>'
+  const key=k.startsWith('bp_')?'blueprint':k;
+  return '<span class="ue-art" aria-hidden="true">'+(sprites.get(key)||sprites.get(silhouettes.get(k)||family(k))||icon(k))+'</span>'
  }
  // Never offer an unlabelled price while a sheet is still loading or offline.
  const readySheets=new Set(),loads=new Map();
