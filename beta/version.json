@@ -1,19 +1,19 @@
 {
   "channel": "beta",
-  "version": "0.35.0-beta.10",
-  "build": 3510,
-  "time": "2026-12-29T15:19:02.775Z",
-  "notes": "重构出征圣坛、远征规划与委托。三种模式并列，可查看入口情报、放大路线图，接单后仍可调整路线。",
+  "version": "0.35.0-beta.11",
+  "build": 3511,
+  "time": "2026-12-29T15:46:07.283Z",
+  "notes": "重构战斗界面与左侧实时搜刮，新增按键派生提示、装备短比较和手柄逐件拿取，更新地面拾取、地图、奇遇与祝福。",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "48626b0a757a5f023eb858870a932fe49899aca232af4727dcebe9d5ea2e5e03",
-      "size": 1390796
+      "sha256": "7d0a39d72a6d49f247e2b71ca71861b9c5e660b0bd049c6329590b4280ddc334",
+      "size": 1383999
     },
     {
       "path": "platform.js",
-      "sha256": "df748396d82d13cb7add5a643f2169d2339195d689a36bf2800c7d12a0f42783",
+      "sha256": "e532c0104300f03a8d9790d307391e0a37ee9e913300eaf5dfd8fe7ce07a46ce",
       "size": 13940
     },
     {
@@ -227,6 +227,36 @@
       "size": 4850
     },
     {
+      "path": "u2-hud.js",
+      "sha256": "eefe374ffad71f55fcab832f5f4e52ddafc63b7717011b6b3b2f9f80ee6b9594",
+      "size": 7125
+    },
+    {
+      "path": "u2-hud.css",
+      "sha256": "a866a5fc04d03fd7c269fb02b92acca4e9e183a8082c2c82f3f30873f938e2cd",
+      "size": 13212
+    },
+    {
+      "path": "u2-search.js",
+      "sha256": "85ce2f2e405cd977d2ce5d258f0f88b65c884a350cb6c0f6412aefb56b77956f",
+      "size": 10111
+    },
+    {
+      "path": "u2-search.css",
+      "sha256": "d5b42bd63c8b1a0c3847e91d083a2fc49fe89b086c34dca730c4e86887e031a2",
+      "size": 10986
+    },
+    {
+      "path": "u2-field.js",
+      "sha256": "968dac907b88b40013a6b3af38b6d0699e15016033efe3076c26000bb12c2cbf",
+      "size": 16597
+    },
+    {
+      "path": "u2-field.css",
+      "sha256": "0f966226596901a574375b55508585c89c6392269397841e099d30e129e4af19",
+      "size": 11963
+    },
+    {
       "path": "assets/gate/expedition.webp",
       "sha256": "2a28ccba5940605dbcb041f312fdb93c7981464eebb58f3983ba8d85e27f9249",
       "size": 1910
@@ -398,8 +428,8 @@
     },
     {
       "path": "expedition/search.js",
-      "sha256": "4fc4c9424f53cb2061d17bf85c1a6ea56c9318353741317c941f99c67896d3e7",
-      "size": 27483
+      "sha256": "a3829ec45bdf26bb7ef93e8bba9ebaaa30f41cfa930f84a34f300daa68d2e558",
+      "size": 26645
     },
     {
       "path": "expedition/travel.js",
