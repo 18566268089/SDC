@@ -1,19 +1,19 @@
 {
   "channel": "beta",
-  "version": "0.35.0-beta.6",
-  "build": 3506,
-  "time": "2026-12-29T08:02:54.027Z",
-  "notes": "重构商人、古物商、炼金师与神秘游商。买入售出分开，批卖逐组核对，修复满包兑换可能少发药剂的问题",
+  "version": "0.35.0-beta.7",
+  "build": 3507,
+  "time": "2026-12-29T11:23:43.284Z",
+  "notes": "重做营地四家商铺。绫的货架与估价柜台、墨尘的珍藏阁、薇拉的炼金室、鸦羽的黑市，支持货架选物与背包逐组勾选",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "e89ece64cfd5fcaf82640a048992044bd01fc8c0aad3aa2c0a13c604a270bb21",
-      "size": 1418466
+      "sha256": "47da884bd2fac840b021ae74aeb5867bc347079685b0952d2e868af479a9fa7b",
+      "size": 1418401
     },
     {
       "path": "platform.js",
-      "sha256": "d065b1b2299c948ab273b66dd51cbbbcf1690a4007f60a560ebadfb66303065a",
+      "sha256": "40504f7a9e318d351718b1b45aa66873be5cabf6f89f6674dca28302c99861b0",
       "size": 13939
     },
     {
@@ -158,43 +158,43 @@
     },
     {
       "path": "u2-trade.js",
-      "sha256": "03d21d2d8a703526f8f6f865d40d294f8a98de7a9e4fda11fc8d42d5cf312084",
-      "size": 7562
+      "sha256": "0088deaccfaad7dc35b0d4495042896e79bc12cca6f5c9d83b69774ce9038ebd",
+      "size": 11794
     },
     {
       "path": "u2-trade.css",
-      "sha256": "f31eb24cae0e0b1b2912c4980244b6565be47dfaa4d8b1a159ace5086bcec01c",
-      "size": 3728
+      "sha256": "468575f3a57e678a5ac0f71597820c13672760e80203da7625ac6295ecf9ea33",
+      "size": 9409
     },
     {
       "path": "u2-merchant.js",
-      "sha256": "3f2506f60cbce63fc52db8b837a7747b27f4b86fa649a1e48ed1c7a73ad4bfff",
-      "size": 12002
+      "sha256": "9f007ace97c264f32613245270c9bd2ba56cf4eb383847ba40f435d607c24ba2",
+      "size": 15831
     },
     {
       "path": "u2-merchant.css",
-      "sha256": "023d0aeac632fadf46720fdbc8daf3d21e5a02635c5aaf1fab82a21f0bf0d2c8",
-      "size": 4157
+      "sha256": "0ba315e8fdd2c469d9127e9953879556c3c781c1823ffb0c821375f9ecc0acf0",
+      "size": 10022
     },
     {
       "path": "u2-supply.js",
-      "sha256": "9e04605d4092c16a88f35a191ecf995ae5ecd7c4140cc3cd8dd65b53dceda0d6",
-      "size": 9840
+      "sha256": "b89453098d7d387538fdc106ec668fc9a5a6d917661f0c6d94864daa24fd1bde",
+      "size": 12201
     },
     {
       "path": "u2-supply.css",
-      "sha256": "3ea31dc46ea20e2c8479198ca28f38fbe5637998c0abd7822a0b058b1d2e4fea",
-      "size": 2747
+      "sha256": "ae6c95119af0e769c797357746f2c01c8c2a24584b39826cb43790a8df90a13b",
+      "size": 5872
     },
     {
       "path": "u2-curio.js",
-      "sha256": "1ec7fb0e51073a9d83c79a34e190c2aab427c2c455466a9893584ea0d3c42b30",
-      "size": 8357
+      "sha256": "2d997d7b220f361111a89da59db60ed101416e817eb967f9cea3037dcfe898b3",
+      "size": 11028
     },
     {
       "path": "u2-curio.css",
-      "sha256": "f3c61188b41adb125f8ba2bcff2333b288c8c6a99f71ed5c569ec743d334367c",
-      "size": 4075
+      "sha256": "7079755ef56416e025016a7dced0d333c2ce5be363d020005f38405224c4de7a",
+      "size": 5969
     },
     {
       "path": "config.json",
@@ -475,6 +475,51 @@
       "path": "assets/b35/arcaneChakram.png",
       "sha256": "20c51948ff6345e35b62c406ec6cd077dc58c8bb20af8234d66972fa9e111776",
       "size": 1543553
+    },
+    {
+      "path": "assets/shops/buy.webp",
+      "sha256": "184d6b4a01c600ee0a2a18ed273c05df6caae286442eb8f8ad65a78e4fe99619",
+      "size": 207464
+    },
+    {
+      "path": "assets/shops/sell.webp",
+      "sha256": "a0acec8da33ddda2e7aa1ff4bf4051ffe1c60e6705a9e52a380cf7f2f0de1b5c",
+      "size": 238720
+    },
+    {
+      "path": "assets/shops/alchemy.webp",
+      "sha256": "5599564ed6e151bd9d82bf0942a4442fa4eb807132510d21600d99fe6ed54c1c",
+      "size": 253090
+    },
+    {
+      "path": "assets/shops/curio.webp",
+      "sha256": "9fefb9301a4bdf190e91475bd93bd585912c3bd1d88bfa840cdebae0b882b29f",
+      "size": 279184
+    },
+    {
+      "path": "assets/shops/raven.webp",
+      "sha256": "fd137d582ad67160fe3076dcb18767a73a5e267f08b7c4186147f3a786839b57",
+      "size": 247602
+    },
+    {
+      "path": "assets/shops/wares.webp",
+      "sha256": "f2ef8c3eccabad1ee883a36ed5529c40f0c505bab51349f216c4f250405722cc",
+      "size": 426500
+    },
+    {
+      "path": "assets/shops/relics.webp",
+      "sha256": "150ecede288490d1ffcef8ca846d71fe8db6d0dd28639bb0fd43c26313077f3b",
+      "size": 514518
+    },
+    {
+      "path": "assets/shops/equipment.webp",
+      "sha256": "b56fa32a2dfbfbdaf872a4f0d83c75fdc7b00b8d489143385ac18234dfe45127",
+      "size": 518278
+    },
+    {
+      "path": "assets/shops/arsenal.webp",
+      "sha256": "653f9079a1f5bd7ee465ede00bee5f361be93bfa7543f800d65969ba2aa4c8eb",
+      "size": 484706
     }
   ]
 }
