@@ -1,19 +1,19 @@
 {
   "channel": "beta",
-  "version": "0.35.0-beta.12",
-  "build": 3512,
-  "time": "2026-12-29T16:09:32.226Z",
-  "notes": "重构撤离决策、寄送预览与结算战报，分列净收益、金币变化与物品去向，更新待赎原件、当前待领和远征档案。",
+  "version": "0.35.0-beta.13",
+  "build": 3513,
+  "time": "2026-12-29T16:42:22.753Z",
+  "notes": "重构无尽深渊与首领连战。清层可对照奖池和退出保底，连战常显进度与用时，结算逐项列出奖励去向和补领办法。",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "0c7dc031689d9bb6a893b26b68c0a56db023b440c5b259ce187c9082214adf7e",
-      "size": 1377120
+      "sha256": "7e7e68ad904ef98fe4bb79396607155ac7d1489004aef03bd0b7dc113aa50c96",
+      "size": 1369434
     },
     {
       "path": "platform.js",
-      "sha256": "86398c81eca6f237e3a5d59a526091541a27474417eeec4a3b27926543f654d9",
+      "sha256": "9267ddb01c7c5c98ed4722fac830c57b6b4ffb0cbda361aea93744558e8c9c6d",
       "size": 13940
     },
     {
@@ -208,8 +208,8 @@
     },
     {
       "path": "u2-gate.js",
-      "sha256": "e0d22d1d21876466cdb416cbdee334e31cdff5a84634f50d79bd1158feddb9a9",
-      "size": 14620
+      "sha256": "a69f4f3e93d1b8ffe47122884c9e88e72f8c2c59b3a133b1065128e60d99d6a7",
+      "size": 14661
     },
     {
       "path": "u2-gate.css",
@@ -275,6 +275,16 @@
       "path": "u2-report.css",
       "sha256": "79bca050bd1d12b4ede2b5075dea2920e691bad6edce243a9bed4e58953e590a",
       "size": 7483
+    },
+    {
+      "path": "u2-challenge.js",
+      "sha256": "5b141a8c1b6a85c56e552d71710399228342861422e363a4c686ec941437070a",
+      "size": 10536
+    },
+    {
+      "path": "u2-challenge.css",
+      "sha256": "8a2c2b89be8af4d7f9b8a04df0892b2f686ba9730d77dce69c0fbb8ed4157985",
+      "size": 9077
     },
     {
       "path": "u2-recovery.css",
