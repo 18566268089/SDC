@@ -1,19 +1,19 @@
 {
   "channel": "beta",
-  "version": "0.35.0-beta.2",
-  "build": 3502,
-  "time": "2026-12-28T22:05:16.538Z",
-  "notes": "九境远征阵亡保留随身金币，带入装备由牧师按离营时的营地售价保管赎回。无可用武器可免费自选救济，更新前的在途远征沿用原规则。",
+  "version": "0.35.0-beta.3",
+  "build": 3503,
+  "time": "2026-12-29T06:32:58.225Z",
+  "notes": "营地新增统一服务目录，背包支持试穿和装备对比，仓库支持跨页查找、直接穿戴和分类存入",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "6cde816daf25f0e943a523b4c9c434ab99fb0e591a169ce9e6c451fa68909194",
-      "size": 1478616
+      "sha256": "3b6578b2f3e532540ded780e97e69085db3cf304fa301d5aa76bf1a0f53d3f76",
+      "size": 1474095
     },
     {
       "path": "platform.js",
-      "sha256": "6fa9c0d41817d734b4e91bac55f995dd797526fe0f90508a2d2282da2049526c",
+      "sha256": "60f12365866cb3f0c8087744db7e2bfae1bb9dcd6bd40e22c3859c7836815847",
       "size": 13939
     },
     {
@@ -25,6 +25,56 @@
       "path": "cloud.css",
       "sha256": "023a892e82b2815d279392e41134b0e9f772eadcb52600c88270edd2d2e983ac",
       "size": 3698
+    },
+    {
+      "path": "u2-base.js",
+      "sha256": "5723e5e8fe555f413ecfe63ea9f292390faec1e4156a22793eafa36c11be067a",
+      "size": 2069
+    },
+    {
+      "path": "u2-base.css",
+      "sha256": "8603632497b73e166c42f448f85cb9a323023356490e9fda1ed2dbffda159eb1",
+      "size": 3649
+    },
+    {
+      "path": "u2-vault.js",
+      "sha256": "0f10b527b622204612c41229b3ea35ee5ad12f8092d7ffea346e8429b87f22cb",
+      "size": 14422
+    },
+    {
+      "path": "u2-vault.css",
+      "sha256": "1b695fd53713242ea70fdad52750f7bf74c07b8870528d5a46085a1238fb8ec1",
+      "size": 5783
+    },
+    {
+      "path": "u2-gear.js",
+      "sha256": "d10395de2c919393b43002faf1b2c14d3fc726ba03c6e61e8b71786a23fd23f5",
+      "size": 21391
+    },
+    {
+      "path": "u2-gear.css",
+      "sha256": "9be529de24b81cacf4221d3d5cee77951396e65a6f0383a48041f2d494caa29e",
+      "size": 11269
+    },
+    {
+      "path": "u2-bag.js",
+      "sha256": "c51a72d710c4173f836164a98bfffcdb897bf0b9db827b8be9af6fb8649c8521",
+      "size": 12236
+    },
+    {
+      "path": "u2-bag.css",
+      "sha256": "42c58338a4fee2cccf550426ed2d2442a42e7bdd8645b6ff0c4165c00740853e",
+      "size": 8911
+    },
+    {
+      "path": "u2-camp.js",
+      "sha256": "58964b04eae5d2bb9e057ec6203b1918d028662f26ef8bf670028737fe4fa933",
+      "size": 12953
+    },
+    {
+      "path": "u2-camp.css",
+      "sha256": "82b5c68db1acb4200019ab4401e1636202844a1ac575c756ee1ca1fb5b06c0ae",
+      "size": 8551
     },
     {
       "path": "config.json",
@@ -163,8 +213,8 @@
     },
     {
       "path": "expedition/recovery.js",
-      "sha256": "9ce79b20c9a507a4581ff0ebd79ad9f5d1bdbe63f022338df82de759795213a6",
-      "size": 7696
+      "sha256": "f3404635642422bfd7b3a95be3b71952d0e5a8c8804dc36097abb999d8b1895a",
+      "size": 7806
     },
     {
       "path": "expedition/river.js",
