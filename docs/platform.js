@@ -1,7 +1,7 @@
 (() => {
   const CHANNEL = 'beta';
-  const RELEASE = { version: '0.35.0-beta.16', build: 3516 };
-  const RELEASE_LOG = [{"channel":"beta","version":"0.35.0-beta.16","build":3516,"time":"2026-12-29T17:44:17.244Z","notes":"存档管理支持并排核对本机、导入文件和备份，区分云端上传与读取。版本与渠道新增更新记录及切换提示。测试版继续仅本地存档。"},{"channel":"beta","version":"0.35.0-beta.15","build":3515,"time":"2026-12-29T17:11:43.428Z","notes":"重构暂停与设置，分开音画、改键、触控布局和存档管理。支持手柄调音、触控按键预览，明确本页停写与结算重试的区别。测试版仅本地存档。"}];
+  const RELEASE = { version: '0.35.0-beta.17', build: 3517 };
+  const RELEASE_LOG = [{"channel":"beta","version":"0.35.0-beta.17","build":3517,"time":"2026-12-29T18:02:50.470Z","notes":"区分另一页更新、读档异常与保存失败。战报可先导出再重试，若另一页更新则停止写入并保留本次结果。测试版仅本地存档。"},{"channel":"beta","version":"0.35.0-beta.16","build":3516,"time":"2026-12-29T17:44:17.244Z","notes":"存档管理支持并排核对本机、导入文件和备份，区分云端上传与读取。版本与渠道新增更新记录及切换提示。测试版继续仅本地存档。"},{"channel":"beta","version":"0.35.0-beta.15","build":3515,"time":"2026-12-29T17:11:43.428Z","notes":"重构暂停与设置，分开音画、改键、触控布局和存档管理。支持手柄调音、触控按键预览，明确本页停写与结算重试的区别。测试版仅本地存档。"}];
   const CHANNEL_URLS = {
     stable: 'https://18566268089.github.io/SDC/',
     beta: 'https://18566268089.github.io/SDC/beta/'
