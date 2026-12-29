@@ -21,11 +21,6 @@ function exPriestEntry(){
  return '<div class="m5Entry">'+button(exRiskText('redeem')+' · '+n+' 件','m5-open',n>0)+
   button(exRiskText('relief'),'m5-loan',!n&&!exMercyHasWeapon())+'</div>'
 }
-function exSummaryActions(r){
- const offer=exPriestEnabled()&&r.result==='death';
- return (offer?button(exRiskText('visit'),'m5-open',true)+(!exMercyHasWeapon()?button(exRiskText('relief'),'m5-loan'):''):'')+
-  button('回到营地','back',!offer)+button('再次出征','ex-again')
-}
 // Drain the existing story chain once. The callback belongs to these dialogues
 // alone, so opening another panel or changing character cannot replay the jump.
 function exAfterSummary(next){
@@ -65,17 +60,18 @@ function exPriestDestination(q){
  return parts.join(' · ')
 }
 function exPriestItem(o,tag){
- return '<div class="m5Title"><span data-sprite="'+o.key+'"></span><div><strong style="color:'+itemColor(o)+'">'+itemName(o)+'</strong>'+
+ return '<div class="m5Title"><span data-sprite="'+o.key+'"></span><div><strong style="color:'+itemColor(o)+'">'+U2UI.escape(itemName(o))+'</strong>'+
   '<small>'+tag+' · '+gearTiers[o.tier||0].label+' · '+tiers[o.grade][0]+(o.unique?' · 暗金':'')+(o.locked?' · 已锁定':'')+' · #'+o.id+'</small></div></div>'+
   '<div class="m5Stats">'+gearStat(o)+'　评分 '+gearScore(o)+'　'+o.w+' × '+o.h+' 格'+modInfo(o)+'</div>'
 }
 function exPriestTabs(view){
- const tab=(key,name)=>'<button type="button" data-do="m5-'+key+'" aria-pressed="'+(key===view.tab)+'">'+exRiskText(name)+'</button>';
- return '<header><strong>🕯 牧师 · 赛拉斯</strong><nav>'+tab('open','redeem')+tab('loan','relief')+tab('build','rebuild')+'</nav>'+
+ const tab=(key,name)=>'<button type="button" class="u2-tab" data-do="m5-'+key+'" aria-pressed="'+(key===view.tab)+'">'+exRiskText(name)+'</button>';
+ return '<header>'+U2UI.heading('牧师 · 赛拉斯')+'<nav>'+tab('open','redeem')+tab('loan','relief')+tab('build','rebuild')+'</nav>'+
   '<span>可用金币　<b>'+Econ.format(campGold())+'</b></span></header>'
 }
 function exPriestBill(q){
- return '<div class="m5Bill">'+(q.ok?'<b>支付 '+Econ.format(q.total)+' 金</b>　剩余 '+Econ.format(q.after)+' 金<br><span class="m5Dest">放入'+exPriestDestination(q)+'</span>':
+ return '<div class="m5Bill">'+(q.ok?'<div>支付 <b>'+Econ.format(q.total)+' 金</b></div><div>支付后余 <b>'+Econ.format(q.after)+' 金</b></div>'+
+  '<div class="m5Dest">放入 <b>'+exPriestDestination(q)+'</b></div>':
   '<span class="m5Warn">'+q.error+'</span>')+'</div>'
 }
 function exPriestList(view){
@@ -95,7 +91,7 @@ function exPriestList(view){
  const list=rows.slice(start,start+EX_PRIEST_PAGE).map(r=>{
   const g=r.item;
   return '<button type="button" data-do="m5-item-'+g.id+'" aria-pressed="'+(o.id===g.id)+'"><span data-sprite="'+g.key+'"></span>'+
-   '<span><b style="color:'+itemColor(g)+'">'+itemName(g)+'</b><small>'+label(r)+' · 评分 '+gearScore(g)+' · #'+g.id+'</small></span>'+
+   '<span><b style="color:'+itemColor(g)+'">'+U2UI.escape(itemName(g))+'</b><small>'+label(r)+' · 评分 '+gearScore(g)+' · #'+g.id+'</small></span>'+
    '<em>'+Econ.format(r.fee)+' 金</em></button>'
  }).join('');
  const pages=n>EX_PRIEST_PAGE?'<div class="m5Pages">'+button('上一页','m5-prev',false,!start)+
@@ -110,7 +106,7 @@ function exPriestList(view){
 }
 function exPriestLoans(view){
  const q=exMercyQuote();
- if(!q.ok)return '<div class="m5Empty"><strong>'+q.error+'</strong><p>'+exRiskText('loan')+'</p>'+
+ if(!q.ok)return '<div class="m5Empty"><strong>'+U2UI.escape(q.error)+'</strong><p>'+exRiskText('loan')+'</p>'+
   button('查看行囊','m5-bag',true)+(npcRebuilt('vault')?button('前往仓库','m5-vault'):'')+'</div>';
  if(!q.keys.includes(view.key))view.key=q.keys[0];
  const list=q.keys.map(k=>'<button type="button" data-do="m5-pick-'+k+'" aria-pressed="'+(view.key===k)+'">'+
@@ -121,15 +117,28 @@ function exPriestLoans(view){
   '</strong><small>'+(q.reclaimId?'取回原件 · 未开放仓库':'最高已解锁')+' · '+worldTiers[q.tier].short+' · 普通</small></div></div><p>'+w.hookDesc+'</p><p>'+exRiskText('loan')+'</p></div>'+
   '<div class="m5Bill">免费 · 不消耗金币或待赎装备</div>'+button((q.reclaimId?'取回':'领取')+w.name,'m5-take',true)+'</section></div>'
 }
+// Read the exact one-use offer. Never recompute its placements or issue another quote here.
+function exPriestManifest(q){
+ const byId=new Map(exProfile.priest.map(r=>[r.item.id,r]));
+ return '<strong>历次共 '+q.count+' 件</strong><div class="m5Manifest">'+q.placements.map(({itemId,where})=>{
+  const entry=byId.get(itemId);
+  return '<div><span>'+U2UI.escape(itemName(entry.item))+' · #'+itemId+'</span><b>'+Econ.format(entry.fee)+' 金</b><em>'+
+   (where==='bag'?'行囊':'仓库')+'</em></div>'
+ }).join('')+'</div>'
+}
 function exPriestReview(review){
  const q=review.quote,key=review.weapon,all=q.id==='all';
  const title=key?(q.reclaimId?'取回原有救济武器':'确认领取救济武器'):all?exRiskText('review_all'):'确认赎回原件';
- const name=key?catalog[key][1]:all?'历次共 '+q.count+' 件':itemName(review.item)+' · #'+q.id;
- const info=key?'<p>'+worldTiers[q.tier].short+' · 普通 · 免费</p><p>'+exRiskText('loan')+'</p>':
-  exPriestBill(q)+'<small>'+exRiskText('cash_hint')+' 取回后不会自动替换现有穿戴。</small>';
- return '<div class="m5Confirm"><div class="sub">牧师 · 赛拉斯</div><h2>'+title+'</h2><div class="gOrnament"></div>'+
-  '<strong>'+name+'</strong>'+info+'<div>'+button('取消','m5-cancel')+
-  button(key?(q.reclaimId?'免费取回并装备':'免费领取并装备'):'确认支付 '+Econ.format(q.total)+' 金','m5-confirm',true)+'</div></div>'
+ const id=key?q.reclaimId:q.id;
+ const subject=all?exPriestManifest(q):'<span data-sprite="'+(key||review.item.key)+'"></span><strong>'+
+  U2UI.escape(key?catalog[key][1]:itemName(review.item))+'</strong><small>'+
+  (key?worldTiers[q.tier].short+' · 普通':'牧师保管')+(id?' · 原件编号 #'+id:'')+'</small>';
+ const info=key?'<b>免费 · 直接装备</b><p>'+exRiskText('loan')+'</p>':
+  exPriestBill(q)+'<p>'+exRiskText('cash_hint')+'<br>取回后不会自动替换现有穿戴。</p>';
+ return '<header>'+U2UI.heading(title)+'<span>牧师 · 赛拉斯</span></header>'+
+  '<div class="m5Columns m5Confirm"><section>'+subject+'</section><section>'+info+'</section></div>'+
+  '<footer>'+button('取消','m5-cancel')+
+  button(key?(q.reclaimId?'免费取回并装备':'免费领取并装备'):'确认支付 '+Econ.format(q.total)+' 金','m5-confirm',true)+'</footer>'
 }
 function exPriestHTML(){
  const v=exPriestView;
@@ -146,7 +155,7 @@ function exPriestPaint(focus=''){
  const selected=node.querySelector('.m5List [aria-pressed=true]');
  const target=(focus&&node.querySelector('[data-do="'+focus+'"]'))||node.querySelector('[data-do="m5-cancel"]')||selected||node.querySelector('.primary:not(:disabled)');
  if(selected)selected.scrollIntoView({block:'nearest'});
- if(target&&(gpState.connected||focus||gpState.focusEl)){
+ if(target&&(gpState.connected||focus||gpState.focusEl||exPriestView?.review)){
   gpSetFocus(target);target.focus({preventScroll:true})
  }
 }
@@ -154,6 +163,26 @@ function exPriestRefresh(focus=''){
  const node=el('panel');
  node.innerHTML=exPriestHTML();
  exPriestPaint(focus)
+}
+// The selected row and its action stay adjacent for keyboard and pad,
+// even when a nearby header tab is a shorter screen-space jump.
+function exPriestMove(dx,dy){
+ if(dy&&exPriestView?.review){
+  const list=el('panel').querySelector('.m5Manifest');
+  if(list&&list.scrollHeight>list.clientHeight){
+   list.scrollTop+=dy*list.clientHeight*.7;
+   return true
+  }
+ }
+ if(!dx||dy||exPriestView?.review)return false;
+ const node=el('panel'),row=node.querySelector('.m5List [aria-pressed=true]');
+ const action=node.querySelector('.m5Columns .btn.primary:enabled');
+ if(!row||!action)return false;
+ const current=gpEnsureFocus();
+ if(dx>0&&current===row)gpSetFocus(action);
+ else if(dx<0&&current===action)gpSetFocus(row);
+ else return false;
+ return true
 }
 function exPriestBack(){
  const v=exPriestView;

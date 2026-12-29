@@ -105,19 +105,10 @@ function exDrawExits(){
   rect(q.x-w/2-4,y-10,w+8,14,'#0b182cdb');c.fillStyle=col;c.fillText(str,q.x,y);c.restore()
  }
 }
-function exRetreatHTML(){
- const q=exExitAt(),near=exNearestExit();
- const scroll=!mode&&p.bag.some(o=>o.kind==='return');
- return '<div class="sub">第 '+cycle+' 夜　 / 　王印 '+trip.ex.seals+'</div><h2>选择撤离方式</h2>'+
-  '<div class="note">'+exExitHint(near)+'。守住光圈 '+exCfg('core').exitSeconds[mode]+' 秒后可以回营或深入。裂隙需抵御追兵。<br>'+
-  (mode?'困难和地狱不能原路返回或使用回城卷轴。':'原入口读秒后直接回营。卷轴施法时移动或受击会中断。')+'</div>'+
-  button('标记最近出口','ex-pin',!q)+(q?button('启动撤离','ex-start',true,!!activeRift):'')+
-  (!mode?button('使用回城卷轴','ex-scroll',false,!scroll||!!activeRift||!!trip.ex.exit):'')+button('继续探索','back')
-}
 function exOpenDock(kind){
  exDock={kind,ids:[],shipping:false};panel('exDock')
 }
-function exPack(items){
+function exPack(items,layout=null){
  const {shipWidth:w,shipHeight:h}=exCfg('core');
  // Tiny hold: exact fit with both orientations. Never rotate actual cargo here.
  const place=(i,mask)=>{
@@ -126,7 +117,10 @@ function exPack(items){
   for(const [u,v] of [[a.w,a.h],[a.h,a.w]])for(let y=0;y<=h-v;y++)for(let x=0;x<=w-u;x++){
    let m=0;
    for(let j=0;j<v;j++)m|=((1<<u)-1)<<((y+j)*w+x);
-   if(!(mask&m)&&place(i+1,mask|m))return true
+   if(!(mask&m)&&place(i+1,mask|m)){
+    if(layout)layout[i]={x,y,w:u,h:v};
+    return true
+   }
   }
   return false
  };
@@ -136,21 +130,6 @@ function exQuote(){
  const cfg=exCfg('core'),items=p.bag.filter(o=>exDock.ids.includes(o.id)),value=exValue(items);
  const fee=items.length?max(Econ.gold(cfg.shipMin),Econ.active?Econ.scaleRate(value,cfg.shipRate,true):Math.ceil(value*cfg.shipRate)):0;
  return {items,value,fee,valid:items.length===exDock.ids.length&&items.every(exCargoShip)&&exPack(items)&&p.gold>=fee}
-}
-function exDockHTML(){
- const x=trip.ex,cfg=exCfg('core'),q=exQuote();
- const title='<div class="sub">'+(exDock.kind==='rift'?'裂隙稳定':'出口安全')+'　 / 　第 '+cycle+' 夜　 · 　王印 '+x.seals+'</div>';
- if(!exDock.shipping)return title+'<h2>此刻回营，还是再走一夜？</h2>'+
-  '<div class="note">回营可兑现 '+x.seals+' 枚王印。深入保留祝福与随身物品，下一夜敌人更强，收益提高。两种选择都会留下本图未取物品。</div>'+
-  button('带回战利品 · 回营','ex-home',true)+button('直接深入 · 1 王印','ex-deep',false,!x.seals)+
-  button('选择寄送后深入 · 1 王印','ex-ship',false,!x.seals)+button('留下探索','ex-cancel');
- const rows=p.bag.filter(exCargoShip).map(o=>{
-  const sel=q.items.includes(o),warn=exCargoBeforeShip(o);
-  return button((sel?'✓ ':'')+o.name+' ×'+o.count+'　'+o.w+'×'+o.h+'　估值 '+Econ.format(price(o))+(warn?'<small>'+warn+'</small>':''),'ex-pick-'+o.id,sel,!sel&&!exPack(q.items.concat(o)))
- }).join('');
- return title+'<h2>寄送至营地 · '+cfg.shipWidth+'×'+cfg.shipHeight+'</h2><div class="note">仅可寄送行囊内合规物品，寄走后不计随身带回。仓满转待领。<br>已选 '+q.items.length+' 组 · 估值 '+Econ.format(q.value)+' · 运费 '+Econ.format(q.fee)+' 金 · 余 '+Econ.format(p.gold-q.fee)+' 金</div>'+
-  button('确认寄送并深入 · 1 王印','ex-deep',true,!q.valid||!q.items.length)+button('取消寄送','ex-reset')+
-  '<div class="eventChoices">'+(rows||'没有可寄送物品')+'</div>'
 }
 function exDescribe(o,n=o.count){
  return {name:o.name,key:o.key,grade:o.grade,count:n,value:price({...o,count:n}),...(Econ.active?{itemId:o.id}:{})}
@@ -260,6 +239,9 @@ function exTreasureOutcomes(log,r){
  return counts
 }
 function exSettleLedger(r,x,order,first){
+ // A later claim must not retroactively turn a full vault into a direct delivery.
+ const waiting=new Set(exProfile.pending.map(o=>o.id));
+ r.shipped=r.shipped.map(o=>({...o,pending:waiting.has(o.itemId)}));
  // Contract rewards are receivables. A seal's coins become spendable only
  // when deposited. Later claims, sales and vault transfers never rewrite this report.
  const credited=r.rewards.reduce((n,o)=>n+(o.key==='coin'&&!o.pending?o.count:0),0);
@@ -328,54 +310,6 @@ function exFinish(win,reason){
   if(exProfile.last?.ledgerVersion===1)el('weaponUnlock').hidden=true; // unlocks are listed on the report
   panel('summary');return !exRetry
  }finally{exBusy=false}
-}
-function exList(rows,format){
- return rows.slice().sort((a,b)=>b.grade-a.grade||b.value-a.value).map(o=>(format?format(o):'')+o.name+
-  (Econ.active&&o.key==='coin'?'':' ×'+Econ.format(o.count))+'　'+Econ.format(o.value)+' 金').join('<br>')||'无'
-}
-function exLedgerHeader(r){
- const dead=r.result==='death',fmt=Econ.format,sign=n=>(n>0?'+':'')+fmt(n);
- // Compare the fresh part of each physical stack. Coins already have their
- // own column and a mixed stack's carried-in units do not compete for best find.
- const fresh=r.retained.map(o=>({...o,value:Econ.ratio(o.value,o.fresh,o.count)}))
-  .concat(r.shipped.map(o=>({...o,value:o.fresh,where:'已寄送'})));
- const best=fresh.filter(o=>o.key!=='coin'&&o.value>0).sort((a,b)=>b.value-a.value)[0];
- const highlight=r.highlight==='first'?'首次带回 · '+catalog[r.firstSpecial][1]:
-  r.highlight==='wealth'?'千万收获 · 安全撤离':r.highlight==='record'?'单次带回价值刷新纪录':'';
- const metric=(label,amount)=>'<span>'+label+' <b>'+amount+' 金</b></span>';
- return '<div class="note exLedger"><div class="exIncome">'+
-  metric(dead?'保住的新收获估值':'新收获估值',fmt(r.lootVal))+metric('净收益',sign(r.net))+metric('可用金币变化',sign(r.cashDelta))+'</div>'+
-  (highlight?'<strong class="exHighlight">✦ '+highlight+'</strong><br>':'')+
-  (dead?r.riskVersion?exRiskReportLine(r):'实际损失 '+fmt(r.loss)+' 金　·　未兑现 '+(r.earned-r.spent)+' 印　·　'+(exPriestEnabled()?exRiskText('past_gear'):'保住原装')+' '+r.protected+' 件<br>':'')+
-  (best?'最高价值实物 · '+best.name+'　'+fmt(best.value)+' 金　·　'+best.where+'<br>':'')+
-  '随身 '+fmt(r.value)+' ＋ 已寄 '+fmt(exTotal(r.shipped))+' ＋ 奖励 '+fmt(r.reward)+' − 出发 '+fmt(r.start)+'<br>'+
-  '王印　获得 '+r.earned+'　深入消耗 '+r.spent+'　兑现 '+r.redeemed+'　·　区域首领 '+r.seats+'/4'+(r.promotion?' · 新世界阶已解锁':'')+
-  (r.order?'<br>'+r.order:'')+'</div>'
-}
-function exSummaryHTML(r){
- const dead=r.result==='death',net=(r.net>0?'+':'')+Econ.format(r.net);
- if(exRetry)return '<h2>结算已生成 · 尚未写入</h2><div class="note">请保留本页并释放存储空间。重试只保存本次结果，不会重复发奖。</div>'+button('重试保存','ex-retry',true)+button('导出当前进度','ex-download');
- const ledger=r.ledgerVersion===1;
- const best=!ledger&&[...r.retained.filter(o=>o.fresh),...r.shipped.filter(o=>o.fresh)].sort((a,b)=>b.value-a.value)[0];
- const pending=exProfile.pending.length;
- return '<div class="sub">'+worldTiers[r.wt].short+' · '+modes[r.mode].name+'　 / 　第 '+r.cycle+' 夜　'+r.stage+' · '+expedition.zones[r.zone][0]+'</div>'+
-  '<h2>'+(dead?'阵亡 · '+r.reason:r.reason+' · 撤离成功')+'</h2>'+
-  (ledger?exLedgerHeader(r):'<div class="note"><strong style="color:'+(r.net<0?'#ffa48c':'#94f3c3')+'">净收益 '+net+' 金</strong>　最高 +'+Econ.format(exProfile.bestNet)+'　·　新收获估值 '+Econ.format(r.lootVal)+'<br>'+
-  (dead?'丢失 '+Econ.format(r.loss)+' 金 · 未兑现 '+(r.earned-r.spent)+' 印 · '+(exPriestEnabled()?exRiskText('past_gear'):'保住原装')+' '+r.protected+' 件<br>':'')+
-  '随身 '+Econ.format(r.value)+' ＋ 已寄 '+Econ.format(exTotal(r.shipped))+' ＋ 奖励 '+Econ.format(r.reward)+' − 出发 '+Econ.format(r.start)+'<br>'+
-  '王印　获得 '+r.earned+'　深入 −'+r.spent+'　兑现 '+r.redeemed+'　·　区域首领 '+r.seats+'/4'+(r.promotion?' · 新世界阶已解锁':'')+'<br>'+r.order+'</div>')+
-  (M5_ENABLED&&Econ.active?'<small class="risk">'+(!r.riskVersion?exRiskText('past')+' · ':'')+exRiskText('next')+' · '+exRiskPreview()+'</small><br>':'')+
-  exSummaryActions(r)+(pending?button('入仓待领 ×'+pending,'ex-claim'):'')+
-  '<div class="note">'+duration(r.elapsed)+' · 探索 '+r.areas.length+' 区 · 搜索 '+r.searched+' 箱 · 普通 '+r.regular+' / 精英 '+r.elite+' / 首领 '+r.earned+
-  '<br>经验 +'+r.xp+' · 武器熟练 +'+r.mastery+(r.unlocked.length?' · 解锁 '+r.unlocked.map(k=>weaponFamilies[k].name).join('、'):'')+
-  (best?'<br>最高价值收获 · '+best.name+'　'+Econ.format(best.value)+' 金':'')+
-  (dead&&r.riskVersion?exRiskDetails(r):'')+
-  (dead?'<details'+(ledger&&mobile?'':' open')+'><summary>'+(r.riskVersion?exRiskText('lost'):'实际损失')+' · '+Econ.format(r.loss)+' 金</summary>'+exList(r.lost)+'</details>':'')+
-  '<details><summary>保留资产 · 穿戴、行囊与保险匣</summary>'+exList(r.retained,o=>o.where+(o.fresh?' · 新 '+Econ.format(o.fresh):'')+'　')+'</details>'+
-  '<details><summary>寄送、王印与收支明细</summary>随身金币 '+Econ.format(r.initialGold)+' → '+Econ.format(r.gold)+' · 售出 '+Econ.format(r.sales)+' · 购入 '+Econ.format(r.purchases)+' · 消耗估值 '+Econ.format(r.used)+' · 寄费 '+Econ.format(r.fees)+
-  (ledger?'<br>结算时王印金币已入仓 '+Econ.format(r.credited)+' 金'+(r.orderValue?' · 委托待领估值 '+Econ.format(r.orderValue)+' 金（含金币 '+Econ.format(r.orderGold)+'）':'')+
-    '<br>已寄新货 '+Econ.format(r.shipped.reduce((n,o)=>n+o.fresh,0))+' 金 · 历史最高净收益 '+Econ.format(exProfile.bestNet)+' 金':'')+
-  '<br>寄送<br>'+exList(r.shipped)+'<br>王印奖励<br>'+exList(r.rewards,o=>(o.pending?'结算时待领 · ':'')+(o.milestone?o.milestone+' 印档 · ':'基础 · '))+'</details></div>'
 }
 function exAction(raw){
  if(!raw.startsWith('ex-'))return false;
@@ -470,7 +404,8 @@ function exValidate(s,valid,num,int,item){
   if(r.ledgerVersion!==undefined||r.cashDelta!==undefined){
    const lines=[...r.retained,...r.shipped,...r.lost,...r.rewards,...(r.held||[])],win=r.result==='extract';
    valid(modern&&r.ledgerVersion===1&&ids(lines)&&lines.every(o=>o.key!=='coin'||o.count===o.value)&&
-    r.shipped.every(shipment)&&r.retained.every(o=>int(o.fresh,0,o.count)&&['保险匣','穿戴','行囊'].includes(o.where))&&
+    r.shipped.every(o=>shipment(o)&&(o.pending===undefined||typeof o.pending==='boolean'))&&
+    r.retained.every(o=>int(o.fresh,0,o.count)&&['保险匣','穿戴','行囊'].includes(o.where))&&
     r.rewards.every(o=>typeof o.pending==='boolean')&&funds(r,['orderValue','orderGold','credited','fees','sales','purchases','used'])&&
     int(r.cashDelta,-moneyMax,moneyMax)&&r.orderGold<=r.orderValue&&
     r.value===exTotal(r.retained)&&r.reward===exTotal(r.rewards)+r.orderValue&&
