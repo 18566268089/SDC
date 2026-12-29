@@ -132,12 +132,14 @@ window.U2System=(()=>{
   else if(!pane().contains(document.activeElement))U2UI.focus(by('back'))
  }
  function after(){
+  U2Failures.protect();
   if(modal==='cloud'||modal==='github'){cloudReady(el('cloudBody'));return}
   const focus=modal!=='update'?'pause':updateState.confirm?'updCancel':history?'ul-history':'ul-current';
   if(!by(focus)?.disabled)U2UI.focus(by(focus))
  }
  function command(key){
   if(!active())return false;
+  if(U2Failures.stop(key))return true;
   if(modal==='update'){
    if(updateState.status==='downloading')return true;
    if(key==='ul-current'||key==='ul-history'){history=key==='ul-history';panel('update');return true}

@@ -14,16 +14,12 @@ const U2Pause=(()=>{
  const version=()=>{const v=window.sdcPlatform.getVersionInfo();return channelName+' v'+esc(v.version)+(v.source==='hot'?' · 已热更':'')};
  const cloud=()=>gmMode||LOCAL_ONLY_SAVES?'':btn('cloud','云存档','',saveSuspended());
  const update=()=>btn('checkupdate','版本与渠道'+(updateState.hasUpdate?' <i>新</i>':''));
- const collision=()=>!readyToSave&&/另一标签页|活动槽已由其他页面修改/.test(saveError);
  let section='audio',guide='keyboard',rootFocus='back',prefFocus='uk-audio',binding='KeyJ',sync=false,fromPause=false;
  function before(next){
   if(next==='pause'&&!modal&&pauseView==='root'){section='audio';rootFocus='back';prefFocus='uk-audio';sync=false}
   if(next==='help'&&modal!=='help')guide=gpState.connected?'gamepad':mobile?'touch':'keyboard';
   if(next==='retreat')fromPause=modal==='pause';
-  if(next!=='pause'||!collision())sync=false
- }
- function conflict(){
-  return '<div class="uk-sync" role="alert"><b>本页已停止保存</b><span>另一页更新了进度</span>'+btn('uk-sync','查看同步提示')+'</div>'
+  if(next!=='pause'||!saveError)sync=false
  }
  function notice(){
   const warning=el('ukWarning');
@@ -32,22 +28,24 @@ const U2Pause=(()=>{
   if(!n)return;
   n.classList.toggle('bad',!!saveError);
   const save=by('save');
-  if(save)save.disabled=saveSuspended()||collision();
+  if(save){
+   save.disabled=saveSuspended()||!readyToSave;
+   save.textContent=saveError&&readyToSave?'重试保存':'立即保存'
+  }
   const alert=n.querySelector('.uk-sync');
-  if(collision()&&!alert)n.insertAdjacentHTML('beforeend',conflict());
-  if(!collision())alert?.remove();
-  if(n.querySelector('#saveText'))el('saveText').hidden=collision();
+  if(saveError){
+   if(alert)alert.outerHTML=U2Failures.banner();
+   else n.insertAdjacentHTML('beforeend',U2Failures.banner())
+  }else alert?.remove();
+  if(n.querySelector('#saveText'))el('saveText').hidden=!!saveError;
+  for(const cmd of ['confirm','cloud']){
+   const b=by(cmd);
+   if(b)b.disabled=U2Failures.blocked()||cmd==='cloud'&&saveSuspended()
+  }
   if(saveError)archiveMessage('')
  }
  function status(){
   return '<div id="ukNotice"><span id="saveText">'+esc(saveStatus())+'</span>'+archive+'</div>'
- }
- function conflictPage(){
-  pane().classList.add('uk-conflict');
-  return head('本页已停止保存','多标签页　/　进度冲突')+
-   '<div class="uk-split"><section><h3>本机进度</h3><p>另一页更新了进度。</p><p class="uk-warn">本页的写入已停止。</p></section>'+
-   '<section><h3>先核对另一页</h3><p>切换到另一页，确认那里保存的是要保留的进度。</p><p>确认后再刷新本页，读取最新的本机存档。</p>'+
-   '<p class="uk-warn">刷新会丢弃本页尚未保存的内容。</p></section></div><footer>'+btn('uk-dismiss','返回上一页','uk-primary')+'</footer>'
  }
  function overview(){
   const ab=abyss,br=bossRush,pts=available(),run=ab||br;
@@ -79,7 +77,7 @@ const U2Pause=(()=>{
    '测试版仅本地存档。更换设备或清理数据前，请先导出存档。':'可导入 v0.6 至 v0.'+SAVE_VERSION+' 存档。';
   return U2System.storage(hasBackup)+'<p>'+details+'</p>'+
    '<div class="uk-tools">'+(gmMode?btn('gmconsole','GM 指令台'):
-   btn('export','导出存档','',lock)+btn('import','导入存档','',lock)+cloud()+
+   btn('export','导出存档','',lock||U2Failures.kind()==='read')+btn('import','导入存档','',lock)+cloud()+
    (hasBackup?btn('undo','恢复备份','',lock):''))+(desktop()?btn('savesdir','存档目录'):'')+'</div>'+
    (gmMode?'':'<div class="uk-reset"><small>清空后无法撤销</small>'+btn('confirm','重置存档','uk-warn')+'</div>')
  }
@@ -96,7 +94,7 @@ const U2Pause=(()=>{
  }
  function show(){
   pane().classList.add('uk',pauseView==='settings'?'uk-settings':'uk-root');
-  if(sync&&collision())return conflictPage();
+  if(sync&&saveError)return U2Failures.details();
   return pauseView==='settings'?settings():overview()
  }
  const slotLabel=k=>({KeyQ:'Q 槽技能',KeyE:'E 槽技能',KeyR:'R 槽技能 / 转向'})[k]||keySlots[k];
@@ -149,7 +147,14 @@ const U2Pause=(()=>{
    if(['uk-audio','uk-storage'].includes(raw)){
     section=raw.slice(3);prefFocus=raw;panel('pause');return true
    }
-   if(raw==='uk-sync'||raw==='uk-dismiss'){sync=raw==='uk-sync';panel('pause');return true}
+   if(raw==='uk-sync'||raw==='uk-dismiss'){
+    sync=raw==='uk-sync';
+    panel('pause');if(!sync)U2UI.focus(by('uk-sync'));return true
+   }
+   if(raw==='uk-recover'){
+    sync=false;pauseView='settings';section='storage';prefFocus='uk-storage';rootFocus='pview-settings';
+    panel('pause');return true
+   }
    if(pauseView==='root'){
     if(raw==='pview-settings'){section='audio';prefFocus='uk-audio'}
     if(['pview-settings','pview-codex','attributes','inventory','tree','camp','retreat','cloud','checkupdate'].includes(raw))rootFocus=raw
@@ -169,7 +174,7 @@ const U2Pause=(()=>{
   let focus;
   if(modal==='pause'){
    const root=pauseView==='root';
-   focus=sync?'uk-dismiss':root?rootFocus:prefFocus;
+   focus=sync?(by('save')?'save':'uk-dismiss'):root?rootFocus:prefFocus;
    if(root)by(rootFocus)?.setAttribute('aria-current','true')
   }else if(modal==='controls')focus='bind-'+(waitingKey||binding);
   else if(modal==='help')focus='uk-'+guide;

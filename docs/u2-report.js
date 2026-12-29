@@ -141,12 +141,7 @@ const U2Report=(()=>{
   const dead=r.result==='death',offer=exPriestEnabled()&&dead,n=exProfile.pending.length;
   pane().classList.add('ur-report');
   if(dead)pane().classList.add('ur-death');
-  if(exRetry){
-   pane().classList.add('ur-retry');
-   return heading('结算尚未写入','第 '+r.cycle+' 夜','请保留本页')+
-    '<div role="alert"><h3>本次结果已生成</h3>请释放存储空间后重试。重试只保存本次结果，不会重复发奖。</div>'+
-    '<footer>'+btn('ex-download','导出当前进度')+btn('ex-retry','重试保存','primary')+'</footer>'
-  }
+  if(exRetry)return U2Failures.receipt(r);
   const historical=!r.riskVersion&&M5_ENABLED&&Econ.active;
   const tabs={items:dead?'遗失与保留':'物品去向',account:'收支明细',stats:'战绩',pending:'当前待领'+(n?' · '+n:'')};
   const read={items,account,stats,pending:arrivals};
@@ -203,6 +198,9 @@ const U2Report=(()=>{
  function active(){return (current()||modal==='chronicle')&&pane().classList.contains('ur-report')}
  function after(){
   const box=pane(),detail=box.querySelector('.ur-detail');
+  if(box.classList.contains('ur-retry')){
+   focus='';pos=0;U2UI.focus(box.querySelector('.primary:enabled'));return
+  }
   fillArt(box);
   if(detail)detail.scrollTop=pos;
   const previous=focus&&[...box.querySelectorAll('[data-do]')].find(b=>b.dataset.do===focus);

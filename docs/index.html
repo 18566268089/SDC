@@ -1458,6 +1458,7 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
 <link rel="stylesheet" href="./u2-pause.css?v=3516">
 <link rel="stylesheet" href="./u2-layout.css?v=3516">
 <link rel="stylesheet" href="./u2-system.css?v=3516">
+<link rel="stylesheet" href="./u2-failures.css?v=3517">
 </head>
 <body>
 <main id="game" aria-label="烬月城 守夜人">
@@ -1887,6 +1888,7 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
 <script src="./u2-pause.js?v=3516"></script>
 <script src="./u2-layout.js?v=3516"></script>
 <script src="./u2-system.js?v=3516"></script>
+<script src="./u2-failures.js?v=3517"></script>
 <script>
 'use strict';
 if(!window.sdcPlatform||window.sdcPlatform.channel!==document.documentElement.dataset.channel){
@@ -1900,7 +1902,7 @@ const missingUI=typeof U2UI==='undefined'||typeof U2Bag==='undefined'||typeof U2
  typeof U2Trade==='undefined'||typeof U2Merchant==='undefined'||typeof U2Curio==='undefined'||typeof U2Supply==='undefined'||typeof U2Codex==='undefined'||
  typeof U2Gate==='undefined'||typeof U2Orders==='undefined'||typeof U2Hud==='undefined'||typeof U2Search==='undefined'||typeof U2Field==='undefined'||
  typeof U2Dock==='undefined'||typeof U2Report==='undefined'||typeof U2Challenge==='undefined'||
- typeof U2Pause==='undefined'||typeof U2Layout==='undefined'||typeof U2System==='undefined';
+ typeof U2Pause==='undefined'||typeof U2Layout==='undefined'||typeof U2System==='undefined'||typeof U2Failures==='undefined';
 if(missingUI||typeof Econ==='undefined'||typeof Econ.mercy!=='function'||Econ.enabled!==(window.sdcPlatform.channel==='beta')||
  window.sdcPlatform.economyVersion!==Number(Econ.enabled)||!window.__SDC_DATA__?.expedition?.expedition_rules||
  (Econ.enabled&&(!Econ.validate(window.__SDC_DATA__)||typeof ecoModeFor!=='function'||typeof economyTrade!=='function'))||
@@ -22163,6 +22165,7 @@ function astrologerHTML(){
   '</div>'+button('返回长街','back')
 }
 function panel(k,entry){
+ if(exRetry&&modal==='summary'&&k!=='summary')return;
  if(LOCAL_ONLY_SAVES&&(k==='cloud'||k==='github'))return;
  if(exHeartPlaying()&&k!==modal)exHeartReset();
  if(k==='recovery'&&(!exPriestEnabled()||!exPriestView||exRetry))return;
@@ -22599,7 +22602,11 @@ el('panel').onclick=e=>{
  if(cmd==='undo'&&modal==='pause'){try{showImport(localStorage.getItem(BACKUP_KEY),'backup')}catch{archiveMessage('备份不可用，当前进度已保留。',true)}return}
  if(cmd==='applysave'&&modal==='import'){installSave();return}
  if(cmd==='save'&&modal==='pause'){
-  if(!saveGame({forceDisk:true})){archiveMessage(saveSuspended()?challengeSaveNote:saveError||'当前无法保存进度。',true);return}
+  if(!saveGame({forceDisk:true})){
+   if(!saveError)archiveMessage(saveSuspended()?challengeSaveNote:'当前无法保存进度。',true);
+   return
+  }
+  if(el('panel').classList.contains('uk-conflict'))panel('pause');
   const st='进度已保存　'+new Date(saveTime).toLocaleTimeString('zh-CN',{hour12:false});
   if(el('saveText')){el('saveText').textContent=st;archiveMessage('')}else archiveMessage(st);
   sound('pack');return
@@ -23179,7 +23186,7 @@ function saveStatus(){
  return saveError||((saveSuspended()?'上次存档　':gmMode?'GM 独立存档　':ECONOMY_ENABLED&&!Econ.active?'本局沿用旧制 · 本机存档　':LOCAL_ONLY_SAVES?'仅本地存档　':'本地自动存档　')+(saveTime?new Date(saveTime).toLocaleTimeString('zh-CN',{hour12:false}):'准备中'))
 }
 function saveNotice(error=''){
- saveError=error;el('saveWarning').hidden=!error;el('saveWarning').textContent=error;
+ saveError=error;U2Failures.changed();
  if(el('saveText'))el('saveText').textContent=saveStatus();
  if(el('ukNotice')||el('ukWarning'))U2Pause.notice()
 }
@@ -23211,6 +23218,7 @@ function downloadProgress(){
  const link=document.createElement('a'),url=URL.createObjectURL(file);
  link.download=(BETA_SAVES?'Ember-beta-v0.':'Ember-v0.')+data.version+'-'+new Date(data.time).toISOString().slice(0,19).replace(/[:T]/g,'-')+'.json';
  link.href=url;document.body.appendChild(link);link.click();link.remove();
+ if(modal==='summary'&&exRetry)archiveMessage('已发起导出，请检查下载的 JSON 文件。');
  setTimeout(()=>URL.revokeObjectURL(url),30000)
 }
 function saveGame(opts){
@@ -23252,7 +23260,7 @@ function updateGMBadge(){
 if(!GM_ENABLED)el('gmBadge').remove();
 else el('gmBadge').onclick=()=>{if(gmMode){if(modal==='gm')leavePanel();else panel('gm')}};
 function toggleGMMode(){
- if(!GM_ENABLED)return;
+ if(!GM_ENABLED||exRetry)return;
  if(gmTraining)exitGMTraining(false);
  if(!p||!readyToSave)return;
  if(bossRush||abyss){toast('请先结束特殊挑战再切换存档');return}
