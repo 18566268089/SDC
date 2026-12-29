@@ -101,9 +101,9 @@ const U2Gate=(()=>{
  const restriction=()=>'<p class="'+(modeChoice?'ug-warn':'ug-safe')+'">'+exMapRetreatHint()+'</p>';
  function preview(m){
   if(gateTab==='abyss')return title('逐层累积奖池')+
-   '<p class="ug-warn">阵亡保留装备。奖池仅结算 30% 金币和'+catalog.dust[1]+'，晶核与装备不结算。</p><p>'+challengeSaveNote+'</p>';
+   '<p class="ug-warn">阵亡或中途退出保留原装备和行囊。奖池仅结算金币和'+catalog.dust[1]+'各 30%。</p><p>'+challengeSaveNote+'</p>';
   if(gateTab==='rush')return title('阵亡无损','最快 · '+(chronicle.bestRushTime?duration(chronicle.bestRushTime):'暂无纪录'))+
-   '<p class="ug-safe">连续击败四位首领领取通关奖励。</p><p>'+challengeSaveNote+'</p>';
+   '<p class="ug-safe">连续击败四位首领领取通关奖励。中途退出无损，无通关奖励。</p><p>'+challengeSaveNote+'</p>';
   if(!m)return title('四首领撤离')+'<p class="ug-warn">阵亡损失随身装备和行囊。仓库与保险匣保留。</p>';
   const loss=M5_ENABLED&&Econ.active?exRiskText('warning'):'阵亡保留离营穿戴和匣内物，丢失其他随身物与王印。';
   return title(entryName(m),routeName(m))+restriction()+'<p class="ug-warn">'+loss+'</p>'+estimate()

@@ -11,7 +11,7 @@ const rootTracked = [
   'platform.js',
   'cloud.js',
   'cloud.css',
-  ...['base','vault','gear','bag','camp','study','stars','skills','master','forge','craft','temper','runes','trade','merchant','supply','curio','codex','gate','orders','hud','search','field','dock','report'].flatMap(name => ['js','css'].map(ext => 'u2-'+name+'.'+ext)),
+  ...['base','vault','gear','bag','camp','study','stars','skills','master','forge','craft','temper','runes','trade','merchant','supply','curio','codex','gate','orders','hud','search','field','dock','report','challenge'].flatMap(name => ['js','css'].map(ext => 'u2-'+name+'.'+ext)),
   'u2-recovery.css',
   ...['expedition','abyss','rush'].map(name => 'assets/gate/'+name+'.webp'),
   'assets/codex/reading-room.webp',
