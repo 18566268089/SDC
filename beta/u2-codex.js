@@ -6,8 +6,11 @@ const U2Codex=(()=>{
  const sections={sets:'主题套组',types:'分类图鉴',milestones:'陈列里程碑'};
  const isHub=k=>k==='archive'||k==='pause'&&pauseView==='codex'&&!gmTraining;
  const isBook=k=>Object.hasOwn(books,k);
+ const covers={archive:'research',pause:'gallery'};
  let section='gallery',parent='',selectedKey='',scroll=null,exhibitFrom='';
  function reset(){
+  U2Bestiary.reset();
+  covers.archive='research';covers.pause='gallery';
   section='gallery';parent='';selectedKey='';scroll=null;exhibitFrom='';
   galleryPickKey=null;galleryView='sets';galleryFilter='all';galleryGroup=''
  }
@@ -17,6 +20,7 @@ const U2Codex=(()=>{
    top:rows.scrollTop,index:pane.querySelector('.relicIndex').scrollTop}
  }
  function before(next){
+  if(modal==='archive'||modal==='bestiary')U2Bestiary.remember(next);
   if(modal==='gallery')remember();
   if(next!==modal)exhibitFrom='';
   // Viewing the last receipt is a child of the journal, not a new book.
@@ -83,14 +87,6 @@ const U2Codex=(()=>{
   research:'M1 2h5v1h4V2h5v11h-5v1H6v-1H1zM3 4v7h4V5H6V4zM13 4h-3v1H9v6h4z'
  };
  const sign=id=>'<svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor" fill-rule="evenodd" shape-rendering="crispEdges"><path d="'+signs[id]+'"/></svg>';
- function research(){
-  const rows=Object.keys(F).map(k=>({k,count:bestiary[k]||0,tier:ecologyTier(k)})).filter(e=>e.count).sort((a,b)=>b.count-a.count);
-  const info=rows.slice(0,12).map(({k,count,tier})=>'<div><b>'+F[k][0]+' ×'+count+'</b><span>'+
-   (tier?['','Ⅰ','Ⅱ','Ⅲ'][tier]+' 阶　伤害 +'+Math.round(ecologyBonus(k).dmg*100)+'%':'再讨伐 '+(5-count)+' 只解锁 Ⅰ 阶')+'</span></div>').join('');
-  return '<section class="uf-research"><h3>魔物生态研读　'+rows.filter(e=>e.tier).length+' 种</h3>'+
-   '<p>累计讨伐同种魔物 5 / 15 / 30 只，每阶永久提升对该魔物的伤害 6%。</p>'+
-   '<div class="uf-studies uf-scroll">'+(info||'尚未记录魔物讨伐数据。')+'</div></section>'
- }
  function featured(inv,ready){
   if(section==='gallery'){
    const {group,key}=locate(inv);
@@ -101,19 +97,19 @@ const U2Codex=(()=>{
    return [group.name,(group.standalone?'已带回 ':'已陈列 ')+n+' / '+group.keys.length,
     status+' · '+name(key)+'　'+origin(key),key]
   }
-  if(section==='bestiary')return ['怪物与首领','已记录 '+Object.keys(F).filter(k=>!Object.hasOwn(constructs,k)&&bestiary[k]>0).length+' 种敌人','查询出没地区、战斗职责和讨伐对策。','warHorn'];
+  if(section==='bestiary')return ['怪物与首领','已记录 '+U2Bestiary.recorded().length+' 种敌人','查询出没地区、战斗职责和讨伐对策。','warHorn'];
   if(section==='achievements')return ['守夜成就','已达成 '+achievements.unlocked.length+' / '+achievementDefs.length,
    ready?(home?'可领取 ':'回营可领取 ')+ready+' 份赏金':'查看达成条件、赏金和已解锁的头衔。','seal'];
   return ['远征档案','出征 '+chronicle.runs+' 次　安全撤离 '+chronicle.extracts+' 次','无尽深渊最高到达第 '+(chronicle.abyssBest||0)+' 层。','scroll']
  }
  function hub(){
   const archive=modal==='archive',inv=inventory(),ready=achievements.unlocked.filter(id=>!achievements.claimed.includes(id)).length;
-  const list=archive?{...books,research:'生态研读'}:books;
+  const list=archive?{research:'生态研读',...books}:books;
   if(!Object.hasOwn(list,section))section='gallery';
   const nav=Object.entries(list).map(([id,label])=>choice(sign(id)+label+
    (id==='achievements'&&ready?'<small>'+ready+' 待领</small>':''),'codexSelect-'+id,section===id)).join('');
   let info;
-  if(section==='research')info=research();
+  if(section==='research')info=U2Bestiary.research();
   else{
    const [topic,summary,hint,key]=featured(inv,ready);
    info='<section class="uf-cover">'+stageArt(key)+
@@ -230,7 +226,8 @@ const U2Codex=(()=>{
   }
   const focused=pane.contains(document.activeElement)?document.activeElement:gpState.focusEl;
   const action=focused?.dataset.do;
-  pane.className='panel uf-codex'+(book?' uf-gallery':'');
+  if(!book)section=covers[modal];
+  pane.className='panel uf-codex'+(book?' uf-gallery':modal==='archive'?' up-archive':'');
   pane.innerHTML=book?gallery():hub();pane.scrollTop=0;fillArt(pane);
   const rows=pane.querySelector('.relicRows');
   if(rows){
@@ -250,18 +247,23 @@ const U2Codex=(()=>{
    if(focused===gpState.focusEl)gpSetFocus(next);
    next.focus({preventScroll:true})
   }
+  if(pane.classList.contains('up-archive'))U2Bestiary.mount();
   hud()
  }
  function command(raw){
+  if(U2Bestiary.command(raw))return true;
+  if(modal==='archive'&&section==='research'&&raw==='up-inspect'){
+   U2Bestiary.inspect();parent=modal;pausedFromMenu=false;panel('bestiary');sound('pack');return true
+  }
   const [cmd,val]=raw.split('-');
   if(isHub(modal)){
    if(cmd==='codexSelect'){
-    if(isBook(val)||modal==='archive'&&val==='research'){section=val;panel(modal)}
+    if(isBook(val)||modal==='archive'&&val==='research'){covers[modal]=val;panel(modal)}
     return true
    }
    if((modal==='archive'&&cmd==='arcGo')||(modal==='pause'&&isBook(cmd))){
     const target=modal==='archive'?val:cmd;
-    if(isBook(target)){section=target;parent=modal;pausedFromMenu=false;panel(target);sound('pack')}
+    if(isBook(target)){covers[modal]=target;parent=modal;pausedFromMenu=false;panel(target);sound('pack')}
     return true
    }
    return false
@@ -327,6 +329,7 @@ const U2Codex=(()=>{
  }
  function key(e){
   if(!isHub(modal)&&!isBook(modal))return false;
+  if(U2Bestiary.key(e))return true;
   if(e.code==='Escape'&&isBook(modal)){if(!e.repeat)back();return true}
   if(modal==='gallery'&&exhibitFrom){
    if(!e.repeat)exHeartGalleryKey(e);

@@ -49,16 +49,12 @@
 #panel.uf-codex :is(.uf-library nav,.relicIndex) button[aria-pressed=true],
 #panel.uf-codex .specimen.current{background:var(--pick);color:#ffedc7;box-shadow:inset .32cqw 0 #d23d58}
 .uf-library [aria-pressed=true] svg{fill:var(--u-gold)}
-.uf-cover,.uf-research,.uf-donate section{display:flex;flex-direction:column;min-height:0;min-width:0}
+.uf-cover,.uf-donate section{display:flex;flex-direction:column;min-height:0;min-width:0}
 .uf-cover{justify-content:space-between}
 .uf-summary,.relicTitle,.uf-info .uf-origin{justify-content:space-between;gap:.4cqw}
 .uf-summary strong{color:var(--u-cyan);font-size:1.18em;font-weight:500}
 #panel .uf-cover p{font-size:1.25em;color:#e5d8c8}
-.uf-research{gap:1cqw}
-.uf-studies{display:grid;grid-template-columns:1fr 1fr;column-gap:1.7cqw}
-.uf-studies>div,.donateCopyRow{display:flex;align-items:center;justify-content:space-between;min-height:3.65cqw;border-bottom:var(--rule)}
-.uf-studies>div{font-size:var(--small)}
-.uf-research .uf-scroll span{color:var(--u-cyan)}
+.donateCopyRow{display:flex;align-items:center;justify-content:space-between;min-height:3.65cqw;border-bottom:var(--rule)}
 /* Index, specimens, single selection and one primary command. */
 .relicFilters{height:4.2cqw;justify-content:space-between;border-bottom:var(--rule)}
 .relicFilters nav{gap:.28cqw}

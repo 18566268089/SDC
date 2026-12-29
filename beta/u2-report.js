@@ -77,7 +77,7 @@ const U2Report=(()=>{
   const old=services.salvageMail?.length;
   return '<div class="ur-claim"><div><b>当前入仓待领 · '+q.length+' 组</b><small>'+
    (q.length?'含历次物品，仓位不足的部分继续待领。':'目前没有待领物品。结算时的去向保留在战报中。')+'</small></div>'+
-   (q.length?btn('ex-claim','领取入仓','ur-take'):'')+'</div>'+
+   (q.length?(review?btn('ur-vault','定位仓库','ur-take'):btn('ex-claim','领取入仓','ur-take')):'')+'</div>'+
    q.map(o=>line({...o,value:price(o)},shipped.has(o.id)?'本趟寄送':seals.has(o.id)?'本趟王印奖励':'营地待领','cost','估值 ')).join('')+
    (exProfile.cargo?.pending?msg('委托奖励请到出征委托领取。'):'')+
    (old?msg('巴顿另存有 '+old+' 件旧打捞邮件，按原费用办理。'):'')
@@ -153,10 +153,10 @@ const U2Report=(()=>{
     (tab==='items'&&historical?msg(esc(exRiskText('past'))+' · '+esc(exRiskText('next'))):'')+
     (tab==='items'&&n?btn('ur-pending','入仓待领 '+n+' 组　查看当前清单 →','ur-alert'):'')+
     read[tab](r)+'</div></section></main>'+
-   '<footer>'+again()+
-   (offer&&!exMercyHasWeapon()?btn('m5-loan',exRiskText('relief')):'')+
-   (offer?btn('m5-open',exRiskText('visit'),review?'':'primary'):'')+
-   btn('back',review?'返回档案':'回到营地',offer&&!review?'':'primary')+'</footer>'
+   '<footer>'+(review?
+    (offer?btn('ur-priest','定位牧师'):'')+btn('ur-services','营地服务')+btn('back','返回档案','primary'):
+    again()+(offer&&!exMercyHasWeapon()?btn('m5-loan',exRiskText('relief')):'')+
+    (offer?btn('m5-open',exRiskText('visit'),'primary'):'')+btn('back','回到营地',offer?'':'primary'))+'</footer>'
  }
  function journal(){
   const c=chronicle,r=home&&exProfile.last;
@@ -176,7 +176,7 @@ const U2Report=(()=>{
     field('四首领通关 / 阵亡次数',c.clears+' / '+c.deaths)+field('讨伐首领总计',fmt(c.bossKills))+
     field('单局最高带出',money(c.bestLoot),'gain')+
     field('珍藏馆陈列',discoveredRelics.length+' / '+exCustodyKeys().filter(exCustodyDisplay).length)+
-    field('敌群图鉴',Object.values(bestiary).filter(v=>v>0).length+' 种')+
+    field('敌群图鉴',U2Bestiary.recorded().length+' 种')+
     field('最高世界阶 / 连续远征',worldTiers[unlockedWorldTier].name+' · 第 '+(c.maxCycle||1)+' 夜')+
     field('最高契约 / 无尽深渊',(c.maxCovenants||0)+' 星 · 第 '+(c.abyssBest||0)+' 层')+
     field('首领连战',(c.rushClears||0)+' 胜'+(c.bestRushTime?' · 最快 '+duration(c.bestRushTime):''))
@@ -210,7 +210,12 @@ const U2Report=(()=>{
  function command(raw){
   if(!active())return false;
   if(exRetry)return !['ex-retry','ex-download'].includes(raw);
-  if(raw==='back'&&current()&&review){panel('chronicle');return true}
+  if(current()&&review){
+   if(raw==='back'){panel('chronicle');return true}
+   if(['ur-vault','ur-priest','ur-services'].includes(raw)){
+    U2Camp.open(raw==='ur-services'?'chronicle':raw.slice(3));return true
+   }
+  }
   if(!raw.startsWith('ur-'))return false;
   const target=raw.slice(3);
   if(current())tab=target;else archive=target;
