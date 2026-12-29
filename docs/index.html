@@ -398,10 +398,6 @@ html[data-channel=beta] #game:has(#veil:not([hidden]) #panel.atlas)::before{left
 #panel.cargo .inspector>canvas:not(#tryOn){max-height:4.2cqw;object-fit:contain;flex-shrink:0}
 .gearRack .gearEntry{padding:.22cqw .42cqw!important}
 .gearRack .attr{padding:.2cqw 0!important;line-height:1.45!important}
-.milestoneBar{display:grid;grid-template-columns:repeat(5,1fr);gap:.48cqw;margin:.6cqw 0 .85cqw;text-align:left}
-.milestoneBar div{background:#14111d;border:1px solid #58433b;padding:.4cqw .55cqw;font-size:.84cqw;line-height:1.42;color:#b8a79c}
-.milestoneBar div.lit{background:#2d2224;border-color:#e5b268;color:#ffecc4}
-.milestoneBar b{display:block;font-size:.92cqw;color:#f4c77c}
 .recipeSlot{background:#15111f;border:1px solid #57444c;padding:.42cqw .55cqw;margin-bottom:.38cqw;text-align:left}
 .recipeSlot.ok{border-color:#68b39e;background:#132425}
 .recipeSlot header{display:flex;justify-content:space-between;align-items:center;font-size:.92cqw;margin-bottom:.25cqw;gap:.35cqw}
@@ -658,70 +654,6 @@ html[data-channel=beta] #game::before{content:'测试版';position:absolute;bott
 .controlsPane .note{font-size:1cqw;margin:.77cqw 0 .2cqw}
 .restMenu>.btn{min-width:13cqw}
 #panel.gallery{width:77cqw;padding:1.55cqw 2.1cqw}
-#panel.relicBook{width:86cqw;padding:1.45cqw 2.2cqw;font-size:1.12cqw}
-.relicHead,.relicFilters,.relicTitle,.relicFoot{display:flex;align-items:center;gap:1.35cqw}
-.relicHead{padding:.35cqw 1cqw .55cqw;color:#c7b498}
-.relicHead h2{margin:0;font-size:2.12cqw}
-.relicHead strong{color:#ffe1a4;font:1.43cqw Georgia}
-.relicHead nav,.relicFilters nav{display:flex;gap:.25cqw}
-.relicHead nav,.relicFilters>div,.relicTitle span:last-child,.relicFoot .btn{margin-left:auto}
-.relicBook nav:not(.campTabs) button,.relicFilters>div button,.specimen button{padding:.57cqw 1.05cqw;white-space:nowrap;border:1px solid #5f4950;border-radius:.22cqw;color:#e4c9a9;background:#231a2a}
-.relicBook nav button[aria-pressed=true],.specimen button[aria-pressed=true]{color:#ffe4ad;background:linear-gradient(#663731,#462332);border-color:#ce9454}
-.relicBook button:hover,.relicBook button:focus-visible{color:#fff3cd;border-color:#ffc470;filter:brightness(1.23)}
-.relicFilters{padding:.38cqw .65cqw;background:#0d0b16aa;border-block:1px solid #674c40;font-size:1.04cqw;color:#cbbab0}
-.relicFilters>div button{background:none;border-color:transparent;color:#ffe198}
-.relicFilters>div button+button{border-color:#766058;color:#c7b6a8}
-.relicSpread{display:grid;grid-template-columns:19cqw 1fr;gap:1.25cqw;height:min(31.2cqw,56cqh);text-align:left;margin-top:.68cqw}
-.relicSpread section{display:flex;flex-direction:column;min-height:0;min-width:0}
-.relicIndex,.relicRows{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#896347 #100c18}
-.relicBook .relicSpread .relicIndex button{width:100%;display:flex;align-items:center;gap:.55cqw;text-align:left;min-height:3.15cqw;padding:.42cqw 1cqw;margin-bottom:.18cqw;letter-spacing:.06em;border-radius:0}
-.relicBook .relicSpread .relicIndex button[aria-pressed=false]{background:#211928;border-color:transparent}
-.relicIndex i{font-style:normal;color:#92edd3}
-.relicIndex em{margin-left:auto;font:1.24cqw Georgia;color:#eacf95}
-.relicTitle{color:#d4b68b;font-size:1.06cqw;min-height:3cqw;gap:.75cqw;padding:0 1cqw;background:linear-gradient(95deg,#3e2a32,transparent)}
-.relicTitle strong{color:#ffe5ac;font:700 1.55cqw SimSun,serif;letter-spacing:.1em}
-.relicTitle span:first-of-type{margin-left:0;font:1.2cqw Georgia}
-.specimen{display:grid;align-items:center;grid-template-columns:4.1cqw 1.28fr 1fr 12.2cqw 8.6cqw;gap:.6cqw;min-height:4.58cqw;padding:.2cqw .7cqw;margin:.2cqw 0;border-left:.19cqw solid var(--quality);background:linear-gradient(90deg,#241d2c,#100e1b)}
-#panel .specimen canvas{width:3.48cqw;margin:0;box-shadow:none;filter:drop-shadow(.1cqw .18cqw .18cqw #000)}
-.specimen.owned{background:linear-gradient(90deg,#39262b,#221920)}
-.specimen.marked{box-shadow:inset 0 0 0 1px #d9ab59}
-.specimen b{display:block;color:var(--quality);font-weight:500;font-size:1.28cqw}
-.specimen .relicOrigin{color:#efd8b9}
-.specimen small{color:#bba9a3;margin-top:.08cqw}
-.specimen .relicStatus,.specimen .relicDone{text-align:center;color:#bda9a0}
-.specimen.owned span{color:#eacd91}
-.specimen .relicDonate{color:#a4f8d8;border-color:#559e87;background:#19322d}
-.relicStory{color:#f1d7b2;background:#231a24;border-block:1px solid #6b513b;padding:.36cqw .88cqw;font:1.08cqw/1.37 "Microsoft YaHei",sans-serif}
-.relicFoot{justify-content:space-between;color:#bcaea5;margin-top:.59cqw;font-size:1cqw}
-.relicFoot .btn{margin:0;padding:.5cqw 1.35cqw}
-#panel.relicBook:has(.relicSpread){display:flex;flex-direction:column;height:min(50cqw,95cqh)}
-.relicBook .relicSpread{flex:1;min-height:0}
-.relicBook .relicHead,.relicBook .relicFilters,.relicBook .relicFoot,.relicBook .campNavWrap{flex-shrink:0}
-.relicEmpty{display:grid;justify-content:center;align-content:center;gap:1cqw;height:24cqw}
-.relicBook .milestoneBar{grid-template-columns:1fr;gap:.3cqw}
-.relicBook .milestoneBar div{padding:1cqw;font-size:1.12cqw}
-.relicBook .milestoneBar b{display:inline-block;font-size:1.25cqw;width:19cqw}
-@container (max-width:1030px){
- #panel.relicBook{width:94cqw;font-size:1.45cqw}
- .relicSpread{grid-template-columns:20cqw 1fr}
- .relicBook .relicSpread .relicIndex button,.relicBook nav:not(.campTabs) button,.relicFilters>div button,.specimen button{min-height:3.7cqw;font-size:1.4cqw}
- .specimen{grid-template-columns:4cqw 1.2fr 1fr 13cqw 9cqw;min-height:5cqw}
- .specimen b,.relicBook .milestoneBar b{font-size:1.51cqw}
- .specimen small,.relicTitle,.relicBook .milestoneBar div,.relicFoot,.relicFilters,.relicStory{font-size:1.28cqw}
- .relicBook .donateCopyRow,.relicBook .donateCopyRow .btn{font-size:1.43cqw}
- #panel.relicBook .donateCopyRow .btn{min-height:3.9cqw;font-size:1.43cqw}
- .relicHead{padding:.1cqw .55cqw .3cqw}
- .relicFilters{padding:.15cqw .45cqw}
- .relicBook .relicFoot{margin-top:.22cqw}
- .relicBook .relicFoot .btn{padding:.25cqw 1.35cqw}
- .relicStory{margin-bottom:.25cqw}
-}
-.donateCard{background:linear-gradient(#261e2f,#151220);border:1px solid #d7a660;padding:1cqw 1.3cqw;margin:.7cqw 0 1cqw;text-align:left}
-.donateHead{display:flex;align-items:center;gap:1cqw;margin-bottom:.65cqw}
-#panel .donateHead canvas{width:4.4cqw;margin:0;box-shadow:none}
-.donateCopyList{display:grid;gap:.45cqw;margin:.65cqw 0}
-.donateCopyRow{display:flex;align-items:center;justify-content:space-between;gap:.8cqw;background:#100d18;border:1px solid #59443b;padding:.45cqw .75cqw;font-size:.96cqw}
-.donateCopyRow .btn{margin:0;padding:.32cqw .9cqw;font-size:.94cqw}
 .gallery .note{margin:.88cqw 0 .25cqw}
 @container (min-aspect-ratio: 19 / 10){.gallery h2{margin:0}.gallery .sub{display:none}}
 /* Full-window viewport and safe insets in the game's landscape coordinates. */
@@ -990,7 +922,6 @@ html,body{overscroll-behavior:none}
 .compact .btn{min-height:3.6cqw}
 .touchPlay #blessingLine{font-size:max(11px,1.3cqw)}
 .touchPlay #blessingMeter{min-height:clamp(30px,3.8cqw,44px);min-width:12cqw;padding-inline:.8cqw 1cqw}
-#panel .specimen small{white-space:normal}
 
 .coreBar{display:flex;align-items:center;justify-content:center;gap:1cqw;margin:.66cqw 0}
 .coreBar h2{margin:0 1cqw 0 0}
@@ -1264,12 +1195,6 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
 .gRibbon small{display:inline-block;letter-spacing:.05em;font:normal .84cqw/1 "Microsoft YaHei",sans-serif;color:#cbb5a2;margin-left:.5cqw}
 .pauseFooterBar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.45cqw .7cqw;padding-top:.65cqw;border-top:1px solid #59433d88;font-size:.86cqw;color:#9ad8b6}
 .pauseFooterBar .btn{min-width:0;margin:0;padding:.24cqw .68cqw;font-size:.86cqw}
-.codexCards{display:grid;grid-template-columns:repeat(4,1fr);gap:.65cqw;margin:.7cqw 0 .9cqw}
-.codexTile{padding:1.1cqw .6cqw;text-align:center;background:linear-gradient(180deg,#251b32,#120e1c);border:1px solid #755948;cursor:pointer;transition:transform .14s,border-color .14s,box-shadow .14s}
-.codexTile:hover{transform:translateY(-.2cqw);border-color:#ffd482;box-shadow:0 .3cqw .9cqw #0008}
-.codexTile i{display:block;font-style:normal;font-size:1.9cqw;margin-bottom:.35cqw}
-.codexTile b{display:block;font:bold 1.12cqw Georgia,"SimSun",serif;color:#ffe2a4;letter-spacing:.12em}
-.codexTile small{display:block;font-size:.82cqw;color:#b8a59b;margin-top:.22cqw}
 .settingsCols{display:grid;grid-template-columns:1fr 1fr;gap:.75cqw;text-align:left;margin:.6cqw 0 .8cqw}
 .settingsBlock{background:#120e1ce6;border:1px solid #59444c;padding:.7cqw .85cqw;display:flex;flex-direction:column;gap:.55cqw}
 .settingsBlock h3{margin:0;font:bold 1.05cqw Georgia,"SimSun",serif;color:#ffe09c;letter-spacing:.12em;border-bottom:1px solid #4a3846;padding-bottom:.3cqw}
@@ -1692,6 +1617,7 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
 <link rel="stylesheet" href="./u2-merchant.css?v=3508">
 <link rel="stylesheet" href="./u2-supply.css?v=3508">
 <link rel="stylesheet" href="./u2-curio.css?v=3508">
+<link rel="stylesheet" href="./u2-codex.css?v=3508">
 </head>
 <body>
 <main id="game" aria-label="烬月城 守夜人">
@@ -2100,6 +2026,7 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
 <script src="./u2-merchant.js?v=3508"></script>
 <script src="./u2-supply.js?v=3508"></script>
 <script src="./u2-curio.js?v=3508"></script>
+<script src="./u2-codex.js?v=3508"></script>
 <script>
 'use strict';
 if(!window.sdcPlatform||window.sdcPlatform.channel!==document.documentElement.dataset.channel){
@@ -2110,7 +2037,7 @@ if(!window.sdcPlatform||window.sdcPlatform.channel!==document.documentElement.da
 const missingUI=typeof U2UI==='undefined'||typeof U2Bag==='undefined'||typeof U2Vault==='undefined'||typeof U2Gear==='undefined'||!window.U2Camp||
  typeof U2Study==='undefined'||typeof U2Stars==='undefined'||typeof U2Skills==='undefined'||typeof U2Master==='undefined'||
  typeof U2Forge==='undefined'||typeof U2Temper==='undefined'||typeof U2Runes==='undefined'||typeof U2Craft==='undefined'||
- typeof U2Trade==='undefined'||typeof U2Merchant==='undefined'||typeof U2Curio==='undefined'||typeof U2Supply==='undefined';
+ typeof U2Trade==='undefined'||typeof U2Merchant==='undefined'||typeof U2Curio==='undefined'||typeof U2Supply==='undefined'||typeof U2Codex==='undefined';
 if(missingUI||typeof Econ==='undefined'||typeof Econ.mercy!=='function'||Econ.enabled!==(window.sdcPlatform.channel==='beta')||
  window.sdcPlatform.economyVersion!==Number(Econ.enabled)||!window.__SDC_DATA__?.expedition?.expedition_rules||
  (Econ.enabled&&(!Econ.validate(window.__SDC_DATA__)||typeof ecoModeFor!=='function'||typeof economyTrade!=='function'))||
@@ -8418,7 +8345,7 @@ function achievementsPanel(){
   const acts=done?((!claimed?button('领赏 +'+Econ.format(Econ.gold(a.gold))+' 金','achClaim-'+a.id,true,!home):'<small style="color:#8fe2c4">✓ 已领赏</small>')+(a.title?button(equipped?'卸下头衔':'佩戴「'+a.title+'」','achTitle-'+a.id):'')):'<small style="color:#8f8089">未达成 · 赏金 '+Econ.format(Econ.gold(a.gold))+' 金</small>';
   return '<div class="bestiaryCard '+(done?'seen':'')+'"><header><span>'+(done?'🏆 ':'◇ ')+a.name+'</span><em>'+(a.title?'头衔 · '+a.title:'赏金 '+Econ.format(Econ.gold(a.gold))+' 金')+'</em></header>'+(Econ.active&&a.id==='richRun'?a.desc.replace('1000','1,000,000'):a.desc)+'<div style="margin-top:.35cqw;display:flex;gap:.35cqw;align-items:center;flex-wrap:wrap">'+acts+'</div></div>'
  }).join('');
- return campNav()+'<div class="sub">守夜勋章　 / 　永久荣耀</div><h2>守夜成就（'+achievements.unlocked.length+' / '+achievementDefs.length+'）</h2><div class="note" style="margin:.2cqw 0 .5cqw">每达成 3 项成就永久提供 +5 最大生命与 +1% 奥术伤害（当前：生命 +'+ab.hp+' · 奥术伤害 +'+pct(ab.magic)+'）'+(achievements.title?'　·　当前头衔：「'+achievements.title+'」':'')+'</div><div class="bestiaryGrid">'+cards+'</div>'+button(pausedFromMenu?'返回暂停':'返回','back')
+ return campNav()+'<div class="sub">守夜勋章　 / 　永久荣耀</div><h2>守夜成就（'+achievements.unlocked.length+' / '+achievementDefs.length+'）</h2><div class="note" style="margin:.2cqw 0 .5cqw">每达成 3 项成就永久提供 +5 最大生命与 +1% 奥术伤害（当前：生命 +'+ab.hp+' · 奥术伤害 +'+pct(ab.magic)+'）'+(achievements.title?'　·　当前头衔：「'+achievements.title+'」':'')+'</div><div class="bestiaryGrid">'+cards+'</div>'+button('返回','back')
 }
 const safeRows=()=>safe.level?2:1;
 function relicMilestones(){
@@ -10512,7 +10439,7 @@ function validateChakram(f,act,valid,pt,branch,rows){
 // C3 MODULES END
 function init(){
  exReset();
- relicTrack=null;resetRelicGallery();
+ relicTrack=null;U2Codex.reset();
  el('weaponUnlock').hidden=true;
  clearPlayerMinions();clearPlayerProjectiles();
  xpFrac=0;
@@ -10987,7 +10914,7 @@ function chroniclePanel(){
   const wtLabel=(worldTiers[l.wt||0]||worldTiers[0]).short;
   return '<div class="logRow '+cls+'"><span><b>'+tag+'</b>　'+wtLabel+' · '+modes[l.mode].name+' · 第 '+l.cycle+' 夜</span><span>击杀 '+l.kills+(l.dps?' · DPS '+l.dps:'')+(l.parries?' · 招架 '+l.parries:'')+' · '+(l.result==='death'?'保留收获 ':'带出价值 ')+l.value+' 金</span><small>'+new Date(l.time).toLocaleString('zh-CN',{hour12:false})+'</small></div>'
  }).join(''):'<div class="note">尚无远征记录，从远征之门出发即可开始记录战报。</div>';
- return '<div class="sub">余烬营地　 / 　生涯战绩</div><h2>远征档案</h2>'+(home&&exProfile.last?button('回看最近战报 · 净收益 '+Econ.format(exProfile.last.net)+' 金','ex-review'):'')+'<div class="chronicleGrid">'+stats+'</div><div class="note" style="margin:.3cqw 0">'+modeLine+'</div><div class="logList">'+rows+'</div>'+button('返回暂停','pause')
+ return '<div class="sub">余烬营地　 / 　生涯战绩</div><h2>远征档案</h2>'+(home&&exProfile.last?button('回看最近战报 · 净收益 '+Econ.format(exProfile.last.net)+' 金','ex-review'):'')+'<div class="chronicleGrid">'+stats+'</div><div class="note" style="margin:.3cqw 0">'+modeLine+'</div><div class="logList">'+rows+'</div>'+button('返回','back')
 }
 function openEvent(ev){
  if(modal||!ev||ev.used||range(p,ev)>expedition.chestRange||!lineClear(p,ev))return;
@@ -11346,9 +11273,6 @@ function applyBankruptcyMercy(legacySettlement=false){
 }
 let stock=[],curios=[],curioRefreshes=0,bagReq=null,expandModal=null,discoveredRelics=[],galleryPickKey=null,smithTab='craft',smithTier=0,chosenPlan=null,chosenMat=null,chosenGear=null,shopIndex=0,curioIndex=0,curioPicks=[],curioResult=null,forgeResult=null;
 let relicTrack=null,galleryView='sets',galleryFilter='all',galleryGroup='';
-function resetRelicGallery(){
- galleryPickKey=null;galleryView='sets';galleryFilter='all';galleryGroup=''
-}
 function trackedRelicKey(){
  return relicTrack&&!discoveredRelics.includes(relicTrack)?relicTrack:null
 }
@@ -11391,7 +11315,7 @@ function donateRelic(id){
  galleryPickKey=null;
  if(p.hp>0)p.hp=min(stat('hp'),p.hp+15);
  checkAchievements();
- sound('uncover'+hit.o.grade);saveGame();refreshRelicGallery();
+ sound('uncover'+hit.o.grade);saveGame();panel('gallery');
  toast(complete?'集齐「'+set.name+'」 · 已解锁藏品故事':'已永久陈列于珍藏馆 · '+hit.o.name,2.4)
 }
 function resetHero(x,y){
@@ -22113,92 +22037,6 @@ function showDemo(now){
  }
  $('#tempo span').style.width=pct(unit(age/m.duration))
 }
-function relicGallery(){
- const items=[...p.bag,...vault.items,...safe.items];
- const owned=new Set(discoveredRelics),all=exCustodyKeys(),m=relicMilestones();
- const returned=new Set(exProfile?.returned||[]),displayCount=all.filter(exCustodyDisplay).length;
- const pending=new Map();
- if(Econ.active)for(const o of [...exProfile.pending,...(vault.abyssPending||[])]){
-  if(o.known&&exCustodyInfo(o.key))pending.set(o.key,(pending.get(o.key)||0)+o.count)
- }
- const milestones=[
-  [8,'8 种 · 商路优惠','营地商人购买享 9 折',m.discount],
-  [18,'18 种 · 珍品线人','古物商每日额外 +1 笔秘宝单',m.extraBounty],
-  [32,'32 种 · 守夜底蕴','最大生命 +15、暴击 +3%',m.heroBoost],
-  [48,'48 种 · 秘库传承','回耐 +12%、奥术伤害 +8%、保险匣免费扩至 2×2',m.freeSafe],
-  [65,'65 种 · 烬月博物官','攻击 +6%、寻宝 +10%、古物商首刷免费',m.curator]
- ].map(([,title,desc,lit])=>'<div class="'+(lit?'lit':'')+'"><b>'+(lit?'◆ ':'◇ ')+title+'</b>'+desc+'</div>').join('');
- let confirmHTML='';
- if(home&&galleryPickKey&&!owned.has(galleryPickKey)&&exCustodyDisplay(galleryPickKey)){
-  const k=galleryPickKey,grade=exCustodyInfo(k)[0],col=tiers[grade][1],copies=findRelicCopies(k);
-  if(copies.length){
-   const base=price({key:k,grade,count:1,kind:'relic'});
-   const rows=copies.map(c=>'<div class="donateCopyRow"><span>来自 <b>'+c.label+'</b> · 原售价 '+Econ.format(price(c.o))+' 金'+(c.o.locked?' · 🔒 已锁定':'')+'</span>'+button(c.o.locked?'已锁定（请先解锁）':'确认陈列','donateConfirm-'+c.o.id,!c.o.locked,!!c.o.locked)+'</div>').join('');
-   confirmHTML='<div class="donateCard"><div class="donateHead"><span data-sprite="'+k+'"></span><div><b style="color:'+col+';font-size:1.25cqw">陈列藏品 · '+catalog[k][1]+'</b><div class="quiet">'+tiers[grade][0]+' · '+exCustodyInfo(k)[1]+(originText(k)?' · 产地 '+originText(k):'')+'</div></div></div><div class="note" style="margin:.2cqw 0 .5cqw;text-align:left">交出 1 件实物永久陈列于珍藏馆，<b>不会获得金币（原售价 '+Econ.format(base)+' 金）</b>，陈列后无法取回。</div><div class="donateCopyList">'+rows+'</div>'+button('取消','donateCancel')+'</div>'
-  }else galleryPickKey=null
- }
- const track=trackedRelicKey(),setView=galleryView==='sets';
- const done=relicSets.filter(relicSetComplete).length;
- const navButton=(label,action,on)=>'<button type="button" data-do="'+action+'" aria-pressed="'+on+'">'+label+'</button>';
- const returnCount=Econ.active?'带回 <strong>'+returned.size+' / '+all.length+'</strong>　':'';
- const head=campNav()+'<div class="relicHead"><h2>珍藏馆</h2><span>'+returnCount+'陈列 <strong>'+owned.size+' / '+displayCount+'</strong>　集齐 <strong>'+done+' / '+relicSets.length+' 套</strong></span>'+
-  '<nav>'+[['sets','主题套组'],['types','分类图鉴'],['milestones','陈列里程碑']].map(([id,label])=>navButton(label,'relicView-'+id,galleryView===id)).join('')+'</nav></div>';
- const back=button(pausedFromMenu?'返回暂停':'返回','back');
- if(confirmHTML)return head+confirmHTML;
- if(galleryView==='milestones')return head+'<div class="milestoneBar">'+milestones+'</div><div class="note">'+
-  (Econ.active?'套组藏品陈列 '+m.n+' / '+relicSetFor.size+'。只有原套组藏品计入里程碑，齐套后普通藏品售价 +'+relicSetPremium+'%，特殊珍品除外。':'每种藏品首次永久陈列时计入进度。集齐一套另解锁故事，该套藏品售价 +'+relicSetPremium+'%。')+'</div>'+back;
- const held=new Map();
- for(const o of items)if(o.known&&exCustodyInfo(o.key)){
-  const v=held.get(o.key)||{count:0,free:0};v.count+=o.count;if(!o.locked)v.free+=o.count;held.set(o.key,v)
- }
- const tabs=exCustodyTabs(setView);
- const available=k=>exCustodyDisplay(k)&&!owned.has(k)&&held.get(k)?.free;
- const show=k=>galleryFilter==='all'||(galleryFilter==='ready'?available(k):galleryFilter==='unreturned'?!returned.has(k):!owned.has(k)&&exCustodyDisplay(k));
- const shown=tabs.filter(g=>g.keys.some(show));
- const group=shown.find(g=>g.name===galleryGroup)||shown.find(g=>g.keys.includes(track))||shown[0];
- galleryGroup=group?.name||'';
- const trail=track?'<button data-do="relicLocate">◎ '+catalog[track][1]+'　·　'+(held.has(track)?(home||!exCustodyDisplay(track)?'已有实物':'回营陈列'):originText(track)||'全境可寻')+'　›</button><button data-do="relicClear">取消追踪</button>':done===relicSets.length?'全部套组故事已解锁。':'追踪一件未陈列藏品，在远征地图查看产地。';
- const filters=[['all','全部'],['missing','未陈列'],['ready',home?'可陈列':'回营可陈列']];
- if(Econ.active)filters.push(['unreturned','未带回']);
- const filter='<div class="relicFilters"><nav>'+filters.map(([id,l])=>navButton(l,'relicFilter-'+id,id===galleryFilter)).join('')+'</nav><div>'+trail+'</div></div>';
- if(!group)return head+filter+'<div class="relicEmpty">'+(galleryFilter==='ready'?'暂无可陈列实物，请检查藏品是否已鉴定、已解锁。':galleryFilter==='unreturned'?'所有藏品均已带回。':'所有可陈列藏品均已陈列。')+button('查看全部','relicFilter-all')+'</div>'+back;
- const progress=g=>g.keys.filter(k=>(g.standalone?returned:owned).has(k)).length;
- const index=shown.map(g=>{
-  const count=progress(g);
-  const mark=g.keys.includes(track)?'◎':count===g.keys.length?'◆':g.keys.some(available)?'＋':'';
-  return navButton('<span>'+g.name+'</span><i>'+mark+'</i><em>'+count+' / '+g.keys.length+'</em>','relicGroup-'+tabs.indexOf(g),g===group)
- }).join('');
- const total=progress(group),lit=total===group.keys.length,isSet=setView&&!group.standalone;
- const extra=group.standalone?'带回记录 · 独立藏品':isSet?(lit?'已集齐　·　':'集齐解锁故事　·　')+(Econ.active?'常规品售价 +':'本套售价 +')+relicSetPremium+'%':'';
- const title='<div class="relicTitle"><strong>'+group.name+'</strong> <span>'+total+' / '+group.keys.length+'</span>'+(extra?'<span>'+extra+'</span>':'')+'</div>';
- const rows=group.keys.filter(show).map(k=>{
-  const [grade,category]=exCustodyInfo(k),seen=owned.has(k),v=held.get(k),marked=track===k,canGive=home&&available(k);
-  const state=seen?'已陈列':!exCustodyDisplay(k)?'不可陈列':v?(v.free?(home?'可陈列':'回营可陈列'):'已锁定'):Econ.active?'未陈列':'未获得';
-  const detail=(returned.has(k)?'已带回':'未带回')+(v?' · 持有 ×'+v.count:'')+(pending.has(k)?' · 待领 ×'+pending.get(k):'');
-  const info='<span data-sprite="'+k+'"></span><div><b>'+catalog[k][1]+'</b><small>'+tiers[grade][0]+' · '+Econ.format(price({key:k,grade,count:1,kind:'relic'}))+' 金</small></div>'+
-   '<span class="relicOrigin">'+(originText(k)||'全境可寻')+'<small>'+(setView?category:relicSetFor.get(k)?.name||category)+'</small></span>';
-  const label=state+(Econ.active?'<small>'+detail+'</small>':v?' ×'+v.count:'');
-  const status=canGive?'<button class="relicDonate" data-do="donatePick-'+k+'">'+label+'</button>':'<span class="relicStatus">'+label+'</span>';
-  return '<div class="specimen'+(seen?' owned':marked?' marked':'')+'" style="--quality:'+tiers[grade][1]+'">'+info+status+
-   (seen?'<span class="relicDone">◆</span>':navButton(marked?'取消追踪':'追踪','relicTrack-'+k,marked))+'</div>'
- }).join('');
- const story=isSet&&lit?'<div class="relicStory">'+group.story+'</div>':'';
- return head+filter+'<div class="relicSpread"><nav class="relicIndex">'+index+'</nav><section>'+title+'<div class="relicRows">'+story+rows+'</div></section></div>'+
-  '<div class="relicFoot"><span>◆ 已集齐　　＋ 可陈列　　◎ 追踪中</span><span>'+(home?'选择可陈列的藏品，确认后交出一件实物。':'野外可更换追踪目标，回营后方可陈列。')+'</span>'+back+'</div>'
-}
-function refreshRelicGallery(keepRows=false){
- const panelEl=el('panel'),indexTop=panelEl.querySelector('.relicIndex')?.scrollTop||0;
- const rowTop=keepRows?panelEl.querySelector('.relicRows')?.scrollTop||0:0;
- const focus=document.activeElement?.dataset.do;
- panel('gallery');
- const index=panelEl.querySelector('.relicIndex'),rows=panelEl.querySelector('.relicRows');
- if(index){
-  index.scrollTop=indexTop;
-  index.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'});
-  rows.scrollTop=rowTop
- }
- if(focus)Array.from(panelEl.querySelectorAll('button[data-do]')).find(b=>b.dataset.do===focus)?.focus({preventScroll:true})
-}
 // Tactical role is independent of rank and area. Constructs belong to their caster.
 const foeRoles={
  bone:'强攻',ashSpear:'强攻',duelist:'强攻',colossus:'强攻',lord:'强攻',bellKeeper:'强攻',
@@ -22243,7 +22081,7 @@ function bestiaryPanel(){
   const source=bossType(k)&&zoneUniques(zone).length?'<small style="color:#ffcf89">Ⅱ阶起 · 专属暗金　'+zoneUniques(zone).map(id=>catalog[id][1]).join('、')+'</small>':'';
   return '<div class="bestiaryCard '+(seen?'seen':'')+'"><header><span>'+F[k][0]+'</span><em>'+(seen?'击杀 '+count:'未击败')+'</em></header><small>'+foeRoles[k]+' · '+diffName(k)+' · '+zoneNames(k)+'</small>'+(seen?(foeTips[k]||'观察预警招架与走位反击'):'击败该敌人后解锁对策记录')+source+'</div>'
  }).join('')+'</div>').join('');
- return '<div class="sub">余烬营地　 / 　讨伐图鉴</div><h2>怪物与首领图鉴</h2>'+sections+'<div class="note">已记录 '+seenTotal+' / '+allKeys.length+' 种敌人　·　击败敌人后自动解锁破绽与对策。</div>'+button('返回','pause')
+ return '<div class="sub">余烬营地　 / 　讨伐图鉴</div><h2>怪物与首领图鉴</h2>'+sections+'<div class="note">已记录 '+seenTotal+' / '+allKeys.length+' 种敌人　·　击败敌人后自动解锁破绽与对策。</div>'+button('返回','back')
 }
 let focusedTalent=0,growthFromHUD=false,growthFromMaster=false,growthTab='tree',focusedSkill='dash',skillNote='';
 function openGrowthPanel(k,tab='tree'){
@@ -22471,22 +22309,6 @@ function ecologyBonus(type){
  const tier=ecologyTier(type);
  return {tier,dmg:tier*.06,drop:tier*.1}
 }
-function archiveHTML(){
- const achReady=achievements.unlocked.filter(id=>!achievements.claimed.includes(id)).length;
- const ecoEntries=Object.keys(F).map(k=>({k,name:F[k][0],kills:bestiary[k]||0,tier:ecologyTier(k)})).filter(x=>x.kills>0).sort((a,b)=>b.kills-a.kills);
- const mastered=ecoEntries.filter(x=>x.tier>0).length;
- const ecoHTML=ecoEntries.slice(0,12).map(x=>'<div class="npcCard'+(x.tier>0?' active':'')+'"><div><h4>'+x.name+' <small style="color:#ffd882">×'+x.kills+'</small></h4><p>'+(x.tier>0?'✦ 生态研读 '+['','Ⅰ','Ⅱ','Ⅲ'][x.tier]+' 阶：对该怪伤害 <b>+'+(x.tier*6)+'%</b> · 掉率 +'+(x.tier*10)+'%':'再讨伐 '+(5-x.kills)+' 只解锁 Ⅰ 阶生态研读（+6% 伤害）')+'</p></div></div>').join('');
- return campNav()+'<div class="sub">烬月编年书吏 · 守夜档案馆 · 魔物生态研读（已研读 '+mastered+' 种）</div><h2>史官 · 艾琳</h2><div class="gOrnament"></div>'+
-  '<div class="codexCards">'+
-   '<button type="button" class="codexTile" data-do="arcGo-gallery"><i>🏺</i><b>珍藏馆</b><small>已陈列 '+discoveredRelics.length+' / '+exCustodyKeys().filter(exCustodyDisplay).length+'</small></button>'+
-   '<button type="button" class="codexTile" data-do="arcGo-achievements"><i>🏆</i><b>守夜成就</b><small>'+achievements.unlocked.length+' / '+achievementDefs.length+(achReady?' · 可领赏 '+achReady:'')+'</small></button>'+
-   '<button type="button" class="codexTile" data-do="arcGo-bestiary"><i>👹</i><b>怪物图鉴</b><small>已记录 '+ecoEntries.length+' 种</small></button>'+
-   '<button type="button" class="codexTile" data-do="arcGo-chronicle"><i>📜</i><b>远征档案</b><small>深渊最高 第 '+(chronicle.abyssBest||0)+' 层</small></button>'+
-  '</div>'+
-  '<div class="note" style="margin:.2cqw 0 .45cqw"><b>魔物生态研读（常驻被动）：</b>图鉴累计讨伐同种魔物达 <b>5 / 15 / 30</b> 只，自动永久解锁对该魔物 <b>+6% / +12% / +18%</b> 伤害加成！</div>'+
-  (ecoEntries.length?'<div class="npcGrid4">'+ecoHTML+'</div>':'<div class="note">尚未记录魔物讨伐数据。</div>')+
-  button('返回长街','back')
-}
 function ravenCost(off){return Econ.gold(story.ravenHalfUsed?off.gold:max(1,round(off.gold*.5)))}
 function buyRavenOffer(id){
  const off=DB.get('raven_offer',id);if(!off||!home)return;
@@ -22543,7 +22365,7 @@ function panel(k){
  if(modal==='github'&&k!=='github')window.sdcCloud?.github?.leave();
  if(recall&&!['pause','import','confirm','cloud','github','tree','respec','bless'].includes(k))breakRecall();
  if(k!=='import')incoming=null;
- if(k==='gallery'&&modal!=='gallery')resetRelicGallery();
+ U2Codex.before(k);
  attributePage=null;
  if(exSearchState)exScanHide();
  window.U2Camp?.beforePanel(k);
@@ -22563,7 +22385,7 @@ function panel(k){
  if(k==='alchemy'||k==='raven'){U2Trade.render(U2Supply.view());return}
  if(k==='master'||k==='tree'){U2Study.render();hud();return}
  if(k==='insure'){el('panel').className='panel gallery';el('panel').innerHTML='<button class="close" data-do="back">×</button>'+insureHTML();return}
- if(k==='archive'){el('panel').className='panel gallery';el('panel').innerHTML='<button class="close" data-do="back">×</button>'+archiveHTML();return}
+ if(k==='archive'||k==='gallery'){U2Codex.render();return}
  if(k==='astrologer'){el('panel').className='panel gallery';el('panel').innerHTML='<button class="close" data-do="back">×</button>'+astrologerHTML();return}
  if(k==='antiquary'){renderAntiquary();return}
  if(k==='expand'){renderExpandContract();return}
@@ -22591,8 +22413,6 @@ function panel(k){
 
 
   button(trip.freeRerolls?'免费刷新 (剩余 '+trip.freeRerolls+')':'刷新祝福　'+Econ.format(refreshPrice())+' 金币','refresh',false,trip.roundRerolls>=B.limit||p.gold<refreshPrice()||eligiblePerks().length<=offers.length)+'<div class="note" id="feedback">本轮可刷新 '+(B.limit-trip.roundRerolls)+' 次　·　本局可封印 '+trip.banishesLeft+' 次</div>'
- }else if(k==='gallery'){
-  html=relicGallery();el('panel').className='panel gallery relicBook'
  }else if(k==='bestiary'){
   html=bestiaryPanel();el('panel').className='panel gallery'
  }else if(k==='chronicle'){
@@ -22646,17 +22466,8 @@ function panel(k){
   const suspended=saveSuspended(),saveHint=suspended?challengeSaveNote:'';
   const saveButton=button('立即保存','save',false,suspended);
   if(gmTraining)html=trainingMenu();
-  else if(pauseView==='codex'){
-   el('panel').className='panel gallery';
-   const achReady=achievements.unlocked.filter(id=>!achievements.claimed.includes(id)).length;
-   html='<div class="sub">守 夜 典 籍</div><h2>典籍与纪年</h2><div class="gOrnament"></div>'+
-    '<div class="codexCards">'+
-     '<button type="button" class="codexTile" data-do="gallery"><i>🏺</i><b>珍藏馆</b><small>已陈列 '+discoveredRelics.length+' / '+exCustodyKeys().filter(exCustodyDisplay).length+'</small></button>'+
-     '<button type="button" class="codexTile" data-do="achievements"><i>🏆</i><b>守夜成就</b><small>'+achievements.unlocked.length+' / '+achievementDefs.length+(achReady?' · 可领赏 '+achReady:'')+'</small></button>'+
-     '<button type="button" class="codexTile" data-do="bestiary"><i>👹</i><b>怪物图鉴</b><small>已记录 '+Object.values(bestiary).filter(v=>v>0).length+' 种</small></button>'+
-     '<button type="button" class="codexTile" data-do="chronicle"><i>📜</i><b>远征档案</b><small>深渊最高 第 '+(chronicle.abyssBest||0)+' 层</small></button>'+
-    '</div>'+button('← 返回暂停','pview-root',true)
-  }else if(pauseView==='settings'){
+  else if(pauseView==='codex'){U2Codex.render();return}
+  else if(pauseView==='settings'){
    el('panel').className='panel restMenu';
    html='<div class="sub">试 炼 设 置'+verTag+'</div><h2>音画、操控与卷宗</h2><div class="gOrnament"></div>'+
     '<div class="settingsCols">'+
@@ -22732,10 +22543,6 @@ function panel(k){
  if(k==='pause'){if(pauseView==='settings')updateSound();if(fittingWindow&&$('#panel [data-do=full]'))$('#panel [data-do=full]').textContent='退出铺满窗口'}
  if(!gmMode&&(k==='pause'||k==='cloud'))window.sdcCloud?.draw();
  if(k==='github')window.sdcCloud.github.open();
- if(k==='gallery'){
-  fillArt(el('panel'));
-  el('panel').querySelector('.relicIndex [aria-pressed=true]')?.scrollIntoView({block:'nearest'})
- }
  if(k==='recovery')exPriestPaint();
  if(k==='map'){paintMap(el('atlas'),true);el('mapPane').onclick=pinMap}
  el('panel').querySelectorAll('[data-art]').forEach(v=>v.replaceWith(icon(v.dataset.art)));
@@ -22805,6 +22612,7 @@ function leavePanel(){
  if(modal==='gm')gmResetPending=false;
  if(gmMode&&gmReturn&&gmReturn===modal){panel('gm');return}
  if(isBag()&&pendingRelics.length){trophyMoment();return}
+ if(modal==='gallery')U2Codex.remember();
  const prevModal=modal;
  U2Bag.close();
  cancelDrag();bagCursor.carry=null;batch=null;opened=null;selected=null;galleryPickKey=null;radarTime=0;
@@ -22832,6 +22640,7 @@ el('panel').onclick=e=>{
  let b=e.target.closest('[data-do]');if(!b||b.disabled)return;
  if(U2Study.command(b.dataset.do))return;
  if(exPriestAction(b.dataset.do))return;
+ if(U2Codex.command(b.dataset.do))return;
  if(modal==='recovery'){if(b.dataset.do==='back')exPriestBack();return}
  if((typeof exMapCommand==='function'&&exMapCommand(b.dataset.do))||
     (typeof exCargoCommand==='function'&&exCargoCommand(b.dataset.do))||
@@ -22870,7 +22679,6 @@ el('panel').onclick=e=>{
   if(cmd==='back'){leavePanel();return}
  }
  if(modal==='archive'){
-  if(cmd==='arcGo'){pausedFromMenu=false;panel(val);sound('pack');return}
   if(cmd==='back'){leavePanel();return}
  }
  if(modal==='raven'){
@@ -22984,7 +22792,6 @@ el('panel').onclick=e=>{
  if(cmd==='savesdir'&&modal==='pause'){window.sdcPlatform?.openSavesDir?.();return}
  if(cmd==='quitapp'&&modal==='pause'){saveGame();window.sdcPlatform?.quitApp?.();return}
  if(cmd==='pad'&&modal==='pause'){openPads();return}
- if(['gallery','bestiary','chronicle','achievements'].includes(cmd)&&modal==='pause'){pausedFromMenu=true;panel(cmd);return}
  if(modal==='achievements'){
   if(cmd==='achClaim'){claimAchievement(val);return}
   if(cmd==='achTitle'){
@@ -22995,24 +22802,7 @@ el('panel').onclick=e=>{
    }
    return
   }
-  if(cmd==='back'){if(pausedFromMenu){pausedFromMenu=false;panel('pause')}else leavePanel();return}
  }
- if(modal==='gallery'){
-  if(cmd==='relicView'){
-   galleryView=val;galleryPickKey=null;galleryGroup='';refreshRelicGallery();return
-  }
-  if(cmd==='relicFilter'){galleryFilter=val;refreshRelicGallery();return}
-  if(cmd==='relicGroup'){
-   galleryGroup=exCustodyTabs(galleryView==='sets')[i].name;refreshRelicGallery();return
-  }
-  if(cmd==='relicTrack'||cmd==='relicClear'){setTrackedRelic(val??null);refreshRelicGallery(true);return}
-  if(cmd==='relicLocate'){resetRelicGallery();refreshRelicGallery();return}
-  if(cmd==='donatePick'&&home){galleryPickKey=val;panel('gallery');sound('pack');return}
-  if(cmd==='donateCancel'||cmd==='back'&&galleryPickKey){galleryPickKey=null;panel('gallery');return}
-  if(cmd==='donateConfirm'&&home){donateRelic(i);return}
-  if(cmd==='back'){galleryPickKey=null;if(pausedFromMenu){pausedFromMenu=false;panel('pause')}else leavePanel();return}
- }
- if(['bestiary','chronicle'].includes(modal)&&cmd==='back'){pausedFromMenu=false;panel('pause');return}
  if(modal==='board'&&cmd==='claim'){claimContract(i);return}
  if(modal==='event'&&cmd==='ev'){eventCommand(val);return}
  if(cmd==='controls'&&modal==='pause'){waitingKey=bindMessage='';panel('controls');return}
@@ -23152,7 +22942,7 @@ document.addEventListener('keydown',e=>{
   else if(e.code==='Enter'&&!e.target.closest('button,input'))closePads(true);
   return
  }
- if(U2Trade.key(e)||U2Forge.key(e)||U2Study.key(e)){e.preventDefault();return}
+ if(U2Codex.key(e)||U2Trade.key(e)||U2Forge.key(e)||U2Study.key(e)){e.preventDefault();return}
  if(['tree','master','arsenal','bless','respec'].includes(modal)){
   if(e.code==='Escape')closeGrowthPanel();
   return
@@ -23197,8 +22987,7 @@ document.addEventListener('keydown',e=>{
  }
  if(e.repeat)return;
  if(modal){
-  if(modal==='gallery'){if(code==='Escape')el('panel').querySelector('[data-do=back]')?.click();return}
-  if(['import','bestiary','chronicle','update'].includes(modal)){if(code==='Escape')panel('pause');return}
+  if(['import','update'].includes(modal)){if(code==='Escape')panel('pause');return}
   if(modal==='dialogue'){if(code==='Space'||code==='Enter'){e.preventDefault();advanceDialogue(false)}else if(code==='Escape'){e.preventDefault();advanceDialogue(true)}return}
   if(['gate','replace','smith','enchanter','alchemy','master','archive','raven','astrologer','priest','rebuild','arsenal','antiquary','board','event','expand','camp','abyssMenu','abyssEnd'].includes(modal)){if(code==='Escape'||code==='KeyG'||code==='Tab')leavePanel();return}
   if(isBag()){
@@ -25105,7 +24894,7 @@ function restoreProgress(s){
   if(!chronicle)chronicle=newChronicle();
   if(!contracts?.length)contracts=rollContracts(false);
   if(!Array.isArray(discoveredRelics))discoveredRelics=[];
-  relicTrack=s.relicTrack??null;resetRelicGallery();
+  relicTrack=s.relicTrack??null;U2Codex.reset();
   Object.assign(p,s.hero);p.hp=min(p.hp,stat("hp"));p.st=min(p.st,stamina());
   if(!curios?.length)curios=curioRoll();
   if(s.version<8){

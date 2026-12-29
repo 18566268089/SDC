@@ -21,7 +21,6 @@ window.U2Camp=(()=>{
   ['守夜典籍','archive','gallery','achievements','bestiary','chronicle']
  ];
  const owner=k=>({insure:'vault',arsenal:'master'})[k]||k;
- const codex=['bestiary','chronicle','achievements'];
  let drawer,options,status,backTo='',source=null,focusKey='',focusNode=null;
  const active=()=>modal==='u2Services';
  function mount(){
@@ -205,7 +204,7 @@ window.U2Camp=(()=>{
   if(e.target.closest('[data-u2-services]')){
    e.preventDefault();e.stopImmediatePropagation();open();return
   }
-  if(backTo&&((codex.includes(modal)&&e.target.closest('[data-do="back"]'))||(modal==='exOrders'&&backTo==='exOrders'&&e.target.closest('[data-do="exCargo-back"]')))){
+  if(modal==='exOrders'&&backTo==='exOrders'&&e.target.closest('[data-do="exCargo-back"]')){
    e.preventDefault();e.stopImmediatePropagation();leavePanel()
   }
  }
@@ -219,7 +218,7 @@ window.U2Camp=(()=>{
  function keysInCamp(e){
   if(!home||!p||e.ctrlKey||e.altKey||e.metaKey)return;
   if(!active()){
-   if(backTo&&e.code==='Escape'&&[...codex,'exOrders','insure'].includes(modal)){
+   if(backTo&&e.code==='Escape'&&['exOrders','insure'].includes(modal)){
     e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)leavePanel()
    }
    return

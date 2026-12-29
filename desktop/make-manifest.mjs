@@ -11,7 +11,8 @@ const rootTracked = [
   'platform.js',
   'cloud.js',
   'cloud.css',
-  ...['base','vault','gear','bag','camp','study','stars','skills','master','forge','craft','temper','runes','trade','merchant','supply','curio'].flatMap(name => ['js','css'].map(ext => 'u2-'+name+'.'+ext)),
+  ...['base','vault','gear','bag','camp','study','stars','skills','master','forge','craft','temper','runes','trade','merchant','supply','curio','codex'].flatMap(name => ['js','css'].map(ext => 'u2-'+name+'.'+ext)),
+  'assets/codex/reading-room.webp',
   'config.json',
   'recordings.json',
   'supabase-2.121.0.js'
