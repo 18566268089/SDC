@@ -12,13 +12,29 @@ for(const touch of [false,true])await economyTest(async page=>{
  const press=k=>touch?find(k).tap():find(k).click();
  const state=()=>page.evaluate(()=>JSON.stringify([p.bag,p.gear,vault.items,stock,safe.items,BH]));
  const shot=async key=>{
-  const errors=await page.evaluate(()=>{
+  const errors=await page.evaluate(async()=>{
    const root=el('panel'),bad=[];
+   // CSS art can still be decoding after a touch changes the scene.
+   const urls=new Set();
+   for(const n of root.querySelectorAll('.ue-stage,.ue-display')){
+    const url=getComputedStyle(n).backgroundImage.match(/url\("([^"]+)"\)/)?.[1];
+    if(url)urls.add(url);else bad.push(['missing artwork',n.className])
+   }
+   await Promise.all([...urls].map(src=>{const im=new Image();im.src=src;return im.decode()}));
+   await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
    if(/undefined|NaN|<b style/.test(root.innerText))bad.push('value');
-   for(const n of root.querySelectorAll('.ue-grid>section,.umk-slot,.umk-head,.umk-entry,.ue-balance,.umk-line,.umk-end button,.umk-detail,.umk-list,.ue-foot,.board')){
+   for(const n of root.querySelectorAll('.ue-grid>section,.umk-slot,.umk-head,.umk-entry,.ue-balance,.umk-line,.umk-end button,.umk-detail,.umk-list,.ue-foot,.board,.umk-capacity,.umk-pack,.umk-tools,.umk-counter,.umk-quote')){
     const r=n.getBoundingClientRect();
-    if(n.scrollWidth>n.clientWidth+3)bad.push([n.className,'width',n.scrollWidth-n.clientWidth]);
+    // Leather strap pseudo-elements deliberately sit outside the bag's border.
+    if(n.matches('.umk-pack,.umk-counter')){
+     if(r.x<0||r.y<0||r.bottom>innerHeight||r.right>innerWidth)bad.push([n.className,'outside'])
+    }else if(n.scrollWidth>n.clientWidth+3)bad.push([n.className,'width',n.scrollWidth-n.clientWidth]);
     if(n.matches('.ue-grid>section,.umk-end button,.umk-head,.board')&&(r.bottom>innerHeight+1||n.scrollHeight>n.clientHeight+3))bad.push([n.className,'height',n.scrollHeight-n.clientHeight])
+   }
+   const controls=root.querySelector('dialog[open]')?'dialog[open] button:enabled':'.umk-slot,.umk-tools button:enabled,.umk-capacity button:enabled,.umk-end .primary:enabled,.umk-filter button:enabled,.umk-pack button.tile:enabled,[data-cmd="batchBack"]';
+   for(const n of root.querySelectorAll(controls)){
+    const r=n.getBoundingClientRect(),p=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+    if(!n.contains(p))bad.push([n.dataset.cmd||n.dataset.market,'obstructed',p?.className])
    }
    return bad
   });
@@ -38,6 +54,18 @@ for(const touch of [false,true])await economyTest(async page=>{
  assert.equal(await find('sell').count(),0);
  assert.match(await page.locator('.ue-right').innerText(),/仓库/);await shot('buy');
  const before=await state();
+ assert.equal(await page.locator('.umk-shelf .ue-stock').count(),7);
+ assert.equal(await page.locator('.umk-shelf .ue-art').count(),7);
+ const index=()=>page.evaluate(()=>shopIndex);
+ await page.keyboard.press('ArrowRight');assert.equal(await index(),1);
+ await page.keyboard.press('ArrowDown');assert.equal(await index(),5);
+ await page.keyboard.press('a');assert.equal(await index(),4);
+ await page.evaluate(()=>U2Trade.pad(()=>false,true,0,-1));assert.equal(await index(),0);
+ await page.evaluate(()=>U2Trade.pad(()=>false,true,1,0));assert.equal(await index(),1);
+ await press('#panel [data-cmd="stock-0"] .ue-price');
+ await press('stock-0');assert.equal(await index(),0);assert.equal(await state(),before);
+ await press('umk-more');assert.match(await page.locator('.umk-detail').innerText(),/背包 6,000.*仓库 12,000/);
+ await shot('fee');await page.keyboard.press('Escape');assert.equal(await page.locator('.umk-detail.open').count(),0);
  await press('umk-sell');assert.equal(await find('purchase').count(),0);
  assert.equal(await page.evaluate(()=>selected.id),start.id);
  await shot('sell');await press('umk-buy');assert.equal(await state(),before);
@@ -48,9 +76,18 @@ for(const touch of [false,true])await economyTest(async page=>{
  await page.evaluate(()=>{discoveredRelics=Object.keys(relicInfo).slice(0,8)});
  await press('stock-4');assert.match(await page.locator('.ue-right').innerText(),/92,340/);
  await shot('discount');
+ await press('umk-more');assert.match(await page.locator('.umk-detail').innerText(),/图鉴减免/);
+ await shot('equipment');
+ await page.keyboard.press('Shift+Tab');
+ await page.evaluate(()=>U2Trade.pad(()=>false,true,0,1));
+ assert.ok(await page.locator('.umk-detail.open').evaluate(n=>n.scrollTop>0));
+ await page.evaluate(()=>U2Trade.pad(i=>i===1,false,0,0));
+ assert.equal(await page.locator('.umk-detail.open').count(),0);
+ assert.equal(await index(),4);
  const gold=await page.evaluate(()=>campGold());
  await press('purchase');assert.equal(await page.evaluate(()=>campGold()),gold-92340);
  assert.equal(await find('purchase').isDisabled(),true);await shot('sold');
+ assert.equal(await index(),4);assert.match(await find('stock-4').innerText(),/售罄/);
  await page.keyboard.press('f');assert.equal(await page.evaluate(()=>campGold()),gold-92340);
  await press('expand');await page.keyboard.press('Escape');
  assert.equal(await page.evaluate(()=>BH),6);
@@ -86,6 +123,10 @@ for(const touch of [false,true])await economyTest(async page=>{
  });
  const unchanged=await state();await press('umk-sell');await press('batch');await press('mark-material');
  assert.equal(await page.evaluate(()=>batch.ids.size),1);
+ for(const id of [bulk.rare,bulk.locked,bulk.socket])assert.equal(await find('umk-pick-'+id).isDisabled(),true);
+ await press('umk-bagNext');assert.equal(await page.evaluate(()=>bagPage),1);
+ await press('umk-pick-'+bulk.c);assert.equal(await find('umk-pick-'+bulk.c).getAttribute('aria-pressed'),'true');
+ await shot('page2');await press('umk-pick-'+bulk.c);await press('umk-bagPrev');
  await press('umk-pick-'+bulk.b);await shot('batch');
  await press('umk-pick-'+bulk.b);await press('mark-all');
  assert.deepEqual(await page.evaluate(()=>[...batch.ids]),[bulk.a,bulk.b,bulk.c]);

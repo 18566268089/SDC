@@ -5,7 +5,6 @@ const U2Curio=(()=>{
  let preview=null;
  const esc=t=>U2UI.escape(t);
  const fmt=n=>Econ.format(n);
- const icon=k=>U2Trade.icon(k);
  const title=(label,meta)=>'<div class="uq-title"><strong>'+label+'</strong><span>'+meta+'</span></div>';
  const btn=(text,cmd,disabled=false,cls='')=>'<button type="button" class="u2-btn '+cls+'" data-curio="'+cmd+'"'+(disabled?' disabled':'')+'>'+text+'</button>';
  const name=o=>'<b style="color:'+itemColor(o)+'">'+esc(itemName(o))+(o.count>1?' ×'+o.count:'')+'</b>';
@@ -13,42 +12,83 @@ const U2Curio=(()=>{
  const source=m=>m.where==='vault'?'仓库第 '+(1+floor(m.o.gy/PAGE_ROWS))+' 页':'背包';
  const cell=m=>(m.where==='vault'?m.o.gy%PAGE_ROWS:m.o.gy)+1+' 行 '+(m.o.gx+1)+' 列';
  function shelf({refCost,refreshable}){
-  const rows=curios.map((row,i)=>{
+  const split=curios.length-4;
+  const offers=curios.map((row,i)=>{
    const o=row.o,{have,total,ready}=curioOfferStatus(row);
    const detail=tier(row.tier)+' · '+curioNeedSummary(row)+(o.kind==='gear'?' · 评分 '+gearScore(o):'');
    const flag=row.sold?'已兑换':ready?'可兑换':have+' / '+total;
-   return '<button type="button" class="uq-offer" aria-pressed="'+(i===curioIndex)+'" data-curio="offer-'+i+'">'+
-    icon(o.key)+'<span>'+name(o)+'<small>'+detail+'</small></span><span class="'+(ready&&!row.sold?'uq-ready':'')+'">'+flag+'</span></button>'
-  }).join('');
+   const label=esc(itemName(o)+(o.count>1?' ×'+o.count:'')+'　'+detail+'　'+flag);
+   return '<button type="button" class="ue-stock uq-offer'+(row.sold?' uq-sold':'')+'" aria-label="'+label+'" title="'+label+'" aria-pressed="'+(i===curioIndex)+'" data-curio="offer-'+i+'">'+
+    '<span class="ue-piece">'+U2Trade.art(o)+(o.count>1?'<b>×'+o.count+'</b>':'')+'</span><span class="'+(ready&&!row.sold?'uq-ready':'')+'">'+flag+'</span></button>'
+  });
   const left=campGold()-refCost;
-  const charge=refCost?fmt(refCost)+' 金':'免费';
+  const charge=refCost?U2Trade.price(refCost):'免费';
   const balance=left<0?'还差 '+fmt(-left)+' 金':refCost?'刷新后余 '+fmt(left)+' 金':'博物官 · 本次首刷免费';
-  return title('本次货单','已兑 '+curios.filter(row=>row.sold).length+' / '+curios.length)+
-   '<div class="uq-scroll" data-ue-scroll="orders">'+rows+'</div>'+
-   '<div class="uq-refresh">'+(refreshable?'<span class="'+(left<0?'uq-risk':'')+'">'+balance+'</span>':'')+
-   btn(refreshable?'刷新未兑单 · '+charge:'本批已全部兑换','refresh',!refreshable||left<0)+'</div>'
+  return '<div class="uq-shelf uq-upper">'+offers.slice(0,split).join('')+'</div><div class="uq-shelf uq-lower">'+offers.slice(split).join('')+'</div>'+
+   '<div class="uq-tools"><button type="button" data-curio="autofill"'+(curios[curioIndex].sold?' disabled':'')+'>一键匹配</button>'+
+   '<button type="button" class="uq-refresh" data-curio="refresh" title="'+balance+'"'+(!refreshable||left<0?' disabled':'')+'>'+
+   (refreshable?'刷新未兑单　'+charge:'本批已全部兑换')+'</button>'+
+   (refreshable?'<span class="'+(left<0?'uq-risk':'')+'">'+balance+'</span>':'')+'</div>'
  }
- function need(k,i,sold){
+ function matches(k,i){
   const exclude=new Set(curioPicks.filter((id,n)=>id&&n!==i));
-  const copies=curioSlotMatches(k,exclude),picked=curioPicks[i],tracked=trackedRelicKey()===k;
-  const grade=relicInfo[k][0],label=esc(catalog[k][1]);
-  const state=sold?'已兑换':picked?'已选':copies.length?'待选':'缺件';
-  let controls='';
-  if(!sold&&copies.length){
-   controls=copies.map(m=>{
-    const chosen=picked===m.o.id;
-    const place=source(m)+(copies.filter(n=>source(n)===source(m)).length>1?' · '+cell(m):'');
-    return '<button type="button" data-curio="slotpick-'+i+'-'+m.o.id+'" aria-pressed="'+chosen+'" class="u2-btn" aria-label="'+label+' · '+place+'">'+place+'</button>'
-   }).join('')
-  }else if(!sold){
-   const held=findRelicCopies(k),locked=held.some(m=>m.where!=='safe'&&m.o.locked);
-   const why=locked?'库存已锁定':held.some(m=>m.where==='safe')?'位于保险匣':'暂无可交实物';
-   const follow=discoveredRelics.includes(k)?'':'<button type="button" data-curio="track-'+i+'" aria-pressed="'+tracked+'" class="u2-btn" aria-label="'+(tracked?'取消追踪':'追踪')+label+'">'+(tracked?'取消追踪':'追踪缺件')+'</button>';
-   controls='<span>'+why+'</span>'+follow
+  return curioSlotMatches(k,exclude)
+ }
+ function need(k,i,sold,risk){
+  const copies=matches(k,i),chosen=copies.find(m=>m.o.id===curioPicks[i]);
+  const [grade,color]=tiers[relicInfo[k][0]],label=esc(catalog[k][1]),area=esc(originText(k)||'全境可寻');
+  const hint=grade+' · '+label+' · '+area;
+  let cmd='',state='',pressed=false,why='';
+  if(sold)state='已兑换';
+  else if(copies.length){
+   const many=copies.length>1;
+   cmd=many?'copies-'+i:'slotpick-'+i+'-'+copies[0].o.id;
+   state=chosen?source(chosen):many?'选择实物':'选用'+source(copies[0]);
+   if(chosen&&copies.some(m=>m!==chosen&&source(m)===source(chosen))){
+    const page=chosen.where==='vault'?'仓'+(1+floor(chosen.o.gy/PAGE_ROWS)):'背包';
+    state=page+'·'+cell(chosen).replaceAll(' ','')
+   }
+   if(many)state+=' ›';
+   pressed=!!chosen
+  }else{
+   const held=findRelicCopies(k);
+   why=held.some(m=>m.where!=='safe'&&m.o.locked)?'库存已锁定':held.some(m=>m.where==='safe')?'位于保险匣':area;
+   if(!discoveredRelics.includes(k)){
+    cmd='track-'+i;pressed=trackedRelicKey()===k;
+    state=pressed?'取消追踪':'追踪缺件'
+   }else state='缺件'
   }
-  return '<div class="uq-need">'+icon(k)+'<div><div class="uq-label"><b style="color:'+tiers[grade][1]+'">'+tiers[grade][0]+' · '+label+'</b>'+
-   '<span class="'+(picked?'uq-ready':'')+'">'+state+'</span></div><small>'+esc(originText(k)||'全境可寻')+'</small>'+
-   (controls?'<div class="uq-picks">'+controls+'</div>':'')+'</div></div>'
+  const attr=cmd?'data-curio="'+cmd+'" aria-pressed="'+pressed+'"':'disabled';
+  const wide=catalog[k][2]>catalog[k][3];
+  return '<button type="button" class="uq-need'+(wide?' uq-wide':'')+(risk?' uq-precious':'')+'" '+attr+' title="'+hint+'" aria-label="'+hint+' · '+why+' '+state+'">'+
+   U2Trade.art(k)+'<b style="color:'+(relicInfo[k][0]?color:'var(--u-ink)')+'">'+label+'</b>'+
+   (why?'<span>'+why+'</span>':'')+'<span class="uq-source">'+state+'</span></button>'
+ }
+ // The counter shows a single identity per required relic. Only open the
+ // source list when identical copies could come from different cells.
+ function chooseCopy(i){
+  const offer=curios[curioIndex],k=offer?.needs[i];
+  if(!k||offer.sold)return;
+  const list=matches(k,i);
+  if(list.length<2){renderAntiquary();return}
+  const choices=list.map(m=>{
+   const place=source(m)+' · '+cell(m),picked=curioPicks[i]===m.o.id;
+   return '<button type="button" data-curio="slotpick-'+i+'-'+m.o.id+'" aria-pressed="'+picked+'" class="u2-btn">'+place+(picked?'　取消选用':'')+'</button>'
+  });
+  const root=el('panel').querySelector('.uq-inspect'),box=root.querySelector('.uq-picks');
+  root.dataset.slot=i;
+  box.innerHTML=title('选择实物',btn('返回','close'))+
+   '<div class="uq-reward">'+esc(catalog[k][1])+'</div><small>'+tiers[relicInfo[k][0]][0]+' · '+esc(originText(k)||'全境可寻')+'</small>'+
+   '<div class="uq-choices">'+choices.join('')+'</div>';
+  root.classList.add('choosing');
+  U2UI.focus(box.querySelector('.uq-choices [aria-pressed=true]')||box.querySelector('.uq-choices button'))
+ }
+ function collapse(){
+  const root=el('panel').querySelector('.uq-inspect.choosing');
+  if(!root)return false;
+  root.classList.remove('choosing');
+  U2UI.focus(el('panel').querySelector('[data-curio="copies-'+root.dataset.slot+'"]'));
+  return true
  }
  function receipt(chosen,warnKeys){
   const rows=chosen.map(m=>'<div class="uq-label"><span>'+esc(itemName(m.o))+'</span><span>'+source(m)+' · '+cell(m)+'</span></div>').join('');
@@ -86,23 +126,28 @@ const U2Curio=(()=>{
  }
  function view(c){
   const {offer,chosen,item,warnKeys,missingCount,reason,note}=c;
-  const sold=offer.sold;
-  const center=title('指定藏品',sold?'本单已兑':'已选 '+chosen.length+' / '+offer.needs.length)+
-   '<div class="uq-scroll" data-ue-scroll="needs-'+curioIndex+'">'+offer.needs.map((k,i)=>need(k,i,sold)).join('')+'</div>'+
-   '<div class="uq-match">'+btn('一键匹配库存藏品','autofill',sold)+'</div>';
-  const full=!sold&&!missingCount&&!fitsReward(item,chosen);
+  const sold=offer.sold,full=!sold&&!missingCount&&!fitsReward(item,chosen);
   const missing=offer.needs.length-curioOfferStatus(offer).have;
   const state=sold?'本次回营已兑换':full?'背包空间不足，请先整理':missing?'还缺 '+missing+' 件指定藏品':missingCount?'还需选择 '+missingCount+' 件实物':'';
-  const summary=curioResult?'已放入背包':sold?'本单已兑换':'将放入背包';
-  const right=title(sold?'兑换记录':'兑换预览',summary)+
-   '<div class="uq-scroll" data-ue-scroll="reward-'+curioIndex+'"><div class="uq-reward">'+icon(item.key)+
-   '<div>'+name(item)+'<small>'+tiers[item.grade][0]+' · '+item.w+' × '+item.h+' 格</small></div></div>'+
-   (chosen.length?receipt(chosen,warnKeys):'')+'<div class="uq-desc">'+describe(item)+'</div></div>'+
-   '<div class="uq-send">'+(state?'<span class="'+(full?'uq-risk':'')+'">'+state+'</span>':'')+
-   btn(sold?'已兑换':warnKeys.length?'核对兑换':'确认兑换','trade',!!reason||full,'primary')+'</div>';
+  const summary=curioResult?'已放入背包':sold?'本单已兑换':'将获得';
+  const last=warnKeys.length===1?esc(catalog[warnKeys[0]][1])+'仅剩一件':warnKeys.length+' 种藏品仅剩最后一件';
+  const risk=warnKeys.length?'<div class="warnBox">'+last+'<small>尚未陈列，交出后将失去最后一件</small></div>':'';
+  const prior=document.activeElement?.dataset?.curio||'';
+  const returnTo=prior.startsWith('slotpick-')&&document.activeElement.closest('.uq-picks');
+  const focus=returnTo?'[data-curio="copies-'+prior.split('-')[1]+'"]':null;
+  const center='<div class="uq-mat" data-count="'+offer.needs.length+'">'+offer.needs.map((k,i)=>need(k,i,sold,warnKeys.length>1&&warnKeys.includes(k))).join('')+'</div>';
+  const description=describe(item);
+  const right='<div class="uq-inspect"><div class="uq-preview">'+title(summary,tier(offer.tier)+' · '+curioNeedSummary(offer))+
+   '<div class="uq-scroll" data-ue-scroll="reward-'+curioIndex+'"><div class="uq-reward">'+name(item)+'</div>'+
+   '<small>'+tiers[item.grade][0]+' · '+item.w+' × '+item.h+' 格'+(sold?'':' · 放入背包')+'</small>'+
+   '<div class="uq-desc">'+(item.kind==='plan'?description.replace(/<br>(.*)/,'<small>$1</small>'):description)+'</div></div>'+
+   '<div class="uq-send">'+(sold?'':'<strong>交出藏品　'+chosen.length+' / '+offer.needs.length+'</strong>')+risk+
+   (state?'<span class="'+(full?'uq-risk':'')+'">'+state+'</span>':'')+
+   btn(sold?'已兑换':warnKeys.length?'核对兑换':'确认兑换','trade',!!reason||full,'primary')+'</div></div>'+
+   '<div class="uq-picks"></div></div>';
   preview={offer,chosen,warnKeys,signature:signature(chosen),enabled:!reason&&!full};
-  return {title:'古物商 · 墨尘',nav:'<span class="uq-nav">藏品兑换　·　每单限兑一次　·　回营换新</span>',
-   left:shelf(c),center,right,tip:'交出实物后无法取回。只使用背包和仓库中的未锁定藏品。',note,mount}
+  return {scene:'curio',title:'墨尘的珍藏阁',nav:'<span class="uq-nav">藏品兑换　'+curios.filter(row=>row.sold).length+' / '+curios.length+'</span>',
+   left:shelf(c),center,right,tip:'每单限兑一次，回营换新。交出实物后无法取回。',note,mount,focus}
  }
  function signature(chosen){
   return JSON.stringify([curios[curioIndex],curioPicks,chosen.map(m=>[m.o.key,m.o.gx,m.o.gy])])
@@ -114,6 +159,8 @@ const U2Curio=(()=>{
   return JSON.stringify(undisplayedLastRelics(v.chosen.map(m=>m.o)))===JSON.stringify(v.warnKeys)
  }
  function command(key){
+  if(key.startsWith('copies-')){chooseCopy(Number(key.split('-')[1]));return true}
+  if(key==='close'){collapse();return true}
   if(key!=='trade')return false;
   const v=preview;
   const changed=()=>renderAntiquary('货单或藏品状态已变化，请重新核对。');
@@ -125,5 +172,5 @@ const U2Curio=(()=>{
   }else curioAction();
   return true
  }
- return {view,command,fitsReward}
+ return {view,command,fitsReward,collapse}
 })();

@@ -15,13 +15,22 @@ for(const touch of [false,true])await economyTest(async page=>{
  const confirm=()=>hit(page.locator('[data-market="ue-confirm"]'));
  const inventory=()=>page.evaluate(()=>JSON.stringify([p.bag,vault.items,safe.items,discoveredRelics,curios,curioRefreshes,serial]));
  const fit=async label=>{
+  await page.locator('.ue-loading').first().waitFor({state:'detached'});
   const errors=await page.evaluate(()=>{
    const pane=el('panel'),bad=[];
-   for(const n of pane.querySelectorAll('.ue-grid>section,.uq-offer,.uq-need,.uq-reward,.uq-scroll,.uq-picks,.uq-label,.uq-match,.uq-send,.uq-refresh,dialog[open]')){
+   for(const n of pane.querySelectorAll('.ue-stage,.ue-right,.uq-offer,.uq-need,.uq-reward,.uq-scroll,.uq-picks,.uq-label,.uq-tools,.uq-send,.uq-refresh,dialog[open]')){
+    if(n.closest('.uq-inspect.choosing .uq-preview,.uq-inspect:not(.choosing) .uq-picks'))continue;
     const b=n.getBoundingClientRect();
     if(!n.clientWidth||n.scrollWidth>n.clientWidth+2)bad.push([n.className,'width',n.scrollWidth,n.clientWidth]);
-    if(n.matches('.ue-grid>section,.uq-match,.uq-send,.uq-refresh,dialog[open]')&&(b.top<-1||b.bottom>innerHeight+1||b.right>innerWidth+1||b.left<-1||n.scrollHeight>n.clientHeight+2))
+    if(n.matches('.ue-stage,.ue-right,.uq-offer,.uq-need,.uq-picks,.uq-tools,.uq-send,.uq-refresh,dialog[open]')&&(b.top<-1||b.bottom>innerHeight+1||b.right>innerWidth+1||b.left<-1||n.scrollHeight>n.clientHeight+2))
      bad.push([n.className,'bounds',n.clientHeight,n.scrollHeight])
+   }
+   if(!pane.querySelector('dialog[open]')){
+    for(const b of pane.querySelectorAll('.ue-stage button:enabled,.uq-inspect button:enabled')){
+     const r=b.getBoundingClientRect();
+     if(!r.width||!r.height||b.closest('.uq-choices'))continue;
+     if(!b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)))bad.push(['blocked',b.dataset.curio]);
+    }
    }
    if(/undefined|NaN|<b style=/.test(pane.innerText))bad.push('invalid content');
    return bad
@@ -43,18 +52,26 @@ for(const touch of [false,true])await economyTest(async page=>{
   return {held:held.id,store:store.id,last:last.id,lock:lock.id,unknown:unknown.id,reward:curios[0].o.key}
  });
  const start=await inventory();
+ assert.equal(await page.locator('.uq-upper .uq-offer').count(),3);
+ assert.equal(await page.locator('.uq-lower .uq-offer').count(),4);
+ assert.equal(await page.locator('.uq-mat .uq-need').count(),2);
  assert.equal(await button('trade').isDisabled(),true);
  await press('offer-1');await press('autofill');
  assert.equal(await button('slotpick-1-'+ids.lock).count(),0);
  assert.equal(await button('slotpick-2-'+ids.unknown).count(),0);
- assert.match(await page.locator('.ue-center').innerText(),/库存已锁定/);
+ assert.match(await page.locator('.uq-mat').innerText(),/库存已锁定/);
  await press('track-2');assert.equal(await button('track-2').getAttribute('aria-pressed'),'true');
  assert.equal(await page.evaluate(()=>curioPicks[0]),ids.held);
  await fit('missing');await press('track-2');
  await press('offer-0');await press('autofill');
  assert.deepEqual(await page.evaluate(()=>curioPicks),[ids.held,ids.last]);
+ await press('copies-0');await fit('sources');
+ if(touch)await press('close');else await page.keyboard.press('Escape');
+ assert.equal(await page.locator('.uq-inspect.choosing').count(),0);
+ assert.deepEqual(await page.evaluate(()=>curioPicks),[ids.held,ids.last]);
+ await press('copies-0');
  await press('slotpick-0-'+ids.store);assert.deepEqual(await page.evaluate(()=>curioPicks),[ids.store,ids.last]);
- await press('slotpick-0-'+ids.held);
+ await press('copies-0');await press('slotpick-0-'+ids.held);
  assert.equal(await inventory(),start);
  await fit('order');
  await press('trade');
@@ -132,7 +149,8 @@ for(const touch of [false,true])await economyTest(async page=>{
   panel('antiquary')
  });
  await press('autofill');await fit('gear');
- assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('.ue-left .uq-scroll,.ue-center .uq-scroll')].map(n=>Math.max(0,n.scrollHeight-n.clientHeight-2))),[0,0],'end of list clipped');
+ assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('.uq-shelf')].map(n=>n.querySelectorAll('.uq-offer').length)),[4,4]);
+ assert.equal(await page.locator('.uq-mat .uq-need').count(),5);
  if(await page.locator('.uq-jump').count()){
   const before=await inventory();
   await hit(page.locator('.uq-jump'));
@@ -141,5 +159,36 @@ for(const touch of [false,true])await economyTest(async page=>{
  }
  await press('refresh');
  assert.deepEqual(await page.evaluate(()=>[curioRefreshes,campGold()]),[1,0]);
- console.log(mode,'OK · locked and hidden copies / tracking / sources / last copy / stale review / full bag / exchange / free and paid refresh')
+ await press('offer-7');
+ assert.equal(await page.evaluate(()=>curioIndex),7);
+ await fit('extra');
+ await page.evaluate(()=>{
+  empty();curioIndex=4;curioRefreshes=0;curioPicks=[];curioResult=null;
+  curios=curioRoll();for(const k of curios[4].needs)addRelic(k,true);
+  panel('antiquary')
+ });
+ await press('autofill');await fit('risks');
+ await press('trade');await fit('five');
+ await hit(page.locator('[data-market="ue-cancel"]'));
+ // A duplicate on the same vault page is distinguished by its actual cell.
+ // Open and back out of the picker using the same A/B handler as the controller.
+ const copies=await page.evaluate(()=>{
+  empty();curioIndex=curioRefreshes=0;curioPicks=[];curioResult=null;
+  const [a,b]=relicPools[0],ids=Array.from({length:14},()=>addRelic(a,true).id);
+  addRelic(b);curios=curioRoll();curios[0].needs=[a,b];panel('antiquary');
+  U2UI.focus(el('panel').querySelector('[data-curio="copies-0"]'));
+  U2Trade.pad(n=>n===0,false,0,0);
+  check(el('panel').querySelectorAll('.uq-choices button').length===14,'unreachable copies');
+  U2Trade.pad(n=>n===1,false,0,0);
+  check(document.activeElement.dataset.curio==='copies-0'&&!curioPicks[0],'cancel changed copy or lost focus');
+  return ids
+ });
+ const many=await inventory();
+ await press('copies-0');
+ assert.equal(new Set(await page.locator('.uq-choices button').allTextContents()).size,copies.length);
+ await press('slotpick-0-'+copies.at(-1));
+ assert.equal(await page.evaluate(()=>curioPicks[0]),copies.at(-1));
+ assert.match(await button('copies-0').innerText(),/仓\d+·\d+行\d+列/);
+ assert.equal(await inventory(),many);
+ console.log(mode,'OK · 7/8 offers / locked and hidden copies / tracking / same-page duplicates / controller back / last copy / stale review / full bag / exchange / free and paid refresh')
 },{touch})

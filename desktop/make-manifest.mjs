@@ -39,7 +39,8 @@ const b35Assets = ['frames.js', ...['sword','knife','sabre','spear','axe','arcan
 for (const name of b35Assets) {
   if (!existsSync(resolve(docsDir, name))) throw Error('Missing '+name);
 }
-const tracked = [...rootTracked, ...collectDataFiles(docsDir), ...collectDataFiles(docsDir,'expedition'), ...heroAssets, ...b35Assets];
+const shopAssets = ['buy','sell','alchemy','curio','raven','wares','relics','equipment','arsenal'].map(name => 'assets/shops/'+name+'.webp');
+const tracked = [...rootTracked, ...collectDataFiles(docsDir), ...collectDataFiles(docsDir,'expedition'), ...heroAssets, ...b35Assets, ...shopAssets];
 
 let prev = { version: '0.28.1', build: 2801, notes: '版本更新' };
 if (existsSync(manifestPath)) {
