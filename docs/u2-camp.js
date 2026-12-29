@@ -192,7 +192,8 @@ window.U2Camp=(()=>{
  function beforePanel(k){
   if(active())hide();
   if(!home||['pause','gm','summary','win','update'].includes(k))backTo='';
-  if(['gate','abyssMenu'].includes(k)&&!['astrologer','camp'].includes(backTo))backTo=''
+  // Priest → facilities → abyss preview still belongs to the same service visit.
+  if(['gate','abyssMenu'].includes(k)&&!['astrologer','camp','priest'].includes(backTo))backTo=''
  }
  function resume(prev){
   if(active())hide();
@@ -248,5 +249,5 @@ window.U2Camp=(()=>{
    move(dx,dy)
   }
  }
- return {mount,nav,labels,dock,open,beforePanel,resume,gamepad,orders}
+ return {mount,nav,labels,dock,open,beforePanel,resume,gamepad,orders,returnService:()=>backTo}
 })();
