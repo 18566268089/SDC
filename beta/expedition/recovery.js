@@ -73,15 +73,6 @@ function exRiskHeadroom(s){
  const {entries,held,coins,lost,heldValue,mercyLost}=exPlanDeath(s.trip.ex,s.trip.id,s.hero.bag,s.hero.gear);
  return {entries,held,heldValue,mercyLost,lost,retained:[...coins,...s.safe.items].map(o=>exDescribe(o))}
 }
-function exRiskReportLine(r){
- const f=Econ.format;
- return exRiskText('saved')+' '+f(r.gold)+' 金 · '+exRiskText('held')+' '+r.held.length+' 件 / '+f(r.heldValue)+
-  ' 金<br>'+exRiskText('lost')+' '+f(r.loss)+' 金 · 未兑现 '+(r.earned-r.spent)+' 印<br>'+
-  (r.mercyLost?exRiskText('mercy_lost')+'<br>':'')
-}
-function exRiskDetails(r){
- return r.held.length?'<details><summary>'+exRiskText('held')+' · '+Econ.format(r.heldValue)+' 金</summary>'+exList(r.held)+'</details>':''
-}
 // Save gates use the version of the imported record, never the currently
 // displayed screen. Old in-flight contracts keep the existing v30 format.
 function exRiskSaveVersion(){

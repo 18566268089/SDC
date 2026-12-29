@@ -18,6 +18,8 @@ const U2Codex=(()=>{
  }
  function before(next){
   if(modal==='gallery')remember();
+  // Viewing the last receipt is a child of the journal, not a new book.
+  if(modal==='chronicle'&&next==='summary'||U2Report.reviewing()&&(next==='chronicle'||next==='summary'))return;
   // The service drawer may briefly restore the archive before switching books.
   // Only a button on the cover can make it a parent.
   if(next!==modal&&(!isBook(next)||parent!==modal))parent=''
