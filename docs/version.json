@@ -1,19 +1,19 @@
 {
   "channel": "beta",
-  "version": "0.35.0-beta.14",
-  "build": 3514,
-  "time": "2026-12-29T16:52:08.151Z",
-  "notes": "烬月之心登场。带回后解锁血月圣坛、执月者称号和专属展位。测试版仅本地存档，换设备前请先导出。",
+  "version": "0.35.0-beta.15",
+  "build": 3515,
+  "time": "2026-12-29T17:11:43.428Z",
+  "notes": "重构暂停与设置，分开音画、改键、触控布局和存档管理。支持手柄调音、触控按键预览，明确本页停写与结算重试的区别。测试版仅本地存档。",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "bee7061a1a3900a98d8c922ee021c39daf36dceb59679b32ff5f9e667684b361",
-      "size": 1381669
+      "sha256": "cac2913cc44010518beaf803480ec062a5949c27eecb222dc12c671a86df8cf2",
+      "size": 1372355
     },
     {
       "path": "platform.js",
-      "sha256": "597da23133296be64836f77bc15d4afd2884a7ad1cf5eaaa492ef1e5411f8633",
+      "sha256": "a73072a66d0e51e5a1752806f7f94778605259f1bdc08657a59bfdb3c773a6df",
       "size": 14109
     },
     {
@@ -258,8 +258,8 @@
     },
     {
       "path": "u2-dock.js",
-      "sha256": "d3bd07a07616a759a49a735a8401743216f64e54e99bf3c523f3461d92401e73",
-      "size": 12446
+      "sha256": "561c2a1fb655343cfe664669a7cd4e00576d970accc9359893c00de77ec7866f",
+      "size": 12606
     },
     {
       "path": "u2-dock.css",
@@ -278,13 +278,33 @@
     },
     {
       "path": "u2-challenge.js",
-      "sha256": "5b141a8c1b6a85c56e552d71710399228342861422e363a4c686ec941437070a",
-      "size": 10536
+      "sha256": "44144c7c1375b3c0c075edca3362223e72cbfadc26c8128768dfce32a8c1f2a8",
+      "size": 10107
     },
     {
       "path": "u2-challenge.css",
-      "sha256": "8a2c2b89be8af4d7f9b8a04df0892b2f686ba9730d77dce69c0fbb8ed4157985",
-      "size": 9077
+      "sha256": "f3986679e84faa28fd183c60c34ba450a1c20f990c2fcb8da73a272f30922573",
+      "size": 7796
+    },
+    {
+      "path": "u2-pause.js",
+      "sha256": "ba07acdbf427cce029a6bb6ce268e730ed09f260f1d165c9b1b48c500fc87826",
+      "size": 15561
+    },
+    {
+      "path": "u2-pause.css",
+      "sha256": "1ec5e44200e2df1d2d7db07b87f226e5b4b8df6abfefad729701c5f55b1b4842",
+      "size": 8483
+    },
+    {
+      "path": "u2-layout.js",
+      "sha256": "d530f5416dbe29e77b250c31fae7189e907548faafcf2f65807824f28ed8d969",
+      "size": 2501
+    },
+    {
+      "path": "u2-layout.css",
+      "sha256": "5b90dfedea36448a600e235ff4f779c9a1f4f9b5bc600218b655f252a3da3dd5",
+      "size": 5062
     },
     {
       "path": "u2-recovery.css",
