@@ -1,20 +1,20 @@
 {
   "channel": "beta",
-  "version": "0.35.0-beta.9",
-  "build": 3509,
-  "time": "2026-12-29T14:52:24.939Z",
-  "notes": "重构守夜典籍与珍藏馆。可续看套组、追踪缺件、按分类查询藏品，回营后选择实物永久陈列。",
+  "version": "0.35.0-beta.10",
+  "build": 3510,
+  "time": "2026-12-29T15:19:02.775Z",
+  "notes": "重构出征圣坛、远征规划与委托。三种模式并列，可查看入口情报、放大路线图，接单后仍可调整路线。",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "d3abb777132671123fbac4cf937ced250712bd5e01a82ae96b03730bcef14272",
-      "size": 1398452
+      "sha256": "48626b0a757a5f023eb858870a932fe49899aca232af4727dcebe9d5ea2e5e03",
+      "size": 1390796
     },
     {
       "path": "platform.js",
-      "sha256": "7df68f5047e5842eb4c55c891ede896639e5552426666612cf16835aa67464b7",
-      "size": 13939
+      "sha256": "df748396d82d13cb7add5a643f2169d2339195d689a36bf2800c7d12a0f42783",
+      "size": 13940
     },
     {
       "path": "cloud.js",
@@ -68,8 +68,8 @@
     },
     {
       "path": "u2-camp.js",
-      "sha256": "7816253442bda3b3cc4024b245034db660ef9001179196d3647ab259fee13e5c",
-      "size": 12815
+      "sha256": "8e8e9647c803b102772acbc93da00ea76282c1122eb998ffea9b6cc0f450f5d1",
+      "size": 12908
     },
     {
       "path": "u2-camp.css",
@@ -207,6 +207,41 @@
       "size": 10176
     },
     {
+      "path": "u2-gate.js",
+      "sha256": "e0d22d1d21876466cdb416cbdee334e31cdff5a84634f50d79bd1158feddb9a9",
+      "size": 14620
+    },
+    {
+      "path": "u2-gate.css",
+      "sha256": "b68c50c3b646a50cdf87bc4871a52eeaf10b993c427c8dd2425d826937e2c84f",
+      "size": 9470
+    },
+    {
+      "path": "u2-orders.js",
+      "sha256": "d50e19c3c041ae4571e1c3e17185d43f77accd4de284640296d479958f324b1d",
+      "size": 5834
+    },
+    {
+      "path": "u2-orders.css",
+      "sha256": "4c6dfb3fef50a024e1ba587ef0acba229ca8ea99532a10b54e420557e97f83ba",
+      "size": 4850
+    },
+    {
+      "path": "assets/gate/expedition.webp",
+      "sha256": "2a28ccba5940605dbcb041f312fdb93c7981464eebb58f3983ba8d85e27f9249",
+      "size": 1910
+    },
+    {
+      "path": "assets/gate/abyss.webp",
+      "sha256": "8f59a7b546e3856e405e746a07f0b1e29570a11d21140f6978cf5e88c1992e02",
+      "size": 2304
+    },
+    {
+      "path": "assets/gate/rush.webp",
+      "sha256": "9267eb30cb358d1d68b81d2c94ad518ac5d447aa52f01aefbc1a6dae21c8143a",
+      "size": 2652
+    },
+    {
       "path": "assets/codex/reading-room.webp",
       "sha256": "e4010a10becd2c6114e3aec49e6e230b73eb5aac3b64d56dc8b644d79e8ddfad",
       "size": 2928
@@ -278,8 +313,8 @@
     },
     {
       "path": "expedition/cargo.js",
-      "sha256": "9ebfd2c6e046a724bdb0f3150e00f1a1ebd0ccf30409ed1d9f11b07d52f72416",
-      "size": 38135
+      "sha256": "5fdd7d3924eec88c4f6be737e23ac681fb996630d8aa94babd5c650cebe45441",
+      "size": 36492
     },
     {
       "path": "expedition/core.js",
@@ -318,8 +353,8 @@
     },
     {
       "path": "expedition/map.js",
-      "sha256": "45108649b5f2f6bccf9da4ddbea328197aade0076a0f0cd1d47df68a3566cadf",
-      "size": 32685
+      "sha256": "54eabb3199bfa7fcf9c21044b732a8d284ad66237a0f94f8ac12d6015816ac30",
+      "size": 29114
     },
     {
       "path": "expedition/mine.js",
