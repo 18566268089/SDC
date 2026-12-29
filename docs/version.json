@@ -1,19 +1,19 @@
 {
   "channel": "beta",
-  "version": "0.35.0-beta.11",
-  "build": 3511,
-  "time": "2026-12-29T15:46:07.283Z",
-  "notes": "重构战斗界面与左侧实时搜刮，新增按键派生提示、装备短比较和手柄逐件拿取，更新地面拾取、地图、奇遇与祝福。",
+  "version": "0.35.0-beta.12",
+  "build": 3512,
+  "time": "2026-12-29T16:09:32.226Z",
+  "notes": "重构撤离决策、寄送预览与结算战报，分列净收益、金币变化与物品去向，更新待赎原件、当前待领和远征档案。",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "7d0a39d72a6d49f247e2b71ca71861b9c5e660b0bd049c6329590b4280ddc334",
-      "size": 1383999
+      "sha256": "0c7dc031689d9bb6a893b26b68c0a56db023b440c5b259ce187c9082214adf7e",
+      "size": 1377120
     },
     {
       "path": "platform.js",
-      "sha256": "e532c0104300f03a8d9790d307391e0a37ee9e913300eaf5dfd8fe7ce07a46ce",
+      "sha256": "86398c81eca6f237e3a5d59a526091541a27474417eeec4a3b27926543f654d9",
       "size": 13940
     },
     {
@@ -198,8 +198,8 @@
     },
     {
       "path": "u2-codex.js",
-      "sha256": "f4cc801af106cf8f555781b12e6a4d402e26f4046b9acadf69e70dfe213b3b77",
-      "size": 19595
+      "sha256": "d8596698e3269c2ad8aab6a2adfec889c8e93bb6e13e878b094c01d8baa2e3a8",
+      "size": 19781
     },
     {
       "path": "u2-codex.css",
@@ -255,6 +255,31 @@
       "path": "u2-field.css",
       "sha256": "0f966226596901a574375b55508585c89c6392269397841e099d30e129e4af19",
       "size": 11963
+    },
+    {
+      "path": "u2-dock.js",
+      "sha256": "d3bd07a07616a759a49a735a8401743216f64e54e99bf3c523f3461d92401e73",
+      "size": 12446
+    },
+    {
+      "path": "u2-dock.css",
+      "sha256": "2e599d01dd05cefdb229f71313044106801ccbade87081d24320b04d9ca2512c",
+      "size": 7668
+    },
+    {
+      "path": "u2-report.js",
+      "sha256": "f0f804f1acec8835df2635749f5afb6b68cf66749278d16e074b17738f215817",
+      "size": 16555
+    },
+    {
+      "path": "u2-report.css",
+      "sha256": "79bca050bd1d12b4ede2b5075dea2920e691bad6edce243a9bed4e58953e590a",
+      "size": 7483
+    },
+    {
+      "path": "u2-recovery.css",
+      "sha256": "e26a8487c033ca3b8c117f731f0485a08449ad9a6f0658ca68b5ebb453b958cf",
+      "size": 6613
     },
     {
       "path": "assets/gate/expedition.webp",
@@ -348,8 +373,8 @@
     },
     {
       "path": "expedition/core.js",
-      "sha256": "7a08c4c4282bba22bba2d96f8e6eebfd5c521c861255f263d2c9e68204b8cd1a",
-      "size": 31479
+      "sha256": "4629c5b9681a78006fcace14667dde5e8ea9d254a10e9a80081493213f3dfb08",
+      "size": 24045
     },
     {
       "path": "expedition/custody.js",
@@ -408,13 +433,13 @@
     },
     {
       "path": "expedition/recovery-ui.js",
-      "sha256": "4675a4103fdbdfe1cefa8b134d8b0662bffb378f811510eae55eea8c6a50d944",
-      "size": 12653
+      "sha256": "93b56176958f43014536b61a5825689cf1dca9359ad7c961fcbaf7c6a22c3730",
+      "size": 13984
     },
     {
       "path": "expedition/recovery.js",
-      "sha256": "f3404635642422bfd7b3a95be3b71952d0e5a8c8804dc36097abb999d8b1895a",
-      "size": 7806
+      "sha256": "53b2965c3360947900f8e3d08b76af9b443ccac31d3f52fde579cefb5add8c22",
+      "size": 7316
     },
     {
       "path": "expedition/river.js",
