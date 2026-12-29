@@ -34,7 +34,7 @@ window.U2Camp=(()=>{
    if(!k||modal||!home)return;
    if(k==='services')open();
    else if(k==='tree')openGrowthPanel('tree');
-   else{if(k==='gate')gateTab='expedition';panel(k);sound('pack')}
+   else{panel(k);sound('pack')}
   };
   drawer=document.createElement('section');
   drawer.id='u2Services';drawer.setAttribute('role','dialog');drawer.setAttribute('aria-modal','true');
@@ -191,11 +191,12 @@ window.U2Camp=(()=>{
  }
  function beforePanel(k){
   if(active())hide();
-  if(!home||['gate','abyssMenu','pause','gm','summary','win','update'].includes(k))backTo=''
+  if(!home||['pause','gm','summary','win','update'].includes(k))backTo='';
+  if(['gate','abyssMenu'].includes(k)&&!['astrologer','camp'].includes(backTo))backTo=''
  }
  function resume(prev){
   if(active())hide();
-  if(!home){backTo='';return false}
+  if(!home||prev==='gate'||prev==='abyssMenu'){backTo='';return false}
   if(!backTo||prev==='dialogue'&&pendingStoryQueue.length)return false;
   const key=backTo;backTo='';open(key);return active()
  }
@@ -218,7 +219,7 @@ window.U2Camp=(()=>{
  function keysInCamp(e){
   if(!home||!p||e.ctrlKey||e.altKey||e.metaKey)return;
   if(!active()){
-   if(backTo&&e.code==='Escape'&&['exOrders','insure'].includes(modal)){
+   if(backTo&&e.code==='Escape'&&(modal==='insure'||modal==='exOrders'&&backTo==='exOrders')){
     e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)leavePanel()
    }
    return

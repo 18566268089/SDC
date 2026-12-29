@@ -1,6 +1,6 @@
 (() => {
   const CHANNEL = 'beta';
-  const RELEASE = { version: '0.35.0-beta.9', build: 3509 };
+  const RELEASE = { version: '0.35.0-beta.10', build: 3510 };
   const CHANNEL_URLS = {
     stable: 'https://18566268089.github.io/SDC/',
     beta: 'https://18566268089.github.io/SDC/beta/'

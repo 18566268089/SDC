@@ -462,26 +462,11 @@ function exCargoValidateProfile(profile,current){
 
 // Small, shared surfaces in the gate, bounty board, backpack and quartermaster.
 function exCargoGate(m){
- if(!exEnabled())return '';
- const profile=exProfile.cargo,code=profile.pick;
- const label=profile.pending?'委托可领奖':code?'已接 · '+exCargoOrder(code)[1]:'出征委托';
- let brief=profile.pending?'上次任务已核验，先领取报酬':code?exCargoTarget(code,exCargoZone(code,m)):'可选 · 带回实物或调查遗迹';
- if(profile.liner&&!profile.linerId)brief+=' · '+(modeChoice?'内胆在'+expedition.zones[m.cargo.z][0]:'内胆限困难以上');
- return button(label,'exCargo-open',!!profile.pending)+'<small>'+brief+'</small>'
+ return exEnabled()?U2Orders.gate(m):''
 }
 let exCargoFromGate=false;
 function exCargoBoard(){
- const cfg=exCfg('cargo'),m=exMapPreview(),profile=exProfile.cargo;
- const cards=cfg.orders.map(([code,name,count,gold,key,n])=>{
-  const z=exCargoZone(code,m),active=profile.pick===code,waiting=profile.pending?.code===code;
-  const title=waiting?'本趟已核验，可领取报酬':exCargoTarget(code,z);
-  const label=waiting?'领取报酬':active?'取消接取':'接取';
-  const reward=waiting?profile.pending:{gold:Econ.gold(gold),key,n};
-  return '<div class="npcCard'+(active||waiting?' active':'')+'"><div><h4>'+name+'</h4><p>'+title+'<br><span style="color:#ffd174">'+Econ.format(reward.gold)+' 金 · '+catalog[reward.key][1]+' ×'+reward.n+'</span></p></div>'+
-   button(label,waiting?'exCargo-claim':'exCargo-order-'+code,active||waiting,!waiting&&!!profile.pending)+'</div>'
- }).join('');
- return '<div class="sub">守夜悬赏板　/　自选一项</div><h2>出征委托</h2><div class="note">'+cfg.orderPolicy+' 目标地点随出征预览变化，离营后锁定。</div><div class="npcGrid4">'+cards+'</div>'+
-  button(exCargoFromGate?'返回出征':'返回悬赏板','exCargo-back',true)+button('巴顿 · 保险匣押运','exCargo-barton')
+ return U2Orders.board()
 }
 function exCargoBarton(mailCards){
  const cfg=exCfg('cargo'),cost=Econ.feeRow(cfg.upgrade),profile=exProfile.cargo;
