@@ -271,7 +271,7 @@ async function checkRiver(page){
    ensure(writes===1&&localStorage.getItem(SAVE_KEY)===save,'commit was not rolled back exactly once')
   };
   fresh();exMapPrepare({...opts,entryIndex:1});
-  panel('gate');commandClick('exCargo-open');commandClick('exCargo-order-survey');commandClick('exCargo-back');
+  panel('gate');commandClick('exCargo-open');commandClick('ugOrder-survey');commandClick('exCargo-order-survey');commandClick('exCargo-back');
   leavePanel();
   ensure(saveGame({forceDisk:true,verify:true}),'cannot save prepared camp');
   const choice=json(exMapPreview()),assets=json([p.bag,p.gear,safe,vault]),runs=chronicle.runs;

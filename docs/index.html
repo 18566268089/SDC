@@ -1209,39 +1209,6 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
 .campSubTabs{display:flex;justify-content:center;gap:.35cqw;padding-top:.35cqw}
 .campSubTabs button{background:#151020;border:1px solid #4f3d4f;color:#bfa99c;padding:.18cqw .68cqw;font-size:.84cqw;cursor:pointer;transition:border-color .12s,color .12s}
 .campSubTabs button.on{background:#342138;border-color:#f0be70;color:#ffe7b2;font-weight:bold}
-/* 3-Monolith Expedition Altar */
-#panel.monolithAltar{width:82cqw;padding:1.35cqw 2cqw 1.45cqw}
-.monolithRow{display:grid;grid-template-columns:repeat(3,1fr);gap:.9cqw;margin:.55cqw 0 .6cqw;align-items:stretch}
-.gMonolith{display:flex;flex-direction:column;justify-content:space-between;gap:.55cqw;padding:1cqw .85cqw;text-align:center;background:linear-gradient(180deg,var(--mtop,#271c36),#110d1b 78%);border:1.5px solid #5c474a;box-shadow:inset 0 0 24px #000a;cursor:pointer;opacity:.76;transition:transform .16s,border-color .16s,opacity .16s,box-shadow .16s}
-.gMonolith:hover{opacity:.95;border-color:#d8aa65;transform:translateY(-.18cqw)}
-.gMonolith.on{opacity:1;border-color:var(--mcol,#ffd27d);box-shadow:inset 0 0 28px color-mix(in srgb,var(--mcol,#ffd27d) 16%,transparent),0 0 1.4cqw color-mix(in srgb,var(--mcol,#ffd27d) 28%,transparent)}
-.mCrest{width:3.2cqw;height:3.2cqw;margin:.2cqw auto .55cqw;transform:rotate(45deg);border:1.5px solid var(--mcol,#ffd27d);background:#1a1226;display:grid;place-items:center}
-.mCrest span{transform:rotate(-45deg);font-size:1.4cqw}
-.gMonolith h3{margin:0;font:bold 1.38cqw Georgia,"SimSun",serif;letter-spacing:.18em;color:var(--mcol,#ffe2a0)}
-.gMonolith .mSub{font-size:.84cqw;color:#b8a59d;margin-top:.12cqw}
-.mBody{padding-top:.55cqw;border-top:1px solid #59444a88;display:flex;flex-direction:column;gap:.45cqw;flex:1;justify-content:center}
-.waxRow{display:flex;justify-content:center;gap:.65cqw;margin:.15cqw 0}
-.waxSeal{width:2.55cqw;height:2.55cqw;transform:rotate(45deg);background:#171222;border:1.5px solid #6b5660;color:#c7b4a6;display:grid;place-items:center;cursor:pointer;transition:border-color .14s,transform .14s}
-.waxSeal span{transform:rotate(-45deg);font:bold .96cqw Georgia,serif}
-.waxSeal[aria-pressed="true"]{background:radial-gradient(circle at 35% 30%,#cf4b3c,#7b1c26 65%,#430d15);border-color:#ffd788;color:#fff6dc;box-shadow:0 0 .75cqw #e85d4488;transform:rotate(45deg) scale(1.1)}
-.waxSeal:disabled{opacity:.36;cursor:not-allowed}
-.diffRow{display:flex;justify-content:center;gap:.35cqw}
-@media(max-height:480px){
- .expeditionPlan .mBody{gap:.28cqw}
- .expeditionPlan svg{height:21cqw!important}
- .expeditionPlan .mCovGrid{gap:.15cqw}
-}
-.diffRow.trialToggle button{border:1px solid #b88a46;color:#ffe2a4;background:linear-gradient(#453127,#281c24);font-weight:700;padding:.42cqw}
-.diffRow.trialToggle button[aria-pressed=true]{color:#b3ffdf;border-color:#58c99b;background:#153529}
-.diffRow button{flex:1;padding:.28cqw .2cqw;font-size:.86cqw;background:#181224;border:1px solid #5c4952;color:#cbb8a8;cursor:pointer}
-.diffRow button[aria-pressed="true"]{background:linear-gradient(#7d322c,#461722);border-color:#ffd07d;color:#fff5d6;font-weight:bold}
-.mHint{font-size:.82cqw;color:#98ebd0;line-height:1.45}
-.mCovGrid{display:grid;grid-template-columns:1fr 1fr;gap:.25cqw;text-align:left}
-.mCovGrid button{padding:.22cqw .32cqw;font-size:.74cqw;background:#160f20;border:1px solid #573d4a;color:#c7b2bd;cursor:pointer}
-.mCovGrid button[aria-pressed="true"]{background:#441824;border-color:#ff7e6c;color:#ffe6de}
-.gMonolith .exRiskQuote{font-size:max(10px,.9cqw);line-height:1.25}
-@media(max-height:480px){.gMonolith:has(.exRiskQuote) .mBody{gap:.18cqw}}
-.gMonolith .btn{width:100%;margin:.25cqw 0 0;min-width:0;padding:.58cqw .6cqw;font-size:.98cqw}
 /* Landscape Paper-Doll Inventory & Fixed-Size Paginated Grid */
 #panel.cargo{--cell:min(4.15cqw,7.6cqh);width:90cqw;padding:1.15cqw 1.45cqw 1.2cqw}
 #panel.cargo.storage{--cell:min(3.55cqw,7.1cqh);width:94cqw}
@@ -1618,6 +1585,8 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
 <link rel="stylesheet" href="./u2-supply.css?v=3509">
 <link rel="stylesheet" href="./u2-curio.css?v=3509">
 <link rel="stylesheet" href="./u2-codex.css?v=3509">
+<link rel="stylesheet" href="./u2-gate.css?v=3510">
+<link rel="stylesheet" href="./u2-orders.css?v=3510">
 </head>
 <body>
 <main id="game" aria-label="烬月城 守夜人">
@@ -2027,6 +1996,8 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
 <script src="./u2-supply.js?v=3509"></script>
 <script src="./u2-curio.js?v=3509"></script>
 <script src="./u2-codex.js?v=3509"></script>
+<script src="./u2-orders.js?v=3510"></script>
+<script src="./u2-gate.js?v=3510"></script>
 <script>
 'use strict';
 if(!window.sdcPlatform||window.sdcPlatform.channel!==document.documentElement.dataset.channel){
@@ -2037,7 +2008,8 @@ if(!window.sdcPlatform||window.sdcPlatform.channel!==document.documentElement.da
 const missingUI=typeof U2UI==='undefined'||typeof U2Bag==='undefined'||typeof U2Vault==='undefined'||typeof U2Gear==='undefined'||!window.U2Camp||
  typeof U2Study==='undefined'||typeof U2Stars==='undefined'||typeof U2Skills==='undefined'||typeof U2Master==='undefined'||
  typeof U2Forge==='undefined'||typeof U2Temper==='undefined'||typeof U2Runes==='undefined'||typeof U2Craft==='undefined'||
- typeof U2Trade==='undefined'||typeof U2Merchant==='undefined'||typeof U2Curio==='undefined'||typeof U2Supply==='undefined'||typeof U2Codex==='undefined';
+ typeof U2Trade==='undefined'||typeof U2Merchant==='undefined'||typeof U2Curio==='undefined'||typeof U2Supply==='undefined'||typeof U2Codex==='undefined'||
+ typeof U2Gate==='undefined'||typeof U2Orders==='undefined';
 if(missingUI||typeof Econ==='undefined'||typeof Econ.mercy!=='function'||Econ.enabled!==(window.sdcPlatform.channel==='beta')||
  window.sdcPlatform.economyVersion!==Number(Econ.enabled)||!window.__SDC_DATA__?.expedition?.expedition_rules||
  (Econ.enabled&&(!Econ.validate(window.__SDC_DATA__)||typeof ecoModeFor!=='function'||typeof economyTrade!=='function'))||
@@ -10439,7 +10411,7 @@ function validateChakram(f,act,valid,pt,branch,rows){
 // C3 MODULES END
 function init(){
  exReset();
- relicTrack=null;U2Codex.reset();
+ relicTrack=null;U2Codex.reset();U2Gate.reset();
  el('weaponUnlock').hidden=true;
  clearPlayerMinions();clearPlayerProjectiles();
  xpFrac=0;
@@ -18286,41 +18258,6 @@ function flashScroll(o=p.bag.find(v=>v.kind==='flash')){
  burst(p.x,p.y-24,ice,23);toast('闪光卷轴 · 视野扩大 '+tuning.flashTime+' 秒');saveSoon()
 }
 let gateTab='expedition',pauseView='root';
-function gateHTML(){
- worldTierChoice=clamp(worldTierChoice,0,unlockedWorldTier);
- const mapMode=exEnabled(),mission=mapMode&&gateTab==='expedition'?exMapPreview():null;
- if(mission&&exMapPanel)return exMapBriefing(mission);
- let d=modes[modeChoice],wt=worldTiers[worldTierChoice];
- const cps=abyssCheckpoints(),best=chronicle?.abyssBest||0,cb=campBonus();
- if(!cps.includes(abyssStartFloor))abyssStartFloor=cps[cps.length-1];
- const waxSeals=worldTiers.map((w,i)=>{
-  const locked=i>unlockedWorldTier;
-  return '<button type="button" data-do="wt-'+i+'" class="waxSeal" title="'+(locked?w.unlockTip:w.name+' · 掉率×'+w.luck)+'" aria-pressed="'+(i===worldTierChoice)+'" '+(locked?'disabled':'')+'><span>'+(locked?'🔒':w.roman)+'</span></button>'
- }).join('');
- const diffBtns=modes.map((m,i)=>'<button type="button" data-do="mode-'+i+'" aria-pressed="'+(i===modeChoice)+'">'+m.name+'</button>').join('');
- const covHTML=unlockedWorldTier>=2&&worldTierChoice===2?'<div class="mCovGrid">'+covenantDefs.map(c=>{
-  const on=covenantChoice.includes(c.id);
-  return '<button type="button" data-do="cov-'+c.id+'" aria-pressed="'+on+'">'+(on?'◆ ':'◇ ')+c.name+' +'+round(c.bonus*100)+'%</button>'
- }).join('')+'</div>':'';
- const expBody=mission?exMapGateBody(mission,wt,d,waxSeals,diffBtns,covHTML):gateTab==='expedition'
-  ?'<div class="mBody"><div class="waxRow">'+waxSeals+'</div><div class="mHint" style="color:'+wt.color+'">'+wt.name+' · 掉率 ×'+wt.luck+'</div><div class="diffRow">'+diffBtns+'</div>'+covHTML+'<div class="mHint">'+(modeChoice===2?'无光之境 · 闪光卷 ×'+p.bag.filter(o=>o.kind==='flash').reduce((s,o)=>s+o.count,0):'4 首领撤离 · 哨塔标首领 '+cb.bossReveal+' 位')+'</div></div>'+button('⚔ 踏入 '+wt.short+' · '+d.name,'depart',true)
-  :'<div class="mBody"><div class="mHint" style="color:#b8a59d">点击点亮此石碑<br>搜刮撤离 · '+(mapMode?'自选地区与入口':'4 位首领')+'</div></div>';
- const abBody=gateTab==='abyss'
-  ?'<div class="mBody"><div class="mHint" style="color:#d9b8ff">历史最高 第 '+best+' 层 · 检查点</div><div class="abyssCheckpoints" style="justify-content:center;margin:0">'+cps.map(f=>'<button type="button" data-do="abyssCp-'+f+'" aria-pressed="'+(f===abyssStartFloor)+'">'+f+'层</button>').join('')+'</div><div class="mHint">'+(camp.abyssAltar>0?'深渊祭坛 Lv.'+camp.abyssAltar+' · 攻 +'+pct(cb.abyssPower)+' · 奖池 +'+pct(cb.abyssReward):'每 5 层首领必出高阶装 · 阵亡不掉装')+'</div></div>'+button('✦ 跃入无尽深渊 · '+abyssStartFloor+'层','abyssStart',true)
-  :'<div class="mBody"><div class="mHint" style="color:#b8a59d">点击点亮此石碑<br>贪婪爬塔 · 阵亡不掉装</div></div>';
- const rushBody=gateTab==='rush'
-  ?'<div class="mBody"><div class="waxRow">'+waxSeals+'</div><div class="diffRow">'+diffBtns+'</div><div class="mHint" style="color:#ffd899">四王连战 · 阵亡完全无损<br>历史最快：'+(chronicle.bestRushTime?duration(chronicle.bestRushTime):'暂无纪录')+'</div></div>'+button('👑 开启首领连战 · '+wt.short,'bossrush',true)
-  :'<div class="mBody"><div class="mHint" style="color:#b8a59d">点击点亮此石碑<br>四王擂台 · 阵亡无损</div></div>';
- return campNav()+'<div class="sub">余 烬 传 送 圣 坛</div><h2>择 碑 出 征</h2><div class="gOrnament"></div>'+
-  '<div class="monolithRow">'+
-   '<div class="gMonolith'+(gateTab==='expedition'?' on':'')+'" data-do="monolith-expedition" style="--mcol:#ffcf78;--mtop:#462a24"><div><div class="mCrest"><span>🗺</span></div><h3>九境远征</h3><div class="mSub">搜刮撤离 · '+(mission?mission.zones.length+' 区 '+mission.bosses.length+' 首领':mapMode?'选择路线':'4 首领')+'</div></div>'+expBody+'</div>'+
-   '<div class="gMonolith'+(gateTab==='abyss'?' on':'')+'" data-do="monolith-abyss" style="--mcol:#d8a6ff;--mtop:#361c52"><div><div class="mCrest"><span>✦</span></div><h3>无尽深渊</h3><div class="mSub">贪婪爬塔 · 阵亡保装</div></div>'+abBody+'</div>'+
-   '<div class="gMonolith'+(gateTab==='rush'?' on':'')+'" data-do="monolith-rush" style="--mcol:#ff8e78;--mtop:#4c1d28"><div><div class="mCrest"><span>👑</span></div><h3>首领连战</h3><div class="mSub">四王擂台 · 阵亡无损</div></div>'+rushBody+'</div>'+
-  '</div>'+
-  (mapMode?'<small class="risk">'+(mission?exMapCrowns()+'<br>':'')+
-   (M5_ENABLED&&Econ.active?exRiskText('warning'):'远征阵亡保留离营穿戴和匣内物，丢失其他随身物与王印。')+'深渊损失 70% 未兑奖池，擂台无损。</small>':
-  '<small class="risk">远征阵亡损失随身装备与行囊（仓库与保险匣保留）；深渊阵亡不掉装仅损 70% 未兑奖池；擂台阵亡无损。</small>')
-}
 function relicDistrictGuide(){
  if(home||!route||bossRush||abyss||gmTraining)return null;
  const key=trackedRelicKey();
@@ -22365,7 +22302,7 @@ function panel(k){
  if(modal==='github'&&k!=='github')window.sdcCloud?.github?.leave();
  if(recall&&!['pause','import','confirm','cloud','github','tree','respec','bless'].includes(k))breakRecall();
  if(k!=='import')incoming=null;
- U2Codex.before(k);
+ U2Codex.before(k);U2Gate.before(k);
  attributePage=null;
  if(exSearchState)exScanHide();
  window.U2Camp?.beforePanel(k);
@@ -22398,9 +22335,8 @@ function panel(k){
   html='<div class="sub">第 '+cycle+' 夜　/　远征</div><h2>撤离并结束远征？</h2><div class="note">'+lossNote()+'<br>回营等同于退出本次远征，当前地图与未拾取战利品不再保留（行囊、装备与天赋安全带回）。'+(free?'已抵达入口，可直接撤离回营。':'离开入口后需使用回城卷轴，移动或受击将打断读条。')+'</div>'+
    button('继续探索','back')+button(free?'从入口撤离回营':p.bag.some(o=>o.kind==='return')?'使用回城卷轴':'缺少卷轴 · 可从入口回营','retire',true,!free&&!p.bag.some(o=>o.kind==='return'))
  }else if(['bless','respec'].includes(k))html=growthPanel(k);
- else if(k==='gate'){
-  el('panel').className='panel monolithAltar';
-  html=gateHTML()
+ else if(k==='gate'||k==='abyssMenu'){
+  close=false;el('panel').className='panel ug-gate';html=U2Gate.html()
  }else if(k==='map'){html=mapHTML()}
  else if(k==='reward'){
   close=false;
@@ -22418,7 +22354,7 @@ function panel(k){
  }else if(k==='chronicle'){
   html=chroniclePanel();el('panel').className='panel gallery'
  }else if(k==='exOrders'&&home&&exEnabled()){
-  html=U2Camp.orders(exCargoBoard());el('panel').className='panel gallery'
+  close=false;html=U2Camp.orders(exCargoBoard());el('panel').className='panel ug-orders'
  }else if(k==='board'){
   html=boardPanel();el('panel').className='panel gallery'
  }else if(k==='achievements'){
@@ -22433,9 +22369,6 @@ function panel(k){
   close=false;html=exPriestHTML();el('panel').className='panel m5Priest'
  }else if(k==='priest'){
   html=priestHTML();el('panel').className='panel gallery'
- }else if(k==='abyssMenu'){
-  gateTab='abyss';el('panel').className='panel monolithAltar';
-  html=gateHTML()
  }else if(k==='abyssChoice'){
   close=false;html=abyssChoiceHTML();el('panel').className='panel summaryPanel'
  }else if(k==='abyssEnd'&&abyssResult){
@@ -22540,6 +22473,7 @@ function panel(k){
  }
  el('panel').scrollTop=0;
  el('panel').innerHTML=(close?'<button class="close" data-do="back" aria-label="关闭">×</button>':'')+html;
+ if(k==='gate'||k==='abyssMenu'||k==='exOrders')U2Gate.after();
  if(k==='pause'){if(pauseView==='settings')updateSound();if(fittingWindow&&$('#panel [data-do=full]'))$('#panel [data-do=full]').textContent='退出铺满窗口'}
  if(!gmMode&&(k==='pause'||k==='cloud'))window.sdcCloud?.draw();
  if(k==='github')window.sdcCloud.github.open();
@@ -22641,6 +22575,7 @@ el('panel').onclick=e=>{
  if(U2Study.command(b.dataset.do))return;
  if(exPriestAction(b.dataset.do))return;
  if(U2Codex.command(b.dataset.do))return;
+ if(U2Gate.command(b.dataset.do)||U2Orders.command(b.dataset.do))return;
  if(modal==='recovery'){if(b.dataset.do==='back')exPriestBack();return}
  if((typeof exMapCommand==='function'&&exMapCommand(b.dataset.do))||
     (typeof exCargoCommand==='function'&&exCargoCommand(b.dataset.do))||
@@ -22942,7 +22877,7 @@ document.addEventListener('keydown',e=>{
   else if(e.code==='Enter'&&!e.target.closest('button,input'))closePads(true);
   return
  }
- if(U2Codex.key(e)||U2Trade.key(e)||U2Forge.key(e)||U2Study.key(e)){e.preventDefault();return}
+ if(U2Gate.key(e)||U2Codex.key(e)||U2Trade.key(e)||U2Forge.key(e)||U2Study.key(e)){e.preventDefault();return}
  if(['tree','master','arsenal','bless','respec'].includes(modal)){
   if(e.code==='Escape')closeGrowthPanel();
   return
@@ -24894,7 +24829,7 @@ function restoreProgress(s){
   if(!chronicle)chronicle=newChronicle();
   if(!contracts?.length)contracts=rollContracts(false);
   if(!Array.isArray(discoveredRelics))discoveredRelics=[];
-  relicTrack=s.relicTrack??null;U2Codex.reset();
+  relicTrack=s.relicTrack??null;U2Codex.reset();U2Gate.reset();
   Object.assign(p,s.hero);p.hp=min(p.hp,stat("hp"));p.st=min(p.st,stamina());
   if(!curios?.length)curios=curioRoll();
   if(s.version<8){
@@ -25124,7 +25059,7 @@ function pollGamepad(now){
    if(dKey!==gpState.dirKey){gpState.dirKey=dKey;gpState.dirNextAt=now+260;fireDir=true}
    else if(now>=gpState.dirNextAt){gpState.dirNextAt=now+(isBag()?110:145);fireDir=true}
   }else gpState.dirKey='';
-  if(U2Trade.pad(just,fireDir,dx,dy)||U2Forge.pad(just,fireDir,dx,dy)||U2Study.pad(just,fireDir,dx,dy)||U2Bag.active()&&U2Bag.pad(g,just,fireDir,dx,dy,now)){
+  if(U2Gate.pad(just,fireDir,dx,dy)||U2Trade.pad(just,fireDir,dx,dy)||U2Forge.pad(just,fireDir,dx,dy)||U2Study.pad(just,fireDir,dx,dy)||U2Bag.active()&&U2Bag.pad(g,just,fireDir,dx,dy,now)){
    gpState.prev=cur;return
   }else if(modal==='inventory'&&just(4)&&!bagCursor.carry&&!drag&&!batch){
    openAttributes()

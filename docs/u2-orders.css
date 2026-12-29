@@ -1,0 +1,66 @@
+/* U2-G · commissions. Leave the map and the embark button outside this page. */
+#veil #panel.ug-orders{
+ --line:1px solid #493744;--body:1.28cqw;--caption:1.13cqw;
+ width:82cqw;height:min(43.5cqw,92cqh);max-height:none;overflow:hidden;display:flex;flex-direction:column;
+ padding:0;background:#0f0a18;color:var(--u-ink);outline:0;border:1px solid #624957;border-radius:0;
+ text-align:left;box-shadow:0 1cqw 2.5cqw #05020ba8;font:var(--body)/1.5 var(--u-face)
+}
+#panel.ug-orders button{border-radius:0;white-space:nowrap;box-shadow:none}
+#panel.ug-orders button:is(:focus-visible,.gpFocus){outline-offset:-2px}
+#panel.ug-orders button:enabled:hover{color:white;background:#332032}
+#panel.ug-orders canvas{display:block;width:3.6cqw;height:3.6cqw;margin:0;box-shadow:none;image-rendering:pixelated;flex:none}
+.ugo-head{flex:none;display:flex;gap:1.5cqw;height:5cqw;padding:0 1.8cqw;align-items:center;background:#140d1e;border-bottom:var(--line)}
+#panel.ug-orders .ugo-head h2{margin:0;display:flex;align-items:center;gap:1cqw;letter-spacing:0;color:var(--u-ink);font:700 2.13cqw/1 var(--u-title);text-shadow:none}
+.ugo-head h2 i{
+ width:1.86cqw;height:2.2cqw;display:block;background:#ffbb44;
+ clip-path:polygon(53% 0,100% 0,100% 13%,65% 13%,65% 24%,46% 24%,46% 36%,35% 36%,35% 66%,48% 66%,48% 79%,65% 79%,65% 88%,100% 88%,100% 100%,41% 100%,41% 89%,22% 89%,22% 76%,8% 76%,8% 26%,25% 26%,25% 13%,53% 13%)
+}
+.ugo-head span{padding-left:1.5cqw;color:var(--u-gold);border-left:var(--line)}
+.ugo-head .u2-close{margin-left:auto;min-height:3.6cqw}
+.ugo-body{display:grid;grid-template-columns:28% 1fr;gap:2.4cqw;padding:1.95cqw 2.32cqw 2.25cqw 1.6cqw;flex:1;min-height:0}
+.ugo-body nav{min-width:0;display:flex;flex-direction:column;gap:.35cqw;padding-right:1.65cqw;border-right:var(--line)}
+.ugo-body nav button{display:flex;align-items:center;gap:1.05cqw;padding:0 1.05cqw;width:100%;min-height:5.65cqw;color:#dbcaba;font:700 1.62cqw/1.2 var(--u-title)}
+#panel.ug-orders .ugo-body nav [aria-pressed=true]{background:#40202e;color:#ffedc7;box-shadow:inset .32cqw 0 #d23d58}
+#panel.ug-orders .ugo-body nav small{margin-left:auto;color:var(--u-cyan);font:600 var(--caption)/1.4 var(--u-face)}
+.ugo-body nav [data-do="exCargo-barton"]{margin-top:auto;font:600 var(--body)/1.4 var(--u-face);color:var(--u-cyan);min-height:4.3cqw}
+.ugo-detail{min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+.ugo-mission{display:flex;gap:1.55cqw;align-items:center;min-height:8.7cqw;padding-bottom:1.25cqw;border-bottom:var(--line)}
+.ugo-mission>div{min-width:0}
+.ugo-letter{width:8.8cqw;flex:none}
+.ugo-mission span{color:var(--u-gold);font-weight:600}
+#panel.ug-orders .ugo-mission h3{margin:.55cqw 0 0;letter-spacing:0;color:var(--u-ink);font:700 1.93cqw/1.28 var(--u-title);text-shadow:none}
+.ugo-terms strong{color:var(--u-ink);font-weight:500;font-size:1.07em}
+.ugo-terms p{margin:.52cqw 0 0;line-height:1.62;color:#c8bcba}
+.ugo-terms p span{color:var(--u-gold);white-space:nowrap}
+.ugo-pay,.ugo-pay b{display:flex;align-items:center}
+.ugo-pay{gap:1.92cqw;padding:1.15cqw 0;border-block:var(--line);color:#d4c5bd}
+#panel.ug-orders .ugo-pay b{gap:.54cqw;font:600 1.42cqw/1.3 var(--u-face);color:var(--u-good)}
+#panel.ug-orders .ugo-pay b:first-of-type{color:var(--u-gold)}
+#panel.ug-orders .ugo-pay canvas{width:2.3cqw;height:2.3cqw}
+.ugo-hint{color:var(--u-cyan);font-size:var(--caption)}
+#panel.ug-orders .ugo-action{min-height:4.3cqw;padding:.45em 1.25em;background:#822338;font:bold 1.68cqw/1.3 var(--u-title);color:var(--u-ink)}
+#panel.ug-orders .ugo-action:enabled:hover{background:#a12d43}
+#panel.ug-orders .ugo-action:disabled{cursor:default;background:#211b2a;color:#b6acb3}
+#panel button.ugo-gate{
+ display:grid;grid-template-columns:1fr auto;align-content:center;gap:.16cqw .35cqw;min-width:0;
+ width:100%;height:100%;padding:.14cqw .35cqw;text-align:left;background:none;border:none;
+ font:700 1.4cqw/1.27 var(--u-title);color:var(--u-cyan)
+}
+#panel button.ugo-gate.pending{color:var(--u-good)}
+#panel button.ugo-gate:hover{color:var(--u-ink)}
+#panel .ugo-gate em{color:var(--u-gold);font:500 1.05cqw/1.4 var(--u-face)}
+#panel .ugo-gate small{grid-column:1/-1;color:var(--u-muted);white-space:nowrap;font:1.06cqw/1.32 var(--u-face)}
+@container (max-width:1030px){
+ #veil #panel.ug-orders{width:92cqw;--body:1.48cqw;--caption:1.3cqw}
+ .ugo-body nav button,.ugo-head .u2-close{font-size:1.73cqw}
+ #panel.ug-orders .ugo-pay b{font-size:1.61cqw}
+ #panel.ug-orders .ugo-action{min-height:4.8cqw;font-size:1.85cqw}
+ #panel button.ugo-gate{font-size:1.57cqw}
+ #panel button.ugo-gate :is(em,small){font-size:1.23cqw}
+}
+@container (min-aspect-ratio:19 / 10){
+ .ugo-body{padding-block:1.42cqw 1.8cqw}
+ .ugo-mission{min-height:7.68cqw;padding-bottom:.9cqw}
+ .ugo-pay{padding-block:.64cqw}
+ .ugo-terms p{margin-top:.2cqw;line-height:1.4}
+}

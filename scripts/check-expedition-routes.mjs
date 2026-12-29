@@ -73,7 +73,7 @@ await isolated(async page=>{
      seedRandom(seed);
      exMapPrepare({...options,seed,entryIndex:index});
      panel('gate');
-     if(!hunt){commandClick('exCargo-open');commandClick('exCargo-order-survey');commandClick('exCargo-back')}
+     if(!hunt){commandClick('exCargo-open');commandClick('ugOrder-survey');commandClick('exCargo-order-survey');commandClick('exCargo-back')}
      commandClick('depart');begin();
      const m=route.exMap;
      ensure(!gmMode&&exActive()&&mode===0&&m.version===3&&m.size===size&&m.form===form&&m.seed===seed&&m.entryIndex===index,'wrong deployment');
