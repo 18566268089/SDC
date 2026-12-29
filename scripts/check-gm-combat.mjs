@@ -61,6 +61,9 @@ try{
   gmCombatAction('freeze');dummyHit('heavy');check(gmCombat.total===total&&dummy.dmg>total,'freeze only recorder');
   gmCombatAction('freeze');gmCombatAction('clear');check(!gmCombat.total&&!trace()&&gmCombat.crit==='off','clear keeps settings');
   home=true;startExpedition();pendingStoryQueue=[];dialogueState=null;modal=null;phase='play';
+  // Keep the expedition's original boss seats. The synthetic damage target
+  // is only for the isolated hit checks and must not replace the saved world.
+  const expeditionEnemies=enemies;
   enemies=[];const e=spawn('bone',p.x+20,p.y);e.hp=e.max=1e6;e.baseR=.25;
   gmCombat.target={training:true,baseR:.4,broken:.15,pierce:.5};
   damage(e,1,0,0,false,false,'light');eq(trace().rFinal,.25,'dummy-only target excluded in field');
@@ -80,6 +83,7 @@ try{
   hurt(20,0,e);check(gmCombat.incoming.result==='无敌帧','invulnerability');
   p.inv=0;p.guard=true;p.parryTime=.1;hurt(20,0,e);check(gmCombat.incoming.result==='完美招架','parry');
   gmFlags.god=true;hurt(20,0,e);check(gmCombat.incoming.result==='GM 无敌','god mode');gmFlags.god=false;
+  enemies=expeditionEnemies;
   gmCombatReset();panel('gm');
   return reports
  });
@@ -114,6 +118,7 @@ try{
   gmCombatCommand(['combat','hp','25','70']);
   if(gmCombat.crit!=='off'||!gmCombat.hud||p.hp!==round(stat('hp')*.25)||p.st!==stamina()*.7)throw Error('command mismatch');
   gmCombatAction('sample');saveGame();
+  if(saveError)throw Error(saveError);
   const formal=localStorage.getItem(SAVE_KEY),test=localStorage.getItem(GM_SAVE_KEY);
   if(!test||test.includes('gmCombat'))throw Error('recorder persisted');
   toggleGMMode();

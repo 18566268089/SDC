@@ -45,7 +45,7 @@ try{
    }
    check(p.gear[0]===spare&&p.gear[1]===armor&&loadouts[0].ids[0]===old.id,'缺件时误卸替补、跳过护甲或覆盖原方案');
    check(![...p.bag,...vault.items].some(o=>o===spare||o===armor),'换装后物品重复');
-   if(master)click('mLoadBD-1');else click('applyLoadout-1','cmd');
+   if(master){click('umPlan-1');click('mLoadBD-1')}else click('applyLoadout-1','cmd');
    check(!p.gear[0]&&[...p.bag,...vault.items].includes(spare),'方案主动留空未卸下武器')
   }
 

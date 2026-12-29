@@ -257,7 +257,10 @@ try{
     check(applyLoadout(j)&&totals(career.ranks)===60&&career.cores.join()==='9,19,25,29','apply '+j);
     check(p.gold===oldGold&&career.resets===resets,'free preset')
    }
-   for(const id of [0,10,20,30,39,40,41,42,43]){focusedTalent=id;const html=talentTree();check(!/undefined|NaN/.test(html),'talent UI '+id)}
+   for(const id of [0,10,20,30,39,40,41,42,43]){
+    focusedTalent=id;const html=U2Stars.html();
+    check(html.includes('data-do="node-'+id+'" aria-pressed="true"')&&!/undefined|NaN/.test(html),'talent UI '+id)
+   }
   }
   console.log('WP5 155 XP → Lv.4, 60/80, 4 core slots, paragon, 3 free presets');
   {
@@ -265,14 +268,28 @@ try{
    const copy=()=>JSON.parse(JSON.stringify(snapshot())),read=s=>decodeProgress(JSON.stringify(s));
    const assertValid=()=>check(read(copy()).version===SAVE_VERSION,'v'+SAVE_VERSION+' roundtrip');
    assertValid();
-   check(!masterHTML().includes('mTab-oath')&&!weaponSchoolHTML().includes('weaponBranch-B')&&!skillBookHTML().includes('skGlyph-B'),'Lv1 gate');
+   // Tabs belong to the shared header. Render the real page, including the
+   // glyph preview, instead of inspecting obsolete all-in-one HTML templates.
+   const studyGate=(open,label)=>{
+    const pane=el('panel'),has=cmd=>pane.querySelector('[data-do="'+cmd+'"]');
+    masterTab='weapons';panel('master');
+    check(has('mTab-weapons')&&!!has('mTab-oath')===open&&!!has('weaponBranch-B')===open,label+' master');
+    if(open)has('mTab-oath').click();
+    const master=pane.innerHTML;
+    has('mSkills').click();
+    check(modal==='tree'&&growthTab==='skills'&&!!has('ukView-glyphs')===open,label+' study');
+    if(open)has('ukView-glyphs').click();
+    check(!!has('ukGlyph-B')===open&&!!has('ukGlyph-A')===open,label+' glyph previews');
+    return [master,pane.innerHTML]
+   };
+   studyGate(false,'Lv1 gate');
    panel('enchanter');
    const advancedGear=()=>el('panel').querySelector('[data-work=ascend]')&&el('panel').querySelector('[data-work=inherit]')&&el('panel').textContent.includes('共鸣图鉴');
    check(!advancedGear()&&!runeBook(),'tier I gear');
    chronicle.bossKills=1;masterTab='oath';
-   check(masterHTML().includes('mTab-oath')&&weaponSchoolHTML().includes('weaponBranch-B')&&skillBookHTML().includes('skGlyph-B'),'first boss');
+   const advancedViews=studyGate(true,'first boss');
    unlockedWorldTier=1;panel('enchanter');check(advancedGear(),'tier II gear');
-   for(const view of [masterHTML(),skillBookHTML(),talentTree(),boonCard(0,0)])check(view.includes('trackMark')&&!/undefined|NaN/.test(view),'track marks');
+   for(const view of [...advancedViews,U2Stars.html(),boonCard(0,0)])check(view.includes('trackMark')&&!/undefined|NaN/.test(view),'track marks');
    init();pendingStoryQueue=[];dialogueState=null;startExpedition();modal='';phase='play';
    const kill=(type,n,rank)=>{
     for(let i=0;i<n;i++){

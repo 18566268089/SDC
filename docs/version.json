@@ -1,19 +1,19 @@
 {
   "channel": "beta",
-  "version": "0.35.0-beta.3",
-  "build": 3503,
-  "time": "2026-12-29T06:32:58.225Z",
-  "notes": "营地新增统一服务目录，背包支持试穿和装备对比，仓库支持跨页查找、直接穿戴和分类存入",
+  "version": "0.35.0-beta.4",
+  "build": 3504,
+  "time": "2026-12-29T06:53:31.395Z",
+  "notes": "重构角色属性、星盘、技能与铭文、宗师和试武台，支持候选对比和按当前配装测伤",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "3b6578b2f3e532540ded780e97e69085db3cf304fa301d5aa76bf1a0f53d3f76",
-      "size": 1474095
+      "sha256": "434c627d5e16e78b1f92537c7a5c9620e723c98f98f53401eb5d43276ef2706f",
+      "size": 1451123
     },
     {
       "path": "platform.js",
-      "sha256": "60f12365866cb3f0c8087744db7e2bfae1bb9dcd6bd40e22c3859c7836815847",
+      "sha256": "d5cbcc1a53be9497fb1d2db71d7c76f7811a44ff004954f8b1b515aa028e7b17",
       "size": 13939
     },
     {
@@ -48,8 +48,8 @@
     },
     {
       "path": "u2-gear.js",
-      "sha256": "d10395de2c919393b43002faf1b2c14d3fc726ba03c6e61e8b71786a23fd23f5",
-      "size": 21391
+      "sha256": "44d8e1da3be1a93bdf6b95115da718d8461ec442721c1214adaf3c2c4fbc8952",
+      "size": 22031
     },
     {
       "path": "u2-gear.css",
@@ -75,6 +75,46 @@
       "path": "u2-camp.css",
       "sha256": "82b5c68db1acb4200019ab4401e1636202844a1ac575c756ee1ca1fb5b06c0ae",
       "size": 8551
+    },
+    {
+      "path": "u2-study.js",
+      "sha256": "870166bcfc4866b4c3ff083eabf3622ba89fa9cb114428bd8fbb2ede7eac12b3",
+      "size": 13288
+    },
+    {
+      "path": "u2-study.css",
+      "sha256": "f304131f425daef8863f49042dd601ce13d46a2c156fb8cebb8a73b55018d5c3",
+      "size": 8879
+    },
+    {
+      "path": "u2-stars.js",
+      "sha256": "6fe24ccb32ec167498bb9da0d483b2192a614f35d9de7c4b992e25f7f0fdc2a9",
+      "size": 9296
+    },
+    {
+      "path": "u2-stars.css",
+      "sha256": "937aca56cb96d10f1cc334dcdc924765c958c503568e7e3639f40afda3d62b2f",
+      "size": 7249
+    },
+    {
+      "path": "u2-skills.js",
+      "sha256": "6ed4b271c16dad45f9c521d2f8e85740bb104dc5a6c3a870a759d742f04fe0c5",
+      "size": 7245
+    },
+    {
+      "path": "u2-skills.css",
+      "sha256": "da86c8aa6310f9ab21688f5cee7cf788703c0864f93302def98b00a32e248e7a",
+      "size": 6170
+    },
+    {
+      "path": "u2-master.js",
+      "sha256": "9fa4d89d2fb725ad2104cb5bbd3d9e81e5f367d5b4b6d231a04c2098d1c22e09",
+      "size": 11143
+    },
+    {
+      "path": "u2-master.css",
+      "sha256": "4d8a3dc02a3307f70b82cfd22b15a82b75b1e861396164d986f83afb5d10083d",
+      "size": 6493
     },
     {
       "path": "config.json",
