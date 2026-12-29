@@ -140,25 +140,40 @@ const U2Gear=(()=>{
   const stars=[3,6,9].filter(n=>o['m'+n]).map(n=>'+'+n+' 精铸');
   return html+(stars.length?'<p class="ug-amber">'+stars.join('　')+'</p>':'')+priceLine(o)
  }
+ // Both views preview the effects of applyLoadout without moving any items.
+ function planChanges(lo){
+  const {desired,hint}=resolveLoadoutGear(lo),rows=[];
+  const add=(label,before,after)=>rows.push({label,before,after});
+  desired.forEach((g,i)=>{
+   const worn=p.gear[i];
+   if(g!==worn)add(gearSlotNames[i],worn?name(worn):'空槽',g?name(g):'卸下')
+  });
+  if(lo.skills)for(const slot of skills){
+   const id=lo.skills[slot],current=equippedSkill(slot);
+   if(id&&skillDefs[id]?.slot===slot&&skillRank(id)>0&&current.id!==id)add('技能',current.name,skillDefs[id].name)
+  }
+  if(lo.weaponBranches)for(const key of career.unlockedWeapons){
+   const w=weaponFamilies[key],b=lo.weaponBranches[key]==='B'&&canUseWeaponB(key)?'B':'A';
+   if(w&&b!==weaponBranch(key))add(w.name,w['branch'+weaponBranch(key)+'Name'],w['branch'+b+'Name'])
+  }
+  if(lo.oath!==undefined&&career.oath!==lo.oath&&(lo.oath===''||career.unlockedOaths.includes(lo.oath)))
+   add('誓约',currentOath()?.name||'未立誓',lo.oath?DB.byCode('class_oath',lo.oath)?.name||'未知':'卸下');
+  if(lo.glyphs)for(const id of Object.keys(skillDefs)){
+   const from=skillGlyph(id),to=lo.glyphs[id]==='B'?'B':'A';
+   if(from!==to&&skillRank(id)>=2)add(skillDefs[id].name,skillGlyphs[id][from].name,skillGlyphs[id][to].name)
+  }
+  if(validTree(lo.ranks,career.level)&&(JSON.stringify(lo.ranks)!==JSON.stringify(career.ranks)||JSON.stringify(lo.cores||[])!==JSON.stringify(career.cores)))add('星盘','当前配置','使用方案配置');
+  const missing=desired.map((g,i)=>lo.ids[i]&&g?.id!==lo.ids[i]?gearSlotNames[i]:'').filter(Boolean);
+  return {desired,hint:missing.length===1?'缺少'+missing[0]+'，保留现有'+missing[0]:hint,rows}
+ }
  function presetPanel(){
   const lo=loadouts[preset],out=['<div class="ug-plans">'];
   numerals.forEach((n,i)=>out.push(localBtn('choose-'+i,'方案 '+n,'aria-pressed="'+(i===preset)+'"')));
   out.push('</div><div class="ug-scroll" data-ug-scroll="plan">');
   if(lo){
-   const {desired,hint}=resolveLoadoutGear(lo);
+   const {hint,rows}=planChanges(lo);
    if(hint)out.push('<p class="ug-amber">'+hint+'</p>');
-   const differences=desired.map((g,i)=>p.gear[i]===g?'':line(gearSlotNames[i],g?name(g):'卸下')).filter(Boolean);
-   if(lo.skills)for(const k of skills){
-    const id=lo.skills[k];
-    if(id&&skillDefs[id]?.slot===k&&skillRank(id)>0&&career.skills.equipped[k]!==id)differences.push(line('技能',skillDefs[id].name))
-   }
-   if(lo.weaponBranches)for(const [key,b] of Object.entries(lo.weaponBranches)){
-    if(weaponFamilies[key]&&b!==weaponBranch(key))differences.push(line(weaponFamilies[key].name,weaponFamilies[key]['branch'+b+'Name']))
-   }
-   if(lo.oath!==undefined&&career.oath!==lo.oath&&(lo.oath===''||career.unlockedOaths.includes(lo.oath)))differences.push(line('誓约',lo.oath?DB.byCode('class_oath',lo.oath)?.name||lo.oath:'卸下'));
-   if(lo.glyphs&&JSON.stringify(lo.glyphs)!==JSON.stringify(career.skills.glyphs))differences.push(line('铭文','使用方案配置'));
-   if(validTree(lo.ranks,career.level)&&(JSON.stringify(lo.ranks)!==JSON.stringify(career.ranks)||JSON.stringify(lo.cores)!==JSON.stringify(career.cores)))differences.push(line('星盘','使用方案配置'));
-   out.push(differences.join('')||'<p class="ug-note">穿戴与构筑无变化</p>')
+   out.push(rows.map(r=>line(r.label,r.after)).join('')||'<p class="ug-note">穿戴与构筑无变化</p>')
   }else out.push('<p class="ug-note">空方案 · 可保存当前穿戴与构筑。</p>');
   out.push('</div><div class="ug-plan-actions">');
   // Commands stay on their established data-cmd path: selecting a slot never applies it.
@@ -353,5 +368,5 @@ const U2Gear=(()=>{
    else if(!e.detail)next.focus({preventScroll:true})
   }
  },true);
- return {left,right,mount,reset,preview,slotAt,slotPosition}
+ return {left,right,mount,reset,preview,slotAt,slotPosition,planChanges}
 })();

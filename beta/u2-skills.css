@@ -1,0 +1,95 @@
+/* The same three equipped slots and action strip stay visible while inspecting
+   rank text or glyphs. Only the text region can scroll. */
+.uk-book{
+ --uk-f:max(11px,1.22cqw);--uk-sm:max(10px,1.08cqw);--uk-gap:1.65cqw;
+ display:grid;grid-template-rows:5.6cqw minmax(0,1fr);gap:1.25cqw;
+ width:100%;height:100%;min-height:0;min-width:0;text-align:left;
+ color:var(--u-ink);font:var(--uk-f)/1.43 var(--u-face);font-variant-numeric:tabular-nums
+}
+.uk-book :is(button,span,div){min-width:0}
+.uk-book :is(.uk-slot,.uk-choice,.uk-glyph,.uk-more){
+ border:0;box-shadow:none;background:none;color:var(--u-ink);border-radius:0;
+ text-align:left;font:inherit;letter-spacing:0
+}
+.uk-book button:is(.uk-slot,.uk-choice,.uk-glyph):hover{background-color:#1b1726}
+.uk-book :is(.uk-choice,.uk-slot) canvas{
+ width:3.6cqw;height:3.6cqw;background:transparent;box-shadow:none;border:0;margin:0;flex:none;image-rendering:pixelated
+}
+.uk-book b,.uk-book strong{color:var(--u-ink);font-family:var(--u-title);font-size:1.62cqw;font-weight:bold;line-height:1.22}
+.uk-book small,.uk-book .uk-hint{font:var(--uk-sm)/1.38 var(--u-face);color:var(--u-muted)}
+.uk-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4cqw}
+.uk-book .uk-slot{
+ display:flex;align-items:center;gap:.75cqw;white-space:nowrap;padding:.34cqw .95cqw;
+ border-bottom:1px solid var(--u-line);background:#11101f
+}
+.uk-book .uk-slot[aria-pressed=true]{background:linear-gradient(95deg,#143035,#15232d);border-color:var(--u-cyan)}
+.uk-book .uk-slot small{margin-left:auto;color:var(--u-cyan)}
+.uk-book .uk-slot .uk-loaded{font-size:var(--uk-sm);color:var(--u-muted)}
+.uk-book .uk-slot .uk-key{font:bold var(--uk-f)/1.32 var(--u-title);color:var(--u-cyan);min-width:1.7cqw}
+.uk-main{
+ display:grid;grid-template-columns:23cqw minmax(0,1fr);gap:calc(1.4 * var(--uk-gap));min-height:0;
+ padding-bottom:.5cqw
+}
+.uk-list{display:grid;grid-template-rows:3.5cqw repeat(4,minmax(0,1fr));min-height:0;gap:.5cqw}
+.uk-list-head{display:flex;align-items:center;justify-content:space-between;padding-inline:.85cqw;color:var(--u-muted)}
+.uk-book .uk-choice{
+ display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1.32cqw;
+ padding:.25cqw 1cqw .25cqw .9cqw;border-left:.25cqw solid transparent;
+ background:linear-gradient(90deg,#141022,#0b0917)
+}
+.uk-book .uk-choice[aria-pressed=true]{background:linear-gradient(95deg,#47202c,#261523 90%);border-left-color:#d65861}
+.uk-book .uk-choice small{display:block;margin-top:.16cqw}
+.uk-book .uk-unlearned canvas{opacity:.62}
+.uk-state{font-size:var(--uk-sm);color:var(--u-muted)}
+.uk-state.uk-on{color:var(--u-cyan)}
+.uk-inspect{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:.92cqw;min-height:0}
+.uk-compare,.uk-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(2 * var(--uk-gap))}
+.uk-compare.uk-single{grid-template-columns:minmax(0,1fr)}
+.uk-summary{border-bottom:1px solid var(--u-line);padding:.38cqw 0 1cqw}
+.uk-title,.uk-meta,.uk-tabs,.uk-glyph-action,.uk-actions{display:flex;align-items:center;gap:1cqw}
+.uk-summary .uk-title{color:var(--u-muted);white-space:nowrap}
+.uk-summary:last-child:not(:first-child) .uk-title strong,.uk-notice{color:var(--u-gold)}
+.uk-summary .uk-title strong{font-size:1.96cqw}
+.uk-book .trackMark{font-size:var(--uk-sm);margin:0 0 0 auto}
+.uk-book .trackMark i{box-shadow:none}
+.uk-meta{margin-top:.55cqw;color:var(--u-muted);font-size:var(--uk-sm);gap:.4cqw}
+.uk-meta b{font:600 var(--uk-f)/1.2 var(--u-face)}
+.uk-meta span{margin-left:auto;color:var(--u-cyan)}
+.uk-summary:only-child .uk-meta span,.uk-summary:only-child .trackMark{margin-left:1.4cqw}
+.uk-tabs{gap:1.45cqw}
+.uk-book .uk-more{margin-left:auto;padding:.35cqw .65cqw;color:var(--u-gold)}
+.uk-rows{min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:var(--u-line) transparent}
+.uk-rows .uk-compare{padding-top:.4cqw;padding-right:.25cqw;row-gap:0}
+@supports (grid-template-rows:subgrid){
+ .uk-tiers{display:grid;grid-template-rows:subgrid;grid-row:span 3}
+}
+.uk-tier{display:grid;grid-template-columns:3.25cqw 1fr;align-items:baseline;margin-bottom:.74cqw;color:var(--u-muted);text-wrap:pretty}
+.uk-tier.uk-learned{color:var(--u-ink)}
+.uk-tier.uk-learned>span{color:var(--u-cyan)}
+.uk-tier>span{font-weight:bold;white-space:nowrap}
+.uk-tier:last-child{margin-bottom:0}
+.uk-pair{padding:.45cqw .35cqw;gap:1.4cqw}
+.uk-book .uk-glyph{display:flex;flex-direction:column;gap:.7cqw;padding:1.15cqw .95cqw;border-left:.24cqw solid var(--u-line);background:#151322}
+.uk-book .uk-glyph[aria-pressed=true]{border-left-color:#d2515e;background:#321b29}
+.uk-glyph .uk-title{width:100%;color:var(--u-muted);white-space:nowrap;font-size:var(--uk-sm)}
+.uk-glyph em{font-style:normal;color:var(--u-cyan);margin-left:auto}
+.uk-glyph-action{justify-content:space-between;padding:.32cqw;font-size:var(--uk-sm);color:var(--u-muted)}
+.uk-actions{border-top:1px solid var(--u-line);min-height:5.4cqw;padding:.7cqw .25cqw 0 0}
+.uk-cost{flex:1;font-size:var(--uk-f);color:var(--u-muted)}
+.uk-short{color:var(--u-bad)}
+#panel .uk-book .u2-btn{font:600 1.32cqw/1.28 var(--u-title);padding:.55cqw 1.05cqw;white-space:nowrap;min-height:3.36cqw}
+#panel .uk-book .uk-actions .primary:enabled{font-size:1.57cqw;min-width:15cqw;min-height:4.25cqw;border:0;clip-path:var(--u-notch);padding:.46cqw 1.55cqw}
+#panel .uk-book .uk-actions .primary:is(.gpFocus,:focus-visible){clip-path:none}
+@container (aspect-ratio > 1.86) or (width < 1030px){
+ .uk-book{--uk-f:max(11px,1.32cqw);--uk-sm:max(10px,1.18cqw);--uk-gap:1cqw;grid-template-rows:5.18cqw minmax(0,1fr);gap:.75cqw;line-height:1.38}
+ .uk-book .uk-slot{padding-inline:.64cqw;gap:.58cqw}
+ .uk-book .uk-choice{gap:.7cqw;padding:.1cqw .65cqw}
+ .uk-inspect{gap:.45cqw}
+ .uk-title{gap:.66cqw}
+ .uk-summary{padding:.18cqw 0 .5cqw}
+ .uk-meta{margin-top:.24cqw}
+ .uk-actions{min-height:4.8cqw;padding-top:.45cqw}
+ .uk-book .uk-glyph{gap:.4cqw;padding:.6cqw .8cqw}
+ .uk-tier{margin-bottom:.42cqw;grid-template-columns:3.55cqw 1fr}
+ #panel .uk-book .u2-btn,#panel .uk-book .u2-tab,#panel .uk-book .uk-more{min-height:3.65cqw;font-size:1.46cqw}
+}
