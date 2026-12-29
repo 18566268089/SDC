@@ -1,6 +1,6 @@
 // Sweep locked, defeated and historian views at the legal upper kill limit.
 // Use the same isolated Edge fixtures as check-u2-bestiary.mjs.
-import {economyTest} from './scripts/economy-fixture.mjs';
+import {economyTest} from './economy-fixture.mjs';
 import assert from 'node:assert/strict';
 for(const touch of [true,false])await economyTest(async page=>{
  for(const [width,height] of (touch?[[667,320],[844,390],[920,414]]:[[1280,720],[1366,768],[1024,576],[1170,658],[1920,1080]])){
