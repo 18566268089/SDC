@@ -76,6 +76,24 @@ for(const device of ['desktop','touch','small'])await economyTest(async page=>{
  assert.equal(await page.evaluate(()=>chronicle.extracts),1);
  await page.keyboard.press('Escape');await modalIs('chronicle');
  await hit('back');await modalIs('archive');
+ // An archived report must not pay out, settle, or leave camp on its own.
+ await page.evaluate(()=>{
+  story.stage='S8';story.rebuilt.archive=story.rebuilt.vault=true;
+  leavePanel();exProfile.pending.push(loot('ring'));updateRadar();render();hud()
+ });
+ const visit=async (key,scope=page)=>touch?scope.locator(key).tap():scope.locator(key).click();
+ await visit('[data-dock=services]');await visit('[data-service=archive]');
+ await hit('codexSelect-chronicle');await hit('arcGo-chronicle');await hit('ex-review');await hit('ur-pending');
+ assert.equal(await box.locator('[data-do=ex-claim],[data-do=ex-again],[data-do^="m5-"]').count(),0);
+ await shot('history-pending');await hit('ur-vault');await modalIs('u2Services');
+ assert.equal(await page.evaluate(()=>document.activeElement.dataset.service),'vault');
+ await visit('#u2Services [data-close]');await modalIs('summary');
+ await hit('back');await modalIs('chronicle');await hit('back');await modalIs('archive');await hit('back');
+ await modalIs('u2Services');assert.equal(await page.evaluate(()=>document.activeElement.dataset.service),'archive');
+ await visit('#u2Services [data-close]');
+ assert.equal(await page.evaluate(()=>exProfile.pending.length),1);
+ assert.equal(await read(),original);
+ await page.evaluate(()=>exProfile.pending.pop());
  await page.evaluate(()=>{
   const old=snapshot();old.exProfile=structuredClone(exProfile);
   delete old.exProfile.last.shipped[0].pending;

@@ -192,7 +192,9 @@ window.U2Camp=(()=>{
  }
  function beforePanel(k){
   if(active())hide();
-  if(!home||['pause','gm','summary','win','update'].includes(k))backTo='';
+  // The last receipt is a child of the journal, including tab changes.
+  const replay=k==='summary'&&(modal==='chronicle'||U2Report.reviewing());
+  if(!home||!replay&&['pause','gm','summary','win','update'].includes(k))backTo='';
   // Priest → facilities → abyss preview still belongs to the same service visit.
   if(['gate','abyssMenu'].includes(k)&&!['astrologer','camp','priest'].includes(backTo))backTo=''
  }

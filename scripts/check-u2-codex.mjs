@@ -37,9 +37,9 @@ for(const touch of [false,true])await economyTest(async page=>{
   })));
   const errors=await pane.evaluate(panel=>{
    const bad=[];
-   for(const n of [panel,...panel.querySelectorAll('.relicIndex,.relicRows,.specimen,.uf-select,.uf-info,.uf-cover,.uf-studies,.uRelicDetail,.donateCopyRow,.milestoneBar,.relicFilters,.relicFoot')]){
+   for(const n of [panel,...panel.querySelectorAll('.relicIndex,.relicRows,.specimen,.uf-select,.uf-info,.uf-cover,.up-study,.up-items,.up-page,.up-detail,.uRelicDetail,.donateCopyRow,.milestoneBar,.relicFilters,.relicFoot')]){
     if(n.scrollWidth>n.clientWidth+2)bad.push([n.className,'width',n.clientWidth,n.scrollWidth]);
-    if(n.matches('.uf-studies,.uf-cover,.uf-info,.uf-spread section:has(.relicStory) .relicRows')&&n.scrollHeight>n.clientHeight+2)
+    if(n.matches('.up-study,.up-items,.up-page,.uf-cover,.uf-info,.uf-spread section:has(.relicStory) .relicRows')&&n.scrollHeight>n.clientHeight+2)
      bad.push([n.className,'height',n.clientHeight,n.scrollHeight]);
     if(n===panel){
      const r=n.getBoundingClientRect();
@@ -127,7 +127,11 @@ for(const touch of [false,true])await economyTest(async page=>{
  });
  await hit(page.locator('[data-dock="services"]'));await openService('archive');await expectView('archive');
  await page.evaluate(()=>{for(const k of Object.keys(F).filter(k=>!Object.hasOwn(constructs,k)).slice(0,12))bestiary[k]??=4});
- await select('research');assert.equal(await pane.locator('.uf-studies>div').count(),12);await fit('research');
+ await select('research');
+ const records=await page.evaluate(()=>Object.keys(F).filter(k=>!Object.hasOwn(constructs,k)&&bestiary[k]>0).sort((a,b)=>bestiary[b]-bestiary[a]));
+ assert.ok(records.length>=12);
+ assert.deepEqual(await pane.locator('.up-list button').evaluateAll(rows=>rows.map(b=>b.dataset.do.slice(9))),records);
+ await fit('research');
  await select('gallery');await fit('archive');
  await press('arcGo-gallery');await expectView('gallery');await press('relicFilter-ready');
  await press('relicSelect-magmaEgg');
