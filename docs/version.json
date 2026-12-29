@@ -1,20 +1,20 @@
 {
   "channel": "beta",
-  "version": "0.35.0-beta.19",
-  "build": 3519,
-  "time": "2026-12-29T20:11:46.932Z",
-  "notes": "重构占星师、悬赏板与守夜成就。重抽先核对费用，悬赏和委托分开领取，称号单独管理。测试版仅本地存档。",
+  "version": "0.35.0-beta.20",
+  "build": 3520,
+  "time": "2026-12-29T20:31:11.197Z",
+  "notes": "重构怪物图鉴和史官生态研读。按类别与地区查询对策，回看战报可定位当前待领物品。测试版仅本地存档。",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "94cfc69400271156567033394ca5f8ebb8e4eee63948d830b31370401164a446",
-      "size": 1352482
+      "sha256": "233cb9d155a5ec6aca523a81187727f13ac6c34f21fdabd22415a754018de4fc",
+      "size": 1350488
     },
     {
       "path": "platform.js",
-      "sha256": "5962075b366833ca8cddb0cc96fbbf9b02753249c974c38682850fdb1c631b38",
-      "size": 15548
+      "sha256": "a447fdff9c5a7157c3cc3e740567a39b3ca27a695c47c1aea61f7b8b86046c75",
+      "size": 15500
     },
     {
       "path": "cloud.js",
@@ -68,8 +68,8 @@
     },
     {
       "path": "u2-camp.js",
-      "sha256": "dc8b8e7079b94d4d5bb6fe6b2088c3372109920a4abc4a7850bf880e342e7f2b",
-      "size": 13105
+      "sha256": "cd430d7c89b238a9bf3aa5961621ec8a56ddcd535504fc597d774de06672268e",
+      "size": 13261
     },
     {
       "path": "u2-camp.css",
@@ -198,13 +198,13 @@
     },
     {
       "path": "u2-codex.js",
-      "sha256": "a4e58887ed7ada21839ec731331bc5b800732ff7a18401d1191dbb8029d8c6c3",
-      "size": 21698
+      "sha256": "af18e4fc2dbe3be49a48e31c87eea4d51eb561242ecba7b3cfb8c424c180abcd",
+      "size": 21513
     },
     {
       "path": "u2-codex.css",
-      "sha256": "442fd3435fb676ff513dfe29c2c1ac86fde651f4d32bb9a44d23c8e985fb425e",
-      "size": 10176
+      "sha256": "5dc4fdaad43a13ffeab4305b0f2e673f3a91348314c151685b50495cd353e1c2",
+      "size": 9960
     },
     {
       "path": "u2-gate.js",
@@ -268,8 +268,8 @@
     },
     {
       "path": "u2-report.js",
-      "sha256": "80973088c1b0423f7d60b55376e3aad15b9fbff7c9fc67770ac1b7958e58d75a",
-      "size": 16596
+      "sha256": "a4e6ffdc448cb7100e74872cafa1190aa17c68b7079d9a0eafd194bc8b954902",
+      "size": 16865
     },
     {
       "path": "u2-report.css",
@@ -350,6 +350,21 @@
       "path": "u2-recovery.css",
       "sha256": "e26a8487c033ca3b8c117f731f0485a08449ad9a6f0658ca68b5ebb453b958cf",
       "size": 6613
+    },
+    {
+      "path": "u2-bestiary.js",
+      "sha256": "0a282bcb0f81a351ecd4c3f211c6f46ef87b1d6b5cc8e876a0540dc6b4b797b9",
+      "size": 11649
+    },
+    {
+      "path": "u2-bestiary.css",
+      "sha256": "d6d7edf7d5d59efb8ec8d8a811173dab0bb44508c0d6f52c10ea647df38f1ea8",
+      "size": 8672
+    },
+    {
+      "path": "u2-specimens.js",
+      "sha256": "1b434e2e8548e54aa40cdbfaee4c1d2c49877b4c7d036bb3f19008247b386b34",
+      "size": 2411
     },
     {
       "path": "assets/gate/expedition.webp",
