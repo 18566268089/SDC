@@ -125,7 +125,9 @@ for(const touch of [false,true]){
   });
   await step(150);await shot('C1-after');
   await page.evaluate(()=>{
-   panel('achievements');const button=el('panel').querySelector('[data-do=achTitle-exUltimateCurio]');
+   panel('achievements');el('panel').querySelector('[data-do=uo-filter-titles]').click();
+   el('panel').querySelector('[data-do=uo-title-exUltimateCurio]').click();
+   const button=el('panel').querySelector('[data-do=achTitle-exUltimateCurio]');
    check(!!button,'no title picker');button.click();
    check(achievements.title==='执月者','failed manual wear');fullCamp()
   });

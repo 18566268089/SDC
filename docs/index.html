@@ -524,13 +524,6 @@ html[data-channel=beta] #game::before{content:'测试版';position:absolute;bott
 .bestiaryCard header{display:flex;justify-content:space-between;align-items:baseline;color:#ffe2a8;font-weight:bold;margin-bottom:.25cqw}
 .bestiaryCard header em{font:normal .88cqw Georgia;color:#8fe2c4}
 .bestiaryCard small{display:block;color:#a8968f;font-size:.85cqw}
-.contractList{display:grid;grid-template-columns:repeat(3,1fr);gap:.9cqw;margin:.9cqw 0;text-align:left}
-.contractCard{background:linear-gradient(#261e2e,#161320);border:1px solid #6e533e;padding:.95cqw 1cqw;display:flex;flex-direction:column;justify-content:space-between;gap:.65cqw;line-height:1.55}
-.contractCard.done{border-color:#74d6b4;background:linear-gradient(#1c3534,#141d24)}
-.contractCard h3{margin:0;font:bold 1.18cqw SimSun,serif;color:#ffe2a8}
-.contractBar{height:.45cqw;background:#0e0b15;border:1px solid #554038;overflow:hidden}
-.contractBar i{display:block;height:100%;background:linear-gradient(90deg,#e09a47,#ffe090)}
-.contractCard.done .contractBar i{background:linear-gradient(90deg,#4bc49b,#9bf7d6)}
 .eventChoices{display:grid;gap:.65cqw;margin:1cqw 0}
 .eventChoices .btn{width:100%;margin:0;text-align:left;padding:.8cqw 1.1cqw}
 .eventChoices .btn small{display:block;color:#cbb8a8;font-size:.92cqw;margin-top:.2cqw}
@@ -1413,6 +1406,7 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
 <link rel="stylesheet" href="./u2-system.css?v=3518">
 <link rel="stylesheet" href="./u2-failures.css?v=3518">
 <link rel="stylesheet" href="./u2-haven.css?v=3518">
+<link rel="stylesheet" href="./u2-omens.css?v=3519">
 </head>
 <body>
 <main id="game" aria-label="烬月城 守夜人">
@@ -1844,6 +1838,7 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
 <script src="./u2-system.js?v=3518"></script>
 <script src="./u2-failures.js?v=3518"></script>
 <script src="./u2-haven.js?v=3518"></script>
+<script src="./u2-omens.js?v=3519"></script>
 <script>
 'use strict';
 if(!window.sdcPlatform||window.sdcPlatform.channel!==document.documentElement.dataset.channel){
@@ -1857,7 +1852,8 @@ const missingUI=typeof U2UI==='undefined'||typeof U2Bag==='undefined'||typeof U2
  typeof U2Trade==='undefined'||typeof U2Merchant==='undefined'||typeof U2Curio==='undefined'||typeof U2Supply==='undefined'||typeof U2Codex==='undefined'||
  typeof U2Gate==='undefined'||typeof U2Orders==='undefined'||typeof U2Hud==='undefined'||typeof U2Search==='undefined'||typeof U2Field==='undefined'||
  typeof U2Dock==='undefined'||typeof U2Report==='undefined'||typeof U2Challenge==='undefined'||
- typeof U2Pause==='undefined'||typeof U2Layout==='undefined'||typeof U2System==='undefined'||typeof U2Failures==='undefined'||typeof U2Haven==='undefined';
+ typeof U2Pause==='undefined'||typeof U2Layout==='undefined'||typeof U2System==='undefined'||typeof U2Failures==='undefined'||typeof U2Haven==='undefined'||
+ typeof U2Omens==='undefined';
 if(missingUI||typeof Econ==='undefined'||typeof Econ.mercy!=='function'||Econ.enabled!==(window.sdcPlatform.channel==='beta')||
  window.sdcPlatform.economyVersion!==Number(Econ.enabled)||!window.__SDC_DATA__?.expedition?.expedition_rules||
  (Econ.enabled&&(!Econ.validate(window.__SDC_DATA__)||typeof ecoModeFor!=='function'||typeof economyTrade!=='function'))||
@@ -8137,21 +8133,11 @@ function claimAchievement(id){
  const a=achievementDefs.find(x=>x.id===id);
  if(!home||!a||!achievements.unlocked.includes(id)||achievements.claimed.includes(id))return;
  if(Econ.active){
-  if(!economyTrade({make:()=>[loot('coin',0,Econ.gold(a.gold))]})){toast('暂无收取空间，赏金保留',1.8);return}
+  if(!economyTrade({make:()=>[loot('coin',0,Econ.gold(a.gold))]})){U2Omens.receipt('暂无收取空间，赏金保留',1.8,true);return}
  }else giveCampItem(loot('coin',0,a.gold));
  achievements.claimed.push(id);
  sound('trade');saveGame();panel('achievements');
- toast('已领取成就赏金 · 金币 +'+Econ.format(Econ.gold(a.gold)),2)
-}
-function achievementsPanel(){
- checkAchievements();
- const ab=achBonus();
- const cards=achievementDefs.map(a=>{
-  const done=achievements.unlocked.includes(a.id),claimed=achievements.claimed.includes(a.id),equipped=a.title&&achievements.title===a.title;
-  const acts=done?((!claimed?button('领赏 +'+Econ.format(Econ.gold(a.gold))+' 金','achClaim-'+a.id,true,!home):'<small style="color:#8fe2c4">✓ 已领赏</small>')+(a.title?button(equipped?'卸下头衔':'佩戴「'+a.title+'」','achTitle-'+a.id):'')):'<small style="color:#8f8089">未达成 · 赏金 '+Econ.format(Econ.gold(a.gold))+' 金</small>';
-  return '<div class="bestiaryCard '+(done?'seen':'')+'"><header><span>'+(done?'🏆 ':'◇ ')+a.name+'</span><em>'+(a.title?'头衔 · '+a.title:'赏金 '+Econ.format(Econ.gold(a.gold))+' 金')+'</em></header>'+(Econ.active&&a.id==='richRun'?a.desc.replace('1000','1,000,000'):a.desc)+'<div style="margin-top:.35cqw;display:flex;gap:.35cqw;align-items:center;flex-wrap:wrap">'+acts+'</div></div>'
- }).join('');
- return campNav()+'<div class="sub">守夜勋章　 / 　永久荣耀</div><h2>守夜成就（'+achievements.unlocked.length+' / '+achievementDefs.length+'）</h2><div class="note" style="margin:.2cqw 0 .5cqw">每达成 3 项成就永久提供 +5 最大生命与 +1% 奥术伤害（当前：生命 +'+ab.hp+' · 奥术伤害 +'+pct(ab.magic)+'）'+(achievements.title?'　·　当前头衔：「'+achievements.title+'」':'')+'</div>'+exHeartTitleChoice()+'<div class="bestiaryGrid">'+cards+'</div>'+button('返回','back')
+ U2Omens.receipt('已领取成就赏金 · 金币 +'+Econ.format(Econ.gold(a.gold)),2)
 }
 const safeRows=()=>safe.level?2:1;
 function relicMilestones(){
@@ -10693,19 +10679,10 @@ function claimContract(i){
  const grant=()=>loot(c.rewardKey,c.rewardGrade,c.rewardCount);
  const tx=Econ.active?economyTrade({make:()=>[grant(),loot('coin',0,c.rewardGold)]}):null;
  const reward=Econ.active?tx?.goods[0]:grant(),dest=Econ.active?tx?.dest[0]:giveCampItem(reward);
- if(!dest){toast('行囊与仓库空间均不足，请先整理',2);return}
+ if(!dest){U2Omens.receipt('背包与仓库空间不足，奖励仍可领取',2,true);return}
  if(!Econ.active)giveCampItem(loot('coin',0,c.rewardGold));
  c.claimed=true;sound('trade');sound('uncover'+reward.grade);saveSoon();
- panel('board');toast('已领取契约奖励 · 金币 +'+Econ.format(c.rewardGold)+'，'+itemName(reward)+'放入'+dest,2.4)
-}
-function boardPanel(){
- if(!contracts.length)contracts=rollContracts(false);
- const cards=contracts.map((c,i)=>{
-  const done=c.progress>=c.target,pctVal=pct(unit(c.progress/c.target));
-  const rewardItem=catalog[c.rewardKey][1]+(c.rewardCount>1?' ×'+c.rewardCount:'');
-  return '<div class="contractCard'+(done&&!c.claimed?' done':'')+'"><div><h3>'+c.title+'</h3><div class="note" style="margin:.35cqw 0;font-size:.98cqw">'+c.desc+'</div><div class="contractBar"><i style="width:'+pctVal+'"></i></div><small style="color:#d6c4b6">进度：'+c.progress+' / '+c.target+'</small></div><div><div class="curioNeed"><b>赏金：</b>金币 +'+Econ.format(c.rewardGold)+'<br><b>物品：</b>'+tiers[c.rewardGrade][0]+' · '+rewardItem+'</div>'+(c.claimed?button('已领取','noop',false,true):done?button('领取赏金','claim-'+i,true):button('进行中','noop',false,true))+'</div></div>'
- }).join('');
- return campNav()+'<div class="sub">余烬营地　 / 　远征契约</div><h2>守夜悬赏板</h2>'+(exEnabled()?button(exProfile.cargo.pending?'出征委托 · 可领奖':'自选出征委托','exCargo-open',true):'')+'<div class="contractList">'+cards+'</div><div class="note">远征中自动追踪契约进度，达成后回营领取。</div>'+button('返回营地','back')
+ panel('board');U2Omens.receipt('已领取契约奖励 · 金币 +'+Econ.format(c.rewardGold)+'，'+itemName(reward)+'放入'+dest,2.4)
 }
 function openEvent(ev){
  if(modal||!ev||ev.used||range(p,ev)>expedition.chestRange||!lineClear(p,ev))return;
@@ -22026,26 +22003,15 @@ function buyRavenOffer(id){
  }
 }
 function ravenHTML(){return U2Supply.raven().left}
+const divinationFee=()=>Econ.gold(35);
 function rollDivination(){
  const pool=DB.all('divination_pool');if(!pool.length||!home)return;
- const cost=services.divination?Econ.gold(35):0;
+ const cost=services.divination?divinationFee():0;
  if(cost&&!spend(cost)){toast('重抽星签需要 '+Econ.format(cost)+' 金',1.4);return}
  const pickOne=pick(pool.filter(x=>x.code!==services.divination?.code).concat(pool));
  services.divination={code:pickOne.code,name:pickOne.name,statKey:pickOne.statKey,val:pickOne.val,desc:pickOne.desc};
  sound('uncover3');saveGame();panel('astrologer');
  toast('✦ 星象吉兆降临：'+pickOne.name,2.4)
-}
-function astrologerHTML(){
- const div=services.divination;
- const curCard=div?'<div class="npcCard active" style="text-align:center;margin:.45cqw auto;max-width:48cqw"><div><h4 style="color:#d6b8ff">✦ 当前星签：'+div.name+'</h4><p>'+div.desc+'（下一次远征或深渊全程生效）</p></div>'+button('重新求签 · '+Econ.format(Econ.gold(35))+' 金','astroRoll',false,campGold()<Econ.gold(35))+'</div>':
-  '<div class="npcCard" style="text-align:center;margin:.45cqw auto;max-width:48cqw"><div><h4 style="color:#d6b8ff">尚未求取本局星象</h4><p>占星师可为你观测一次免费战前星象吉兆（攻击/减伤/暴击/寻宝/掉金/冷却）。</p></div>'+button('✦ 免费星象求签','astroRoll',true)+'</div>';
- return campNav()+'<div class="sub">盲眼星语者 · 星穹观象台 · 终局指引与战前求签</div><h2>占星师 · 瑟琳</h2><div class="gOrnament"></div>'+
-  curCard+
-  '<div class="npcGrid3" style="margin-top:.55cqw">'+
-   '<div class="npcCard"><div><h4>🗺 世界阶级与暗月契约</h4><p>当前已解锁 <b>'+worldTiers[unlockedWorldTier].name+'</b>。高阶世界与暗月契约将大幅提升神话与晶核掉率。</p></div>'+button('前往九境远征','astroGo-expedition',true)+'</div>'+
-   '<div class="npcCard"><div><h4>✦ 无尽深渊爬塔</h4><p>历史最高纪录：<b>第 '+(chronicle.abyssBest||0)+' 层</b>。阵亡不掉穿戴装，每 5 层首领必掉珍品。</p></div>'+button('前往无尽深渊','astroGo-abyss',true)+'</div>'+
-   '<div class="npcCard"><div><h4>👑 四王首领连战</h4><p>最快通关纪录：<b>'+(chronicle.bestRushTime?duration(chronicle.bestRushTime):'暂无')+'</b>。阵亡完全无损，锤炼极限配装。</p></div>'+button('前往首领连战','astroGo-rush',true)+'</div>'+
-  '</div>'+button('返回长街','back')
 }
 function panel(k,entry){
  if(exRetry&&modal==='summary'&&k!=='summary')return;
@@ -22072,7 +22038,7 @@ function panel(k,entry){
  if(modal==='github'&&k!=='github')window.sdcCloud?.github?.leave();
  if(recall&&!['pause','import','confirm','cloud','github','tree','respec','bless'].includes(k))breakRecall();
  if(k!=='import')incoming=null;
- U2Haven.before(k);U2System.before(k);U2Pause.before(k);U2Report.before(k);U2Codex.before(k);U2Gate.before(k);
+ U2Omens.before(k);U2Haven.before(k);U2System.before(k);U2Pause.before(k);U2Report.before(k);U2Codex.before(k);U2Gate.before(k);
  attributePage=null;
  if(exSearchState)exScanHide();
  window.U2Camp?.beforePanel(k);
@@ -22093,7 +22059,6 @@ function panel(k,entry){
  if(k==='master'||k==='tree'){U2Study.render();hud();return}
  if(k==='insure'){el('panel').className='panel gallery';el('panel').innerHTML='<button class="close" data-do="back">×</button>'+insureHTML();return}
  if(k==='archive'||k==='gallery'){U2Codex.render(entry);return}
- if(k==='astrologer'){el('panel').className='panel gallery';el('panel').innerHTML='<button class="close" data-do="back">×</button>'+astrologerHTML();return}
  if(k==='antiquary'){renderAntiquary();return}
  if(k==='expand'){renderExpandContract();return}
  if(k==='gm'){renderGM();return}
@@ -22115,10 +22080,10 @@ function panel(k,entry){
   close=false;html=U2Report.journal()
  }else if(k==='exOrders'&&home&&exEnabled()){
   close=false;html=U2Camp.orders(exCargoBoard());el('panel').className='panel ug-orders'
- }else if(k==='board'){
-  html=boardPanel();el('panel').className='panel gallery'
- }else if(k==='achievements'){
-  html=achievementsPanel();el('panel').className='panel gallery'
+ }else if(U2Omens.handles(k)){
+  if(k==='board'&&!contracts.length)contracts=rollContracts(false);
+  if(k==='achievements')checkAchievements();
+  close=false;html=U2Omens.show(k)
  }else if(U2Haven.handles(k)){
   close=false;html=U2Haven.show(k)
  }else if(k==='recovery'){
@@ -22178,6 +22143,7 @@ function panel(k,entry){
  if(el('panel').classList.contains('uk'))U2Pause.after();
  if(el('panel').classList.contains('ul'))U2System.after();
  if(el('panel').classList.contains('un'))U2Haven.after();
+ if(el('panel').classList.contains('uo'))U2Omens.after();
  el('panel').querySelectorAll('[data-art]').forEach(v=>v.replaceWith(icon(v.dataset.art)));
  hud()
 }
@@ -22277,7 +22243,7 @@ el('panel').onclick=e=>{
   return
  }
  let b=e.target.closest('[data-do]');if(!b||b.disabled)return;
- if(U2Haven.command(b.dataset.do)||U2System.command(b.dataset.do)||U2Pause.command(b.dataset.do))return;
+ if(U2Omens.command(b.dataset.do)||U2Haven.command(b.dataset.do)||U2System.command(b.dataset.do)||U2Pause.command(b.dataset.do))return;
  if(U2Study.command(b.dataset.do))return;
  if(exPriestAction(b.dataset.do))return;
  if(U2Codex.command(b.dataset.do))return;
@@ -22583,7 +22549,7 @@ document.addEventListener('keydown',e=>{
   e.preventDefault();panel('gm');return
  }
  if(e.ctrlKey||e.metaKey||e.altKey)return;
- if(U2Haven.key(e)||U2Pause.key(e)||U2Challenge.key(e)||U2Report.key(e)||U2Dock.key(e)||U2Gate.key(e)||U2Field.key(e)||U2Codex.key(e)||U2Trade.key(e)||U2Forge.key(e)||U2Study.key(e)){e.preventDefault();return}
+ if(U2Omens.key(e)||U2Haven.key(e)||U2Pause.key(e)||U2Challenge.key(e)||U2Report.key(e)||U2Dock.key(e)||U2Gate.key(e)||U2Field.key(e)||U2Codex.key(e)||U2Trade.key(e)||U2Forge.key(e)||U2Study.key(e)){e.preventDefault();return}
  if(['tree','master','arsenal','bless','respec'].includes(modal)){
   if(e.code==='Escape')closeGrowthPanel();
   return
@@ -24792,7 +24758,7 @@ function pollGamepad(now){
    if(dKey!==gpState.dirKey){gpState.dirKey=dKey;gpState.dirNextAt=now+260;fireDir=true}
    else if(now>=gpState.dirNextAt){gpState.dirNextAt=now+(isBag()?110:145);fireDir=true}
   }else gpState.dirKey='';
-  if(U2Haven.pad(just,fireDir,dx,dy)||U2System.pad(just,fireDir,dx,dy)||U2Layout.pad(just,fireDir,dx,dy)||U2Pause.pad(just,fireDir,dx,dy)||U2Challenge.pad(just,fireDir,dx,dy)||U2Report.pad(just,fireDir,dx,dy)||U2Dock.pad(just,fireDir,dx,dy)||U2Gate.pad(just,fireDir,dx,dy)||U2Field.pad(just,fireDir,dx,dy)||U2Trade.pad(just,fireDir,dx,dy)||U2Forge.pad(just,fireDir,dx,dy)||U2Study.pad(just,fireDir,dx,dy)||U2Bag.active()&&U2Bag.pad(g,just,fireDir,dx,dy,now)){
+  if(U2Omens.pad(just,fireDir,dx,dy)||U2Haven.pad(just,fireDir,dx,dy)||U2System.pad(just,fireDir,dx,dy)||U2Layout.pad(just,fireDir,dx,dy)||U2Pause.pad(just,fireDir,dx,dy)||U2Challenge.pad(just,fireDir,dx,dy)||U2Report.pad(just,fireDir,dx,dy)||U2Dock.pad(just,fireDir,dx,dy)||U2Gate.pad(just,fireDir,dx,dy)||U2Field.pad(just,fireDir,dx,dy)||U2Trade.pad(just,fireDir,dx,dy)||U2Forge.pad(just,fireDir,dx,dy)||U2Study.pad(just,fireDir,dx,dy)||U2Bag.active()&&U2Bag.pad(g,just,fireDir,dx,dy,now)){
    gpState.prev=cur;return
   }else if(modal==='inventory'&&just(4)&&!bagCursor.carry&&!drag&&!batch){
    openAttributes()

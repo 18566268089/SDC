@@ -351,5 +351,5 @@ const U2Codex=(()=>{
   }
   return false
  }
- return {before,remember,render,command,key,reset}
+ return {before,remember,render,command,key,reset,bookSource:()=>parent}
 })();
