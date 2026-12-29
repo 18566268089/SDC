@@ -1,6 +1,7 @@
 'use strict';
 // The v31 reader, priest inventory and recovery transactions stay beta-only.
-const M5_ENABLED=Econ.enabled;
+// A missing economy module is reported by the entry page before any save is read.
+const M5_ENABLED=typeof Econ!=='undefined'&&Econ.enabled;
 // Emergency maintenance can pause new departures without disabling the
 // v31 reader, settling an existing run twice or stranding priest inventory.
 const M5_NEW_RUNS=true;

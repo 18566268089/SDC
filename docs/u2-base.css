@@ -1,0 +1,45 @@
+/* U1-A. One ink surface, ivory type, functional hairlines and a single cloth action. */
+:root{
+ --u-ink:#faf0ce;--u-muted:#b8b3ab;--u-base:#080615;--u-line:#524950;
+ --u-cta:#782535;--u-gold:#e9c47e;--u-cyan:#81dcdf;--u-good:#85d69c;--u-bad:#fe7772;
+ --u-face:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;
+ --u-title:Georgia,"STSong","Songti SC","SimSun","Noto Serif CJK SC",serif;
+ --u-button:linear-gradient(102deg,#73314200 0%,#a94b5e45 35%,#912c4000 55%),var(--u-cta);
+ --u-fine:clamp(1px,.082cqw,2px);
+ --u-gilt:linear-gradient(90deg,transparent,#74624d 18%,#a48f67 50%,#74624d 82%,transparent);
+ --u-notch:polygon(1% 12%,5% 10%,4% 3%,96% 1%,99% 6%,97% 16%,100% 13%,98% 42%,99% 47%,96.5% 82%,98% 86%,95% 98%,10% 96%,4% 99%,2% 95%,3% 78%,0% 82%,2% 45%,.6% 41%,3% 18%);
+}
+#game #veil{background:rgb(5 4 13 / 74%);color:var(--u-ink);font-family:var(--u-face)}
+#veil>.panel{
+ color:var(--u-ink);background:linear-gradient(115deg,#12101e,#080615 46%,#0e0a18);
+ border:1px solid #66575a;box-shadow:0 .7cqw 2.2cqw #03020799;scrollbar-color:#6f6267 #0d0a17;
+ text-shadow:none;font-variant-numeric:tabular-nums
+}
+#veil>.panel:not(.u2-bag)::before,#veil>.panel:not(.u2-bag)::after{display:none}
+#veil .panel :where(h2,h3){color:var(--u-ink);font-family:var(--u-title);text-shadow:none}
+#veil .panel .filigree{height:1px;background:var(--u-gilt);border:0;box-shadow:none}
+#veil .panel .filigree::after,#veil .panel .filigree::before{display:none}
+#veil .panel .btn,.u2-btn{
+ color:var(--u-ink);background:#191625;border:1px solid var(--u-line);box-shadow:none;text-shadow:none;
+ border-radius:0;font-family:var(--u-face);font-weight:600;letter-spacing:.02em
+}
+.u2-btn{padding:.4cqw .78cqw;min-height:2.35cqw}
+#veil .panel .btn.primary:not(:disabled),.u2-btn.primary:not(:disabled){
+ background:var(--u-button);border-color:#ab505d;color:var(--u-ink)
+}
+#veil .panel button:is(.btn,.u2-btn):enabled:hover{border-color:var(--u-gold);color:#fff8e3;filter:brightness(1.18)}
+#veil .panel button:is(.btn,.u2-btn):disabled,.u2-btn:disabled{background:#16131e;color:#aaa2a6;opacity:.68;cursor:default}
+#veil .panel .close{background:#131020;border:1px solid var(--u-line);box-shadow:none;color:var(--u-ink);text-shadow:none}
+#veil .panel .close:hover,.u2-close:hover{color:var(--u-gold)}
+#game button:focus-visible,#game button.gpFocus{outline:2px solid var(--u-cyan);outline-offset:1px}
+#game .gpFocus{scroll-margin:4px}
+.u2-heading{display:flex;flex-direction:column;align-items:center;gap:.22cqw}
+.u2-heading .u2-seal{color:var(--u-ink);width:17cqw;height:2cqw;display:block}
+#panel .u2-heading h2{font:bold 2.52cqw/1.13 var(--u-title);margin:0;padding:0;letter-spacing:.17em;text-indent:.17em}
+.u2-close,.u2-tab{position:relative;border:none;background:none;font:700 1.35cqw/1.25 var(--u-title);color:var(--u-muted);padding:.52cqw .66cqw;white-space:nowrap;box-shadow:none}
+.u2-close{color:var(--u-ink);display:inline-flex;align-items:center;gap:.56cqw}
+.u2-close kbd,#panel.u2-bag kbd{display:inline-block;background:none;font:600 1.05cqw/1.35 Georgia,serif;color:inherit;border:1px solid currentColor;padding:0 .35em;box-shadow:none;border-radius:0}
+.u2-tab:is(.on,[aria-pressed=true],:hover){color:var(--u-ink)}
+.u2-tab:is(.on,[aria-pressed=true])::before{content:"";position:absolute;bottom:0;left:3%;right:3%;height:.15cqw;background:#bd3749}
+.u2-tab:is(.on,[aria-pressed=true])::after{content:"";position:absolute;bottom:-.145cqw;left:calc(50% - .22cqw);height:.44cqw;width:.44cqw;background:var(--u-ink);transform:rotate(45deg)}
+@media (prefers-reduced-motion:reduce){#game .u2-btn,#game .u2-tab{transition:none}}
