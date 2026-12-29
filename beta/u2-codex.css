@@ -1,0 +1,154 @@
+/* U2-F · The archive cover and the collection share one reading room. */
+#veil #panel.uf-codex{
+ --rule:1px solid #493744;--ink-muted:#bcb2af;--pick:#40202e;
+ --body:1.16cqw;--small:1.04cqw;--row:4.94cqw;
+ width:78cqw;height:min(45.2cqw,94cqh);max-height:none;padding:0;overflow:hidden;
+ display:flex;flex-direction:column;text-align:left;outline:0;border-radius:0;border:1px solid #624957;
+ background:#0f0a18;color:var(--u-ink);font:var(--body)/1.4 var(--u-face);box-shadow:0 1cqw 2.5cqw #05020ba8
+}
+#veil #panel.uf-gallery{width:93cqw;height:min(51cqw,96cqh)}
+#panel.uf-codex :is(h2,h3,p,b,small,i){margin:0;letter-spacing:0;font-size:inherit;font-style:normal;text-shadow:none}
+#panel.uf-codex em{font-style:normal}
+#panel.uf-codex :is(p,small,em){color:var(--ink-muted)}
+#panel.uf-codex small{font-size:var(--small)}
+#panel.uf-codex h3{font:700 1.98cqw/1.26 var(--u-title);color:var(--u-ink)}
+#panel.uf-codex button{border-radius:0;line-height:1.3;box-shadow:none;white-space:nowrap}
+#panel.uf-codex button:is(:focus-visible,.gpFocus){outline-offset:-2px}
+#panel.uf-codex button:enabled:hover{color:white;background-color:#312032}
+#panel.uf-codex button:disabled{cursor:default;background:#201a27;color:#aca2a7}
+.uf-codex .uf-scroll{min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-color:#795362 #120d1c;scrollbar-width:thin}
+#panel.uf-codex .uf-action,#panel.uf-codex .uf-cancel{
+ padding:.52em 1.25em;min-height:3.72cqw;font:bold 1.55cqw/1.3 var(--u-title);background:#822338;color:var(--u-ink)
+}
+#panel.uf-codex .uf-cancel{background:#241927;font:600 var(--body)/1.38 var(--u-face);padding:.5em 1em}
+#panel.uf-codex .uf-action:enabled:hover{background:#a12d43}
+#panel.uf-codex .uf-action:disabled{background:#231e2b;color:#afa1a9}
+.uf-head,.relicFoot,.relicFilters,.uf-summary,.relicTitle,.uf-head nav,.relicFilters>*,.uf-actions{display:flex;align-items:center}
+.uf-head,.relicFoot,.relicFilters{flex-shrink:0;padding:0 1.75cqw;gap:1.45cqw}
+.uf-head{height:5.35cqw;border-bottom:var(--rule);background:#140d1e}
+#panel.uf-codex .uf-head h2{display:flex;align-items:center;gap:1cqw;color:var(--u-ink);font:700 2.13cqw/1 var(--u-title)}
+.uf-head h2 i{
+ width:1.86cqw;height:2.2cqw;display:block;background:#ffbb44;
+ clip-path:polygon(53% 0,100% 0,100% 13%,65% 13%,65% 24%,46% 24%,46% 36%,35% 36%,35% 66%,48% 66%,48% 79%,65% 79%,65% 88%,100% 88%,100% 100%,41% 100%,41% 89%,22% 89%,22% 76%,8% 76%,8% 26%,25% 26%,25% 13%,53% 13%)
+}
+.uf-head>span{color:var(--u-gold);border-left:var(--rule);padding-left:1.5cqw}
+#panel.uf-codex .uf-head .uCampSwitch{margin:0 0 0 auto}
+.uf-head .u2-close,.relicFoot .u2-close{margin-left:auto;padding:.65cqw 0 .65cqw .6cqw}
+.uf-head .uCampSwitch+.u2-close{margin-left:0}
+.uf-head nav{gap:1.4cqw;margin-left:3.8cqw}
+.uf-head .u2-tab{font-size:1.48cqw;padding:.87cqw .45cqw}
+.uf-room{position:relative;width:100%;aspect-ratio:12/5;flex:none;background:#1b1022 url("./assets/codex/reading-room.webp?v=3509") 50% 50%/100% 100% no-repeat;image-rendering:pixelated}
+#panel.uf-codex canvas{display:block;margin:0;image-rendering:pixelated;box-shadow:none;filter:none}
+#panel.uf-codex .uf-room canvas{position:absolute;left:50%;top:62%;height:55%;width:auto;transform:translate(-50%,-50%)}
+.uf-library{display:grid;grid-template-columns:29% 1fr;gap:2.25cqw;flex:1;min-height:0;padding:1.85cqw 2.15cqw 2.1cqw 1.45cqw}
+.uf-library nav{border-right:var(--rule);padding-right:1.55cqw}
+.uf-library nav button,.relicIndex button,.uf-select{display:flex;align-items:center;text-align:left;width:100%}
+.uf-library nav button{gap:1cqw;min-height:4.9cqw;padding-left:1.2cqw;font:bold 1.57cqw var(--u-title);color:#d7c8c5;margin-bottom:.32cqw}
+.uf-library svg{width:1.9cqw;fill:#ae8983}
+#panel.uf-codex .uf-library small{margin-left:auto;padding:0 .5em;color:var(--u-gold);font-family:var(--u-face)}
+#panel.uf-codex :is(.uf-library nav,.relicIndex) button[aria-pressed=true],
+#panel.uf-codex .specimen.current{background:var(--pick);color:#ffedc7;box-shadow:inset .32cqw 0 #d23d58}
+.uf-library [aria-pressed=true] svg{fill:var(--u-gold)}
+.uf-cover,.uf-research,.uf-donate section{display:flex;flex-direction:column;min-height:0;min-width:0}
+.uf-cover{justify-content:space-between}
+.uf-summary,.relicTitle,.uf-info .uf-origin{justify-content:space-between;gap:.4cqw}
+.uf-summary strong{color:var(--u-cyan);font-size:1.18em;font-weight:500}
+#panel .uf-cover p{font-size:1.25em;color:#e5d8c8}
+.uf-research{gap:1cqw}
+.uf-studies{display:grid;grid-template-columns:1fr 1fr;column-gap:1.7cqw}
+.uf-studies>div,.donateCopyRow{display:flex;align-items:center;justify-content:space-between;min-height:3.65cqw;border-bottom:var(--rule)}
+.uf-studies>div{font-size:var(--small)}
+.uf-research .uf-scroll span{color:var(--u-cyan)}
+/* Index, specimens, single selection and one primary command. */
+.relicFilters{height:4.2cqw;justify-content:space-between;border-bottom:var(--rule)}
+.relicFilters nav{gap:.28cqw}
+.relicFilters button{font-size:var(--body);padding:.52em .86em;color:#c6b9b7}
+.relicFilters [aria-pressed=true]{color:var(--u-ink);background:#39212f}
+#panel.uf-codex .uf-link{color:var(--u-cyan)}
+.uf-spread{flex:1;min-height:0;display:grid;grid-template-columns:21% 39% 40%;padding:1.35cqw 0}
+.uf-spread>section,.uRelicDetail{display:flex;flex-direction:column;min-width:0;min-height:0;padding:0 1.62cqw;border-left:var(--rule)}
+.relicIndex{padding:0 .72cqw 0 .9cqw}
+.relicIndex button{padding:0 .86cqw;gap:.4cqw;min-height:3.5cqw;color:#d7cbc4}
+#panel.uf-codex .relicIndex b{font:600 1.3cqw var(--u-title)}
+.relicIndex button em{margin-left:auto;font-size:var(--small)}
+#panel.uf-codex .relicIndex i{color:var(--u-cyan)}
+.relicTitle{height:2.33cqw;flex:none}
+.relicTitle strong{font:bold 1.77cqw var(--u-title)}
+.relicTitle span{color:var(--u-cyan)}
+#panel.uf-codex .uf-spread section>p{margin:.33cqw 0 .95cqw;font-size:var(--small)}
+.relicRows{border-top:var(--rule)}
+.specimen{display:flex;align-items:center;border-bottom:1px solid #302030}
+.uf-select{gap:.9cqw;padding:0 .7cqw;min-width:0;min-height:var(--row)}
+#panel.uf-codex .specimen.current button:hover{background:transparent}
+#panel.uf-codex .uf-select canvas{width:3.65cqw;height:3.65cqw}
+#panel.uf-codex .uf-select b{font:bold 1.33cqw var(--u-title);color:#eee0ca}
+.uf-select span{min-width:0;flex:1}
+#panel.uf-codex .uf-select small{font-size:.87em;white-space:normal}
+#panel.uf-codex .uf-select small:not(:empty){margin-top:.16cqw}
+#panel.uf-codex .uf-select em{font-size:.94em}
+#panel.uf-codex .uf-select .exhibited{color:var(--u-gold)}
+#panel.uf-codex .uf-select .ready{color:var(--u-good)}
+#panel.uf-codex .uf-select .tracking{color:var(--u-cyan)}
+.uf-quick{font-size:1.7cqw;width:3cqw;height:var(--row);color:#b09991;flex:none}
+.relicStory{margin-top:auto;padding:.68cqw .32cqw 0;color:#ead1a2;font:1.13cqw/1.5 var(--u-title)}
+.uRelicDetail{justify-content:flex-start}
+.uf-info{flex:1;padding-top:1.17cqw}
+#panel.uf-codex .uf-info h3{font-size:1.83cqw}
+.uf-info .uf-summary strong{font-size:var(--body)}
+#panel.uf-codex .uf-info p{margin:.51cqw 0}
+#panel.uf-codex .uf-info .uf-origin{color:var(--u-ink);display:flex}
+.uf-actions{gap:.7cqw;margin-top:.45cqw}
+.uf-actions button:first-child{flex:1}
+.relicFoot{height:4.2cqw;border-top:var(--rule);color:var(--ink-muted);font-size:var(--small)}
+#panel.uf-codex .relicFoot b{font-size:1.12em;color:var(--u-gold)}
+.relicFoot span:last-of-type{margin-left:auto}
+html[data-channel=beta] #game:has(#veil:not([hidden]) .uf-gallery .relicFoot)::before{
+ bottom:auto;left:72%;top:calc(50% - min(25.5cqw,48cqh) + 2.65cqw);transform:translate(-50%,-50%)
+}
+.uf-empty{margin:auto;text-align:center;display:grid;gap:1.2cqw}
+.uf-goals{display:flex;min-height:0;flex:1;flex-direction:column;gap:.68cqw;padding:2cqw 5cqw}
+.uf-goals .milestoneBar{margin-top:1cqw}
+.uf-goals .milestoneBar div{display:grid;align-items:center;grid-template-columns:24% 1fr auto;min-height:5.1cqw;border-top:var(--rule)}
+#panel.uf-codex .milestoneBar b{font:bold 1.45cqw var(--u-title);color:var(--u-gold)}
+#panel.uf-codex .milestoneBar .lit em{color:var(--u-good)}
+#veil #panel.uf-codex:has(.uf-donate){width:78cqw;height:min(38cqw,92cqh)}
+.uf-donate{display:grid;flex:1;grid-template-columns:46% auto;gap:2.4cqw;min-height:0;padding:2.1cqw}
+.uf-donate section{gap:.88cqw}
+.uf-donate .uf-room{margin-bottom:.8cqw}
+#panel.uf-codex .uf-donate section+section p{color:#ffbc8c}
+.donateCopyList{flex:1}
+.donateCopyRow{min-height:4.83cqw}
+#panel.uf-codex .donateCopyRow button{font-size:1.3cqw;min-height:3.28cqw;width:11cqw}
+@container (max-width:1030px){
+ #veil #panel.uf-codex{--body:1.38cqw;--small:1.24cqw;width:86cqw}
+ #veil #panel.uf-gallery{width:98cqw}
+ #panel.uf-codex .uf-library nav button{font-size:1.85cqw;min-height:5.3cqw}
+ .uf-head .u2-tab,.uf-codex .u2-close{font-size:1.62cqw}
+ #panel.uf-codex .uf-action,#panel.uf-codex .uf-cancel{font-size:1.62cqw;min-height:4.25cqw}
+ #panel.uf-codex .relicIndex b,#panel.uf-codex .uf-select b{font-size:1.54cqw}
+ .relicIndex button{min-height:4.3cqw}
+ .uf-spread>section,.uRelicDetail{padding:0 1.15cqw}
+ .uf-select{gap:.54cqw}
+ .uf-quick{width:3.8cqw;font-size:2cqw}
+ .relicStory{font-size:1.35cqw}
+ #panel.uf-codex .donateCopyRow button{font-size:1.42cqw;min-height:4.2cqw}
+ .uf-head nav{margin-left:1cqw}
+ .uf-library{grid-template-columns:32% 1fr}
+}
+@container (min-aspect-ratio: 19 / 10){
+ #veil #panel.uf-codex{--row:4.35cqw}
+ #veil #panel.uf-codex:has(.relicStory){--row:min(3.74cqw,8cqh)}
+ #panel.uf-codex .relicStory{font-size:1.26cqw;line-height:1.35}
+ #panel.uf-codex .uf-spread section:has(.relicStory)>p{margin-bottom:.42cqw}
+ #panel.uf-codex .uf-spread section:has(.relicStory) canvas{width:3.28cqw;height:3.28cqw}
+ html[data-channel=beta] #game:has(#veil:not([hidden]) .uf-gallery .relicFoot)::before{top:calc(50% - min(25.5cqw,48cqh) + 2.27cqw)}
+ .uf-head{height:4.55cqw}
+ .relicFilters,.relicFoot{height:3.95cqw}
+ .uf-library{padding-block:1.25cqw}
+ .uf-cover .uf-room{max-height:44cqh}
+ .uf-spread{padding-block:.9cqw}
+ .uf-info{padding-top:.7cqw}
+ #panel.uf-codex .uf-info p{margin:.3cqw 0}
+ .uf-goals{padding-block:1cqw}
+ .uf-goals .milestoneBar div{min-height:4.65cqw}
+}
