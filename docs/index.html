@@ -1457,6 +1457,7 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
 <link rel="stylesheet" href="./u2-challenge.css?v=3515">
 <link rel="stylesheet" href="./u2-pause.css?v=3515">
 <link rel="stylesheet" href="./u2-layout.css?v=3515">
+<link rel="stylesheet" href="./u2-system.css?v=3516">
 </head>
 <body>
 <main id="game" aria-label="烬月城 守夜人">
@@ -1885,6 +1886,7 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
 <script src="./u2-challenge.js?v=3515"></script>
 <script src="./u2-pause.js?v=3515"></script>
 <script src="./u2-layout.js?v=3515"></script>
+<script src="./u2-system.js?v=3516"></script>
 <script>
 'use strict';
 if(!window.sdcPlatform||window.sdcPlatform.channel!==document.documentElement.dataset.channel){
@@ -1898,7 +1900,7 @@ const missingUI=typeof U2UI==='undefined'||typeof U2Bag==='undefined'||typeof U2
  typeof U2Trade==='undefined'||typeof U2Merchant==='undefined'||typeof U2Curio==='undefined'||typeof U2Supply==='undefined'||typeof U2Codex==='undefined'||
  typeof U2Gate==='undefined'||typeof U2Orders==='undefined'||typeof U2Hud==='undefined'||typeof U2Search==='undefined'||typeof U2Field==='undefined'||
  typeof U2Dock==='undefined'||typeof U2Report==='undefined'||typeof U2Challenge==='undefined'||
- typeof U2Pause==='undefined'||typeof U2Layout==='undefined';
+ typeof U2Pause==='undefined'||typeof U2Layout==='undefined'||typeof U2System==='undefined';
 if(missingUI||typeof Econ==='undefined'||typeof Econ.mercy!=='function'||Econ.enabled!==(window.sdcPlatform.channel==='beta')||
  window.sdcPlatform.economyVersion!==Number(Econ.enabled)||!window.__SDC_DATA__?.expedition?.expedition_rules||
  (Econ.enabled&&(!Econ.validate(window.__SDC_DATA__)||typeof ecoModeFor!=='function'||typeof economyTrade!=='function'))||
@@ -22180,10 +22182,11 @@ function panel(k,entry){
  if(k==='gm'&&!gmMode||gmMode&&['cloud','github','import','confirm'].includes(k))return;
  if(k==='gm')gmReturn='';
 
+ if(modal==='cloud'&&k!=='cloud')window.sdcCloud?.leave?.();
  if(modal==='github'&&k!=='github')window.sdcCloud?.github?.leave();
  if(recall&&!['pause','import','confirm','cloud','github','tree','respec','bless'].includes(k))breakRecall();
  if(k!=='import')incoming=null;
- U2Pause.before(k);U2Report.before(k);U2Codex.before(k);U2Gate.before(k);
+ U2System.before(k);U2Pause.before(k);U2Report.before(k);U2Codex.before(k);U2Gate.before(k);
  attributePage=null;
  if(exSearchState)exScanHide();
  window.U2Camp?.beforePanel(k);
@@ -22247,26 +22250,17 @@ function panel(k,entry){
  }else if(k==='controls'){
   close=false;html=U2Pause.controls()
  }else if(k==='cloud'||k==='github'){
-  el('panel').classList.add('cloudPanel');
-  html='<div class="sub">设置　 / 　存档管理</div><div class="cloudTabs" role="group" aria-label="云存档设置">'+
-   button('邮箱云存档','cloud',k==='cloud',k==='cloud')+button('GitHub 云存档','github',k==='github',k==='github')+'</div><div id="cloudBody"></div>'
+  close=false;html=U2System.cloud(k)
  }else if(k==='update'){
-  close=false;html=updatePanelHTML()
+  close=false;html=U2System.version()
  }else if(k==='pause'){
   if(gmTraining)html=trainingMenu();
   else if(pauseView==='codex'){U2Codex.render();return}
   else{close=false;html=U2Pause.show()}
  }else if(k==='rushWin'&&rushResult){
   close=false;html=U2Challenge.rush(rushResult)
- }else if(k==='import'&&incoming){
-  let s=incoming;
-  html='<div class="sub">烬月城　 / 　存档迁移</div><h2>'+(saveSource==='backup'?'恢复上次备份？':'导入这份存档？')+'</h2><div class="note">v0.'+s.version+'　·　'+new Date(s.time).toLocaleString('zh-CN',{hour12:false})+'　·　'+(s.home?'余烬营地':'第 '+s.runNumber+' 次远征')+'</div>'+
-   statBox([['骑士等级',s.career.level],['随身金币',Econ.format(s.hero.bag.reduce((v,o)=>v+(o.kind==='currency'?o.count:0),0))],['行囊物品',s.hero.bag.length+' 组'],['仓库物品',s.vault.items.length+' 组']])+
-   '<div class="note">穿戴　'+s.hero.gear.map(o=>o?catalog[o.key][1]:'空').join(' · ')+'<br>' + (ECONOMY_ENABLED&&!readyToSave?'确认后会替换当前进度。当前进度无法保存，已有备份不会被替换。':'确认后会替换当前进度，并保留一份导入前的本地备份。') + '<br>背包、仓库、穿戴和远征进度将一起切换。</div><small id="archiveMessage"></small>'+
-   button('取消','pause')+button('导出当前进度','export')+button('确认替换','applysave',true)
- }else if(k==='confirm'){
-  html='<h2>清空本地存档？</h2><div class="note">仓库、扩容、珍藏馆、背包、穿戴和角色进度都将清空。无法撤销。</div>'+button('取消','pause',true)+button('清空并重新开始','reset')
- }
+ }else if(k==='import'&&incoming){close=false;html=U2System.importView(incoming)}
+ else if(k==='confirm'){close=false;html=U2System.reset()}
  else if(k==='help'){close=false;html=U2Pause.help()}
  else if(k==='summary'&&lastRunSummary){
   const r=lastRunSummary,dead=r.result==='death';
@@ -22290,7 +22284,6 @@ function panel(k,entry){
   button('回到营地','home')+button('继续探索','roam')+button('迎战第 '+(cycle+1)+' 夜','continue',true)
  }
  el('panel').scrollTop=0;
- if(['import','confirm','update'].includes(k)){close=false;el('panel').classList.add('uk-sheet')}
  el('panel').innerHTML=(close?'<button class="close" data-do="back" aria-label="关闭">×</button>':'')+html;
  if(k==='gate'||k==='abyssMenu'||k==='exOrders')U2Gate.after();
  if(k==='pause'){if(pauseView==='settings')updateSound();if(fittingWindow&&$('#panel [data-do=full]'))$('#panel [data-do=full]').textContent='退出铺满窗口'}
@@ -22302,7 +22295,8 @@ function panel(k,entry){
  if(k==='exDock'||k==='retreat'&&exActive())U2Dock.after(k);
  if(k==='chronicle'||k==='summary'&&lastRunSummary?.ex)U2Report.after();
  if(el('panel').classList.contains('uj'))U2Challenge.after();
- if(el('panel').matches('.uk,.uk-sheet'))U2Pause.after();
+ if(el('panel').classList.contains('uk'))U2Pause.after();
+ if(el('panel').classList.contains('ul'))U2System.after();
  el('panel').querySelectorAll('[data-art]').forEach(v=>v.replaceWith(icon(v.dataset.art)));
  hud()
 }
@@ -22402,7 +22396,7 @@ el('panel').onclick=e=>{
   return
  }
  let b=e.target.closest('[data-do]');if(!b||b.disabled)return;
- if(U2Pause.command(b.dataset.do))return;
+ if(U2System.command(b.dataset.do)||U2Pause.command(b.dataset.do))return;
  if(U2Study.command(b.dataset.do))return;
  if(exPriestAction(b.dataset.do))return;
  if(U2Codex.command(b.dataset.do))return;
@@ -22421,14 +22415,14 @@ el('panel').onclick=e=>{
   leavePanel();return
  }
  if(cmd==='gmconsole'){if(!GM_ENABLED||modal!=='pause')return;if(!gmMode)toggleGMMode();if(gmMode)panel('gm');return}
- if(LOCAL_ONLY_SAVES&&(cmd==='cloud'||cmd==='github'))return;
+ if((cmd==='cloud'||cmd==='github')&&(LOCAL_ONLY_SAVES||saveSuspended()))return;
  if(gmMode&&['cloud','github','import','export','undo','reset','confirm','install'].includes(cmd))return;
  if((cmd==='cloud'||cmd==='github')&&['pause','cloud','github','controls'].includes(modal)){
   const gh=cmd==='github'||modal==='pause'&&window.sdcCloud?.github?.connected();
   if(!window.sdcCloud?.github){archiveMessage('云存档组件未加载，请联网刷新页面。',true);return}
-  waitingKey=bindMessage='';saveGame();
+  waitingKey=bindMessage='';
   panel(gh?'github':'cloud');
-  if(!gh)window.sdcCloud.check();
+  if(!gh)window.sdcCloud.preview?.();
   return
  }
  if(modal==='dialogue'){
@@ -22551,7 +22545,7 @@ el('panel').onclick=e=>{
   if(updateState.status==='downloading')return;
   if(cmd==='updCheck'){runUpdateCheck(false);return}
   if(cmd==='updApply'){runUpdateApply();return}
-  if(cmd==='updSwitch'){updateState.confirm=true;panel('update');return}
+  if(cmd==='updSwitch'&&!channelBlockReason()&&!['checking','applied'].includes(updateState.status)){updateState.confirm=true;panel('update');return}
   if(cmd==='updCancel'){updateState.confirm=false;panel('update');return}
   if(cmd==='updConfirm'&&updateState.confirm){runUpdateApply(true);return}
   if(cmd==='updReload'){if(saveGame({forceDisk:true}))window.sdcPlatform.reloadApp();else toast('存档未完成，请稍后重试');return}
@@ -22693,13 +22687,7 @@ document.addEventListener('keydown',e=>{
   else if(e.code==='Enter'&&!e.target.closest('button,input'))closePads(true);
   return
  }
- if(modal==='update'){
-  if(U2Pause.key(e)){e.preventDefault();return}
-  if(updateState.status!=='downloading'&&e.code==='Escape'){
-   if(updateState.confirm){updateState.confirm=false;panel('update')}else panel('pause')
-  }
-  return
- }
+ if(U2System.active()){if(U2System.key(e))e.preventDefault();return}
  if(GM_ENABLED&&e.code==='F8'&&!e.repeat&&!waitingKey){e.preventDefault();toggleGMMode();return}
  if(modal==='gm'){
   if(e.code==='Escape'){e.preventDefault();leavePanel();return}
@@ -22709,7 +22697,6 @@ document.addEventListener('keydown',e=>{
  if(gmMode&&e.code==='KeyX'&&!e.repeat&&!waitingKey&&!e.target?.closest?.('input,textarea,select')){
   e.preventDefault();panel('gm');return
  }
- if(modal==='cloud'||modal==='github'){if(e.code==='Escape')panel('pause');return}
  if(e.ctrlKey||e.metaKey||e.altKey)return;
  if(U2Pause.key(e)||U2Challenge.key(e)||U2Report.key(e)||U2Dock.key(e)||U2Gate.key(e)||U2Field.key(e)||U2Codex.key(e)||U2Trade.key(e)||U2Forge.key(e)||U2Study.key(e)){e.preventDefault();return}
  if(['tree','master','arsenal','bless','respec'].includes(modal)){
@@ -24919,7 +24906,7 @@ function pollGamepad(now){
    if(dKey!==gpState.dirKey){gpState.dirKey=dKey;gpState.dirNextAt=now+260;fireDir=true}
    else if(now>=gpState.dirNextAt){gpState.dirNextAt=now+(isBag()?110:145);fireDir=true}
   }else gpState.dirKey='';
-  if(U2Layout.pad(just,fireDir,dx,dy)||U2Pause.pad(just,fireDir,dx,dy)||U2Challenge.pad(just,fireDir,dx,dy)||U2Report.pad(just,fireDir,dx,dy)||U2Dock.pad(just,fireDir,dx,dy)||U2Gate.pad(just,fireDir,dx,dy)||U2Field.pad(just,fireDir,dx,dy)||U2Trade.pad(just,fireDir,dx,dy)||U2Forge.pad(just,fireDir,dx,dy)||U2Study.pad(just,fireDir,dx,dy)||U2Bag.active()&&U2Bag.pad(g,just,fireDir,dx,dy,now)){
+  if(U2System.pad(just,fireDir,dx,dy)||U2Layout.pad(just,fireDir,dx,dy)||U2Pause.pad(just,fireDir,dx,dy)||U2Challenge.pad(just,fireDir,dx,dy)||U2Report.pad(just,fireDir,dx,dy)||U2Dock.pad(just,fireDir,dx,dy)||U2Gate.pad(just,fireDir,dx,dy)||U2Field.pad(just,fireDir,dx,dy)||U2Trade.pad(just,fireDir,dx,dy)||U2Forge.pad(just,fireDir,dx,dy)||U2Study.pad(just,fireDir,dx,dy)||U2Bag.active()&&U2Bag.pad(g,just,fireDir,dx,dy,now)){
    gpState.prev=cur;return
   }else if(modal==='inventory'&&just(4)&&!bagCursor.carry&&!drag&&!batch){
    openAttributes()
@@ -25036,43 +25023,13 @@ function channelBlockReason(){
  if(window.sdcPlatform.isNative&&!window.sdcPlatform.canUpdate)return '请使用支持热更新的客户端切换。';
  return ''
 }
-function updatePanelHTML(){
- const pf=window.sdcPlatform,vi=pf.getVersionInfo(),s=updateState;
- const kb=Math.max(1,Math.round((s.downloadBytes||0)/1024)),busy=s.status==='checking'||s.status==='downloading';
- const head='<div class="sub">版本与渠道 · '+(pf.isDesktop?'Windows':pf.isAndroid?'Android':'网页')+'</div><h2>'+channelName+'　v'+gmEsc(vi.version)+'</h2><div class="gOrnament"></div>';
- if(s.confirm)return head+'<div class="note">切换到<b>'+otherChannelName+'</b>？将保存当前进度，'+(pf.isNative?'下载目标版本并重启游戏。':'打开对应网页。')+
-  '<br>两版存档各自保留。'+(BETA_SAVES?'正式版只读取正式存档，不接收测试进度。':'首次进入测试版会从新档开始，可手动导入正式版导出的副本。')+'</div>'+
-  button('确认切换到'+otherChannelName,'updConfirm',true)+button('取消','updCancel');
- let body='',btns='';
- if(s.status==='downloading'){
-  const pr=s.progress;
-  body='正在下载并校验'+s.targetName+(pr?'（'+pr.step+' / '+pr.total+' · '+gmEsc(pr.file)+'）':'…')
- }else if(s.status==='applied'){
-  body=s.targetName+' v'+gmEsc(s.appliedVersion)+' 已就绪，重启后生效。';
-  btns=button('立即重启生效','updReload',true)
- }else{
-  if(s.status==='error')body='<span style="color:#ff9387">'+gmEsc(s.msg)+'</span>';
-  else if(!pf.isNative)body='网页版刷新后载入当前渠道的最新内容。';
-  else if(s.status==='checking')body='正在检查'+channelName+'更新…';
-  else if(s.hasUpdate&&s.remote)body='发现新版本 <b>v'+gmEsc(s.remote.version)+'</b> · '+kb+' KB<br>'+gmEsc(s.remote.notes);
-  else if(s.status==='done')body='当前已是'+channelName+'最新版本。';
-  if(pf.canUpdate){
-   if(s.hasUpdate)btns+=button('拉取更新','updApply',true,busy);
-   btns+=button('检查更新','updCheck',!s.hasUpdate,busy)
-  }
-  if(!pf.isNative)btns+=button('保存并刷新','updReload');
-  const reason=channelBlockReason();
-  body+='<br><small>'+(LOCAL_ONLY_SAVES?'测试版仅本地存档。':'本地和云存档分开保存，')+'测试进度无法导入正式版。'+reason+'</small>';
-  btns+=button('切换到'+otherChannelName,'updSwitch',false,!!reason||busy)
- }
- return head+'<div class="note">'+body+'</div><div style="margin-top:.8cqw">'+btns+button(pauseView==='settings'?'返回设置':'返回暂停','pause',false,s.status==='downloading')+'</div>'
-}
 async function runUpdateCheck(silent=false){
  const pf=window.sdcPlatform,s=updateState;
- if(!pf.canUpdate||s.confirm||['downloading','applied'].includes(s.status)||silent&&s.status!=='idle')return;
+ if(!pf.canUpdate||s.confirm||['checking','downloading','applied'].includes(s.status)||silent&&s.status!=='idle')return;
  const seq=++s.seq;
  if(!silent){s.status='checking';s.hasUpdate=false;if(modal==='update')panel('update')}
- const res=await pf.checkUpdate();
+ let res;
+ try{res=await pf.checkUpdate()}catch(e){res={error:e.message}}
  if(seq!==s.seq)return;
  if(!res?.ok){
   if(!silent){s.status='error';s.msg=res?.error||'网络异常';if(modal==='update')panel('update')}

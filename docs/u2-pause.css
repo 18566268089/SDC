@@ -1,5 +1,5 @@
 /* U2-K · a stable navigation rail, a reading pane and one way back. */
-#game:has(#veil:not([hidden]) #panel:is(.uk,.uk-sheet)) :is(#weaponUnlock,#bossBanner,#comboHud,#saveWarning){visibility:hidden}
+#game:has(#veil:not([hidden]) #panel.uk) :is(#weaponUnlock,#bossBanner,#comboHud,#saveWarning){visibility:hidden}
 #veil #panel.uk{
  --space:1.9cqw;--step:max(33px,3.7cqw);--fine:max(12px,1.08cqw);--rail:31%;
  width:76cqw;height:min(43cqw,88cqh);max-width:96%;max-height:96%;padding:1.45cqw 2.15cqw;
@@ -86,12 +86,8 @@
 #panel.uk .uk-mapping strong{flex:1;font-weight:500;text-align:left}
 #veil #panel.uk-conflict{--rail:39%;height:min(37cqw,85cqh)}
 #panel.uk-conflict section:first-child{padding-left:0;border-right:1px solid var(--u-line)}
-#veil #panel.uk-sheet{width:58cqw;padding:2cqw 2.5cqw;max-width:95%;max-height:92%;font:500 max(13px,1.22cqw)/1.55 var(--u-face)}
-#panel.uk-sheet .gOrnament{height:1px;background:var(--u-gilt)}
-#panel.uk-sheet :is(.note,small,.sub,.btn){font-size:max(12px,1.12cqw)}
-#panel.uk-sheet .btn{min-height:max(32px,3cqw)}
 #panel.uk button:disabled{cursor:default;opacity:.58}
-#game #panel.uk :is(button,input):is(:focus-visible,.gpFocus),#game #panel.uk-sheet .gpFocus{
+#game #panel.uk :is(button,input):is(:focus-visible,.gpFocus){
  outline:2px solid var(--u-cyan)!important;outline-offset:-2px;clip-path:none;box-shadow:none!important;filter:none
 }
 @media(hover:hover){#panel.uk button:not(:disabled):hover{background-color:#312538;color:#ffdf9a;border-color:var(--u-gold)}}
@@ -113,9 +109,8 @@
  #panel.uk.uk-settings .uk-detail h3{display:none}
  #panel.uk .uk-mapping{padding:.58cqw 0}
  #panel.uk .uk-sync span{display:none}
- #game.touchPlay:has(#veil:not([hidden]) #panel:is(.uk,.uk-sheet)) #fpsBadge{top:auto;bottom:0;right:0}
+ #game.touchPlay:has(#veil:not([hidden]) #panel.uk) #fpsBadge{top:auto;bottom:0;right:0}
  #veil #panel.uk.uk-bind{width:95cqw;--rail:51%}
  #panel.uk .uk-footnote small{font-size:max(10px,1.3cqw)}
- #veil #panel.uk-sheet{width:87cqw}
  html[data-channel=beta] #game:has(#veil:not([hidden]) #panel.uk)::before{left:62%;bottom:0;padding:0 .25em;letter-spacing:normal}
 }

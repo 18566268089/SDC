@@ -1,6 +1,7 @@
 (() => {
   const CHANNEL = 'beta';
   const RELEASE = { version: '0.35.0-beta.15', build: 3515 };
+  const RELEASE_LOG = [];
   const CHANNEL_URLS = {
     stable: 'https://18566268089.github.io/SDC/',
     beta: 'https://18566268089.github.io/SDC/beta/'
@@ -353,6 +354,7 @@
     toggleFullscreen,
     isFullscreen,
     getVersionInfo,
+    getReleaseLog: () => RELEASE_LOG.filter(entry => entry.channel === CHANNEL),
     checkUpdate,
     applyUpdate,
     resetHotUpdate,

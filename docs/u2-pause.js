@@ -3,7 +3,7 @@
 const U2Pause=(()=>{
  const esc=U2UI.escape,pane=()=>el('panel');
  const by=key=>pane().querySelector('[data-do="'+key+'"]');
- const active=()=>!!modal&&pane().matches('.uk,.uk-sheet')&&modal!=='pads';
+ const active=()=>!!modal&&pane().matches('.uk')&&modal!=='pads';
  const btn=(key,label,style='',disabled=false,attr='')=>
   '<button type="button" data-do="'+key+'" class="'+style+'" '+(disabled?'disabled ':'')+attr+'>'+label+'</button>';
  const tab=(key,label,on)=>btn(key,label,'',false,'aria-pressed="'+on+'"');
@@ -74,14 +74,14 @@ const U2Pause=(()=>{
     '</div>'+btn('uk-resume',primary,'uk-primary')+'</footer>'
  }
  function storage(){
-  const lock=saveSuspended();
+  const lock=saveSuspended(),hasBackup=!gmMode&&backupExists();
   const details=gmMode?'GM 独立存档 · 普通档管理已暂停':LOCAL_ONLY_SAVES?
    '测试版仅本地存档。更换设备或清理数据前，请先导出存档。':'可导入 v0.6 至 v0.'+SAVE_VERSION+' 存档。';
-  return '<h3>存档管理</h3><p>'+details+'</p>'+
+  return U2System.storage(hasBackup)+'<p>'+details+'</p>'+
    '<div class="uk-tools">'+(gmMode?btn('gmconsole','GM 指令台'):
    btn('export','导出存档','',lock)+btn('import','导入存档','',lock)+cloud()+
-   (backupExists()?btn('undo','恢复备份','',lock):''))+(desktop()?btn('savesdir','存档目录'):'')+'</div>'+
-   (gmMode?'':'<div class="uk-reset">'+btn('confirm','重置存档','uk-warn')+'</div>')
+   (hasBackup?btn('undo','恢复备份','',lock):''))+(desktop()?btn('savesdir','存档目录'):'')+'</div>'+
+   (gmMode?'':'<div class="uk-reset"><small>清空后无法撤销</small>'+btn('confirm','重置存档','uk-warn')+'</div>')
  }
  function settings(){
   const audio=section==='audio';
@@ -152,12 +152,11 @@ const U2Pause=(()=>{
    if(raw==='uk-sync'||raw==='uk-dismiss'){sync=raw==='uk-sync';panel('pause');return true}
    if(pauseView==='root'){
     if(raw==='pview-settings'){section='audio';prefFocus='uk-audio'}
-    if(['pview-settings','pview-codex','attributes','inventory','tree','camp','retreat'].includes(raw))rootFocus=raw
+    if(['pview-settings','pview-codex','attributes','inventory','tree','camp','retreat','cloud','checkupdate'].includes(raw))rootFocus=raw
    }else if(/^(gfxq-|gfxfps-)/.test(raw)||['checkupdate','controls','pad','help','confirm','cloud','undo','import'].includes(raw))prefFocus=raw
   }
   if(modal==='help'&&['uk-keyboard','uk-gamepad','uk-touch'].includes(raw)){guide=raw.slice(3);panel('help');return true}
   if(modal==='controls'&&raw.startsWith('bind-'))binding=raw.slice(5);
-  if(raw==='back'&&['confirm','import'].includes(modal)){panel('pause');return true}
   return false
  }
  function after(){
@@ -174,8 +173,8 @@ const U2Pause=(()=>{
    if(root)by(rootFocus)?.setAttribute('aria-current','true')
   }else if(modal==='controls')focus='bind-'+(waitingKey||binding);
   else if(modal==='help')focus='uk-'+guide;
-  else focus=modal==='update'&&updateState.confirm?'updCancel':'pause';
-  const first=by(focus);
+  else focus='pause';
+  const first=by(focus)||by('back');
   if(first&&!first.disabled)U2UI.focus(first)
  }
  function back(){
@@ -185,7 +184,6 @@ const U2Pause=(()=>{
    else leavePanel()
   }else if(modal==='controls'&&waitingKey){waitingKey=bindMessage='';panel('controls')}
   else if(modal==='help')by('back').click();
-  else if(modal==='update'&&updateState.confirm)by('updCancel').click();
   else by('pause')?.click()
  }
  const enabled=()=>[...pane().querySelectorAll('button:enabled,input:enabled')].filter(n=>n.clientHeight&&n.clientWidth);

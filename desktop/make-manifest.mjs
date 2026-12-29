@@ -11,7 +11,7 @@ const rootTracked = [
   'platform.js',
   'cloud.js',
   'cloud.css',
-  ...['base','vault','gear','bag','camp','study','stars','skills','master','forge','craft','temper','runes','trade','merchant','supply','curio','codex','gate','orders','hud','search','field','dock','report','challenge','pause','layout'].flatMap(name => ['js','css'].map(ext => 'u2-'+name+'.'+ext)),
+  ...['base','vault','gear','bag','camp','study','stars','skills','master','forge','craft','temper','runes','trade','merchant','supply','curio','codex','gate','orders','hud','search','field','dock','report','challenge','pause','layout','system'].flatMap(name => ['js','css'].map(ext => 'u2-'+name+'.'+ext)),
   'u2-recovery.css',
   ...['expedition','abyss','rush'].map(name => 'assets/gate/'+name+'.webp'),
   'assets/codex/reading-room.webp',
@@ -74,6 +74,18 @@ let platform = readFileSync(platformPath,'utf8'), html = readFileSync(htmlPath,'
 platform = replaceOnce(platform,/const CHANNEL = '(stable|beta)';/, "const CHANNEL = '" + channel + "';");
 platform = replaceOnce(platform,/const RELEASE = \{ version: '[^']+', build: \d+ \};/,
   "const RELEASE = { version: '" + version + "', build: " + build + " };");
+// Ship a small, channel-local release history. No network read when inspecting a version.
+const time = new Date().toISOString();
+platform = replaceOnce(platform,/const RELEASE_LOG = (\[.*\]);/, (_, json) => {
+  const log = [], seen = new Set();
+  for (const item of [{channel,version,build,time,notes},prev,...JSON.parse(json)]) {
+    if (item.channel !== channel || item.build > build || seen.has(item.build)) continue;
+    seen.add(item.build);
+    log.push({ channel, version:item.version, build:item.build, time:item.time, notes:item.notes });
+    if (log.length === 5) break;
+  }
+  return 'const RELEASE_LOG = ' + JSON.stringify(log) + ';';
+});
 html = replaceOnce(html,/data-channel="(stable|beta)"/,'data-channel="'+channel+'"');
 html = replaceOnce(html,/ ｜ [^<]*<\/title>/,' ｜ '+(stable?'正式版':'测试版')+' v'+version+'</title>');
 html = html.replace(/((?:src|href)="\.\/[^"?]+\.(?:js|css)\?v=)\d+"/g,(_,url)=>url+build+'"');
@@ -92,7 +104,7 @@ const manifest = {
   channel,
   version,
   build,
-  time: new Date().toISOString(),
+  time,
   notes,
   baseUrl: 'https://18566268089.github.io/SDC/' + (stable ? '' : 'beta/'),
   files

@@ -1,0 +1,99 @@
+/* U2-L · use the same spacing, lunar mark and focus treatment as Settings. */
+#game:has(#veil:not([hidden]) #panel.ul) :is(#weaponUnlock,#bossBanner,#comboHud){visibility:hidden}
+#panel #ulLocal{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:.4em 1em;margin-bottom:.85em}
+#panel #ulLocal span{font-size:var(--fine);color:var(--u-ink)}
+#panel.uk #ulLocal~.uk-reset{display:flex;align-items:center;justify-content:space-between;margin-top:1.4cqw;padding-top:1cqw}
+#panel.uk .ul-facts .ul-pair{display:flex;justify-content:space-between;padding:.32em 0;border-bottom:1px solid #322938;color:var(--u-muted)}
+#panel.uk .ul-facts strong{font-weight:500;color:var(--u-ink)}
+#panel.uk .ul-facts+p{color:var(--u-gold);font-size:var(--fine);margin:1.2em 0 .85em}
+#veil #panel.ul{
+ --space:1.85cqw;--fine:max(12px,1.08cqw);--step:max(32px,3.7cqw);
+ width:76cqw;height:min(43cqw,88cqh);max-width:96%;max-height:96%;
+ padding:1.45cqw 2.15cqw;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+ gap:1.07cqw;overflow:hidden;text-align:left;font:500 max(14px,1.22cqw)/1.48 var(--u-face);
+ letter-spacing:normal
+}
+#panel.ul :is(button,h2,h3,nav,section,footer,p,header,article){
+ margin:0;box-shadow:none;letter-spacing:normal;text-shadow:none;border-radius:0;min-width:0
+}
+#panel.ul :is(header,h2,footer,footer>div,.ul-pair){
+ display:flex;justify-content:space-between;align-items:center;gap:.85cqw
+}
+#panel.ul header{border-bottom:1px solid var(--u-line);padding-bottom:.95cqw;color:var(--u-muted);font-size:var(--fine)}
+#panel.ul h2{font:bold max(18px,2.35cqw)/1.2 var(--u-title);letter-spacing:.07em;padding:0}
+#panel.ul h2::before{
+ content:"";width:max(15px,1.78cqw);aspect-ratio:1;border-radius:50%;
+ box-shadow:inset .25cqw .02cqw var(--u-ink),inset -.11cqw -.18cqw #b43e4a
+}
+#panel.ul h3{font:bold max(16px,1.7cqw)/1.35 var(--u-title);padding:0;color:var(--u-ink)}
+#panel.ul footer{border-top:1px solid var(--u-line);padding-top:1cqw}
+#panel.ul footer>span{font-size:var(--fine);color:var(--u-muted);overflow-wrap:anywhere;max-height:3em;overflow:auto}
+#panel.ul footer>div{flex:none}
+#panel.ul button{
+ font:600 1em/1.25 var(--u-face);background:#1b1726;border:1px solid var(--u-line);
+ color:var(--u-ink);padding:.47cqw 1.05cqw;min-height:max(30px,2.9cqw);cursor:pointer
+}
+#panel.ul button.primary{background:var(--u-button);border-color:#ac5261}
+#panel.ul .danger{border-color:#99404a;color:#ffaaa5;background:#2b1421}
+#panel.ul footer button{min-width:8.4cqw}
+#panel.ul button:disabled{opacity:.58;cursor:default}
+#panel.ul :is(section,nav){
+ min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
+ scrollbar-color:#857175 transparent;touch-action:pan-y;overflow-wrap:anywhere
+}
+#panel.ul .ul-split{display:grid;min-height:0;grid-template-columns:29% minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+#panel.ul .ul-detail{padding:0 .45cqw 0 var(--space)}
+#panel.ul nav{border-right:1px solid var(--u-line);padding-right:var(--space);display:flex;flex-direction:column;gap:.32cqw}
+#panel.ul nav button{flex:none;width:100%;min-height:var(--step);text-align:left;background:none;font-size:1.09em;border:none;border-left:.25cqw solid transparent}
+#panel.ul nav button.selected{background:linear-gradient(100deg,#442332,#2d1b2b);border-left-color:#ea6471;opacity:1}
+#panel.ul nav button.switch{margin-top:1cqw;color:var(--u-gold)}
+#panel.ul .ul-pair{color:var(--u-muted);padding:.44em 0;border-bottom:1px solid #322938}
+#panel.ul h3+.ul-pair{margin-top:.75em}
+#panel.ul .ul-pair strong{font-weight:500;color:var(--u-ink)}
+#panel.ul p{margin:.75em 0;color:#d2cec3}
+#panel.ul .ul-note,#panel.ul .ul-gear{color:var(--u-muted);font-size:var(--fine)}
+#panel.ul .ul-risk{color:var(--u-gold);margin:.8em 0 .35em}
+#panel.ul .ul-status{margin:1.2em 0;color:#d2cec3}
+#panel.ul .ul-error{color:#ff988d}
+#panel.ul .ul-status b{color:var(--u-cyan)}
+#panel.ul progress{width:100%;height:.56em;accent-color:var(--u-cyan)}
+#panel.ul-version article{margin-top:1em}
+#panel.ul-version article .ul-pair{color:var(--u-ink)}
+#panel.ul-version article .ul-pair strong{color:var(--u-muted);font-size:var(--fine)}
+#panel.ul .ul-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space);margin-bottom:1em}
+#panel.ul .ul-compare>:last-child{border-left:1px solid var(--u-line);padding-left:var(--space)}
+#panel.ul-import h3{margin-bottom:.35em}
+#panel.ul-import article:last-child h3{color:var(--u-cyan)}
+#panel.ul-import .ul-pair{padding:.23em 0}
+#panel.ul-import .ul-diff strong{color:var(--u-cyan);font-weight:bold}
+#panel.ul-import :is(.ul-note,.ul-gear){margin:.34em 0}
+#veil #panel.ul-switch{width:57cqw;height:min(36cqw,89cqh)}
+#veil #panel.ul-reset{width:51cqw;height:min(25cqw,84cqh)}
+#panel.ul-reset section{align-self:center}
+#panel.ul-reset .ul-risk{color:#ff918f}
+#game #panel.ul :is(button,input,a):is(:focus-visible,.gpFocus){
+ outline:2px solid var(--u-cyan)!important;outline-offset:-2px;clip-path:none;box-shadow:none!important;filter:none
+}
+@media(hover:hover){
+ #panel.ul button:not(:disabled):hover{background-color:#312538;color:#ffdf9a;border-color:var(--u-gold)}
+}
+@media(max-height:540px),(max-width:960px),(pointer:coarse){
+ #veil #panel.ul{width:94cqw;height:94cqh;--space:1.55cqw;--step:max(30px,4.5cqw);--fine:max(11px,1.4cqw);
+  padding:1.15cqw 2cqw;gap:.75cqw;font-size:max(12px,1.58cqw);line-height:1.37}
+ #veil #panel.ul-switch{width:80cqw;height:92cqh}
+ #veil #panel.ul-reset{width:75cqw;height:71cqh}
+ #panel.ul header{padding-bottom:.63cqw}
+ #panel.ul footer{padding-top:.65cqw}
+ #panel.ul footer button{min-width:12cqw}
+ #panel.ul button{min-height:max(29px,4.1cqw)}
+ #panel.ul .ul-pair{padding:.26em 0}
+ #panel.ul :is(p,.ul-status,.ul-risk){margin:.45em 0}
+ #panel.ul .ul-compare{margin-bottom:.4em}
+ #panel.ul .ul-compare .ul-pair{padding:.14em 0}
+ #panel.uk #ulLocal{margin-bottom:.2em}
+ #panel.uk .ul-facts .ul-pair{font-size:var(--fine);padding:.19em 0}
+ #panel.uk .ul-facts+p{margin:.6em 0}
+ #panel.uk #ulLocal~.uk-reset{margin-top:.75cqw;padding-top:.65cqw}
+ #panel.uk.uk-settings #ulLocal h3{display:block;font-size:max(13px,1.6cqw)}
+ #game.touchPlay:has(#veil:not([hidden]) #panel.ul) #fpsBadge{top:auto;bottom:0;right:0}
+}
