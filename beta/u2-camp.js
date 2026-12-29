@@ -104,7 +104,8 @@ window.U2Camp=(()=>{
    const pct=Math.round(rebuildPct(code)*100);
    return {build:code,badge:pct?'施工 '+pct+'%':'修复',desc:'前往'+names[code]+'工地，查看剩余材料和投入进度'}
   }
-  const due=k==='vault'?exProfile?.pending?.length:k==='achievements'?achievements.unlocked.filter(id=>!achievements.claimed.includes(id)).length:0;
+  const due=k==='vault'?exProfile?.pending?.length:k==='achievements'?achievements.unlocked.filter(id=>!achievements.claimed.includes(id)).length:
+   k==='board'?contracts.filter(c=>!c.claimed&&c.progress>=c.target).length:0;
   const desc={priest:'查看重建进度 · 已修复 '+rebuiltCount()+' / '+REBUILD_KEYS.length,vault:'存取物品与装备',insure:'巴顿 · 保险匣扩容与旧件',arsenal:'试用武器与木桩测伤',raven:'神秘游商 · 本次到访',master:'武器精通、职业誓约和流派方案'};
   return {desc:desc[k]||DB.byCode('npc_base',code)?.name||names[k],badge:due?'待领 '+due:k==='raven'?'到访':''}
  }

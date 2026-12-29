@@ -8,11 +8,8 @@ const exHeartReduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const exHeartPlaying=()=>!!emberShow;
 function exHeartValue(){return Econ.format(Econ.meta(EX_EMBER_HEART_KEY).relic.unitGold)}
 function exHeartTitleChoice(){
- if(exRetry||!exHeartHonored())return '';
- const title=exHeartText('title'),equipped=exHeartWearsTitle();
- return '<div class="note" style="background:#39101e;border:1px solid #ab7348;color:#ffda84;padding:.3cqw">'+
-  catalog[EX_EMBER_HEART_KEY][1]+' · '+title+'　'+
-  button(equipped?'卸下头衔':'佩戴「'+title+'」','achTitle-'+EX_EMBER_HEART_KEY)+'</div>'
+ if(exRetry||!exHeartHonored())return null;
+ return {id:EX_EMBER_HEART_KEY,name:exHeartText('title'),source:catalog[EX_EMBER_HEART_KEY][1]}
 }
 // Logical 640×360 coordinates. Keep the silhouette separate from the hero
 // and lift it out of captions that have already claimed screen space.

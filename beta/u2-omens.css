@@ -1,0 +1,135 @@
+/* U2-O. Keep selection, the effect and the explicit action on the same spread. */
+#game:has(#veil:not([hidden]) #panel.uo) :is(#weaponUnlock,#bossBanner,#comboHud){visibility:hidden}
+html[data-channel=beta] #game:has(#veil:not([hidden]) #panel.uo)::before{left:1cqw;transform:none}
+#veil #panel.uo{
+ --fine:max(12px,1.04cqw);--gap:1.28cqw;--rule:1px solid var(--u-line);--row:max(32px,3.25cqw);
+ width:82cqw;height:min(45.7cqw,91cqh);max-width:96%;max-height:96%;padding:1.4cqw 2cqw;
+ display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:var(--gap);overflow:hidden;
+ text-align:left;font:500 max(14px,1.23cqw)/1.48 var(--u-face);letter-spacing:normal;font-variant-numeric:tabular-nums
+}
+#panel.uo :where(button,h2,h3,p,header,footer,nav,small,section,article){
+ margin:0;letter-spacing:normal;border-radius:0;box-shadow:none;text-shadow:none
+}
+#panel.uo :is(header,footer,.uo-rule,.uo-ops,.uo-lead,.uo-loot,h2){
+ display:flex;align-items:center;gap:var(--gap)
+}
+#panel.uo small{font:500 var(--fine)/1.45 var(--u-face);color:var(--u-muted)}
+#panel.uo b{font-size:inherit}
+#panel.uo header{border-bottom:var(--rule);padding-bottom:.9cqw}
+#panel.uo h2{font:700 2.3cqw/1.2 var(--u-title);letter-spacing:.06em;padding:0}
+#panel.uo h2::before{
+ content:"";width:1.8cqw;aspect-ratio:1;border-radius:50%;
+ box-shadow:inset .25cqw .02cqw var(--u-ink),inset -.11cqw -.18cqw #b43e4a
+}
+#panel.uo header small{margin-right:auto}
+#panel.uo header .uCampSwitch{position:static;transform:none;width:auto;margin:0}
+#panel.uo footer{justify-content:space-between;border-top:var(--rule);padding-top:.86cqw;font-size:var(--fine)}
+#veil #panel.uo :is(.btn,.uCampSwitch button){
+ font:600 var(--fine)/1.25 var(--u-face);min-width:0;min-height:max(30px,2.6cqw);
+ padding:.28em .91em;margin:0;white-space:nowrap;transform:none;letter-spacing:normal
+}
+#veil #panel.uo .uCampSwitch button{color:var(--u-cyan)}
+#veil #panel.uo button:is(:focus-visible,.gpFocus){outline:2px solid var(--u-cyan)!important;outline-offset:-2px;box-shadow:none!important}
+#veil #panel.uo button:not(:disabled,.primary,[aria-pressed=true]):hover{color:white;background-color:#272231}
+#veil #panel.uo .btn.primary:enabled:not(:focus-visible,.gpFocus){clip-path:var(--u-notch);border:0}
+#panel.uo main,#panel.uo .uo-work{
+ display:grid;min-height:0;min-width:0;grid-template-columns:28% minmax(0,1fr);gap:var(--gap)
+}
+#panel.uo .uo-work{grid-template-columns:41% minmax(0,1fr)}
+#panel.uo.uo-astrologer main{grid-template-columns:34% minmax(0,1fr)}
+#panel.uo :is(aside,section){
+ min-height:0;min-width:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:.8cqw
+}
+#panel.uo section{grid-template-rows:minmax(0,1fr) auto}
+#panel.uo section:not(:has(.uo-ops)){grid-template-rows:minmax(0,1fr)}
+#panel.uo :is(aside,.uo-items){padding-right:var(--gap);border-right:var(--rule)}
+#panel.uo :is(article,.uo-items,aside nav){
+ overflow:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#675b60 #14101d;overscroll-behavior:contain;touch-action:pan-y
+}
+#panel.uo .uo-scene{width:100%;aspect-ratio:3;background:no-repeat center/cover;image-rendering:pixelated}
+#panel.uo .uo-scene.uo-stars{background-image:url(./assets/omens/stars.webp?v=3519)}
+#panel.uo .uo-scene.uo-board{background-image:url(./assets/omens/board.webp?v=3519)}
+#panel.uo .uo-scene.uo-medals{background-image:url(./assets/omens/medals.webp?v=3519)}
+#panel.uo aside nav{display:flex;flex-direction:column;gap:.18cqw}
+#panel.uo :is(aside nav,.uo-items) button{
+ width:100%;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:.23em;
+ min-height:var(--row);padding:.35em .68em;color:#ded9db;line-height:1.4;border-left:.22cqw solid transparent;text-align:left
+}
+#panel.uo aside nav button:disabled{opacity:.58;cursor:default}
+#panel.uo aside nav button small{white-space:nowrap}
+#panel.uo aside nav button[data-do^=astroGo],#panel.uo aside nav button[data-do=exCargo-open]{color:var(--u-cyan)}
+#panel.uo .uo-divider{border-top:var(--rule);font-size:var(--fine);padding:.65cqw .85cqw .12cqw;color:var(--u-muted);margin-top:.52cqw}
+#panel.uo .uo-items button{
+ flex-direction:column;align-items:start;justify-content:center;gap:.2cqw;min-height:5cqw;
+ border-bottom:1px solid #362f3d;padding:.68cqw .86cqw
+}
+#panel.uo .uo-items button b{color:var(--u-ink);font:700 1.1em/1.4 var(--u-title)}
+#panel.uo :is(aside nav,.uo-items) button[aria-pressed=true]{border-left-color:#d84a5a;background:#3d222f;color:var(--u-ink);font-weight:bold}
+#panel.uo .uo-items button[aria-pressed=true]{background:#241d2a;border-left-color:var(--u-gold)}
+#panel.uo .uo-empty{align-self:center;text-align:center}
+#panel.uo .uo-tag{color:var(--u-muted);font-size:var(--fine);margin:.62cqw 0 .33cqw}
+#veil #panel.uo .uo-ops .btn{flex:1;min-height:max(31px,3.55cqw);font-size:1.08em}
+#panel.uo article{padding:0 .64cqw}
+#panel.uo h3{font:700 1.97cqw/1.35 var(--u-title);letter-spacing:.05em}
+#panel.uo p{margin:.8cqw 0;color:#e2dddc;line-height:1.62}
+#panel.uo .uo-rule{
+ margin-top:1.25cqw;justify-content:space-between;border-top:var(--rule);padding-top:1.06cqw;min-height:2.6cqw
+}
+#panel.uo .uo-gold{display:inline-flex;align-items:center;color:var(--u-gold);gap:.4em;white-space:nowrap;vertical-align:middle}
+#panel.uo .uo-icon{display:inline-flex;flex:none;align-items:center;justify-content:center}
+#panel.uo .uo-icon canvas{image-rendering:pixelated;box-shadow:none;width:2.74em;height:2.74em;margin:0}
+#panel.uo .uo-gold canvas{width:1.35em;height:1.35em}
+#panel.uo .uo-count{margin-top:1.6cqw}
+#panel.uo .uo-meter{height:max(4px,.39cqw);background:#393343;margin:.5cqw 0 1.6cqw}
+#panel.uo .uo-meter i{height:100%;display:block;background:#b99a64}
+#panel.uo .uo-loot{margin-top:.98cqw;gap:.72cqw;font-size:.98em}
+#panel.uo .uo-portrait{flex:none;width:6.52cqw;aspect-ratio:1;image-rendering:pixelated;
+ background:#261d31 url(./assets/camp/portraits.webp?v=3518) 100% 100%/400% 300% no-repeat}
+#panel.uo .uo-lead{padding-top:.28cqw}
+#panel.uo .uo-signs{display:grid;grid-template-columns:repeat(3,1fr);gap:.8cqw;margin:1.06cqw 0;color:#cbc6ca}
+#panel.uo .uo-signs span{display:flex;align-items:center;gap:.5em}
+#panel.uo .uo-signs small{padding-left:.1em;font-size:.9em}
+#panel.uo .uo-signs span::before{content:"";display:block;width:.46em;height:.46em;background:#736574;transform:rotate(45deg)}
+#panel.uo .uo-signs span.uo-lit::before{background:var(--u-gold)}
+#panel.uo :is(.uo-world-row,.uo-cov){display:grid;align-items:center;grid-template-columns:29% 30% 1fr;gap:.25cqw;padding:.45cqw 0}
+#panel.uo .uo-world-row{border-top:1px solid #362f3d}
+#panel.uo .uo-world-row small{text-align:right}
+#panel.uo .uo-cov{grid-template-columns:29% 1fr 14%}
+#panel.uo .uo-cov b{text-align:right;color:var(--u-gold)}
+#panel.uo :is(.uo-blue,p.uo-blue,small.uo-blue){color:var(--u-cyan)}
+#panel.uo :is(.uo-warn,p.uo-warn,.uo-lit,p.uo-sign,p.uo-unlocks){color:var(--u-gold)}
+@media(max-height:540px),(max-width:990px),(pointer:coarse){
+ #veil #panel.uo{
+  --gap:1cqw;--fine:max(12px,1.37cqw);--row:max(31px,3.75cqw);
+  width:95cqw;height:93cqh;padding:.95cqw 1.55cqw;font-size:max(12px,1.57cqw)
+ }
+ #panel.uo h2,#panel.uo h3{font-size:max(16px,2.3cqw)}
+ #panel.uo :is(header,footer){padding-block:.19cqw}
+ #panel.uo :is(aside,section){gap:.5cqw}
+ #panel.uo.uo-astrologer .uo-scene{max-height:8.2cqw}
+ #panel.uo aside nav button{padding:.3em .48em}
+ #panel.uo main{grid-template-columns:26% minmax(0,1fr)}
+ #panel.uo article{padding:0 .27cqw}
+ #panel.uo .uo-items button{min-height:6.6cqw;padding:.65cqw}
+ #panel.uo .uo-rule{margin-top:.62cqw;padding-top:.55cqw}
+ #panel.uo .uo-signs{gap:.45cqw;margin:.57cqw 0}
+ #panel.uo p{margin:.54cqw 0;line-height:1.45}
+ #panel.uo .uo-cov,#panel.uo .uo-world-row{padding:.21cqw 0}
+ #panel.uo .uo-tag{margin-top:0}
+ #panel.uo .uo-count{margin-top:.6cqw}
+ #panel.uo .uo-divider{padding:.38cqw .6cqw 0;margin-top:.25cqw}
+ #veil #panel.uo :is(.btn,.uCampSwitch button){padding:.25em .57em}
+}
+@media(max-height:365px),(max-width:710px){
+ #veil #panel.uo{--gap:.75cqw;--row:30px;height:96cqh;padding:.55cqw 1.35cqw}
+ #panel.uo .uo-scene{height:7.1cqw;aspect-ratio:auto}
+ #panel.uo .uo-portrait{width:6.3cqw}
+ #panel.uo footer{padding-left:5.65cqw}
+ #panel.uo .uo-signs{gap:.23cqw}
+ #panel.uo .uo-cov,#panel.uo .uo-world-row{padding:.15cqw 0}
+ #panel.uo .uo-rule{margin-top:.4cqw;padding-top:.4cqw}
+ #panel.uo .uo-items button{padding:.43em .55em}
+ #panel.uo .uo-loot{margin-top:.47cqw}
+ #panel.uo .uo-loot canvas{width:2em;height:2em}
+ #panel.uo .uo-tag{margin-bottom:0}
+}

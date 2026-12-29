@@ -1,20 +1,20 @@
 {
   "channel": "beta",
-  "version": "0.35.0-beta.18",
-  "build": 3518,
-  "time": "2026-12-29T19:52:40.486Z",
-  "notes": "重构新手剧情、牧师入驻、工地修复与营地建设。设施升级可核对物资来源，测试版仅本地存档。",
+  "version": "0.35.0-beta.19",
+  "build": 3519,
+  "time": "2026-12-29T20:11:46.932Z",
+  "notes": "重构占星师、悬赏板与守夜成就。重抽先核对费用，悬赏和委托分开领取，称号单独管理。测试版仅本地存档。",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "40d8ef77408b5c512425236e6a5f7b0389f8d2bb9f9032c0af2991c62dbb69c7",
-      "size": 1357643
+      "sha256": "94cfc69400271156567033394ca5f8ebb8e4eee63948d830b31370401164a446",
+      "size": 1352482
     },
     {
       "path": "platform.js",
-      "sha256": "d63fb7f7ec036144fffd6890cffbd92eaf6d293a456de56052f42431303385ab",
-      "size": 15297
+      "sha256": "5962075b366833ca8cddb0cc96fbbf9b02753249c974c38682850fdb1c631b38",
+      "size": 15548
     },
     {
       "path": "cloud.js",
@@ -68,8 +68,8 @@
     },
     {
       "path": "u2-camp.js",
-      "sha256": "fdf0fae6ee6b9143a5cdae871d4c55a8e10932def651876233e5cdfc887f2954",
-      "size": 13028
+      "sha256": "dc8b8e7079b94d4d5bb6fe6b2088c3372109920a4abc4a7850bf880e342e7f2b",
+      "size": 13105
     },
     {
       "path": "u2-camp.css",
@@ -198,8 +198,8 @@
     },
     {
       "path": "u2-codex.js",
-      "sha256": "52f98dcf9fda04f50c107ab06cf658816f001283b2c98f4bb33894581e4da610",
-      "size": 21676
+      "sha256": "a4e58887ed7ada21839ec731331bc5b800732ff7a18401d1191dbb8029d8c6c3",
+      "size": 21698
     },
     {
       "path": "u2-codex.css",
@@ -337,6 +337,16 @@
       "size": 9364
     },
     {
+      "path": "u2-omens.js",
+      "sha256": "fa6a78cc628f5697dcb9f5eb76fbd6f894fdbe1378ac73b68d3fdd9a180908c9",
+      "size": 17248
+    },
+    {
+      "path": "u2-omens.css",
+      "sha256": "e358fc46cc652e8e6f1be430826d06580f3f7df1d70bec97bedf0fe0a6f68c8c",
+      "size": 8520
+    },
+    {
       "path": "u2-recovery.css",
       "sha256": "e26a8487c033ca3b8c117f731f0485a08449ad9a6f0658ca68b5ebb453b958cf",
       "size": 6613
@@ -360,6 +370,21 @@
       "path": "assets/codex/reading-room.webp",
       "sha256": "e4010a10becd2c6114e3aec49e6e230b73eb5aac3b64d56dc8b644d79e8ddfad",
       "size": 2928
+    },
+    {
+      "path": "assets/omens/stars.webp",
+      "sha256": "05193645ce8679fa62e57ee573cc1fa78a75bdc04598d06be082a693a635009c",
+      "size": 2708
+    },
+    {
+      "path": "assets/omens/board.webp",
+      "sha256": "7a865cd6a3d4960b469aa28bb8295501ad8fa57b1eefdf5976b91df843ef8741",
+      "size": 2262
+    },
+    {
+      "path": "assets/omens/medals.webp",
+      "sha256": "470e16a228b60eed12a27ebccab871aa6ba1f3baef4299472b05baa423e3cd27",
+      "size": 2220
     },
     {
       "path": "assets/camp/ramparts.webp",
@@ -493,8 +518,8 @@
     },
     {
       "path": "expedition/ember-presentation.js",
-      "sha256": "e2f8fb9a799356ba369d3d3e99747766351ec52024e77c84a6820df81147cef5",
-      "size": 8562
+      "sha256": "0906dd2a6fe8c299eab8706a60e96e4ce31d0f672eb22fda3188cf03daea482b",
+      "size": 8335
     },
     {
       "path": "expedition/landart.js",
