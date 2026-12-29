@@ -1,20 +1,20 @@
 {
   "channel": "beta",
-  "version": "0.35.0-beta.17",
-  "build": 3517,
-  "time": "2026-12-29T18:02:50.470Z",
-  "notes": "区分另一页更新、读档异常与保存失败。战报可先导出再重试，若另一页更新则停止写入并保留本次结果。测试版仅本地存档。",
+  "version": "0.35.0-beta.18",
+  "build": 3518,
+  "time": "2026-12-29T19:52:40.486Z",
+  "notes": "重构新手剧情、牧师入驻、工地修复与营地建设。设施升级可核对物资来源，测试版仅本地存档。",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "60234dd3be0d34f3f6dde3167e59c9917e64ab1dfc36d81d19a5e72e61781a55",
-      "size": 1368888
+      "sha256": "40d8ef77408b5c512425236e6a5f7b0389f8d2bb9f9032c0af2991c62dbb69c7",
+      "size": 1357643
     },
     {
       "path": "platform.js",
-      "sha256": "eb1776edd8c54acb9d5c6841b936a5fddcb503c8ed9e47c49db020118d3b6a4f",
-      "size": 15064
+      "sha256": "d63fb7f7ec036144fffd6890cffbd92eaf6d293a456de56052f42431303385ab",
+      "size": 15297
     },
     {
       "path": "cloud.js",
@@ -68,8 +68,8 @@
     },
     {
       "path": "u2-camp.js",
-      "sha256": "8e8e9647c803b102772acbc93da00ea76282c1122eb998ffea9b6cc0f450f5d1",
-      "size": 12908
+      "sha256": "fdf0fae6ee6b9143a5cdae871d4c55a8e10932def651876233e5cdfc887f2954",
+      "size": 13028
     },
     {
       "path": "u2-camp.css",
@@ -327,6 +327,16 @@
       "size": 3959
     },
     {
+      "path": "u2-haven.js",
+      "sha256": "4c7b8f156129b879e771ff88b70ff2bbdd8169f37ad20a4e6810ac94bc4b6b11",
+      "size": 15276
+    },
+    {
+      "path": "u2-haven.css",
+      "sha256": "6937e3d55ca2e0be23520f29f0baf5d170f1396c44baca2f6e0bd95a02e49c07",
+      "size": 9364
+    },
+    {
       "path": "u2-recovery.css",
       "sha256": "e26a8487c033ca3b8c117f731f0485a08449ad9a6f0658ca68b5ebb453b958cf",
       "size": 6613
@@ -350,6 +360,16 @@
       "path": "assets/codex/reading-room.webp",
       "sha256": "e4010a10becd2c6114e3aec49e6e230b73eb5aac3b64d56dc8b644d79e8ddfad",
       "size": 2928
+    },
+    {
+      "path": "assets/camp/ramparts.webp",
+      "sha256": "19df0ad2b6d2a2e0935d6ef7b8ac4c269e09833eeae7eb163f600bffd4328cff",
+      "size": 2438
+    },
+    {
+      "path": "assets/camp/portraits.webp",
+      "sha256": "29e7d250bf51a1e492e2de5956d3a5ad0d463c0699325ef4060bdbbfbfc855b0",
+      "size": 4944
     },
     {
       "path": "config.json",
