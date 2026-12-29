@@ -1,0 +1,39 @@
+/* The same service layout covers known recipes, a permanent flask effect and random offers. */
+.usv-stock{margin-top:auto;border-top:1px solid var(--u-line);padding:.66cqw .32cqw .2cqw;color:var(--u-muted);font-size:1.12cqw}
+.usv-list,.usv-cost{overflow:auto;min-height:0;flex:1;overscroll-behavior:contain}
+.usv-head,.usv-line{display:flex;align-items:center;justify-content:space-between;gap:.7cqw}
+.usv-head{flex:none;padding:.25cqw .32cqw .7cqw;margin-bottom:.48cqw;border-bottom:1px solid var(--u-line)}
+.usv-head b{font:700 1.53cqw/1.25 var(--u-title)}
+.usv-head>span,.usv-note,.usv-market{font-size:1.12cqw;color:var(--u-muted)}
+.usv-market{font-size:1.24cqw}
+#panel button.usv-choice,.usv-take{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.72cqw}
+#panel button.usv-choice{
+ width:100%;min-height:5.46cqw;background:none;color:var(--u-ink);font:1.26cqw/1.42 var(--u-face);
+ margin:0;padding:.62cqw .65cqw;text-align:left;box-shadow:none;border:none;border-left:.2cqw solid transparent;border-radius:0
+}
+#panel button.usv-choice:hover{background:#ffffff0a}
+#panel button.usv-choice[aria-pressed=true]{border-color:var(--u-cyan);background:linear-gradient(90deg,#18343d99,#14252d66)}
+#panel .usv-choice :is(.ue-icon,.usv-seal){width:3.4cqw;height:3.4cqw}
+#panel .usv-choice strong{font-weight:600;font-size:1.12cqw;color:var(--u-gold)}
+#panel :is(.usv-choice,.usv-take) small{display:block;margin:0;font:1.07cqw/1.5 var(--u-face);color:var(--u-muted)}
+.usv-hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:.85cqw 0 1.4cqw;gap:.48cqw;color:var(--u-muted)}
+.usv-hero strong{font:700 1.92cqw/1.4 var(--u-title);color:var(--u-ink)}
+#panel .usv-hero :is(.ue-icon,.usv-seal){width:7.6cqw;height:7.6cqw}
+.usv-effect{font:1.33cqw/1.68 var(--u-face);margin:.2cqw 0 1.1cqw;padding:1.12cqw .4cqw;border-block:1px solid var(--u-line)}
+.usv-line{font-size:1.23cqw;padding:.62cqw .4cqw}
+.usv-note{margin-top:.72cqw;padding:.26cqw .4cqw;line-height:1.56}
+.usv-gain{color:var(--u-cyan)}
+.usv-bad{color:var(--u-bad)}
+.usv-take{padding:.5cqw .4cqw;font-size:1.21cqw}
+.usv-take b{font-weight:600}
+.usv-cost>.ue-balance{margin-top:1cqw}
+#panel.u2-trade .usv-go{width:90%;font:700 1.58cqw/1.4 var(--u-title);margin:.84cqw auto 0;min-height:3.9cqw;flex:none}
+@container (aspect-ratio>1.85){
+ #panel[data-station=alchemy] button.usv-choice{min-height:5.05cqw;padding-block:.42cqw}
+ .usv-stock{padding:.42cqw .32cqw .12cqw}
+ .usv-hero{padding:.3cqw 0 .84cqw;gap:.26cqw}
+ #panel .usv-hero :is(.ue-icon,.usv-seal){width:6.3cqw;height:6.3cqw}
+ .usv-effect{margin-bottom:.45cqw;padding:.7cqw .4cqw}
+ .usv-line,.usv-take{padding-block:.32cqw}
+ .usv-cost>.ue-balance,.usv-note{margin-top:.45cqw}
+}

@@ -1,19 +1,19 @@
 {
   "channel": "beta",
-  "version": "0.35.0-beta.5",
-  "build": 3505,
-  "time": "2026-12-29T07:21:16.813Z",
-  "notes": "重构铁匠与刻纹师界面，同件装备跨工坊保留，补充消耗与余额、洗练保留、符文搭配预览和传承核对",
+  "version": "0.35.0-beta.6",
+  "build": 3506,
+  "time": "2026-12-29T08:02:54.027Z",
+  "notes": "重构商人、古物商、炼金师与神秘游商。买入售出分开，批卖逐组核对，修复满包兑换可能少发药剂的问题",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "d383fe8e35d265fcd02c68c061963d4840f1f46ab18baa8244a99308b086362f",
-      "size": 1431896
+      "sha256": "e89ece64cfd5fcaf82640a048992044bd01fc8c0aad3aa2c0a13c604a270bb21",
+      "size": 1418466
     },
     {
       "path": "platform.js",
-      "sha256": "71e5421182af58cdfec98faf01caea740cb516ba232bc2bc55aa3d755b86982f",
+      "sha256": "d065b1b2299c948ab273b66dd51cbbbcf1690a4007f60a560ebadfb66303065a",
       "size": 13939
     },
     {
@@ -63,8 +63,8 @@
     },
     {
       "path": "u2-bag.css",
-      "sha256": "42c58338a4fee2cccf550426ed2d2442a42e7bdd8645b6ff0c4165c00740853e",
-      "size": 8911
+      "sha256": "49698a536c0931ea0ac87abfedd90a4e954480657a8851e075d1205460b57806",
+      "size": 9271
     },
     {
       "path": "u2-camp.js",
@@ -155,6 +155,46 @@
       "path": "u2-runes.css",
       "sha256": "f124a6e40df0a5c5e9469a14ad9118ad162581b0cdcf71062f43637d6027a741",
       "size": 5119
+    },
+    {
+      "path": "u2-trade.js",
+      "sha256": "03d21d2d8a703526f8f6f865d40d294f8a98de7a9e4fda11fc8d42d5cf312084",
+      "size": 7562
+    },
+    {
+      "path": "u2-trade.css",
+      "sha256": "f31eb24cae0e0b1b2912c4980244b6565be47dfaa4d8b1a159ace5086bcec01c",
+      "size": 3728
+    },
+    {
+      "path": "u2-merchant.js",
+      "sha256": "3f2506f60cbce63fc52db8b837a7747b27f4b86fa649a1e48ed1c7a73ad4bfff",
+      "size": 12002
+    },
+    {
+      "path": "u2-merchant.css",
+      "sha256": "023d0aeac632fadf46720fdbc8daf3d21e5a02635c5aaf1fab82a21f0bf0d2c8",
+      "size": 4157
+    },
+    {
+      "path": "u2-supply.js",
+      "sha256": "9e04605d4092c16a88f35a191ecf995ae5ecd7c4140cc3cd8dd65b53dceda0d6",
+      "size": 9840
+    },
+    {
+      "path": "u2-supply.css",
+      "sha256": "3ea31dc46ea20e2c8479198ca28f38fbe5637998c0abd7822a0b058b1d2e4fea",
+      "size": 2747
+    },
+    {
+      "path": "u2-curio.js",
+      "sha256": "1ec7fb0e51073a9d83c79a34e190c2aab427c2c455466a9893584ea0d3c42b30",
+      "size": 8357
+    },
+    {
+      "path": "u2-curio.css",
+      "sha256": "f3c61188b41adb125f8ba2bcff2333b288c8c6a99f71ed5c569ec743d334367c",
+      "size": 4075
     },
     {
       "path": "config.json",

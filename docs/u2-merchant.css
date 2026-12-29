@@ -1,0 +1,67 @@
+/* Buy, sell and review are separate views of the same bag cursor. */
+#panel.u2-trade[data-trade-page=sell]{--cell:min(4.21cqw,6.64cqh)}
+[data-trade-page=sell] .ue-grid{grid-template-columns:minmax(0,34.3cqw) minmax(0,27cqw) minmax(0,26cqw)}
+[data-trade-page=sell] .ue-grid:before{left:39%}
+[data-trade-page=sell] .ue-grid:after{right:31%}
+.umk-head,.umk-line,.umk-entry,.umk-tools{display:flex;align-items:center;gap:.54cqw}
+.umk-head,.umk-line,.umk-entry{justify-content:space-between}
+.umk-head{min-height:3.33cqw;padding:0 .14cqw .6cqw;border-bottom:1px solid var(--u-line);color:var(--u-muted);font-size:1.08cqw;flex:none}
+.umk-head>b{font:700 1.52cqw var(--u-title);color:var(--u-ink)}
+.umk-head .pageBar{margin-left:.75cqw!important}
+.umk-list,.umk-quote,.umk-detail{flex:1;min-height:0;overflow:auto;padding:.08cqw .3cqw}
+.umk-list{padding:.4cqw .12cqw 0}
+.umk-list .ue-icon{width:3.1cqw;height:3.1cqw}
+#panel button.umk-slot{
+ display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.65cqw;
+ min-height:4.68cqw;width:100%;padding:.48cqw .65cqw;text-align:left;background:none;
+ font:inherit;border-radius:0;border:0;border-left:.2cqw solid transparent;color:var(--u-ink);box-shadow:none
+}
+#panel button.umk-slot:hover{background:#ffffff0a}
+#panel button.umk-slot[aria-pressed=true]{border-left-color:var(--u-cyan);background:linear-gradient(90deg,#18343d99,#14252d66);box-shadow:none;outline:none}
+.umk-slot small,.umk-hero small,.umk-muted,.umk-tick,.umk-step{display:block;color:var(--u-muted);font-size:1.06cqw}
+.umk-slot[aria-pressed=true] .umk-tick{color:var(--u-cyan)}
+.umk-price{color:var(--u-gold);font-weight:600}
+.umk-hero{text-align:center;padding:1.02cqw 0 1.26cqw;border-bottom:1px solid var(--u-line)}
+.umk-hero>div{font:700 1.99cqw/1.65 var(--u-title)}
+.umk-hero .ue-icon{width:7cqw;height:7cqw;display:flex;margin:0 auto}
+.umk-line{padding:.48cqw 0}
+.umk-line b{font-weight:500;text-align:right}
+.umk-gain b{color:var(--u-good);font-weight:600}
+.umk-rule{height:1px;background:var(--u-line);margin:.73cqw 0}
+.umk-hint,.umk-blank{font:1.11cqw/1.6 var(--u-face);margin:.82cqw auto;color:var(--u-muted)}
+.umk-blank{text-align:center;margin:auto}
+.umk-warn{color:var(--u-bad)}
+.umk-desc{font-size:1.2cqw;line-height:1.72;padding:.95cqw 0}
+.umk-desc small{display:block;font-size:1.1cqw}
+.umk-desc .scoreBadge{float:none}
+.umk-bottom{border-top:1px solid var(--u-line);color:var(--u-muted)}
+.umk-end{display:flex;flex-direction:column;gap:.68cqw;align-items:center;padding:.52cqw .25cqw 0}
+.umk-end .umk-line,.umk-end .umk-rule{width:100%;padding:0;margin:0}
+.umk-end .primary{width:94%}
+.umk-tools{flex:none;justify-content:center;margin-top:.86cqw}
+.umk-tools button{flex:1}
+[data-trade-page=sell] .board{align-self:center;margin-top:1.1cqw}
+.umk-entry{border-bottom:1px solid #393342;min-height:3.95cqw;padding:.4cqw .6cqw}
+.umk-entry>span:nth-child(2){flex:1}
+.umk-entry>b{font-weight:500;color:var(--u-gold)}
+.umk-filter{display:grid;grid-template-columns:repeat(3,1fr);gap:.37cqw;margin-top:.85cqw}
+.umk-filter [data-cmd=mark-all]{grid-column:span 2}
+@container (aspect-ratio>1.85){
+ #panel.u2-trade[data-trade-page=sell]{--cell:min(4.2cqw,8.4cqh)}
+ #panel button.umk-slot{min-height:4.06cqw;padding-block:.23cqw}
+ .umk-head{min-height:2.75cqw;padding-bottom:.35cqw}
+ .umk-hero{padding:.2cqw 0 .8cqw}
+ .umk-hero .ue-icon{width:5.8cqw;height:5.8cqw}
+ .umk-filter{margin-top:.38cqw}
+ .umk-filter~.umk-hint{margin:.5cqw auto}
+ [data-trade-page=sell] .board{margin-top:.75cqw}
+}
+
+/* Move the final sale away from the first click, and give the receipt more room. */
+[data-trade-page=verify] .ue-grid{grid-template-columns:minmax(0,40cqw) minmax(0,31cqw);column-gap:5cqw;justify-content:center;padding-block:2cqw}
+[data-trade-page=verify] .ue-left,[data-trade-page=verify] .ue-grid:before{display:none}
+[data-trade-page=verify] .ue-grid:after{right:45.5%}
+[data-trade-page=verify] .umk-entry{min-height:4.42cqw}
+[data-trade-page=verify] .umk-entry .ue-icon{width:2.75cqw;height:2.75cqw}
+
+[data-trade-page=verify] .umk-end .umk-hint{margin:0;min-height:3.55cqw;display:flex;align-items:center;text-align:center}

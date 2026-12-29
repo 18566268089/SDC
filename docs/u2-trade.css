@@ -1,0 +1,48 @@
+/* Camp trade pages share the heading, rail, content size and actions of the workshops. */
+#veil #panel.u2-trade{
+ width:100cqw;height:100cqh;max-width:none;max-height:none;overflow:hidden;
+ display:grid;grid-template-rows:5.6cqw 4cqw minmax(0,1fr) 4cqw;
+ padding:0 max(2.5cqw,var(--sr)) 0 max(2.5cqw,var(--sl));border:none;box-shadow:none;
+ background:linear-gradient(90deg,#090714f5,#080615 19%,#0b0818 84%,#090714f5);
+ color:var(--u-ink);font:1.16cqw/1.42 var(--u-face);text-align:left;letter-spacing:normal
+}
+#panel.u2-trade .uc-context b{color:var(--u-gold);font-size:1.35cqw;margin-left:-.8cqw}
+.ue-tabs,.ue-foot,.ue-balance>div,.ue-decide{display:flex;align-items:center}
+.ue-tabs{justify-content:center;gap:2.4cqw;border-bottom:1px solid var(--u-line)}
+#panel .ue-tabs .u2-tab{height:100%;min-width:7.3cqw;font-size:1.53cqw}
+.ue-grid{display:grid;grid-template-columns:minmax(0,26cqw) minmax(0,33cqw) minmax(0,28cqw);justify-content:space-between;min-height:0;padding:1.28cqw .85cqw}
+.ue-grid>section{position:relative;min-width:0;min-height:0;overflow:auto;display:flex;flex-direction:column}
+#panel.u2-trade *{scrollbar-width:thin;scrollbar-color:#605762 #0c0916}
+.ue-grid:before,.ue-grid:after{position:absolute;content:'';top:11.4cqw;bottom:5.6cqw;width:1px;pointer-events:none;background:linear-gradient(transparent,#453d48 8%,#453d48 92%,transparent)}
+.ue-grid:before{left:31%}.ue-grid:after{right:33%}
+.ue-icon{display:inline-flex;flex:none;width:2cqw;height:2cqw}
+#panel .ue-icon canvas{display:block;margin:0;object-fit:contain;width:100%;height:100%;box-shadow:none;image-rendering:pixelated}
+#panel.u2-trade .u2-btn{font-size:1.16cqw;line-height:1.32;min-height:2.77cqw}
+#panel.u2-trade button:is(.gpFocus,:focus-visible){outline:2px solid var(--u-cyan)!important;outline-offset:-2px!important;box-shadow:none!important;filter:none!important}
+#panel.u2-trade .u2-btn.primary{font:700 1.53cqw/1.3 var(--u-title);min-height:3.89cqw}
+#panel.u2-trade .u2-btn.primary:enabled:not(:focus-visible,.gpFocus){clip-path:var(--u-notch)}
+.ue-balance>div,.ue-foot{justify-content:space-between}
+.ue-balance{display:grid;gap:.4cqw;margin:.62cqw 0}
+.ue-balance>div{font-size:1.15cqw}
+.ue-balance b{color:var(--u-gold);font-size:1.54cqw}
+.ue-balance small{color:var(--u-muted);font-size:1.07cqw;text-align:right}
+.ue-balance .ue-short,#panel .ue-foot .bad{color:var(--u-bad)}
+.ue-foot{gap:1cqw;color:var(--u-muted);font-size:1.08cqw;border-top:1px solid var(--u-line);padding:0 .5cqw}
+#panel .ue-foot #feedback{max-width:70%;max-height:100%;overflow:auto;font:inherit;text-align:left}
+#panel .ue-foot #feedback.ue-result{color:var(--u-gold)}
+html[data-channel=beta] #game:has(#veil:not([hidden]) .u2-trade)::before{left:24%;bottom:auto;top:1.9cqw}
+.u2-trade dialog{width:47cqw;border:1px solid #74624d;background:#0e0b19;color:var(--u-ink);padding:2cqw;margin:auto;font:1.22cqw/1.55 var(--u-face);max-height:86cqh;overflow:auto}
+.u2-trade dialog[open]{display:flex;flex-direction:column;gap:1.3cqw}
+.u2-trade dialog::backdrop{background:#04020bcb}
+#panel .ue-dialog h3{text-align:center;font-size:1.86cqw;margin:0;border-bottom:1px solid var(--u-line);padding-bottom:1cqw}
+.ue-check{min-height:0;overflow:auto}
+.ue-decide{gap:1.2cqw;justify-content:center}
+#panel.u2-trade .ue-decide button{width:15cqw;min-height:3.54cqw;font-size:1.35cqw}
+@container (aspect-ratio>1.85){
+ #veil #panel.u2-trade{grid-template-rows:4.35cqw 3.68cqw minmax(0,1fr) 3.2cqw}
+ .ue-grid{padding-block:.75cqw}
+ .ue-grid:before,.ue-grid:after{top:8.9cqw;bottom:4cqw}
+ #panel.u2-trade .u2-btn{min-height:3.25cqw}
+ #panel.u2-trade .uc-head .u2-seal{height:.88cqw}
+ html[data-channel=beta] #game:has(#veil:not([hidden]) .u2-trade)::before{top:1.22cqw}
+}
