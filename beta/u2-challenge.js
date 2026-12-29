@@ -91,13 +91,6 @@ const U2Challenge=(()=>{
   return '<button type="button" class="gRibbon danger" data-do="'+(abyss?'quitabyss':'quitrush')+'">'+
    (abyss?'退出深渊<small>金币和淬火石各留 30%　'+retained(abyss.pot):'退出擂台<small>阵亡或退出无损 · 无通关奖励')+'</small></button>'
  }
- function pause(){
-  const box=pane(),run=abyss||bossRush;
-  box.classList.add('uj-pause');
-  box.querySelector('.gRibbon.primary').textContent='继续挑战';
-  box.querySelector('h2').textContent=abyss?'无尽深渊':'首领连战';
-  box.querySelector('.pauseWhisper').textContent=(abyss?'第 '+run.floor+' 层　·　连胜 '+run.cleared+' 层':'已击败 '+run.stage+' / 4')+'　·　用时 '+duration(run.elapsed)
- }
  function progress(){
   const root=el('ujProgress');
   if(!abyss&&!bossRush){if(!root.hidden)root.hidden=true;return}
@@ -163,5 +156,5 @@ const U2Challenge=(()=>{
   else if(fire)move(dx,dy);
   return true
  }
- return {choice,end,rush,after,quit,pause,progress,key,pad}
+ return {choice,end,rush,after,quit,progress,key,pad}
 })();
