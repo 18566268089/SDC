@@ -6,9 +6,23 @@ import {tmpdir} from 'node:os';
 import {dirname,join,resolve} from 'node:path';
 import assert from 'node:assert/strict';
 const root=mkdtempSync(join(tmpdir(),'sdc-offline-')),profile=join(root,'profile');
-const exe=resolve('desktop/node_modules/electron/dist/electron.exe');
+const candidate=process.argv.includes('--candidate');
+const exe=resolve(process.env.SDC_ELECTRON||'desktop/node_modules/electron/dist/electron.exe');
 const manifest=JSON.parse(readFileSync('docs/version.json','utf8')),runs=[];
+// Unpublished candidates may reference new scripts. Only supplement the
+// private fixture, and only from local src attributes under docs/.
+const assets=new Set(manifest.files.map(f=>f.path)),extra=[];
+if(candidate){
+ const html=readFileSync('docs/index.html','utf8');
+ for(const [,file] of html.matchAll(/<script\b[^>]*\bsrc=["']\.\/((?:[\w-]+\/)*[\w-]+\.js)(?:\?[^"']*)?["']/gi)){
+  if(!assets.has(file)){assets.add(file);extra.push(file)}
+ }
+}
 const env={...process.env};delete env.ELECTRON_RUN_AS_NODE;
+if(process.argv.includes('--honors')){
+ env.SDC_TEST_CAPTURE=resolve('../docs/reviews/C3-M7/part3/return/windows');
+ mkdirSync(env.SDC_TEST_CAPTURE,{recursive:true})
+}
 mkdirSync(profile);
 
 // This function is serialized as a CommonJS launcher next to the copied main.js.
@@ -84,13 +98,19 @@ function launch(){
       exSearchTick(8);pad(15);exSearchTick(8);
       check(b.exVault.page===0&&rotateInPlace(b.items[0],b.items,4,4),'rotation');
       pad(15);check(!exSearchState&&exFinish(true,'撤离'),'finish');
+      check(exHeartPlaying()&&exProfile.emberHeart?.returnTrips===1,'GM first return');
+      exHeartDismiss();
       leavePanel();panel('merchant');
       const item=p.bag.find(q=>q.key==='exUltimateCurio'),before=campGold();
       check(item&&!sellItem(item)&&campGold()===before,'confirmation');
       check(sellItem(item)&&campGold()-before===13140000,'sale');
       leavePanel();toggleGMMode();
       check(!gmMode&&trip.id===player&&!home,'normal profile changed');
-      return {version:SAVE_VERSION,search:[.12,.09],gamepad:'simulated',rotated:true,sale:13140000,restored:true}
+      const gm=JSON.parse(sdcDesktop.readSaveSync(GM_SAVE_KEY)),normal=JSON.parse(sdcDesktop.readSaveSync(SAVE_KEY));
+      check(gm.version===33&&gm.exProfile.emberHeart.returnTrips===1&&!gm.hero.bag.some(o=>o.key==='exUltimateCurio'),'GM sale disk');
+      check(normal.version===31&&!normal.exProfile.emberHeart&&!exProfile.emberHeart&&!exHeartPlaying(),'GM archive leaked');
+      return {version:SAVE_VERSION,search:[.12,.09],gamepad:'simulated',rotated:true,sale:13140000,
+       restored:true,gmVersion:gm.version,gmKey:GM_SAVE_KEY,isolated:true}
      })
     }else if(step==='death'||step==='redeem'||step==='verify'){
      data.priest=await w.webContents.executeJavaScript('('+function(step){
@@ -112,6 +132,79 @@ function launch(){
       if(step!=='verify'){readyToSave=false;localStorage.removeItem(SAVE_KEY)}
       return result
      }.toString()+')('+JSON.stringify(step)+')')
+    }else if(step==='heart'||step==='heart-sale'||step==='heart-sold'){
+     w.showInactive();await until(()=>!document.hidden);
+     data.heart=await w.webContents.executeJavaScript('('+function(step){
+      const key='exUltimateCurio',check=(ok,msg)=>{if(!ok)throw Error(msg+' '+saveError)};
+      const held=()=>p.bag.find(o=>o.key===key);
+      let autoPlayed=exHeartPlaying();
+      check(!gmMode&&readyToSave&&home&&!autoPlayed,'cold normal profile');
+      if(step==='heart'){
+       check(!exProfile.emberHeart&&!exProfile.returned.includes(key),'already awarded');
+       pendingStoryQueue=[];dialogueState=null;leavePanel();
+       unlockedWorldTier=worldTierChoice=1;
+       exMapPrepare({seed:10744,size:'medium',form:'river',prefer:2});
+       check(startExpedition()&&!home&&worldTier===1&&route.exMap.seed===10744,'departure');
+       const b=chests.find(q=>q.exPlace==='plot-2'),o=b?.items.find(i=>i.key===key);
+       check(o&&!o.known,'fixed natural treasure');
+       Object.assign(p,{x:b.x,y:b.y,foot:{x:b.x,y:b.y}});uncover();useNearby();
+       check(exSearchState===b,'container');
+       for(let i=0;i<=b.total&&!o.known;i++)exSearchTick(12);
+       check(o.known&&exchange(o,b.items,p.bag,BW,BH,null,b),'take');
+       exSearchStop();
+       check(held()===o&&exFinish(true,'撤离'),'settlement');
+       autoPlayed=exHeartPlaying();
+       check(autoPlayed&&document.querySelectorAll('#emberHeartShow').length===1,'first ceremony');
+       check(exProfile.last.lootVal===13140000&&exProfile.last.cashDelta===0,'valuation');
+       exHeartDismiss()
+      }else if(step==='heart-sale'){
+       const o=held(),before=campGold();
+       check(o?.name==='烬月之心','cold first copy');
+       pendingStoryQueue=[];dialogueState=null;leavePanel();panel('merchant');
+       check(!sellItem(o)&&campGold()===before,'sale confirmation');
+       check(sellItem(o)&&campGold()-before===13140000&&!held(),'sale');
+       check(saveGame({forceDisk:true,verify:true}),'sale disk')
+      }else check(!held(),'sold copy returned');
+      const raw=sdcDesktop.readSaveSync(SAVE_KEY),saved=JSON.parse(raw);
+      check(saved.version===33&&raw===localStorage.getItem(SAVE_KEY),'normal v33 disk');
+      const h=exProfile.emberHeart;
+      check(h?.returnTrips===1&&h.firstZone===2&&!h.legacy&&h.lastTripId===exProfile.last.id,'heart archive');
+      check(JSON.stringify(saved.exProfile.emberHeart)===JSON.stringify(h)&&saved.exProfile.returned.includes(key),'disk archive');
+      check(saved.hero.bag.some(i=>i.key===key)===(step==='heart'),'disk custody');
+      if(step!=='heart-sold'){readyToSave=false;localStorage.removeItem(SAVE_KEY)}
+      return {version:saved.version,archive:h,gold:campGold(),copies:Number(!!held()),autoPlayed}
+     }.toString()+')('+JSON.stringify(step)+')')
+     if(step==='heart-sold'&&process.env.SDC_TEST_CAPTURE){
+      // Native desktop rendering after a cold launch from the disk copy,
+      // using only the temporary test profile and the real app:// assets.
+      w.setContentSize(1280,720);
+      const shot=async name=>{
+       await new Promise(done=>setTimeout(done,480));
+       const frame=await w.webContents.capturePage();
+       if(frame.isEmpty())throw Error('Missing native '+name);
+       fs.writeFileSync(require('path').join(process.env.SDC_TEST_CAPTURE,name+'.png'),frame.toPNG());
+       return frame.getSize()
+      };
+      await run(()=>{
+       pendingStoryQueue=[];dialogueState=null;leavePanel();begin();hud();render();
+       if(!exHeartWearsTitle()||!exHeartAltar())throw Error('Missing title or altar after sale')
+      });
+      data.camp=await shot('camp');
+      await run(()=>{
+       if(!exHeartOpenExhibit()||!el('heartExhibit').innerText.includes('持有 ×0'))throw Error('Missing archive')
+      });
+      data.gallery=await shot('sold');
+      await run(()=>el('heartExhibit').querySelector('[data-do=heartReplay]').click());
+      await until(()=>exHeartPlaying());
+      await new Promise(done=>setTimeout(done,1550));
+      data.replay=await shot('replay');
+      await run(()=>{
+       exHeartDismiss();
+       if(modal!=='gallery'||document.activeElement.dataset.do!=='heartReplay'||exProfile.emberHeart.returnTrips!==1)
+        throw Error('Replay changed archive');
+       leavePanel();if(modal)throw Error('Unexpected return target')
+      })
+     }
     }else if(step==='read-error'){
      data.protected=await run(()=>!readyToSave&&saveError.includes('磁盘')&&!saveGame()&&!localStorage.getItem(SAVE_KEY))
     }else if(step==='missing'){
@@ -132,7 +225,7 @@ function launch(){
 function fixture(id,missing=false){
  const dir=join(root,id);mkdirSync(dir);
  for(const file of ['main.js','preload.js'])copyFileSync('desktop/'+file,join(dir,file));
- for(const file of ['version.json',...manifest.files.map(f=>f.path)]){
+ for(const file of ['version.json',...assets]){
   if(missing&&file==='expedition/world.js')continue;
   const dst=join(dir,'www',file);mkdirSync(dirname(dst),{recursive:true});copyFileSync('docs/'+file,dst)
  }
@@ -166,9 +259,17 @@ for(const step of ['cold','disk-only']){
  ready:true,home:false,modal:'pause',seed:340808,entry:1,waypoint:background.waypoint,inside:true,diskCopy:true
  });
 }
-assert.equal(boot('economy').economy.version,31);
+const economy=boot('economy').economy;
+assert.equal(economy.version,31);
+const gmDisk=join(profile,'saves',economy.gmKey+'.json'),gmBefore=readFileSync(gmDisk,'utf8');
 const lost=boot('death').priest,paid=boot('redeem').priest;
 assert(lost.paid>0&&lost.deaths===1&&lost.held.length);
 assert.deepEqual(paid,{gold:lost.gold-lost.paid,held:[],paid:lost.paid,returned:lost.held,deaths:1});
 assert.deepEqual(boot('verify').priest,paid);
-console.log(JSON.stringify({profile:'temporary',runs},null,2));
+const heart=boot('heart').heart;
+assert.equal(heart.gold,paid.gold);
+const sold=boot('heart-sale').heart;
+assert.deepEqual(sold,{...heart,gold:heart.gold+13140000,copies:0,autoPlayed:false});
+assert.deepEqual(boot('heart-sold').heart,sold);
+assert.equal(readFileSync(gmDisk,'utf8'),gmBefore);
+console.log(JSON.stringify({profile:'temporary',candidate,extra,runs},null,2));

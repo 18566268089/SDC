@@ -505,6 +505,7 @@ function exCargoInfo(o){
  if(o.kind==='escort')return '押运内胆 · 不可出售、寄送或存入保险匣。成功带回后交给巴顿。';
  if(Econ.active&&Econ.meta(o.key)?.relic){
   const d=Econ.meta(o.key).relic;
+  if(o.key===EX_EMBER_HEART_KEY)return exHeartText('story')+'<br>'+exHeartText('protect');
   const actions=exCustodyDisplay(o.key)?'可出售或永久陈列':'可出售，不可陈列';
   const special=Econ.special(o.key)?' · 批量出售跳过，单卖需确认':'';
   if(d.large||special)return actions+special+'<br>'+(d.large?'不可寄送或现场折现':'可寄送，不可现场折现')+
@@ -693,9 +694,7 @@ function exTreasureIcon(key){
    poly(rust,4,30,13,25,15,15,9,8,17,15,24,10,18,17,19,25,28,30,17,28);path(white,16,27,16,17,11,13);
    path(rust,3,15,12,21,16,22,24,20,27,16);glint(21,7,3,white);break;
   case 'exUltimateCurio':
-   // Temporary identification mark only. Final packaging and art are deferred.
-   poly(gold,16,2,29,16,16,30,3,16);poly(dark,16,5,26,16,16,27,6,16);
-   gem(16,16,9,red);glint(16,16,3,white);break
+   exHeartDrawIcon(c);break
  }
 }
 function exCargoIcon(key){

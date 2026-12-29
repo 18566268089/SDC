@@ -87,7 +87,17 @@ for(const history of [true,false])for(const touch of [false,true])await economyT
    check(pixels().some((v,i)=>v!==highlighted[i]),'no district highlight');
    check(chart.every((v,i)=>v===fog[i])&&!discovered(guide.anchor),'highlight leaked fog');
    const text=el('panel').querySelector('h2');check(text.scrollWidth<=text.clientWidth+1,'map title overflow');
-   check(text.querySelector('.trailHint').getBoundingClientRect().right<=el('panel').querySelector('.close').getBoundingClientRect().left,'title hit close button');
+   // U2-H gives the tracked district its own row. Check both layouts.
+   const trail=el('panel').querySelector('.uhf-trail')||text.querySelector('.trailHint');
+   check(trail?.textContent.includes('非必出')&&trail.getClientRects().length,'missing visible trail');
+   const close=el('panel').querySelector('.close').getBoundingClientRect();
+   for(const label of [text,trail]){
+    const ink=document.createRange();ink.selectNodeContents(label);
+    const rects=[...ink.getClientRects()].filter(r=>r.width&&r.height);
+    check(rects.length&&label.scrollWidth<=label.clientWidth+1,'map label clipped');
+    for(const rect of rects)
+     check(rect.right<=close.left||rect.bottom<=close.top||rect.top>=close.bottom||rect.left>=close.right,'map label hit close button')
+   }
    leavePanel();
    waypoint={x:guide.anchor.x,y:guide.anchor.y};updateRadar();
    check(el('guide').textContent.includes('路标'),'manual waypoint overridden');

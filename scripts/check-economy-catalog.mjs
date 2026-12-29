@@ -37,7 +37,7 @@ for(const [book,sheets] of Object.entries(books)){
   for(const [name,rows] of Object.entries(prior)){
     const current=name==='expedition_rules'?sheets[name].filter(x=>x.section!=='treasure'):sheets[name];
     if(name==='ui_text'){
-      // All pre-C3 strings still have to match. Only the M5 suffix may be new.
+      // All pre-C3 strings still have to match. Only the M5 and M7 suffixes may be new.
       const recovery=["m5_held","m5_saved","m5_lost","m5_forfeit","m5_sell","m5_covered","m5_mercy"].concat(
         ["m5_warning","m5_estimate","m5_past","m5_safe_exit","m5_capacity","m5_mercy_lost","m5_next"],
         ["m5_redeem","m5_relief","m5_visit","m5_empty","m5_keep","m5_loan","m5_coin",
@@ -45,7 +45,12 @@ for(const [book,sheets] of Object.entries(books)){
          "m5_mail","m5_cancel_gear","m5_coverage","m5_loan_offer",
          "m5_past_gear","m5_declined","m5_unsaved","m5_rebuild",
          "m5_saved_fee","m5_equipped","m5_cash_hint","m5_recover_all","m5_return_one",
-         "m5_review_all","m5_save_failure","m5_paused"]);
+         "m5_review_all","m5_save_failure","m5_paused"],
+        ["m7_discover","m7_story","m7_caption","m7_skip","m7_protect","m7_sale","m7_first","m7_again","m7_safe","m7_sent"],
+        ["m7_title","m7_title_unlocked","m7_altar","m7_exhibit","m7_replay","m7_zone","m7_trips"],
+        ["m7_unknown","m7_legacy","m7_since","m7_times","m7_locked","m7_origin","m7_memorial"],
+        ["m7_copies","m7_pending","m7_art_error","m7_sold","m7_preview","m7_book","m7_sets"],
+        ["m7_milestones","m7_track","m7_untrack","m7_ready","m7_large","m7_back","m7_mythic"]);
       const added=current.slice(rows.length);
       assert.deepEqual(added.map(o=>o.code),recovery);
       assert(added.every((o,i)=>o.id===rows.at(-1).id+i+1&&o.zh?.trim()));

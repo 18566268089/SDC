@@ -144,7 +144,7 @@ for(const touch of [false,true]){
      const cell=document.createElement('div');
      cell.style.cssText='display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.4vw;background:#211c2c;font:'+(touch?11:15)+'px sans-serif;border-bottom:2px solid '+tiers[exCustodyInfo(key)[0]][1];
      node.style.cssText='width:'+(touch?36:64)+'px;height:auto;image-rendering:pixelated';
-     cell.append(node,key==='exUltimateCurio'?'终极品（临时）':catalog[key][1]);sheet.append(cell)
+     cell.append(node,catalog[key][1]);sheet.append(cell)
     })
    }
    if(shots)document.body.append(sheet);

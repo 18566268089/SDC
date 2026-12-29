@@ -38,18 +38,21 @@ function exCustodyTabs(sets){
  const extra=exCustodyKeys().filter(key=>!relicSetFor.has(key));
  return tabs.concat([
   {name:'大型珍宝',standalone:true,keys:extra.filter(key=>Econ.meta(key).relic.large)},
-  {name:'终极收藏品',standalone:true,keys:extra.filter(key=>!Econ.meta(key).relic.large)}
+  {name:exHeartText('exhibit'),standalone:true,keys:extra.filter(key=>!Econ.meta(key).relic.large)}
  ])
 }
 function exCustodyValidate(s,valid){
  const a=s.exProfile;
  if(!Econ.active){
+  valid(a?.emberHeart===undefined&&s.version!==33,'旧经济存档混入烬月之心记录');
   if(a)delete a.returned;
   return
  }
+ if(s.version===33||a.emberHeart!==undefined)valid(a.returned!==undefined,'烬月之心带回记录缺失');
  if(a.returned===undefined)a.returned=exCustodyReturned(a.last?.retained,a.last?.shipped);
  valid(Array.isArray(a.returned)&&a.returned.every(k=>typeof k==='string'&&exCustodyInfo(k))&&
   new Set(a.returned).size===a.returned.length,'带回记录无效');
+ exHeartValidate(s,valid);
  valid(s.safe.items.every(exCustodySafeType),'保险匣内存在禁存物品');
  valid(s.curios.every(row=>row.sold||row.needs.every(exCustodyOrder))&&
   [s.vault.req,s.bagReq].every(req=>!req||req.keys.every(exCustodyOrder)),'普通订单不可索取特殊藏品')
@@ -57,7 +60,8 @@ function exCustodyValidate(s,valid){
 // Existing v29 and early v30 samples have no permanent return history.
 // Only explicitly recorded new goods on a settled report are evidence.
 function exCustodyReturned(retained,shipped){
- return [...new Set([...(retained||[]),...(shipped||[])].filter(o=>o?.fresh>0&&exCustodyInfo(o.key)).map(o=>o.key))]
+ return [...new Set([...(retained||[]),...(shipped||[])].filter(o=>o?.key===EX_EMBER_HEART_KEY?
+  exHeartKept(o):o?.fresh>0&&exCustodyInfo(o.key)).map(o=>o.key))]
 }
 function exCustodyRecord(retained,shipped){
  if(!Econ.active)return [];

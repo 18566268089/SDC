@@ -160,7 +160,8 @@ const Econ=(()=>{
   if(!special(o.key)&&!o.runes?.length)return true;
   if(pendingSale?.item===o&&pendingSale.total===total&&performance.now()<pendingSale.until){pendingSale=null;return true}
   pendingSale={item:o,total,until:performance.now()+5000};
-  toast(o.name+' ×'+o.count+' · '+format(total)+' 金'+(o.runes?.length?'，仍有符文，建议先卸下':'，珍藏原件将被移除')+'。再次点击确认出售',4.8);
+  if(o.key===EX_EMBER_HEART_KEY)toast(o.name+' · '+format(total)+' 金。'+exHeartText('sale'),4.8);
+  else toast(o.name+' ×'+o.count+' · '+format(total)+' 金'+(o.runes?.length?'，仍有符文，建议先卸下':'，珍藏原件将被移除')+'。再次点击确认出售',4.8);
   return false
  }
  return Object.freeze({enabled,get active(){return active},install,switchMode,validate,meta,rule,gold,feeRow,format,ratio,scaleRate,validGold,

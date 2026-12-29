@@ -144,7 +144,9 @@ try{
  await page.goto(origin+'/blank');
  const raw=await page.evaluate(beta=>localStorage.getItem(beta),beta);
  assert.equal(JSON.parse(raw).channel,'beta');
+ const art='expedition/ember-honor-art.js';
  for(const name of scripts){
+  if(name===art)continue;
   missing=name;missCount=0;errors=[];
   await page.goto(game);
   const state=await page.evaluate(({raw,beta})=>{
@@ -162,6 +164,23 @@ try{
  missing='';errors=[];
  await Promise.all([page.waitForEvent('load'),page.locator('#resourceError button').tap()]);
  report.retry=await resumed();
+ // A missing optional background never disables a valid save. Verify
+ // the actual fallback, the exit and the original in-progress expedition.
+ {
+  const name=missing=art;missCount=0;errors=[];
+  await page.goto(game);
+  assert.equal(missCount,1,name);
+  report.optionalArt=await resumed();
+  const fallback=await page.evaluate(()=>{
+   panel('gallery','heart');
+   const visible=el('heartStage')?.hidden&&el('heartExhibit').innerText.includes('展台暂未载入')&&
+    el('heartExhibit').innerText.includes('首次带回后永久点亮');
+   el('panel').querySelector('.close').click();
+   return visible&&modal!=='gallery'&&mobileProbe.protected()
+  });
+  assert.equal(fallback,true,name);assert.deepEqual(errors,[]);
+ }
+ missing='';
  await page.goto(origin+'/blank');
  const bad=raw.slice(0,-9);
  await page.evaluate(({bad,beta})=>{localStorage[beta]=bad},{bad,beta});

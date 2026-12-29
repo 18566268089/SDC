@@ -6,9 +6,9 @@ const U2Codex=(()=>{
  const sections={sets:'主题套组',types:'分类图鉴',milestones:'陈列里程碑'};
  const isHub=k=>k==='archive'||k==='pause'&&pauseView==='codex'&&!gmTraining;
  const isBook=k=>Object.hasOwn(books,k);
- let section='gallery',parent='',selectedKey='',scroll=null;
+ let section='gallery',parent='',selectedKey='',scroll=null,exhibitFrom='';
  function reset(){
-  section='gallery';parent='';selectedKey='';scroll=null;
+  section='gallery';parent='';selectedKey='';scroll=null;exhibitFrom='';
   galleryPickKey=null;galleryView='sets';galleryFilter='all';galleryGroup=''
  }
  function remember(){
@@ -18,6 +18,7 @@ const U2Codex=(()=>{
  }
  function before(next){
   if(modal==='gallery')remember();
+  if(next!==modal)exhibitFrom='';
   // Viewing the last receipt is a child of the journal, not a new book.
   if(modal==='chronicle'&&next==='summary'||U2Report.reviewing()&&(next==='chronicle'||next==='summary'))return;
   // The service drawer may briefly restore the archive before switching books.
@@ -25,6 +26,15 @@ const U2Codex=(()=>{
   if(next!==modal&&(!isBook(next)||parent!==modal))parent=''
  }
  function back(){
+  if(modal==='gallery'&&exhibitFrom){
+   const origin=exhibitFrom;
+   exhibitFrom='';
+   if(origin==='altar'){leavePanel();return}
+   panel('gallery');
+   const source=el('panel').querySelector('[data-do="'+origin+'"]');
+   if(source){source.focus({preventScroll:true});if(gpState.connected)gpSetFocus(source)}
+   return
+  }
   if(modal==='gallery'&&galleryPickKey){galleryPickKey=null;panel('gallery');return}
   const target=parent||(pausedFromMenu?'pause':'');
   pausedFromMenu=false;
@@ -162,13 +172,15 @@ const U2Codex=(()=>{
   const note=seen?'已永久陈列，无法取回。':!display?'只记录带回进度，无法陈列。':pick?'选择一件实物，确认后永久陈列。':
    inv.held.has(k)?inv.ready(k)?'回营后可选择实物陈列。':'已锁定，解锁后方可陈列。':
    inv.pending.has(k)?'先在仓库领取，再选择实物陈列。':'追踪仅提示地区，不保证掉落。';
-  const primary=pick?btn('选择陈列物','donatePick-'+k,'uf-action primary relicDonate'):'';
+  const heart=k===EX_EMBER_HEART_KEY;
+  const primary=heart?btn(exHeartText('exhibit'),'heartDetail','uf-action primary'):
+   pick?btn('选择陈列物','donatePick-'+k,'uf-action primary relicDonate'):'';
   const track=seen?'':btn(marked?'取消追踪':pick?'追踪':'追踪'+name(k),marked?'relicClear':'relicTrack-'+k,pick||marked?'uf-cancel':'uf-action primary');
   const related=galleryView==='types'&&set?btn('查看'+set.name+' ›','relicSet-'+k,'uf-link'):'';
   return '<aside class="uRelicDetail" data-key="'+k+'">'+stageArt(k)+
    '<div class="uf-info uf-scroll"><div class="uf-summary"><h3 style="color:'+tiers[grade][1]+'">'+name(k)+'</h3><strong>'+state(k,inv)+'</strong></div>'+
    '<p>'+tiers[grade][0]+' · '+category+'　'+Econ.format(fee)+' 金</p><p class="uf-origin">'+origin(k)+related+'</p>'+
-   '<p>'+note+'</p></div><div class="uf-actions">'+primary+track+'</div></aside>'
+   '<p>'+(heart?exHeartText(exHeartHonored()?'memorial':'locked'):note)+'</p></div><div class="uf-actions">'+primary+track+'</div></aside>'
  }
  function collection(inv){
   const {tabs,shown,group,keys,key}=locate(inv),{track,held}=inv;
@@ -199,7 +211,8 @@ const U2Codex=(()=>{
    if(home&&!inv.owned.has(k)&&exCustodyDisplay(k)&&copies.length)return confirm(k,copies);
    galleryPickKey=null
   }
-  const tabs=Object.entries(sections).map(([id,label])=>choice(label,'relicView-'+id,id===galleryView,'u2-tab')).join('');
+  const tabs=Object.entries(sections).map(([id,label])=>choice(label,'relicView-'+id,id===galleryView,'u2-tab')).join('')+
+   (Econ.active?btn(exHeartText('exhibit'),'heartView','u2-tab'):'');
   const head='<header class="uf-head">'+title('珍藏馆')+'<nav aria-label="珍藏馆">'+tabs+'</nav>'+campNav()+'</header>';
   const foot='<footer class="relicFoot">'+(Econ.active?stat('带回',inv.returned.size+' / '+all.length):'')+
    stat('陈列',inv.owned.size+' / '+all.filter(exCustodyDisplay).length)+stat('集齐',relicSets.filter(relicSetComplete).length+' / '+relicSets.length+' 套')+
@@ -207,8 +220,14 @@ const U2Codex=(()=>{
    exit(parent?'返回典籍':pausedFromMenu?'返回暂停':'返回')+'</footer>';
   return head+(galleryView==='milestones'?milestones():collection(inv))+foot
  }
- function render(){
+ function render(entry){
   const pane=el('panel'),book=modal==='gallery';
+  if(book&&entry==='heart'&&Econ.active&&!galleryPickKey&&!exRetry)exhibitFrom='altar';
+  if(book&&exhibitFrom){
+   const inv=inventory();
+   pane.innerHTML=exHeartGallery(inv.held,inv.pending,inv.track);
+   pane.scrollTop=0;fillArt(pane);exHeartMountGallery();hud();return
+  }
   const focused=pane.contains(document.activeElement)?document.activeElement:gpState.focusEl;
   const action=focused?.dataset.do;
   pane.className='panel uf-codex'+(book?' uf-gallery':'');
@@ -255,6 +274,28 @@ const U2Codex=(()=>{
    else if(cmd==='donateConfirm'&&home)donateRelic(Number(val));
    return true
   }
+  if(Econ.active&&['heartView','heartDetail'].includes(cmd)){
+   if(!exhibitFrom&&!exRetry){exhibitFrom=cmd;panel('gallery')}
+   return true
+  }
+  if(exhibitFrom){
+   if(cmd==='heartReplay'){
+    el('heartExhibit').querySelector('[data-do=heartReplay]')?.focus({preventScroll:true});
+    if(exHeartHonored())exHeartPlay();
+    return true
+   }
+   if(cmd==='relicTrack'||cmd==='relicClear'){
+    setTrackedRelic(cmd==='relicClear'?null:EX_EMBER_HEART_KEY);
+    panel('gallery');return true
+   }
+   exhibitFrom='';selectedKey='';galleryFilter='all';galleryGroup='';
+   if(cmd==='heartLarge'||cmd==='relicFilter')galleryView='sets';
+   if(cmd==='heartLarge'){
+    galleryGroup=exCustodyTabs(true).find(g=>g.standalone&&!g.keys.includes(EX_EMBER_HEART_KEY))?.name||'';
+    panel('gallery');return true
+   }
+   if(cmd==='relicView'&&val==='sets')galleryGroup=relicSets[0].name
+  }
   switch(cmd){
    case 'relicView':
     if(!Object.hasOwn(sections,val))return true;
@@ -287,6 +328,10 @@ const U2Codex=(()=>{
  function key(e){
   if(!isHub(modal)&&!isBook(modal))return false;
   if(e.code==='Escape'&&isBook(modal)){if(!e.repeat)back();return true}
+  if(modal==='gallery'&&exhibitFrom){
+   if(!e.repeat)exHeartGalleryKey(e);
+   return e.defaultPrevented
+  }
   const pane=el('panel');
   if(!pane.classList.contains('uf-codex'))return false;
   const dx=Number(e.code==='ArrowRight')-Number(e.code==='ArrowLeft'),dy=Number(e.code==='ArrowDown')-Number(e.code==='ArrowUp');

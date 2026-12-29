@@ -37,7 +37,9 @@ function exSearchPaid(o,count=o.count){
 }
 function exSearchDiscover(box,o){
  const s=exSearchLuck,c=s.claims[o.id],cfg=exCfg('search'),slot=box.exSearch.slots[o.id];
+ const found=o.key===EX_EMBER_HEART_KEY&&exHeartDiscovered(o);
  if(slot.treasure)exLootMark(o.id,'seen');
+ if(found)exHeartReveal(box,o);
  if(!slot.earn)return;
  if(c){
   c.shown=true;c.held*=1-cfg.firstShare;c.epic=c.legend=0;
@@ -474,7 +476,7 @@ function exSearchTick(dt){
   o.known=true;box.revealed++;box.recent=o;searchPulse=.44;
   exSearchDiscover(box,o);
   sound('uncover'+o.grade,p.x);
-  label(p.x,p.y-66,'发现 '+o.name,itemColor(o),11);
+  if(o.key!==EX_EMBER_HEART_KEY)label(p.x,p.y-66,'发现 '+o.name,itemColor(o),11);
   const next=exSearchNext(box);
   if(!next){exSearchFinish(box);exSearchPrompt();return}
   exSearchLock(box,next);saveSoon()

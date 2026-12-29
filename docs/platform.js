@@ -1,6 +1,6 @@
 (() => {
   const CHANNEL = 'beta';
-  const RELEASE = { version: '0.35.0-beta.13', build: 3513 };
+  const RELEASE = { version: '0.35.0-beta.14', build: 3514 };
   const CHANNEL_URLS = {
     stable: 'https://18566268089.github.io/SDC/',
     beta: 'https://18566268089.github.io/SDC/beta/'
@@ -96,7 +96,7 @@
         if (economyEnabled) {
           // Timestamp alone cannot establish which currency a disk file uses.
           // A valid existing slot wins cross-version conflicts, even when older.
-          const compatible = data => data.version === 31 ? data.economyVersion === 1
+          const compatible = data => [31,33].includes(data.version) ? data.economyVersion === 1
             : data.version === 30
             ? data.economyVersion === 0 || data.economyVersion === 1
             : Number.isInteger(data.version) && data.version <= 29 && data.economyVersion === undefined;
@@ -335,6 +335,8 @@
   window.sdcPlatform = {
     channel: CHANNEL,
     isBeta: CHANNEL === 'beta',
+    // Beta playtest: keep the existing beta save slots and disk bridge.
+    localOnly: CHANNEL === 'beta',
     economyVersion: economyEnabled ? 1 : 0,
     otherChannelUrl: CHANNEL_URLS[CHANNEL === 'beta' ? 'stable' : 'beta'],
     env: isDesktop ? 'electron' : isAndroid ? 'android' : 'web',
@@ -343,6 +345,7 @@
     isNative,
     canUpdate,
     saveVersion: economyEnabled ? 31 : 29,
+    heartSaveVersion: economyEnabled ? 33 : null,
     prepareSaves,
     hydrateSave,
     saveFile,

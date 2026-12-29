@@ -132,7 +132,7 @@ function exQuote(){
  return {items,value,fee,valid:items.length===exDock.ids.length&&items.every(exCargoShip)&&exPack(items)&&p.gold>=fee}
 }
 function exDescribe(o,n=o.count){
- return {name:o.name,key:o.key,grade:o.grade,count:n,value:price({...o,count:n}),...(Econ.active?{itemId:o.id}:{})}
+ return exHeartReceipt(o,{name:o.name,key:o.key,grade:o.grade,count:n,value:price({...o,count:n}),...(Econ.active?{itemId:o.id}:{})})
 }
 function exTotal(rows){return rows.reduce((n,row)=>n+row.value,0)}
 function exDeposit(o){
@@ -224,8 +224,8 @@ function exFreshTotal(retained,shipped){
 function exTreasureOutcomes(log,r){
  // Internal diagnostics only. Removed items have not gone through the normal
  // reveal rolls. Their initial value must never enter the player's ledger.
- const kept=new Map([...r.retained,...r.shipped].map(o=>[o.itemId,o.value]));
- const lost=new Set(r.lost.map(o=>o.itemId));
+ const kept=new Map([...r.retained,...r.shipped].map(o=>[o.heartSourceId??o.itemId,o.value]));
+ const lost=new Set(r.lost.map(o=>o.heartSourceId??o.itemId));
  const counts={unseen:0,passed:0,abandoned:0,lost:0,kept:0,bonusLost:0,
   removed:0,removedInitialValue:0,removedCells:0,placedValue:0,placedCells:0,keptValue:0,keptCells:0};
  for(const row of log||[]){
@@ -295,20 +295,26 @@ function exSettle(win,reason){
  if(x.riskVersion)Object.assign(r,{riskVersion:x.riskVersion,held:recovery?.held||[],
   heldValue:recovery?.heldValue||0,mercyLost:recovery?.mercyLost||0});
  if(x.ledgerVersion===1)exSettleLedger(r,x,order,first);
+ exHeartRecord(x,r,first);
  exProfile.bestNet=max(exProfile.bestNet,net);
  recordRun(result,lootVal,r.elapsed);checkAchievements();
  exProfile.last=lastRunSummary=r;
  for(const o of [...exItems(),...vault.items,...exProfile.pending])delete o.exLots;
  toCamp(result)
 }
+function exCommitSummary(){
+ exRetry=!saveGame({forceDisk:true,exCommit:true});
+ if(exProfile.last?.ledgerVersion===1)el('weaponUnlock').hidden=true; // unlocks are listed on the report
+ panel('summary');
+ if(!exRetry)exHeartCommitted(exProfile.last);
+ return !exRetry
+}
 function exFinish(win,reason){
  if(exBusy||!exActive()||win&&p.hp<=0||exProfile.last?.id===trip.id)return false;
  exBusy=true;exDock=null;
  try{
   exSettle(win,reason);
-  exRetry=!saveGame({forceDisk:true,exCommit:true});
-  if(exProfile.last?.ledgerVersion===1)el('weaponUnlock').hidden=true; // unlocks are listed on the report
-  panel('summary');return !exRetry
+  return exCommitSummary()
  }finally{exBusy=false}
 }
 function exAction(raw){
@@ -318,7 +324,7 @@ function exAction(raw){
  if(raw==='ex-review'&&home&&exProfile.last){lastRunSummary=exProfile.last;panel('summary');return true}
  if(home&&modal==='summary'){
   if(raw==='ex-download')downloadProgress();
-  if(raw==='ex-retry'&&exRetry){exRetry=!saveGame({forceDisk:true,exCommit:true});panel('summary')}
+  if(raw==='ex-retry'&&exRetry)exCommitSummary();
   if(raw==='ex-again'&&!exRetry){
    if(exPriestEnabled())exAfterSummary(useGate);
    else{pendingStoryQueue=[];leavePanel();useGate()}
@@ -430,7 +436,7 @@ function exValidate(s,valid,num,int,item){
   valid(funds(x,['start','gold','fees'])&&fields(x,['earned','spent','seals','mastery','xp','regular','elite','searched'])&&
    num(x.seconds,0,1e12)&&int(x.highest,0,s.unlockedWorldTier)&&x.seals+x.spent===x.earned&&x.spent===s.cycle-1&&
    list(x.shipped,o=>row(o)&&int(o.fresh,0,moneyMax))&&distinct(x.areas,zone)&&distinct(x.weapons,k=>Object.hasOwn(weaponFamilies,k))&&
-   (s.version===31||distinct(x.gear,k=>int(k,1,s.serial-1))&&x.gear.length<=GEAR_SLOTS)&&x.cargo,'王印或出征清单无效');
+   (exRecoveryVersion(s)||distinct(x.gear,k=>int(k,1,s.serial-1))&&x.gear.length<=GEAR_SLOTS)&&x.cargo,'王印或出征清单无效');
   if(x.ledgerVersion!==undefined)valid(modern&&x.ledgerVersion===1&&!x.cargo.result&&int(x.opened??0,0,1e10)&&
    ids(x.shipped)&&x.shipped.every(shipment)&&x.gold<=x.start,'在途寄送账本不一致');
   if(m.version===3){

@@ -41,10 +41,16 @@ const U2Report=(()=>{
   return '<div class="ur-best">'+itemIcon(best.key)+'<div><small>'+(ledger?'最高价值实物':'最高价值收获')+'</small><strong>'+
    esc(best.name)+'</strong><span>'+money(best.value)+'　·　'+esc(best.where)+'</span></div></div>'
  }
+ function highlights(r){
+  const heart=exHeartReturnText(r);
+  const badge=r.highlight==='first'&&heart&&r.firstSpecial===EX_EMBER_HEART_KEY?heart:
+   r.highlight==='first'?'首次带回 · '+catalog[r.firstSpecial][1]:r.highlight==='wealth'?'千万收获 · 安全撤离':
+   r.highlight==='record'?'单次带回价值刷新纪录':'';
+  return (badge?'<strong class="exHighlight">'+esc(badge)+'</strong>':'')+
+   (heart&&heart!==badge?'<strong class="exHeartReturn">'+esc(heart)+'</strong>':'')
+ }
  function left(r){
   const dead=r.result==='death',ledger=r.ledgerVersion===1;
-  const badge=r.highlight==='first'?'首次带回 · '+catalog[r.firstSpecial][1]:r.highlight==='wealth'?'千万收获 · 安全撤离':
-   r.highlight==='record'?'单次带回价值刷新纪录':'';
   const loss=r.riskVersion?'真正遗失 · 估值':'实际损失 · 估值';
   return '<aside class="ur-side exLedger"><div class="ur-art"></div><div class="ur-totals exIncome">'+
    '<div class="ur-big"><span>'+(dead?loss:'净收益 · 含物品估值')+'</span><strong class="'+tone(dead?-r.loss:r.net)+
@@ -56,7 +62,7 @@ const U2Report=(()=>{
    (ledger?field('可用金币变化',sign(r.cashDelta),tone(r.cashDelta)):msg('旧战报未单列可用金币变化。'))+
    field(dead?'保住的新收获估值':'新收获估值',money(r.lootVal))+
    (dead?field('未兑现王印',(r.earned-r.spent)+' 枚','cost'):field('寄送运费',money(r.fees),r.fees?'cost':''))+
-   (badge?'<strong class="exHighlight">'+badge+'</strong>':'')+
+   highlights(r)+
    (!dead?bestItem(r):'')+'</div></aside>'
  }
  function line(o,where,style='',priceTag=''){
@@ -168,7 +174,7 @@ const U2Report=(()=>{
     field('净收益',sign(r.net),tone(r.net))+
     (r.ledgerVersion===1?field('可用金币变化',sign(r.cashDelta),tone(r.cashDelta)):'')+
     (flag?field('实际损失',money(r.loss),'loss'):field('新收获估值',money(r.lootVal)))+
-    (r.held?.length?field('结算时待赎',r.held.length+' 件','cost'):item)+
+    highlights(r)+(r.held?.length?field('结算时待赎',r.held.length+' 件','cost'):item)+
     msg('回看保留结算时的记录，不会重复发奖。')
   }else if(archive==='career'){
    body=group('生涯战绩')+field('总出发次数 / 安全撤离率',fmt(c.runs)+' / '+(c.runs?pct(c.extracts/c.runs):'—'))+
