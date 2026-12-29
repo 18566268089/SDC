@@ -1,25 +1,25 @@
 {
   "channel": "beta",
-  "version": "0.35.0-beta.13",
-  "build": 3513,
-  "time": "2026-12-29T16:42:22.753Z",
-  "notes": "重构无尽深渊与首领连战。清层可对照奖池和退出保底，连战常显进度与用时，结算逐项列出奖励去向和补领办法。",
+  "version": "0.35.0-beta.14",
+  "build": 3514,
+  "time": "2026-12-29T16:52:08.151Z",
+  "notes": "烬月之心登场。带回后解锁血月圣坛、执月者称号和专属展位。测试版仅本地存档，换设备前请先导出。",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "7e7e68ad904ef98fe4bb79396607155ac7d1489004aef03bd0b7dc113aa50c96",
-      "size": 1369434
+      "sha256": "bee7061a1a3900a98d8c922ee021c39daf36dceb59679b32ff5f9e667684b361",
+      "size": 1381669
     },
     {
       "path": "platform.js",
-      "sha256": "9267ddb01c7c5c98ed4722fac830c57b6b4ffb0cbda361aea93744558e8c9c6d",
-      "size": 13940
+      "sha256": "597da23133296be64836f77bc15d4afd2884a7ad1cf5eaaa492ef1e5411f8633",
+      "size": 14109
     },
     {
       "path": "cloud.js",
-      "sha256": "ebe09f6ba626c71a3450829a4fcef0c7c15620f283180e7451743948e90f6fd4",
-      "size": 42109
+      "sha256": "fa080c4d20d7cbb23f1568fa58416813551e7888b7daab22df340eabb2545861",
+      "size": 42613
     },
     {
       "path": "cloud.css",
@@ -198,8 +198,8 @@
     },
     {
       "path": "u2-codex.js",
-      "sha256": "d8596698e3269c2ad8aab6a2adfec889c8e93bb6e13e878b094c01d8baa2e3a8",
-      "size": 19781
+      "sha256": "52f98dcf9fda04f50c107ab06cf658816f001283b2c98f4bb33894581e4da610",
+      "size": 21676
     },
     {
       "path": "u2-codex.css",
@@ -268,13 +268,13 @@
     },
     {
       "path": "u2-report.js",
-      "sha256": "f0f804f1acec8835df2635749f5afb6b68cf66749278d16e074b17738f215817",
-      "size": 16555
+      "sha256": "97dc00270f6afe7da1a167cd80e77003dea95f0c24e4ad686e1f16a1b177c2e1",
+      "size": 16823
     },
     {
       "path": "u2-report.css",
-      "sha256": "79bca050bd1d12b4ede2b5075dea2920e691bad6edce243a9bed4e58953e590a",
-      "size": 7483
+      "sha256": "6f9bf047f6bbd3c84043bc3d5b4e42fb68c4f52e5dead827b683ada78afa095b",
+      "size": 7567
     },
     {
       "path": "u2-challenge.js",
@@ -328,8 +328,8 @@
     },
     {
       "path": "data/bundle.js",
-      "sha256": "de4ba6e9aeeefed619a793dd2bd01522dde3dc8c79356b326eefefd9adfd5480",
-      "size": 206741
+      "sha256": "ca652f4471688c068171f1d81f58049a081a2896cf06d32dd03a1705436a14b1",
+      "size": 209131
     },
     {
       "path": "data/camp.json",
@@ -348,13 +348,13 @@
     },
     {
       "path": "data/item.json",
-      "sha256": "798df8b671ab43bd0278a4136cb3fa5a638cd9f4de3f5d1f98ae55de3ac05151",
-      "size": 98352
+      "sha256": "2babf4f472864679318b0a6d0e93a334210ec40929ae0b98344930e048da2961",
+      "size": 98337
     },
     {
       "path": "data/locale.json",
-      "sha256": "bc8b30730d4433476bd17edf4dd75595a615fc2abf50a8d3178fa1197a97f643",
-      "size": 4343
+      "sha256": "0bac5e4e072a88da26e50eb387f0dd441cb4adcb76570703ba43c696cadb7f6a",
+      "size": 6748
     },
     {
       "path": "data/manifest.json",
@@ -378,23 +378,23 @@
     },
     {
       "path": "expedition/cargo.js",
-      "sha256": "5fdd7d3924eec88c4f6be737e23ac681fb996630d8aa94babd5c650cebe45441",
-      "size": 36492
+      "sha256": "c781b74a88c7d4c314cbb698beb51481275f7abdcb80e91b39cfa4051e819464",
+      "size": 36414
     },
     {
       "path": "expedition/core.js",
-      "sha256": "4629c5b9681a78006fcace14667dde5e8ea9d254a10e9a80081493213f3dfb08",
-      "size": 24045
+      "sha256": "7aae395a78f6724657b5fd5d7183ca928d020bd984329e90f0cdc3a898b21e14",
+      "size": 24183
     },
     {
       "path": "expedition/custody.js",
-      "sha256": "1c53e890f6bc886993dc10ae7fecb061b10a74fcf2bfb36376758a5454e870a4",
-      "size": 3040
+      "sha256": "7561f3fc0544220d99aa133fce9875215f053c4a61e2d23b0e9f7cff09969c73",
+      "size": 3321
     },
     {
       "path": "expedition/economy-save.js",
-      "sha256": "0eb1ad8aab721f99d644fa2442f614c596b733c4fe98bd7a85cdb107e3312042",
-      "size": 8946
+      "sha256": "17e764a894e8a70c4cf86f4c6bfaa97cb4c37b1144a7ac5853fad5a6923d101d",
+      "size": 9720
     },
     {
       "path": "expedition/economy-trade.js",
@@ -403,8 +403,38 @@
     },
     {
       "path": "expedition/economy.js",
-      "sha256": "94b60f76dc04f2e8e6998696f2778dbd7b69ac0be7d570e6cf461a1f5ac111c3",
-      "size": 9146
+      "sha256": "0a2263a461da2f00be7e180f06c2658d0c2e075128cfae8417697953f987ec2c",
+      "size": 9253
+    },
+    {
+      "path": "expedition/ember-altar.js",
+      "sha256": "dee0c24633cdf24aecfa1a8bfd4435e71676f9fed5aee4e61acd882dc508a8cf",
+      "size": 2468
+    },
+    {
+      "path": "expedition/ember-art.js",
+      "sha256": "933b8d20838433604347113fc0d18cf876d1c9ba313c20505b94c2fa400f97ca",
+      "size": 12020
+    },
+    {
+      "path": "expedition/ember-exhibit.js",
+      "sha256": "33d5e65b5b174fb7f16e27ae1f9ca3de743fdfbc209eaa5008a57c09a29af71c",
+      "size": 5823
+    },
+    {
+      "path": "expedition/ember-heart.js",
+      "sha256": "fdc27c24ad528f418066d7609024cb62b4f69dd871d50c8f33949b0982ac535c",
+      "size": 6352
+    },
+    {
+      "path": "expedition/ember-honor-art.js",
+      "sha256": "962a2033cd2d34d29a4a4f2947d134107a896ddb3f02b46ebb8c8deef9a08a21",
+      "size": 8631
+    },
+    {
+      "path": "expedition/ember-presentation.js",
+      "sha256": "e2f8fb9a799356ba369d3d3e99747766351ec52024e77c84a6820df81147cef5",
+      "size": 8562
     },
     {
       "path": "expedition/landart.js",
@@ -433,8 +463,8 @@
     },
     {
       "path": "expedition/recovery-mercy.js",
-      "sha256": "b6a9a2e57d0203a06c990598ad9237c4a5507683b581b142e782d119070a0b8d",
-      "size": 3580
+      "sha256": "ca79d2f5dc24f9e3ccf9faac5eaf762fcff5a37dee8d908a8e76dafb4a9a1da8",
+      "size": 3587
     },
     {
       "path": "expedition/recovery-trade.js",
@@ -448,8 +478,8 @@
     },
     {
       "path": "expedition/recovery.js",
-      "sha256": "53b2965c3360947900f8e3d08b76af9b443ccac31d3f52fde579cefb5add8c22",
-      "size": 7316
+      "sha256": "9d413476d5dd6c8a41372044d6f0de434b7beb89acf4a3b228f36161758de1a0",
+      "size": 7585
     },
     {
       "path": "expedition/river.js",
@@ -463,8 +493,8 @@
     },
     {
       "path": "expedition/search.js",
-      "sha256": "a3829ec45bdf26bb7ef93e8bba9ebaaa30f41cfa930f84a34f300daa68d2e558",
-      "size": 26645
+      "sha256": "8f652a7548433d8cdaa352bc32eac5c9037c44621c0b018359beb4a40999583d",
+      "size": 26770
     },
     {
       "path": "expedition/travel.js",

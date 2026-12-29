@@ -15,7 +15,7 @@
 #panel.ur-report small,.ur-head>span,.ur-field>span,#panel.ur-report .ur-msg{color:var(--u-muted);font-size:.92em}
 #panel.ur-report .gain{color:var(--u-good)}
 #panel.ur-report .loss{color:var(--u-bad)}
-#panel.ur-report :is(.cost,.exHighlight){color:var(--u-gold)}
+#panel.ur-report :is(.cost,.exHighlight,.exHeartReturn){color:var(--u-gold)}
 #panel.ur-report .aqua,.ur-head>b{color:var(--u-cyan)}
 .ur-head,.ur-report footer,.ur-field,.ur-claim,.ur-again,.ur-best,.ur-line{display:flex;align-items:center;gap:.72em}
 .ur-head{border-bottom:1px solid var(--u-line);padding-bottom:1cqw}
@@ -46,7 +46,7 @@
 .ur-best strong,.ur-line strong{display:block;font-size:1.08em}
 .ur-best strong{color:var(--u-gold)}
 .ur-best span{color:var(--u-cyan);font-size:.87em}
-.exHighlight{display:block;margin-top:.4em;overflow-wrap:anywhere}
+.ur-report :is(.exHighlight,.exHeartReturn){display:block;margin-top:.4em;word-break:keep-all;text-wrap:balance;overflow-wrap:anywhere}
 .ur-book{display:grid;grid-template-rows:auto minmax(0,1fr);gap:.65em}
 .ur-book nav{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--u-line)}
 #panel.ur-report nav button{position:relative;color:var(--u-muted);padding:.55em .47em;font:700 1.1em var(--u-title)}

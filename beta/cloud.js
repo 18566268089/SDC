@@ -9,6 +9,9 @@
  // A stale or missing platform script must never open the other channel's credentials.
  if(!['stable','beta'].includes(channel)||channel!==document.documentElement.dataset.channel)return;
  const beta=channel==='beta', suffix=beta?'.beta':'';
+ // Stop before touching either provider's credentials, handlers or timers.
+ // Old beta platform bundles have no explicit opt-in and must stay offline.
+ if(beta&&window.sdcPlatform.localOnly!==false)return;
  // Android may still be restoring a disk-only save. Read the local link,
  // install event handlers and connect only after that slot has been chosen.
  if(beta&&window.sdcPlatform.startup){
@@ -38,7 +41,7 @@
   (d.runNumber||0)===0 &&
   (d.kills||0)===0 &&
   (d.chronicle?.runs||0)===0 &&
-  (!beta||(!d.exProfile?.priest?.length&&!d.trip?.ex)) &&
+  (!beta||(!d.exProfile?.priest?.length&&!d.trip?.ex&&!d.exProfile?.emberHeart&&!d.exProfile?.returned?.length)) &&
   (d.vault?.items?.length||0)===0 &&
   (d.vault?.abyssPending?.length||0)===0 &&
   (d.discoveredRelics?.length||0)===0 &&
@@ -157,13 +160,13 @@
  async function upload(expected){
   requireSafe();
   const raw=rawSave(),local=decodeCloud(raw);
-  if(beta&&local.version!==31){
+  if(beta&&!exRecoveryVersion(local)){
    conflict=true;pending=null;say(oldTrip,true);return
   }
   if(new Blob([raw]).size>MAX_SAVE_BYTES)throw Error('size');
   const state=stateOf(JSON.parse(raw)),request=crypto.randomUUID();
   pending={request,state,expected};
-  const {data,error}=await client.rpc(commit,{p_expected:expected,p_request:request,p_payload:raw});
+  const {data,error}=await client.rpc(beta&&local.version===33?'sdc_beta_commit_v33':commit,{p_expected:expected,p_request:request,p_payload:raw});
   if(error)throw error;
   requireSafe();
   if(!pending||pending.request!==request)return;
@@ -635,7 +638,7 @@
     for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
     const raw=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
     const data=decodeCloud(raw);
-    if(beta&&(source===path?data.version!==31:source===economyPath?data.version!==30:data.version>=30))fail('invalid');
+    if(beta&&(source===path?!exRecoveryVersion(data):source===economyPath?data.version!==30:data.version>=30))fail('invalid');
     return {sha:info.sha,raw,data,legacy:source!==path}
    }catch{fail('invalid')}
   }
@@ -716,9 +719,10 @@
      }
     }
     if(action==='upload'){
-     if(beta&&data.version!==31){
+     if(beta&&!exRecoveryVersion(data)){
       requireChoice(oldTrip);return
      }
+     if(beta&&latest?.data.version===33&&data.version!==33){requireChoice('云端已有烬月之心档案，已阻止旧版覆盖。请先核对云端进度。');return}
      if(latest&&!latest.legacy&&cloudState===localState){bindGit(latest.sha);status('已同步 · 进度相同，无需重复提交。');return}
      const payload={branch,message:'save: update Ember Watch progress',content:encode(raw)};
      if(latest&&!latest.legacy)payload.sha=latest.sha;

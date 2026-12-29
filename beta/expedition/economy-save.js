@@ -2,7 +2,7 @@
 const ECO_GOLD_LIMIT=1e15-1; // matches the global scanner's strict < 1e15 bound
 const ecoExpected=new Map();
 const ecoImportText=new WeakMap();
-function ecoModeFor(s){return (s.version===30||s.version===31&&M5_ENABLED)&&s.economyVersion===1}
+function ecoModeFor(s){return (s.version===30||exRecoveryVersion(s)&&M5_ENABLED)&&s.economyVersion===1}
 function ecoAmount(n,signed=false){
  if(!Number.isSafeInteger(n)||(!signed&&n<0)||Math.abs(n)>ECO_GOLD_LIMIT)
   throw Error('金币金额超出安全范围，已保留原始存档');
@@ -52,7 +52,7 @@ function ecoRepairOrder(keys){
 // Input has passed the original item/grid checks and all pre-v29 grants. Work
 // on a detached copy, retaining instance IDs, claims and original market stock.
 function ecoUpgradeCamp(input){
- if(!Econ.enabled||!input.home||input.trip?.ex||(input.version!==30&&!(M5_ENABLED&&input.version===31&&ecoModeFor(input)))||![0,1].includes(input.economyVersion))
+ if(!Econ.enabled||!input.home||input.trip?.ex||(input.version!==30&&!(M5_ENABLED&&exRecoveryVersion(input)&&ecoModeFor(input)))||![0,1].includes(input.economyVersion))
   throw Error('经济迁移须先按原规则结清在途远征');
  const s=structuredClone(input);
  if(M5_ENABLED&&input.version===30){s.version=31;s.exProfile.priest=[]}
@@ -167,9 +167,11 @@ function ecoOpen(raw,data){
  readyToSave=false;
  try{
   ecoPreserveRaw(slot,raw,data.version);
+  if(data.version===31&&data.exProfile?.emberHeart&&!localStorage.getItem(slot+'.beforeM7'))
+   ecoBackup(slot+'.beforeM7',raw);
   const granted=restoreProgress(data);
   if(!Econ.active&&home)ecoAfterSettlement(JSON.stringify(snapshot()));
-  else if(data.version<SAVE_VERSION||granted||ecoExpected.get(slot)!==raw){
+  else if(data.version<exRiskSaveVersion()||granted||ecoExpected.get(slot)!==raw){
    const serialized=JSON.stringify(snapshot());
    decodeProgress(serialized);ecoCommit(serialized)
   }
@@ -178,17 +180,30 @@ function ecoOpen(raw,data){
 }
 function ecoInstall(target){
  const previous=JSON.stringify(snapshot()),previousReady=readyToSave;
+ let priorBackup=null;
  readyToSave=false;
  try{
-  ecoBackup(BACKUP_KEY,previous);
   const original=ecoImportText.get(target);
   if(original)ecoBackup(activeSaveKey()+'.beforeEconomy.import',original);
+  // A rejected boot leaves only the initial placeholder in memory. Never
+  // rotate that placeholder over the recovery copy, even if restore fails.
+  if(previousReady){
+   priorBackup=localStorage.getItem(BACKUP_KEY);
+   ecoBackup(BACKUP_KEY,previous)
+  }
   init();restoreProgress(target);
   const normalized=JSON.stringify(snapshot());
   decodeProgress(normalized);
   if(!Econ.active&&home)ecoAfterSettlement(normalized);
   else ecoCommit(normalized);
  }catch(error){
+  // Undo may itself be rejected. Keep its source available for retry,
+  // unless another tab has already replaced our provisional backup.
+  if(priorBackup!==null&&priorBackup!==previous){
+   try{
+    if(localStorage.getItem(BACKUP_KEY)===previous)ecoBackup(BACKUP_KEY,priorBackup)
+   }catch(e){console.warn('未能恢复导入前备份',e)}
+  }
   readyToSave=false;init();restoreProgress(JSON.parse(previous));
   readyToSave=previousReady&&localStorage.getItem(activeSaveKey())===ecoExpected.get(activeSaveKey());
   panel('pause');archiveMessage('导入失败，已保留原进度 · '+error.message,true);return false
@@ -197,7 +212,7 @@ function ecoInstall(target){
  if(saveSource!=='github')window.sdcCloud?.github?.pause();
  if(saveSource!=='cloud')window.sdcCloud?.detach();
  if(modal==='pause')archiveMessage('已载入存档，继续游戏即可返回远征。');
- if(home)toast('已导入存档 · 旧进度已备份',2.3);
+ if(home)toast(previousReady?'已导入存档 · 旧进度已备份':'已导入存档',2.3);
  sound('pack');
  return true
 }
