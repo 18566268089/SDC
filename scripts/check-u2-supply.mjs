@@ -1,5 +1,6 @@
 // U2-E · Disposable inventories and the live buttons for alchemy and the visiting market.
 import {economyTest} from './economy-fixture.mjs';
+import {checkShopArt} from './shop-pixels/verify.mjs';
 import assert from 'node:assert/strict';
 import {mkdir} from 'node:fs/promises';
 import {join} from 'node:path';
@@ -14,7 +15,7 @@ for(const touch of [false,true])await economyTest(async page=>{
  const state=()=>page.evaluate(()=>JSON.stringify([p.bag,vault.items,services.potionMod,services.tabooRun,story.ravenHalfUsed,exProfile.cargo.raven,serial]));
  const text=sel=>page.locator(sel).innerText();
  async function fit(name){
-  await page.locator('.ue-loading').first().waitFor({state:'detached'});
+  await checkShopArt(page);
   const bad=await page.evaluate(()=>{
    const root=el('panel'),issues=[];
    for(const n of root.querySelectorAll('.ue-grid>section,.usv-choice,.usv-quote,.usv-hero,.usv-line,.usv-take,.usv-go,.usv-price,.usv-body,.ue-balance,.ue-dialog,.ue-foot')){

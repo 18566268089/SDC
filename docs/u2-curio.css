@@ -3,34 +3,30 @@
 .uq-nav{color:var(--u-ink);font:700 1.68cqw/1.22 var(--u-title)}
 .uq-shelf,.uq-mat,.uq-tools{position:absolute;display:flex;justify-content:center}
 .uq-shelf{left:47%;width:50%}
-.uq-upper{top:10%;height:25%}
-.uq-lower{top:35%;height:21%}
+.uq-upper{top:9%;height:25%}
+.uq-lower{top:34.5%;height:21%}
 #panel .uq-offer{height:100%;flex:1;min-width:0;gap:.22cqw;justify-content:end;color:var(--u-ink);font:700 1.3cqw/1.25 var(--u-title);text-shadow:0 1px 2px #000,0 0 .35cqw #070311}
 #panel .uq-offer .ue-piece{height:73%;width:86%}
-.uq-shelf .ue-display{transform:scale(1.12);transform-origin:50% 60%}
+.uq-shelf .ue-display{width:min(105cqw,106cqh)}
 #panel .uq-lower .ue-piece{height:66%}
 #panel .uq-lower .ue-piece:after{top:-.72cqw;border-width:.56cqw;left:calc(50% - .56cqw)}
 #panel .uq-offer .ue-piece b{position:absolute;z-index:2;right:4%;bottom:4%;font-size:1.45cqw;text-shadow:1px 1px 1px #000,0 0 .34cqw #000}
 #panel .uq-offer .uq-ready{color:#8bfff2}
 #panel .uq-offer.uq-sold .ue-art{opacity:.44;filter:grayscale(1)}
 #panel .uq-offer.uq-sold{color:#b7afa9}
-.uq-mat{top:63%;height:27%;left:4%;width:92%;gap:1%}
+.uq-mat{top:63%;height:23.5%;left:4%;width:92%;gap:1%}
 #panel .uq-need{max-width:36%;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.1cqw;
  background:transparent;border:0;color:var(--u-ink);font:700 1.35cqw/1.3 var(--u-title);text-shadow:0 1px 2px #000,0 0 .34cqw #090619}
 #panel .uq-need .ue-art{height:0;flex:1;min-height:0;margin-bottom:.25cqw}
-/* The counter is closer to the camera than the cabinet. Keep the base of
-   each illustration just above its source. Larger orders need more room. */
-.uq-mat .ue-display{transform-origin:50% 79%}
-.uq-mat[data-count="2"] .ue-display{transform:scale(1.35)}
-.uq-mat[data-count="2"] .uq-wide .ue-display{transform:scale(1.66);transform-origin:50% 69%}
-.uq-mat[data-count="3"] .ue-display{transform:scale(1.22)}
-.uq-mat[data-count="3"] .uq-wide .ue-display{transform:scale(1.46);transform-origin:50% 62%}
+/* Keep the last line above the gold stitch at row 98. The wide icons have a transparent top and bottom. */
+.uq-mat .ue-display{width:min(100cqw,108cqh)}
+.uq-mat .uq-wide .ue-display{width:min(100cqw,122cqh)}
 #panel .uq-need b{font-size:1.68cqw}
 #panel .uq-mat[data-count="5"] b{font-size:1.4cqw}
 #panel .uq-mat[data-count="5"] .uq-need[data-curio^="copies-"] .uq-source{font-size:1.15cqw}
 #panel .uq-need:enabled:hover .ue-art{filter:brightness(1.2)}
 #panel .uq-need:enabled:hover .uq-source{color:var(--u-gold)}
-#panel .uq-need[aria-pressed=false] .ue-art,#panel .uq-need:disabled .ue-art{opacity:.57}
+#panel .uq-need[aria-pressed=false] .ue-art,#panel .uq-need:disabled .ue-art{opacity:.8}
 #panel .uq-need>span:not(.ue-art,.uq-source){font:1.06cqw/1.3 var(--u-face)}
 #panel .uq-need[data-curio^="track-"] .uq-source{color:var(--u-cyan)}
 #panel .uq-need .uq-source{color:#dfc7aa}

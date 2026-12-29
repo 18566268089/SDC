@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdir} from 'node:fs/promises';
 import {join} from 'node:path';
 import {economyTest} from './economy-fixture.mjs';
+import {checkShopArt} from './shop-pixels/verify.mjs';
 
 const capture=process.argv.find(a=>a.startsWith('--capture='))?.slice(10);
 if(capture)await mkdir(capture,{recursive:true});
@@ -15,7 +16,7 @@ for(const touch of [false,true])await economyTest(async page=>{
  const confirm=()=>hit(page.locator('[data-market="ue-confirm"]'));
  const inventory=()=>page.evaluate(()=>JSON.stringify([p.bag,vault.items,safe.items,discoveredRelics,curios,curioRefreshes,serial]));
  const fit=async label=>{
-  await page.locator('.ue-loading').first().waitFor({state:'detached'});
+  await checkShopArt(page);
   const errors=await page.evaluate(()=>{
    const pane=el('panel'),bad=[];
    for(const n of pane.querySelectorAll('.ue-stage,.ue-right,.uq-offer,.uq-need,.uq-reward,.uq-scroll,.uq-picks,.uq-label,.uq-tools,.uq-send,.uq-refresh,dialog[open]')){

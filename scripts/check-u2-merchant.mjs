@@ -1,5 +1,6 @@
 // Verify the same physical item, quotes and receipts through real desktop and touch input.
 import {economyTest} from './economy-fixture.mjs';
+import {checkShopArt} from './shop-pixels/verify.mjs';
 import assert from 'node:assert/strict';
 import {mkdir} from 'node:fs/promises';
 import {join} from 'node:path';
@@ -12,16 +13,9 @@ for(const touch of [false,true])await economyTest(async page=>{
  const press=k=>touch?find(k).tap():find(k).click();
  const state=()=>page.evaluate(()=>JSON.stringify([p.bag,p.gear,vault.items,stock,safe.items,BH]));
  const shot=async key=>{
-  const errors=await page.evaluate(async()=>{
+  await checkShopArt(page);
+  const errors=await page.evaluate(()=>{
    const root=el('panel'),bad=[];
-   // CSS art can still be decoding after a touch changes the scene.
-   const urls=new Set();
-   for(const n of root.querySelectorAll('.ue-stage,.ue-display')){
-    const url=getComputedStyle(n).backgroundImage.match(/url\("([^"]+)"\)/)?.[1];
-    if(url)urls.add(url);else bad.push(['missing artwork',n.className])
-   }
-   await Promise.all([...urls].map(src=>{const im=new Image();im.src=src;return im.decode()}));
-   await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
    if(/undefined|NaN|<b style/.test(root.innerText))bad.push('value');
    for(const n of root.querySelectorAll('.ue-grid>section,.umk-slot,.umk-head,.umk-entry,.ue-balance,.umk-line,.umk-end button,.umk-detail,.umk-list,.ue-foot,.board,.umk-capacity,.umk-pack,.umk-tools,.umk-counter,.umk-quote')){
     const r=n.getBoundingClientRect();

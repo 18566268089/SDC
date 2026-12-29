@@ -1,14 +1,14 @@
 /* Two staggered wooden shelves, product and price share a single hit area. */
-.umk-shelf{position:absolute;inset:35% 6.5% auto 10%;height:26%;display:flex;gap:1.3%}
-.umk-shelf.lower{top:62%;inset-inline:11% 9%}
+.umk-shelf{position:absolute;inset:39.5% 7% auto;height:24%;display:flex;gap:1.3%}
+.umk-shelf.lower{top:64.5%;inset-inline:6%}
 #panel .umk-shelf .umk-slot{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3%;flex:1;min-width:0;min-height:0;height:100%;padding:0}
-.umk-shelf .ue-piece{width:94%;height:75%;position:relative;display:flex;align-items:center;justify-content:center}
-.umk-shelf .ue-display{transform:scale(1.1)}
-.umk-counter:not(.umk-many) .ue-display{transform:scale(1.27)}
-.umk-shelf.lower .ue-piece{width:80%}
+.umk-shelf .ue-piece{width:85%;height:75%}
+.umk-shelf .ue-display{width:min(105cqw,105cqh)}
+.umk-counter:not(.umk-many) .ue-display{width:min(116cqw,116cqh)}
+.umk-shelf.lower .ue-piece{width:65%}
 .umk-slot .ue-price,.umk-out{display:inline-flex;align-items:center;height:22%;font:700 min(1.72cqw,3.4cqh)/1 var(--u-title);white-space:nowrap;color:var(--u-gold);text-shadow:0 .1em .15em #090717}
 .umk-qty,.umk-discount,.umk-hover{position:absolute;pointer-events:none;color:var(--u-ink);font:700 1.66cqw/1.15 var(--u-title);text-shadow:0 .11em .13em #080515,0 0 .18em #080515}
-.umk-qty{bottom:7%;right:5%}
+.umk-qty{bottom:5%;right:-7%}
 .umk-discount{top:2%;left:3%;color:var(--u-good);font-size:1.08cqw;background:#0a0819d9;padding:.08em .27em}
 .umk-hover{z-index:3;bottom:102%;left:50%;transform:translateX(-50%);font-size:1.32cqw;padding:.42em .8em;background:#080615f2;display:none;white-space:nowrap}
 .umk-hover small{display:block;margin-top:.23em;font:1.1cqw/1.2 var(--u-face)}
@@ -30,9 +30,8 @@
 .umk-pack{
  position:absolute;bottom:4.4%;left:3.5%;width:calc(8 * var(--cell) + 3.55cqw);padding:.22cqw 1.15cqw .04cqw;
  display:flex;flex-direction:column;align-items:center;border:.32cqw solid #422738;
- background:linear-gradient(#442b34,#231826 13%,#100b17 34%,#100b17 85%,#38202b 92%,#291622);
- box-shadow:0 .5cqw 1.1cqw #05030b85,inset 0 0 0 .15cqw #78504b,inset 0 .55cqw .73cqw #130b19;
- border-radius:1.5cqw 1.5cqw .6cqw .6cqw;outline:.12cqw dashed #a16b50;outline-offset:-.55cqw
+ background:#210d25;box-shadow:0 .4cqw #0f0619,inset 0 0 0 .28cqw #9d4237;
+ border-radius:0
 }
 .umk-pack:before,.umk-pack:after{content:"";position:absolute;top:23%;bottom:23%;width:1.07cqw;background:linear-gradient(#ba874f 5%,#513039 5% 46%,#b87a40 46% 54%,#513039 54% 95%,#ba874f 95%);border:.16cqw solid #331f21;box-shadow:inset 0 .16cqw #f2c584;z-index:1}
 .umk-pack:before{left:-.98cqw}
@@ -47,15 +46,14 @@
 .umk-tools>button{flex:1;padding-inline:.3cqw}
 .umk-counter{position:absolute;left:56%;top:55%;width:23%;height:21%;pointer-events:none;display:flex;align-items:center;justify-content:center}
 .umk-counter.umk-many{width:34%;left:58%}
-.umk-coins{position:absolute;left:77%;top:67%;width:13%;height:8%;pointer-events:none;filter:drop-shadow(0 .28cqw .15cqw #350e14)}
-.umk-coins .ue-icon{position:absolute;height:100%;width:43%;left:0;top:0}
+.umk-coins{position:absolute;left:79%;top:67%;width:13%;height:7%;pointer-events:none}
+.umk-coins .ue-icon{position:absolute;height:100%;width:auto;aspect-ratio:1;left:0;top:0}
 .umk-coins .ue-icon:nth-child(2){left:38%;top:-30%}
 .umk-coins .ue-icon:nth-child(3){left:26%;top:12%}
 .umk-subtotal{position:absolute;top:79%;left:55%;width:36%;text-align:center;pointer-events:none;color:var(--u-ink);font:700 1.44cqw/1.46 var(--u-title);text-shadow:0 1px 3px #060415;background:#130714c9}
 .umk-counter.umk-many .ue-art{width:49%;flex:none;max-height:87%}
 .umk-counter.umk-many .ue-art+.ue-art{margin-left:-12%}
-.umk-counter.umk-many .ue-art:first-child{transform:rotate(-15deg)}
-.umk-counter.umk-many .ue-art:last-child{transform:rotate(12deg)}
+.umk-counter.umk-many .ue-art:nth-child(2){transform:translateY(-16%)}
 
 /* Keep the payment button in one place. The full description and comparison scroll separately. */
 #panel[data-station=merchant]:is([data-trade-page=buy],[data-trade-page=sell]) .ue-right{
@@ -74,6 +72,7 @@
 #panel .umk-detail:not(.open) .umk-hero+.umk-hint{color:var(--u-muted);margin-top:.4cqw}
 .umk-detail:not(.open) .cmpCols{display:none}
 .umk-desc{font:1.38cqw/1.58 var(--u-face);color:var(--u-ink)}
+.umk-detail:not(.open) .umk-desc{font:600 1.55cqw/1.55 var(--u-title)}
 .umk-desc small{display:block;font-size:1.15cqw;color:var(--u-muted)}
 .umk-desc .scoreBadge{float:none}
 .umk-stocknote{font:600 1.43cqw/1.4 var(--u-title);margin-bottom:min(2.15cqw,3.8cqh)}
