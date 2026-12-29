@@ -98,7 +98,10 @@ for(const touch of [false,true]){
    const expected=b.items[0].progress;
    const title=el('exScanTitle');
    check(title.scrollWidth<=title.clientWidth&&el('exScanCount').textContent==='1/2','title clipped or missing page');
+   check(el('exScanPack').hidden,'first open must keep bag folded');
+   el('exScanBag').click();
    const bag=el('exScanBagGrid').getBoundingClientRect();
+   check(bag.width>0&&bag.height>0,'missing expanded bag');
    for(const name of ['exScanGrid','exScanSafe','exVaultFlip','exScanCount']){
     const rect=el(name).getBoundingClientRect();
     check(rect.width>0&&rect.right<=bag.left,'overlap '+name+' '+rect.right+' > '+bag.left)

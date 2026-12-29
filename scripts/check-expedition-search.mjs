@@ -53,7 +53,7 @@ if(import.meta.url===pathToFileURL(process.argv[1]).href)for(const touch of [fal
  const scan=el('exScan'),visible=()=>!scan.hidden&&!!scan.getClientRects().length;
  const game=el('game').getBoundingClientRect(),bounds=scan.getBoundingClientRect();
  check(visible()&&el('interact').hidden,'competing live controls');
- check(bounds.left>game.left+game.width*.4&&bounds.width>=game.width*.25&&bounds.right<=game.right+1&&bounds.top>=game.top-1&&bounds.bottom<=game.bottom+1,'scan panel clipped or covering combat');
+ check(bounds.left>=game.left-1&&bounds.width>=game.width*.12&&bounds.right<=game.left+game.width*.5&&bounds.top>=game.top-1&&bounds.bottom<=game.bottom+1,'scan panel clipped or covering combat');
  for(const id of ['exScanBag','exScanClose']){
   const control=el(id),r=control.getBoundingClientRect();
   check(r.width>0&&r.height>0&&r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight+1,'control clipped '+id)
@@ -62,7 +62,7 @@ if(import.meta.url===pathToFileURL(process.argv[1]).href)for(const touch of [fal
  const count=cls=>el('exScanGrid').querySelectorAll('.exScanTile.'+cls).length;
  const pack=()=>!!el('exScanPack').getClientRects().length;
  const insured=()=>!!el('exScanSafe').getClientRects().length;
- check(pack()&&insured(),'missing live inventory');
+ check(!pack()&&insured(),'first open should show the safe with bag folded');
  check(count('unknown')===items.length&&!count('known'),'unknown footprints');
  check(!el('exScanGrid').innerHTML.includes(first.name),'item name visible before reveal');
  const calm={x:p.x+26,y:p.y,alive:true,r:4,hp:10,delay:0};
@@ -72,17 +72,18 @@ if(import.meta.url===pathToFileURL(process.argv[1]).href)for(const touch of [fal
  const at=first.progress;
  check(at>0&&elapsed>before&&!first.known,'simulation did not advance');
  const toggle=()=>mobileTest?el('exScanBag').click():interact();
- toggle();check(!modal&&visible()&&!pack()&&insured(),'collapse bag');
  const collapsed=elapsed;
  step(.02);check(first.progress>at&&elapsed>collapsed,'collapsed inventory paused search');
  toggle();check(!modal&&visible()&&pack()&&insured(),'expand bag');
  const expanded=first.progress;
  step(.02);check(first.progress>expanded&&visible(),'expanded inventory paused search');
+ toggle();check(!modal&&visible()&&!pack()&&insured(),'collapse bag');
+ toggle();check(!modal&&visible()&&pack()&&insured(),'re-expand bag');
  window.dispatchEvent(new Event('blur'));const hidden=first.progress;step(.1);check(modal==='pause'&&first.progress===hidden,'background time');leavePanel();
  const locked=JSON.stringify(first);
  keys.add('KeyD');step(.02);keys.delete('KeyD');
  check(!exSearchState&&!visible()&&JSON.stringify(first)===locked,'movement consumed progress');
- openBox(box);check(exSearchState&&visible()&&JSON.stringify(first)===locked,'reopened reroll');
+ openBox(box);check(exSearchState&&visible()&&pack()&&JSON.stringify(first)===locked,'reopened reroll or lost bag state');
  p.inv=1;hurt(15,0,null);check(exSearchState,'invincible interrupted');
  p.inv=0;gainShield(1000);const hp=p.hp;
  first.progress=box.exSearch.slots[first.id].seconds-.001;
@@ -104,9 +105,10 @@ if(import.meta.url===pathToFileURL(process.argv[1]).href)for(const touch of [fal
   pad.buttons[i]={pressed:true};pollGamepad(performance.now()+3000);
   pad.buttons[i]={pressed:false};pollGamepad(performance.now()+3000)
  };
- tap(13);check(exSearchState===door&&!modal&&pack(),'pad start');
- tap(13);check(!modal&&!pack()&&insured(),'pad collapse');
+ tap(13);check(exSearchState===door&&!modal&&!pack()&&insured(),'pad start');
  tap(13);check(!modal&&pack(),'pad expand');
+ tap(13);check(!modal&&!pack()&&insured(),'pad collapse');
+ tap(13);check(!modal&&pack(),'pad re-expand');
  tap(15);check(!modal&&exSearchState===door&&door.items.length===door.total,'pad took unknown item');
  check(!modal&&visible(),'pad resume');step(.03);
  const snap=()=>{enemies=worldEnemies;const s=JSON.stringify(snapshot());enemies=[];return s};
@@ -128,6 +130,8 @@ if(import.meta.url===pathToFileURL(process.argv[1]).href)for(const touch of [fal
  const stats=runStats().chests;bonus.scavenger=3;
  const complete=b=>{
   openBox(b);
+  check(!pack()&&insured(),'new container inherited previous expansion');
+  el('exScanBag').click();
   for(let i=0;i<b.total;i++){
    check(!modal&&visible()&&pack(),'missing bag '+b.exSearch.purpose);
    exSearchTick(10)

@@ -235,6 +235,7 @@ let exScanCursor=null,exScanPct=-1,exScanCenter=160,exScanBagDirty=false,exScanP
 function exScanClearPick(){
  exScanPick=null;
  exScan.querySelector('.picked')?.classList.remove('picked');
+ U2Search.clear();
  el('exScanTip').hidden=true;el('exScanTip').replaceChildren()
 }
 function exScanHide(){
@@ -244,7 +245,7 @@ function exScanHide(){
  exScanCursor=null;exScanPct=-1
 }
 function exScanFrame(){
- if(!exScan.hidden&&stage.clientWidth)exScanCenter=round(320*exScan.offsetLeft/stage.clientWidth)
+ if(!exScan.hidden&&stage.clientWidth)exScanCenter=round(320*(1+(exScan.offsetLeft+exScan.offsetWidth)/stage.clientWidth))
 }
 function exScanSetPack(expand){
  const toggle=el('exScanBag'),action=expand?'收起背包':'展开背包';
@@ -252,6 +253,7 @@ function exScanSetPack(expand){
  toggle.setAttribute('aria-expanded',expand);
  toggle.setAttribute('aria-label',action);
  toggle.title=action+(gpState.connected?'　↓':mobile?'':'　'+keyName('KeyB')+' / '+keyName('KeyG'));
+ U2Search.fold(exSearchState,expand);
  exScanFrame()
 }
 function exSearchManage(){
@@ -262,7 +264,7 @@ function exSearchManage(){
 }
 function exScanOpen(box){
  exSearchState=box;bagPage=0;
- exScanSetPack(true);exSearchPrompt()
+ exScanSetPack(U2Search.expanded(box));exSearchPrompt()
 }
 function exScanItem(tile){
  const id=Number(tile?.dataset.item);
@@ -298,9 +300,11 @@ function exScanDrawBag(){
  const w=exCargoSafeWidth(),h=safeRows();
  el('exScanSafeCount').textContent=used(safe.items)+'/'+w*h;
  el('exScanCapacity').textContent=used(p.bag)+'/'+BW*BH;
+ el('exScanSpace').textContent=el('exScanCapacity').textContent;
  exScanBoard('exScanSafeGrid','保险匣',safe.items,w,h);
  exScanBoard('exScanBagGrid','背包',p.bag,BW,BH);
  el('exScanPages').innerHTML=pageBarHTML('bag',bagPage,bagPages());
+ U2Search.sync();
  exScanBagDirty=false
 }
 function exScanDraw(box,current){
@@ -326,11 +330,13 @@ function exScanDraw(box,current){
   exScanDrawBag();exScan.hidden=false;stage.classList.add('exScanning');exScanFrame()
  }
  exScanCursor=current;exScanPct=-1;
+ U2Search.sync();
  if(drag?.live&&drag.moved)drawDrag(drag.last)
 }
 function exSearchPrompt(refresh=false){
  const box=exSearchState;
  if(!box||modal)return;
+ if(!gpState.connected)U2Search.input(false);
  const o=box.searched?null:exSearchNext(box);
  if(!el('interact').hidden)el('interact').hidden=true;
  if(refresh||exScan.hidden||exScanCursor!==o)exScanDraw(box,o);
@@ -354,34 +360,18 @@ function exScanChanged(){
 function exScanTake(){
  if(drag||!exScanCanEdit())return;
  const {count,remain}=takeRevealed(exSearchState);
- if(remain)toast('背包空间不足，剩余 '+remain+' 件留在原处');
- if(count)exScanChanged()
-}
-function exScanTip(tile,o){
- const tip=el('exScanTip'),inBag=p.bag.includes(o);
- const info=o.kind==='gear'?gearStat(o)+' · 评分 '+gearScore(o):itemClass(o);
- const action=inBag?'存入保险匣':'拿入背包';
- tip.innerHTML='<b style="color:'+itemColor(o)+'">'+itemName(o)+(o.count>1?' ×'+o.count:'')+'</b>'+
-  info+' · '+o.w+'×'+o.h+' · '+salePrice(o)+
-  '<small>'+(inBag&&!exCargoSafe(o)?'无法存入保险匣':'双击'+action)+(o.w!==o.h&&!mobile?' · 右键旋转':'')+'</small>';
- tip.hidden=false;
- // Place the tip on the opposite side of the hovered tile, including in the
- // rotated portrait viewport. All offsets below are local to the game stage.
- const rect=tile.getBoundingClientRect();
- const pt=pointerPos({clientX:rect.left+rect.width/2,clientY:rect.top+rect.height/2});
- const x=pt.x/640*stage.clientWidth-exScan.offsetLeft,y=pt.y/360*stage.clientHeight;
- const gap=tile.offsetHeight/2+6;
- tip.style.left=clamp(x-tip.offsetWidth/2,4-exScan.offsetLeft,exScan.clientWidth-tip.offsetWidth-4)+'px';
- tip.style.top=(y>stage.clientHeight/2?y-gap-tip.offsetHeight:y+gap)-exScan.offsetTop+exScan.offsetHeight*(mobile?0:.5)+'px'
+ if(count)exScanChanged();
+ if(remain)U2Search.notice((count?'已拿 '+count+' 件':'背包空间不足')+'，'+remain+' 件留箱')
 }
 exScan.onpointerover=e=>{
- if(drag||e.pointerType==='touch')return;
+ if(drag||exScanPick||e.pointerType==='touch')return;
  const tile=e.target.closest('.tile'),o=exScanItem(tile);
- if(o)exScanTip(tile,o);else el('exScanTip').hidden=true
+ if(o)U2Search.card(o);else el('exScanTip').hidden=true
 };
-exScan.onpointerleave=e=>{if(e.pointerType!=='touch')el('exScanTip').hidden=true};
+exScan.onpointerleave=e=>{if(!exScanPick&&e.pointerType!=='touch')el('exScanTip').hidden=true};
 exScan.onpointerdown=e=>{
  e.stopPropagation();
+ U2Search.input(false);
  if(e.button!==0||drag||!exScanCanEdit())return;
  const btn=e.target.closest('button');
  if(btn){
@@ -424,7 +414,7 @@ function exScanDrop(e){
   else toast(inBag?'保险匣无法放入，已保留原位':spaceFailMsg(o));
   return
  }
- exScanPick={o,at:now};tile.classList.add('picked');exScanTip(tile,o)
+ U2Search.select(o,now)
 }
 exScan.onlostpointercapture=e=>{if(drag?.live&&drag.id===e.pointerId)cancelDrag()};
 exScan.oncontextmenu=e=>{
@@ -449,6 +439,7 @@ function exScanAction(btn){
  if(btn.id==='exScanClose'){exSearchStop();return}
  if(btn.id==='exScanBag'){exSearchManage();return}
  if(drag||!exScanCanEdit())return;
+ if(U2Search.action(btn))return;
  if(btn.id==='exVaultFlip')exVaultFlip(exSearchState);
  else if(btn.id==='exScanAll')exScanTake();
  else if(btn.id==='exScanSort'){
