@@ -2,7 +2,7 @@
 // U2-M. Describe only what the existing local writer has confirmed. No writes,
 // reloads, automatic retry or duplicate settlement from this view.
 const U2Failures=(()=>{
- const pane=()=>el('panel'),esc=U2UI.escape;
+ const pane=()=>el('panel'),esc=value=>U2UI.escape(value);
  const btn=(cmd,label,cls='',disabled=false)=>'<button type="button" data-do="'+cmd+'" class="'+cls+'"'+
   (disabled?' disabled':'')+'>'+label+'</button>';
  function kind(){

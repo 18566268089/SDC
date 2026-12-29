@@ -1,7 +1,7 @@
 'use strict';
 // U2-K. Keep menu focus local. All commands still go through the game panel.
 const U2Pause=(()=>{
- const esc=U2UI.escape,pane=()=>el('panel');
+ const esc=value=>U2UI.escape(value),pane=()=>el('panel');
  const by=key=>pane().querySelector('[data-do="'+key+'"]');
  const active=()=>!!modal&&pane().matches('.uk')&&modal!=='pads';
  const btn=(key,label,style='',disabled=false,attr='')=>
