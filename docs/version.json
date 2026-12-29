@@ -1,19 +1,19 @@
 {
   "channel": "beta",
-  "version": "0.35.0-beta.8",
-  "build": 3508,
-  "time": "2026-12-29T14:19:45.890Z",
-  "notes": "四家商铺换上原生像素画面。重绘杂货铺、珍藏阁、炼金室和黑市的五个场景与 68 个图标，统一选中框、金币和交易按钮。",
+  "version": "0.35.0-beta.9",
+  "build": 3509,
+  "time": "2026-12-29T14:52:24.939Z",
+  "notes": "重构守夜典籍与珍藏馆。可续看套组、追踪缺件、按分类查询藏品，回营后选择实物永久陈列。",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "feff79bcaf2935fdb43d0396465c972cf7d76d578d8781f4615fc6d2a9fdf2ac",
-      "size": 1418401
+      "sha256": "d3abb777132671123fbac4cf937ced250712bd5e01a82ae96b03730bcef14272",
+      "size": 1398452
     },
     {
       "path": "platform.js",
-      "sha256": "59b6d70a660ff88fb0a9d364bb694d37f482485fa1986dce9094f724fc9ed57f",
+      "sha256": "7df68f5047e5842eb4c55c891ede896639e5552426666612cf16835aa67464b7",
       "size": 13939
     },
     {
@@ -68,8 +68,8 @@
     },
     {
       "path": "u2-camp.js",
-      "sha256": "58964b04eae5d2bb9e057ec6203b1918d028662f26ef8bf670028737fe4fa933",
-      "size": 12953
+      "sha256": "7816253442bda3b3cc4024b245034db660ef9001179196d3647ab259fee13e5c",
+      "size": 12815
     },
     {
       "path": "u2-camp.css",
@@ -195,6 +195,21 @@
       "path": "u2-curio.css",
       "sha256": "4171f8e3f8217d937c9ef45f7df1dfa80d4c368c4a821273e10bdfa6853984b5",
       "size": 5657
+    },
+    {
+      "path": "u2-codex.js",
+      "sha256": "f4cc801af106cf8f555781b12e6a4d402e26f4046b9acadf69e70dfe213b3b77",
+      "size": 19595
+    },
+    {
+      "path": "u2-codex.css",
+      "sha256": "442fd3435fb676ff513dfe29c2c1ac86fde651f4d32bb9a44d23c8e985fb425e",
+      "size": 10176
+    },
+    {
+      "path": "assets/codex/reading-room.webp",
+      "sha256": "e4010a10becd2c6114e3aec49e6e230b73eb5aac3b64d56dc8b644d79e8ddfad",
+      "size": 2928
     },
     {
       "path": "config.json",

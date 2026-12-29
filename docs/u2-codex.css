@@ -37,7 +37,7 @@
 .uf-head .uCampSwitch+.u2-close{margin-left:0}
 .uf-head nav{gap:1.4cqw;margin-left:3.8cqw}
 .uf-head .u2-tab{font-size:1.48cqw;padding:.87cqw .45cqw}
-.uf-room{position:relative;width:100%;aspect-ratio:12/5;flex:none;background:#1b1022 url("./assets/codex/reading-room.webp?v=3508") 50% 50%/100% 100% no-repeat;image-rendering:pixelated}
+.uf-room{position:relative;width:100%;aspect-ratio:12/5;flex:none;background:#1b1022 url("./assets/codex/reading-room.webp?v=3509") 50% 50%/100% 100% no-repeat;image-rendering:pixelated}
 #panel.uf-codex canvas{display:block;margin:0;image-rendering:pixelated;box-shadow:none;filter:none}
 #panel.uf-codex .uf-room canvas{position:absolute;left:50%;top:62%;height:55%;width:auto;transform:translate(-50%,-50%)}
 .uf-library{display:grid;grid-template-columns:29% 1fr;gap:2.25cqw;flex:1;min-height:0;padding:1.85cqw 2.15cqw 2.1cqw 1.45cqw}
