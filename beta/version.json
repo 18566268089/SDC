@@ -1,19 +1,19 @@
 {
   "channel": "beta",
-  "version": "0.35.0-beta.4",
-  "build": 3504,
-  "time": "2026-12-29T06:53:31.395Z",
-  "notes": "重构角色属性、星盘、技能与铭文、宗师和试武台，支持候选对比和按当前配装测伤",
+  "version": "0.35.0-beta.5",
+  "build": 3505,
+  "time": "2026-12-29T07:21:16.813Z",
+  "notes": "重构铁匠与刻纹师界面，同件装备跨工坊保留，补充消耗与余额、洗练保留、符文搭配预览和传承核对",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "434c627d5e16e78b1f92537c7a5c9620e723c98f98f53401eb5d43276ef2706f",
-      "size": 1451123
+      "sha256": "d383fe8e35d265fcd02c68c061963d4840f1f46ab18baa8244a99308b086362f",
+      "size": 1431896
     },
     {
       "path": "platform.js",
-      "sha256": "d5cbcc1a53be9497fb1d2db71d7c76f7811a44ff004954f8b1b515aa028e7b17",
+      "sha256": "71e5421182af58cdfec98faf01caea740cb516ba232bc2bc55aa3d755b86982f",
       "size": 13939
     },
     {
@@ -115,6 +115,46 @@
       "path": "u2-master.css",
       "sha256": "4d8a3dc02a3307f70b82cfd22b15a82b75b1e861396164d986f83afb5d10083d",
       "size": 6493
+    },
+    {
+      "path": "u2-forge.js",
+      "sha256": "a5f9b8208c700e13855cda17679f0f3dc51b1a6c5ba658fa677d869febe02d51",
+      "size": 16865
+    },
+    {
+      "path": "u2-forge.css",
+      "sha256": "c5a33d885c22caa46d1ec7385f8a9de4a00f753ffd3e8108e893b4e53741197b",
+      "size": 6754
+    },
+    {
+      "path": "u2-craft.js",
+      "sha256": "e1a97760112c928561550e85866b6bc29e9092393a0ec0f10740a0032f0c2ec4",
+      "size": 8901
+    },
+    {
+      "path": "u2-craft.css",
+      "sha256": "aec5e8490bd51be759f90dab9f5d7a672d9ad7989ced2109215d8299fd02f46e",
+      "size": 5777
+    },
+    {
+      "path": "u2-temper.js",
+      "sha256": "994e5f0973e7d3a0bf8d8aeae3a83cf070c049f79054cd8e706697ed38a8657b",
+      "size": 8501
+    },
+    {
+      "path": "u2-temper.css",
+      "sha256": "e891461bda6604445b7fe3aa68f140b5a40758e4bba11216cfc4d0580de7fcb3",
+      "size": 3997
+    },
+    {
+      "path": "u2-runes.js",
+      "sha256": "dcf3b19be6577218be372f8256d1bffbe223110b7bb267e19a3cfe36281f461a",
+      "size": 11262
+    },
+    {
+      "path": "u2-runes.css",
+      "sha256": "f124a6e40df0a5c5e9469a14ad9118ad162581b0cdcf71062f43637d6027a741",
+      "size": 5119
     },
     {
       "path": "config.json",
