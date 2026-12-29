@@ -1,20 +1,20 @@
 {
   "channel": "beta",
-  "version": "0.35.0-beta.16",
-  "build": 3516,
-  "time": "2026-12-29T17:44:17.244Z",
-  "notes": "存档管理支持并排核对本机、导入文件和备份，区分云端上传与读取。版本与渠道新增更新记录及切换提示。测试版继续仅本地存档。",
+  "version": "0.35.0-beta.17",
+  "build": 3517,
+  "time": "2026-12-29T18:02:50.470Z",
+  "notes": "区分另一页更新、读档异常与保存失败。战报可先导出再重试，若另一页更新则停止写入并保留本次结果。测试版仅本地存档。",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "444d3b5fc144c88aa90cf7cc88da13c0de1d7b618761e54590710876453f025f",
-      "size": 1368552
+      "sha256": "60234dd3be0d34f3f6dde3167e59c9917e64ab1dfc36d81d19a5e72e61781a55",
+      "size": 1368888
     },
     {
       "path": "platform.js",
-      "sha256": "b831b49afc7a043593d616414b9bf81c6795253bfb6ce071d7d4f1e17917059e",
-      "size": 14792
+      "sha256": "eb1776edd8c54acb9d5c6841b936a5fddcb503c8ed9e47c49db020118d3b6a4f",
+      "size": 15064
     },
     {
       "path": "cloud.js",
@@ -268,18 +268,18 @@
     },
     {
       "path": "u2-report.js",
-      "sha256": "97dc00270f6afe7da1a167cd80e77003dea95f0c24e4ad686e1f16a1b177c2e1",
-      "size": 16823
+      "sha256": "80973088c1b0423f7d60b55376e3aad15b9fbff7c9fc67770ac1b7958e58d75a",
+      "size": 16596
     },
     {
       "path": "u2-report.css",
-      "sha256": "6f9bf047f6bbd3c84043bc3d5b4e42fb68c4f52e5dead827b683ada78afa095b",
-      "size": 7567
+      "sha256": "090dee97f0e25aa2eebda0f0b5a32b000d07b784f93cebf00758258e4ea41da1",
+      "size": 7332
     },
     {
       "path": "u2-challenge.js",
-      "sha256": "44144c7c1375b3c0c075edca3362223e72cbfadc26c8128768dfce32a8c1f2a8",
-      "size": 10107
+      "sha256": "ddaf460136efa4248d6797d2c3eb66f74cc6d424d151b7277f95865b2fec54b3",
+      "size": 10121
     },
     {
       "path": "u2-challenge.css",
@@ -288,13 +288,13 @@
     },
     {
       "path": "u2-pause.js",
-      "sha256": "2d325ee47b884d0394d7790fd057ff1776d7390a6b45c329b75acc57fee0fdde",
-      "size": 15449
+      "sha256": "11a5a3e7344462579196d70850e69cd17e0ed6e66efad9b27db77b8af8c6924f",
+      "size": 15078
     },
     {
       "path": "u2-pause.css",
-      "sha256": "66faea8a871cfa38cbc612b52841107a46db7064b1d43114e685b8d5dbce5292",
-      "size": 8072
+      "sha256": "44ab5f414f04516b5262afe0423664cc469809a03f3bbc0e1352682b82d14215",
+      "size": 7919
     },
     {
       "path": "u2-layout.js",
@@ -308,13 +308,23 @@
     },
     {
       "path": "u2-system.js",
-      "sha256": "edda8f60ba80720b78e5a89a081b9268fce2ffdf29c11447c8b33aa92f5152f6",
-      "size": 11550
+      "sha256": "1ff21cee679c7459fec6f20f252403be85e133f391ca4738d5a7841747aa4b79",
+      "size": 11627
     },
     {
       "path": "u2-system.css",
       "sha256": "cd5c6124261a82d3021480b38192991c495b80288c46d7ee678214131ec43f52",
       "size": 6225
+    },
+    {
+      "path": "u2-failures.js",
+      "sha256": "6081dcb815a75f84805638e39b4b26d9cad4c52281cb279f0f28b44b5e92ff1b",
+      "size": 6763
+    },
+    {
+      "path": "u2-failures.css",
+      "sha256": "ec900cde606000de86b7fbaab4caba463d04c2afb87570ee8e427935cd310b5c",
+      "size": 3959
     },
     {
       "path": "u2-recovery.css",

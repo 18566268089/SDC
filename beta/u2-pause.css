@@ -84,8 +84,6 @@
 #panel.uk .uk-mapping{align-items:baseline;border-bottom:1px solid #393240;gap:1.2cqw;padding:.65cqw 0;font-size:var(--fine)}
 #panel.uk .uk-mapping span{width:32%;flex:none;color:var(--u-gold)}
 #panel.uk .uk-mapping strong{flex:1;font-weight:500;text-align:left}
-#veil #panel.uk-conflict{--rail:39%;height:min(37cqw,85cqh)}
-#panel.uk-conflict section:first-child{padding-left:0;border-right:1px solid var(--u-line)}
 #panel.uk button:disabled{cursor:default;opacity:.58}
 #game #panel.uk :is(button,input):is(:focus-visible,.gpFocus){
  outline:2px solid var(--u-cyan)!important;outline-offset:-2px;clip-path:none;box-shadow:none!important;filter:none

@@ -3,7 +3,7 @@
 // the pot, roll order, boon application and all transitions.
 const U2Challenge=(()=>{
  const pane=()=>el('panel');
- const esc=U2UI.escape;
+ const esc=value=>U2UI.escape(value);
  const on=()=>modal==='abyssChoice'||modal==='abyssEnd'||modal==='rushWin';
  const cmd=name=>pane().querySelector('[data-do="'+name+'"]');
  const sprite=k=>'<span class="uj-icon"><span data-sprite="'+esc(k)+'"></span></span>';
