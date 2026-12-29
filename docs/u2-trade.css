@@ -77,11 +77,11 @@ html[data-channel=beta] #game:has(#veil:not([hidden]) .u2-trade)::before{left:24
 #panel[data-scene] .ue-grid{padding:0;display:grid;grid-template-columns:68% minmax(0,1fr);gap:0}
 #panel[data-scene] .ue-grid:before,#panel[data-scene] .ue-grid:after{display:none}
 .ue-stage{position:relative;isolation:isolate;min-height:0;background-color:#160c1e;background-size:100% 100%;background-repeat:no-repeat;image-rendering:pixelated}
-[data-scene=buy] .ue-stage{background-image:url("./assets/shops/buy.webp")}
-[data-scene=sell] .ue-stage{background-image:url("./assets/shops/sell.webp")}
-[data-scene=curio] .ue-stage{background-image:url("./assets/shops/curio.webp")}
-[data-scene=alchemy] .ue-stage{background-image:url("./assets/shops/alchemy.webp")}
-[data-scene=raven] .ue-stage{background-image:url("./assets/shops/raven.webp")}
+[data-scene=buy] .ue-stage{background-image:url("./assets/shops/buy.webp?v=3508")}
+[data-scene=sell] .ue-stage{background-image:url("./assets/shops/sell.webp?v=3508")}
+[data-scene=curio] .ue-stage{background-image:url("./assets/shops/curio.webp?v=3508")}
+[data-scene=alchemy] .ue-stage{background-image:url("./assets/shops/alchemy.webp?v=3508")}
+[data-scene=raven] .ue-stage{background-image:url("./assets/shops/raven.webp?v=3508")}
 #panel[data-scene] .ue-grid>.ue-right{padding:2.1cqw max(2.05cqw,var(--sr)) 1.75cqw var(--scene-pad);overflow:auto}
 #panel[data-scene] .ue-foot{padding:0 max(1.6cqw,var(--sr)) 0 max(1.8cqw,var(--sl));background:#100719;border-color:#682148;color:#e2d1b9}
 #panel[data-scene] .ue-foot #feedback{max-width:none;min-width:0}
@@ -96,10 +96,10 @@ html[data-channel=beta] #game:has(#veil:not([hidden]) .u2-trade)::before{left:24
 .ue-art{width:100%;height:100%;pointer-events:none;container-type:size}
 .ue-art>.ue-icon{width:100%;height:100%;justify-content:center;align-items:center}
 .ue-display{flex:none;width:min(100cqw,100cqh);aspect-ratio:1;image-rendering:pixelated;background-repeat:no-repeat}
-.ue-wares{background-image:url("./assets/shops/wares.webp")}
-.ue-relics{background-image:url("./assets/shops/relics.webp")}
-.ue-equipment{background-image:url("./assets/shops/equipment.webp")}
-.ue-arsenal{background-image:url("./assets/shops/arsenal.webp")}
+.ue-wares{background-image:url("./assets/shops/wares.webp?v=3508")}
+.ue-relics{background-image:url("./assets/shops/relics.webp?v=3508")}
+.ue-equipment{background-image:url("./assets/shops/equipment.webp?v=3508")}
+.ue-arsenal{background-image:url("./assets/shops/arsenal.webp?v=3508")}
 #panel .ue-bar>.uc-link{justify-self:start;max-width:17cqw}
 .ue-piece:before,.ue-piece:after{position:absolute;pointer-events:none;z-index:1}
 .ue-stock[aria-pressed=true] .ue-piece:before{

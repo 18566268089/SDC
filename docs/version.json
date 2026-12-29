@@ -1,19 +1,19 @@
 {
   "channel": "beta",
-  "version": "0.35.0-beta.7",
-  "build": 3507,
-  "time": "2026-12-29T11:23:43.284Z",
-  "notes": "重做营地四家商铺。绫的货架与估价柜台、墨尘的珍藏阁、薇拉的炼金室、鸦羽的黑市，支持货架选物与背包逐组勾选",
+  "version": "0.35.0-beta.8",
+  "build": 3508,
+  "time": "2026-12-29T14:19:45.890Z",
+  "notes": "四家商铺换上原生像素画面。重绘杂货铺、珍藏阁、炼金室和黑市的五个场景与 68 个图标，统一选中框、金币和交易按钮。",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "47da884bd2fac840b021ae74aeb5867bc347079685b0952d2e868af479a9fa7b",
+      "sha256": "feff79bcaf2935fdb43d0396465c972cf7d76d578d8781f4615fc6d2a9fdf2ac",
       "size": 1418401
     },
     {
       "path": "platform.js",
-      "sha256": "40504f7a9e318d351718b1b45aa66873be5cabf6f89f6674dca28302c99861b0",
+      "sha256": "59b6d70a660ff88fb0a9d364bb694d37f482485fa1986dce9094f724fc9ed57f",
       "size": 13939
     },
     {
@@ -158,13 +158,13 @@
     },
     {
       "path": "u2-trade.js",
-      "sha256": "0088deaccfaad7dc35b0d4495042896e79bc12cca6f5c9d83b69774ce9038ebd",
-      "size": 11794
+      "sha256": "46b7c6a3e1d3296d8d25c6187db59954c4ec5101ecd7e335f6b13df006929edd",
+      "size": 11980
     },
     {
       "path": "u2-trade.css",
-      "sha256": "468575f3a57e678a5ac0f71597820c13672760e80203da7625ac6295ecf9ea33",
-      "size": 9409
+      "sha256": "463bbb0de754dfb67f1d3b0ba2e1585ad35f737313289d0ffb3c1a8f575ce332",
+      "size": 10061
     },
     {
       "path": "u2-merchant.js",
@@ -173,8 +173,8 @@
     },
     {
       "path": "u2-merchant.css",
-      "sha256": "0ba315e8fdd2c469d9127e9953879556c3c781c1823ffb0c821375f9ecc0acf0",
-      "size": 10022
+      "sha256": "e5b4d5376956bd1699b21c00a3b32b8177f9d9b49cedac9b7fbed881970e7e87",
+      "size": 9740
     },
     {
       "path": "u2-supply.js",
@@ -183,8 +183,8 @@
     },
     {
       "path": "u2-supply.css",
-      "sha256": "ae6c95119af0e769c797357746f2c01c8c2a24584b39826cb43790a8df90a13b",
-      "size": 5872
+      "sha256": "a11980fe2a29419a9f19ceb0f2266c8e8355db7be6627010ff3b20977d38b003",
+      "size": 5449
     },
     {
       "path": "u2-curio.js",
@@ -193,8 +193,8 @@
     },
     {
       "path": "u2-curio.css",
-      "sha256": "7079755ef56416e025016a7dced0d333c2ce5be363d020005f38405224c4de7a",
-      "size": 5969
+      "sha256": "4171f8e3f8217d937c9ef45f7df1dfa80d4c368c4a821273e10bdfa6853984b5",
+      "size": 5657
     },
     {
       "path": "config.json",
@@ -478,48 +478,48 @@
     },
     {
       "path": "assets/shops/buy.webp",
-      "sha256": "184d6b4a01c600ee0a2a18ed273c05df6caae286442eb8f8ad65a78e4fe99619",
-      "size": 207464
+      "sha256": "834b4e54660f13a0e56452d3790b550fcf560905b9525ea26a98ae4e15c51a10",
+      "size": 1042
     },
     {
       "path": "assets/shops/sell.webp",
-      "sha256": "a0acec8da33ddda2e7aa1ff4bf4051ffe1c60e6705a9e52a380cf7f2f0de1b5c",
-      "size": 238720
+      "sha256": "c5578919f9f8393f4cae6def2bba3fd2e5b2188eaca0c19ae8ef38b3f90b99cc",
+      "size": 1130
     },
     {
       "path": "assets/shops/alchemy.webp",
-      "sha256": "5599564ed6e151bd9d82bf0942a4442fa4eb807132510d21600d99fe6ed54c1c",
-      "size": 253090
+      "sha256": "bf629cb866c33fee71c427174f38ed3d8d873f2b66e5e1ccb1aa63b9a9a96ded",
+      "size": 1778
     },
     {
       "path": "assets/shops/curio.webp",
-      "sha256": "9fefb9301a4bdf190e91475bd93bd585912c3bd1d88bfa840cdebae0b882b29f",
-      "size": 279184
+      "sha256": "dad6011a12e6d9d8dad9eeced94ae55404223ec651e5fb51f728e25cdbd0cf99",
+      "size": 1366
     },
     {
       "path": "assets/shops/raven.webp",
-      "sha256": "fd137d582ad67160fe3076dcb18767a73a5e267f08b7c4186147f3a786839b57",
-      "size": 247602
+      "sha256": "b96f77c75b06cc96e7416b135fba1704b15355ef2a5f81e6f983eda86674514e",
+      "size": 1294
     },
     {
       "path": "assets/shops/wares.webp",
-      "sha256": "f2ef8c3eccabad1ee883a36ed5529c40f0c505bab51349f216c4f250405722cc",
-      "size": 426500
+      "sha256": "af0a64dcdb2dfc99e8471581569050c9b1782d49e2a1d531d9268e5c9e1141d1",
+      "size": 1502
     },
     {
       "path": "assets/shops/relics.webp",
-      "sha256": "150ecede288490d1ffcef8ca846d71fe8db6d0dd28639bb0fd43c26313077f3b",
-      "size": 514518
+      "sha256": "a1e09235641f1d2ce2ff0d9389ae8b2a65bbdee2de06f33c607ef230d19edc14",
+      "size": 1814
     },
     {
       "path": "assets/shops/equipment.webp",
-      "sha256": "b56fa32a2dfbfbdaf872a4f0d83c75fdc7b00b8d489143385ac18234dfe45127",
-      "size": 518278
+      "sha256": "521fa654b62fed4394c8fb2418193f2c3b6724e98a7c335eb21ac4f5ddf3dab7",
+      "size": 1502
     },
     {
       "path": "assets/shops/arsenal.webp",
-      "sha256": "653f9079a1f5bd7ee465ede00bee5f361be93bfa7543f800d65969ba2aa4c8eb",
-      "size": 484706
+      "sha256": "62078fe043ae726f3400579dd15a59dbe1bc527c631591a68e36a57babc89a3d",
+      "size": 1536
     }
   ]
 }
