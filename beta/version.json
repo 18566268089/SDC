@@ -1,30 +1,30 @@
 {
   "channel": "beta",
-  "version": "0.35.0-beta.15",
-  "build": 3515,
-  "time": "2026-12-29T17:11:43.428Z",
-  "notes": "重构暂停与设置，分开音画、改键、触控布局和存档管理。支持手柄调音、触控按键预览，明确本页停写与结算重试的区别。测试版仅本地存档。",
+  "version": "0.35.0-beta.16",
+  "build": 3516,
+  "time": "2026-12-29T17:44:17.244Z",
+  "notes": "存档管理支持并排核对本机、导入文件和备份，区分云端上传与读取。版本与渠道新增更新记录及切换提示。测试版继续仅本地存档。",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "cac2913cc44010518beaf803480ec062a5949c27eecb222dc12c671a86df8cf2",
-      "size": 1372355
+      "sha256": "444d3b5fc144c88aa90cf7cc88da13c0de1d7b618761e54590710876453f025f",
+      "size": 1368552
     },
     {
       "path": "platform.js",
-      "sha256": "a73072a66d0e51e5a1752806f7f94778605259f1bdc08657a59bfdb3c773a6df",
-      "size": 14109
+      "sha256": "b831b49afc7a043593d616414b9bf81c6795253bfb6ce071d7d4f1e17917059e",
+      "size": 14792
     },
     {
       "path": "cloud.js",
-      "sha256": "fa080c4d20d7cbb23f1568fa58416813551e7888b7daab22df340eabb2545861",
-      "size": 42613
+      "sha256": "7ac824946996b6686d5f2d3dd8e5f463030eb8b74ecd7e3861da6cbd644183f2",
+      "size": 45234
     },
     {
       "path": "cloud.css",
-      "sha256": "023a892e82b2815d279392e41134b0e9f772eadcb52600c88270edd2d2e983ac",
-      "size": 3698
+      "sha256": "bb3ec48cf9feb9570db64ccbb972aa5c832109ef66ea0d99f17414a28144d66e",
+      "size": 2809
     },
     {
       "path": "u2-base.js",
@@ -288,13 +288,13 @@
     },
     {
       "path": "u2-pause.js",
-      "sha256": "ba07acdbf427cce029a6bb6ce268e730ed09f260f1d165c9b1b48c500fc87826",
-      "size": 15561
+      "sha256": "2d325ee47b884d0394d7790fd057ff1776d7390a6b45c329b75acc57fee0fdde",
+      "size": 15449
     },
     {
       "path": "u2-pause.css",
-      "sha256": "1ec5e44200e2df1d2d7db07b87f226e5b4b8df6abfefad729701c5f55b1b4842",
-      "size": 8483
+      "sha256": "66faea8a871cfa38cbc612b52841107a46db7064b1d43114e685b8d5dbce5292",
+      "size": 8072
     },
     {
       "path": "u2-layout.js",
@@ -305,6 +305,16 @@
       "path": "u2-layout.css",
       "sha256": "5b90dfedea36448a600e235ff4f779c9a1f4f9b5bc600218b655f252a3da3dd5",
       "size": 5062
+    },
+    {
+      "path": "u2-system.js",
+      "sha256": "edda8f60ba80720b78e5a89a081b9268fce2ffdf29c11447c8b33aa92f5152f6",
+      "size": 11550
+    },
+    {
+      "path": "u2-system.css",
+      "sha256": "cd5c6124261a82d3021480b38192991c495b80288c46d7ee678214131ec43f52",
+      "size": 6225
     },
     {
       "path": "u2-recovery.css",
