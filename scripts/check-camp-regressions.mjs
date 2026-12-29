@@ -67,6 +67,7 @@ try{
    check(saveError&&read()===previous&&saveTime===before&&!el('panel').textContent.includes('进度已保存'),'写入失败仍显示成功或覆盖旧档')
   }finally{Storage.prototype.setItem=setItem}
   write();click('back');startExpedition();el('pause').click();click('pview-settings');
+  click('uk-storage');
   check(!buttonFor('save')&&buttonFor('export')&&!buttonFor('export').disabled,'设置页的存档操作有误');
   click('pview-root');write();
   localStorage.setItem(BACKUP_KEY,read());
@@ -74,10 +75,11 @@ try{
    fresh();enter();el('pause').click();
    const raw=read(),time=saveTime;
    for(const settings of [false,true]){
-    if(settings)click('pview-settings');
+    if(settings){click('pview-settings');click('uk-storage')}
     const save=buttonFor('save');
     check((settings?!save:save?.disabled)&&el('panel').textContent.includes('无法保存'),enter.name+' 未禁用保存或未说明原因');
-    check(buttonFor('cloud').disabled&&(!settings||['export','import','undo'].every(k=>buttonFor(k).disabled)),'特殊挑战仍可生成无效存档或备份');
+    check((LOCAL_ONLY_SAVES?!buttonFor('cloud'):buttonFor('cloud')?.disabled)&&
+     (!settings||['export','import','undo'].every(k=>buttonFor(k).disabled)),'特殊挑战仍可生成无效存档或备份');
     if(save)save.click();
     check(saveGame()===false&&read()===raw&&saveTime===time&&!el('panel').textContent.includes('进度已保存'),enter.name+' 误写存档或误报成功')
    }

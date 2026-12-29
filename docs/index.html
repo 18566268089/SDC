@@ -518,8 +518,6 @@ html[data-channel=beta] #game::before{content:'测试版';position:absolute;bott
 .gmSheet div:nth-child(4n){border-right:0}.gmSheet b{color:#ffdea5;font-variant-numeric:tabular-nums}
 .gmSheet small{display:block}.gmXP input{font-variant-numeric:tabular-nums}
 .gmWList+small{margin-top:.6em;display:block}.gmBranch span,.gmBranch small{display:block}
-.pauseFooterBar [data-do="gmconsole"]{color:#f3ca97}
-@media(pointer:coarse){.pauseFooterBar .btn[data-do="gmconsole"]{font-size:max(10px,1.15cqw);padding-inline:.9em}}
 .bestiaryGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:.65cqw;text-align:left;margin:.6cqw 0}
 .bestiaryCard{background:#13101c;border:1px solid #4e3b38;padding:.55cqw .7cqw;line-height:1.48;font-size:.92cqw;color:#c9b8ac}
 .bestiaryCard.seen{border-color:#9e774e;background:#1e1726}
@@ -639,13 +637,6 @@ html[data-channel=beta] #game::before{content:'测试版';position:absolute;bott
 @keyframes prise{from{opacity:.2;transform:scale(.87)}}
 @keyframes relicShow{from{opacity:0;transform:scale(.1) translateY(6cqw) rotate(-17deg)}}
 @keyframes hoverRelic{50%{transform:translateY(-.55cqw)}}
-#panel.controlsPane{width:64cqw;padding:1.58cqw 2.3cqw 1.74cqw}
-.bindingList{display:grid;grid-template-columns:repeat(3,1fr);gap:.46cqw .75cqw}
-.bindRow{background:#171321;border:1px solid #62473d;text-align:left;display:flex;justify-content:space-between;align-items:center;padding:.51cqw .74cqw;min-height:2.93cqw}
-.bindRow:hover,.bindRow.listen{background:#4a2830;border-color:#ffc978}
-.bindRow kbd{color:#ffdc8f;font:bold 1.04cqw Arial;min-width:3cqw;display:block;text-align:center}
-.controlsPane .note{font-size:1cqw;margin:.77cqw 0 .2cqw}
-.restMenu>.btn{min-width:13cqw}
 #panel.gallery{width:77cqw;padding:1.55cqw 2.1cqw}
 /* C3-M7. The exhibit uses the gallery's normal modal, actions and save slot. */
 #veil #panel.heartBook{width:92cqw;height:min(49.5cqw,93cqh);padding:0;border:.2cqw solid #efa845;border-radius:0;box-shadow:0 0 0 .37cqw #2a0f20,0 0 0 .51cqw #b57238,0 1cqw 4cqw #050208bf;overflow:hidden;background:#140915}
@@ -1202,23 +1193,6 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
 /* Sculpted Gothic Plates & Ribbons */
 .gOrnament{height:1px;width:58%;margin:.45cqw auto .75cqw;background:linear-gradient(90deg,transparent,#c7985a 25%,#ffe6ad 50%,#c7985a 75%,transparent);position:relative}
 .gOrnament:after{content:"";position:absolute;left:50%;top:50%;width:.48cqw;height:.48cqw;background:#ffda8e;border:1px solid #4d2f18;transform:translate(-50%,-50%) rotate(45deg)}
-#panel.pauseRibbon{width:48cqw;background:radial-gradient(ellipse at 50% 35%,#22172df2,#0d0a16f7 72%);border-color:#b88d56;padding:1.8cqw 2.4cqw 1.4cqw}
-.pauseWhisper{display:flex;justify-content:center;align-items:center;gap:1cqw;font-size:.94cqw;color:#bfa99c;margin:.2cqw 0 .8cqw}
-.pauseWhisper b{color:#ffe09c}
-.ribbonStack{display:flex;flex-direction:column;gap:.45cqw;margin:.3cqw auto .9cqw;max-width:34cqw}
-.gRibbon{width:100%;padding:.68cqw 1.2cqw;text-align:center;font:bold 1.18cqw/1.25 Georgia,"SimSun",serif;letter-spacing:.22em;color:#f2dec0;background:linear-gradient(90deg,transparent,#181224e6 16%,#251b34f2 50%,#181224e6 84%,transparent);border-top:1px solid #c99a5c77;border-bottom:1px solid #c99a5c77;cursor:pointer;transition:filter .14s,border-color .14s,color .14s}
-.gRibbon:hover,.gRibbon.primary{background:linear-gradient(90deg,transparent,#6b2429e0 16%,#983530f2 50%,#6b2429e0 84%,transparent);border-color:#ffd786;color:#fff7dd}
-.gRibbon.danger{color:#ff9e8e}
-.gRibbon small{display:inline-block;letter-spacing:.05em;font:normal .84cqw/1 "Microsoft YaHei",sans-serif;color:#cbb5a2;margin-left:.5cqw}
-.pauseFooterBar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.45cqw .7cqw;padding-top:.65cqw;border-top:1px solid #59433d88;font-size:.86cqw;color:#9ad8b6}
-.pauseFooterBar .btn{min-width:0;margin:0;padding:.24cqw .68cqw;font-size:.86cqw}
-.settingsCols{display:grid;grid-template-columns:1fr 1fr;gap:.75cqw;text-align:left;margin:.6cqw 0 .8cqw}
-.settingsBlock{background:#120e1ce6;border:1px solid #59444c;padding:.7cqw .85cqw;display:flex;flex-direction:column;gap:.55cqw}
-.settingsBlock h3{margin:0;font:bold 1.05cqw Georgia,"SimSun",serif;color:#ffe09c;letter-spacing:.12em;border-bottom:1px solid #4a3846;padding-bottom:.3cqw}
-.settingsBlock .controls{margin:.15cqw 0;flex-wrap:wrap;justify-content:flex-start;font-size:.94cqw;gap:.45cqw}
-.settingsBlock .gfxControls{margin:.15cqw 0;justify-content:flex-start;font-size:.9cqw;padding:.38cqw .55cqw}
-.settingsBtns{display:grid;grid-template-columns:1fr 1fr;gap:.4cqw}
-.settingsBtns .btn{margin:0;min-width:0;padding:.42cqw .5cqw;font-size:.92cqw}
 /* 5-Domain Slim Camp Navigation */
 .campNavWrap{margin:-.45cqw 0 .65cqw}
 .campTabs{display:flex;justify-content:center;flex-wrap:nowrap;gap:.38cqw;margin:0;padding-bottom:.42cqw;border-bottom:1px solid #6b4f3a66}
@@ -1481,6 +1455,8 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
 <link rel="stylesheet" href="./u2-recovery.css?v=3514">
 <link rel="stylesheet" href="./u2-report.css?v=3514">
 <link rel="stylesheet" href="./u2-challenge.css?v=3514">
+<link rel="stylesheet" href="./u2-pause.css?v=3515">
+<link rel="stylesheet" href="./u2-layout.css?v=3515">
 </head>
 <body>
 <main id="game" aria-label="烬月城 守夜人">
@@ -1907,6 +1883,8 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
 <script src="./u2-dock.js?v=3514"></script>
 <script src="./u2-report.js?v=3514"></script>
 <script src="./u2-challenge.js?v=3514"></script>
+<script src="./u2-pause.js?v=3515"></script>
+<script src="./u2-layout.js?v=3515"></script>
 <script>
 'use strict';
 if(!window.sdcPlatform||window.sdcPlatform.channel!==document.documentElement.dataset.channel){
@@ -1919,7 +1897,8 @@ const missingUI=typeof U2UI==='undefined'||typeof U2Bag==='undefined'||typeof U2
  typeof U2Forge==='undefined'||typeof U2Temper==='undefined'||typeof U2Runes==='undefined'||typeof U2Craft==='undefined'||
  typeof U2Trade==='undefined'||typeof U2Merchant==='undefined'||typeof U2Curio==='undefined'||typeof U2Supply==='undefined'||typeof U2Codex==='undefined'||
  typeof U2Gate==='undefined'||typeof U2Orders==='undefined'||typeof U2Hud==='undefined'||typeof U2Search==='undefined'||typeof U2Field==='undefined'||
- typeof U2Dock==='undefined'||typeof U2Report==='undefined'||typeof U2Challenge==='undefined';
+ typeof U2Dock==='undefined'||typeof U2Report==='undefined'||typeof U2Challenge==='undefined'||
+ typeof U2Pause==='undefined'||typeof U2Layout==='undefined';
 if(missingUI||typeof Econ==='undefined'||typeof Econ.mercy!=='function'||Econ.enabled!==(window.sdcPlatform.channel==='beta')||
  window.sdcPlatform.economyVersion!==Number(Econ.enabled)||!window.__SDC_DATA__?.expedition?.expedition_rules||
  (Econ.enabled&&(!Econ.validate(window.__SDC_DATA__)||typeof ecoModeFor!=='function'||typeof economyTrade!=='function'))||
@@ -21293,24 +21272,6 @@ el('panel').addEventListener('click',e=>{
   renderAntiquary();document.querySelectorAll('.workList').forEach((v,i)=>v.scrollTop=offsets[i]||0)
  }
 });
-function helpPanel(){
- let rows=[
-  ['移动','W A S D','也可以使用方向键。疾跑消耗耐力。'],
-  ['轻击 / 重击','左键 / 右键','按住可连击，重击能打断普通敌人。'],
-  ['自动瞄准','J / K','键盘轻击 / 重击朝最近的敌人出招。'],
-  ['闪避 / 疾跑',keyName('Space')+' / Shift','移动时按空格翻滚，按住 Shift 疾跑。'],
-  ['防御','按住 C','受击前 0.22 秒内格挡，触发完美招架。'],
-  ['Q 槽技能','Q','位移/先手技能（可在营地技能书切换与升阶）。'],
-  ['E 槽技能','E','核心输出/战术技能（可在营地技能书切换与升阶）。'],
-  ['R 槽技能','R','终结大招技能（可在营地技能书切换与升阶）。'],
-  ['血瓶 / 背包','F / B','喝药回血，在背包换装或使用回城卷轴。'],
-  ['暂停 / 指南','Esc / H','暂停可投入天赋点、查看当局祝福。直接跨夜保留祝福，回营清空。'],
-  ['远征开箱',mobile?'点击交互':'G / 鼠标中键','战斗继续。点选物品放入背包或保险匣，也可拖放。'+(mobile?'点容量旁的箭头收展背包。':'T 拿取已发现，B / G 收展背包，拖动时按 R 转向，Esc 关闭。')+'移动、攻防或受击中断，保留进度。'],
-  ['手柄支持','Xbox / PS / 通用','左摇杆移动 · X轻击 Y重击 A闪避 B防御 · RB/LT/RT技能 · ↓交互 ↑血瓶 ←回城 →地面/闪光 · R3背包 · Back地图 · Start暂停。开箱时右摇杆选物，R3 确认，↓ 收展背包，→ 拿取已发现。普通背包中 A抓取/放置 X快捷 Y转向 RB切栏 LB查看属性 RT整理 B返回。']
- ];
- if(mobile){rows[0]=['移动','摇杆','向外推到底即可疾跑。'];rows[1]=['出招','右下角','按住攻击连续出招，技能自动瞄准。'];rows[3]=['闪避','闪避按钮','移动中翻滚，短暂无敌。']}
- return '<div class="sub">烬月城　 / 　守夜手册</div><h2>操作指南</h2><div class="grid">'+rows.map(([k,v,s])=>'<div><em>'+v+'</em>'+k+'<small>'+s+'</small></div>').join('')+'</div><small>G 交互 · Tab 地图 · V 回营 · X 闪光 · T 拿取已发现 · M 静音</small>'+button('返回战场','back',true)
-}
 const demoWeapons=playableWeapons();
 let demo={},dummy=null;
 function resetDummy(){
@@ -22222,7 +22183,7 @@ function panel(k,entry){
  if(modal==='github'&&k!=='github')window.sdcCloud?.github?.leave();
  if(recall&&!['pause','import','confirm','cloud','github','tree','respec','bless'].includes(k))breakRecall();
  if(k!=='import')incoming=null;
- U2Report.before(k);U2Codex.before(k);U2Gate.before(k);
+ U2Pause.before(k);U2Report.before(k);U2Codex.before(k);U2Gate.before(k);
  attributePage=null;
  if(exSearchState)exScanHide();
  window.U2Camp?.beforePanel(k);
@@ -22284,55 +22245,17 @@ function panel(k,entry){
  }else if(k==='abyssEnd'&&abyssResult){
   close=false;html=U2Challenge.end(abyssResult)
  }else if(k==='controls'){
-  html=bindMenu();el('panel').className='panel controlsPane'
+  close=false;html=U2Pause.controls()
  }else if(k==='cloud'||k==='github'){
   el('panel').classList.add('cloudPanel');
   html='<div class="sub">设置　 / 　存档管理</div><div class="cloudTabs" role="group" aria-label="云存档设置">'+
    button('邮箱云存档','cloud',k==='cloud',k==='cloud')+button('GitHub 云存档','github',k==='github',k==='github')+'</div><div id="cloudBody"></div>'
  }else if(k==='update'){
-  html=updatePanelHTML()
+  close=false;html=updatePanelHTML()
  }else if(k==='pause'){
-  const vi=window.sdcPlatform.getVersionInfo();
-  const verTag=' · '+channelName+' v'+gmEsc(vi.version)+(vi.source==='hot'?' (已热更)':'');
-  const updLabel=updateState.hasUpdate?'更新至 v'+gmEsc(updateState.remote.version):'版本与渠道';
-  const pts=available();
-  const suspended=saveSuspended(),saveHint=suspended?challengeSaveNote:'';
-  const saveButton=button('立即保存','save',false,suspended);
   if(gmTraining)html=trainingMenu();
   else if(pauseView==='codex'){U2Codex.render();return}
-  else if(pauseView==='settings'){
-   el('panel').className='panel restMenu';
-   html='<div class="sub">试 炼 设 置'+verTag+'</div><h2>音画、操控与卷宗</h2><div class="gOrnament"></div>'+
-    '<div class="settingsCols">'+
-     '<div class="settingsBlock"><h3>音律与画质</h3>'+soundMenu()+'<div class="settingsBtns">'+button(fullActive()?'退出全屏':'进入全屏','full')+button('操作指南','help')+'</div></div>'+
-     '<div class="settingsBlock"><h3>操控与存档管理</h3><div class="settingsBtns">'+
-      button('键位设置','controls')+button('触控布局','pad')+
-      (gmMode?button('GM 指令台','gmconsole'):button('导出存档','export',false,suspended)+button('导入存档','import',false,suspended)+(LOCAL_ONLY_SAVES?'':button('云存档设置','cloud',false,suspended)))+
-      button('版本与渠道','checkupdate',!!updateState.hasUpdate)+
-      (window.sdcPlatform?.isDesktop?button('存档目录','savesdir')+button('退出游戏','quitapp'):'')+
-     '</div><div class="archiveNote" style="margin-top:.2cqw"><span id="archiveMessage">'+(saveHint||(gmMode?'GM 独立存档 · 普通档管理已暂停':LOCAL_ONLY_SAVES?'测试版仅本地存档。换设备或清理数据前请先导出。':'兼容 v0.6 至 v0.'+SAVE_VERSION+' 存档。'))+'</span>'+(!gmMode&&backupExists()?button('恢复备份','undo',false,suspended):'')+'</div><div style="text-align:right">'+(gmMode?'':button('重置存档','confirm'))+'</div></div>'+
-    '</div>'+button('← 返回暂停','pview-root',true)
-  }else{
-   el('panel').className='panel pauseRibbon';
-   const lastAct=home
-    ?'<button type="button" class="gRibbon" data-do="camp">🔥　营 地 建 设<small>'+campRankTitle()+' · Lv.'+campTotalLevel()+'</small></button>'
-    :abyss||bossRush?U2Challenge.quit()
-    :finished?'<button type="button" class="gRibbon" data-do="nextnight">⚔　迎 战 下 一 夜<small>保留当局祝福</small></button>'
-    :'<button type="button" class="gRibbon danger" data-do="retreat" '+(recall||winDelay>0?'disabled':'')+'>'+(exActive()?'撤 离 方 式':'✕　撤 离 返 回 营 地')+'</button>';
-   html='<div class="sub">烬 月 城　·　守 夜 人'+verTag+'</div><h2>暂 歇 守 夜</h2><div class="gOrnament"></div>'+
-    '<div class="pauseWhisper"><span>首领 <b>'+slain+' / '+(route?.exMap?.bosses.length||4)+'</b></span><span>◆</span><span>斩敌 <b>'+kills+'</b></span><span>◆</span><span>耗时 <b>'+duration(elapsed)+'</b></span></div>'+
-    '<div class="ribbonStack">'+
-     '<button type="button" class="gRibbon primary" data-do="back">▶　继 续 守 夜</button>'+
-     '<button type="button" class="gRibbon" data-do="inventory">🎒　行 囊 整 备</button>'+
-     '<button type="button" class="gRibbon" data-do="attributes">✧　角 色 属 性'+(!mobile&&logicalKey('KeyI')==='KeyI'?'<small>I</small>':'')+'</button>'+
-     '<button type="button" class="gRibbon" data-do="tree">✦　星 盘 与 技 能'+(pts?'<small style="color:#ffd882">+'+pts+' 点</small>':!home?'<small>'+boonMeter()+'</small>':'')+'</button>'+
-     '<button type="button" class="gRibbon" data-do="pview-codex">📖　守 夜 典 籍<small>藏馆 · 成就 · 图鉴 · 战报</small></button>'+
-     '<button type="button" class="gRibbon" data-do="pview-settings">⚙　试 炼 设 置<small>音画 · 键位 · 触控 · 更新</small></button>'+
-     lastAct+
-    '</div>'+
-    '<div class="pauseFooterBar"><span id="saveText">'+saveStatus()+'</span>'+saveButton+(gmMode||LOCAL_ONLY_SAVES?'':button('云存档','cloud',false,suspended))+(GM_ENABLED?button(gmMode?'GM 指令台':'GM 测试','gmconsole'):'')+(window.sdcPlatform?.canUpdate&&updateState.hasUpdate?button(updLabel,'checkupdate',true):'')+(window.sdcPlatform?.isDesktop?button('退出游戏','quitapp'):'')+'</div>'+
-    '<div class="archiveNote" style="margin-top:.35cqw;font-size:.82cqw"><span id="archiveMessage">'+saveHint+'</span></div>'
-  }
+  else{close=false;html=U2Pause.show()}
  }else if(k==='rushWin'&&rushResult){
   close=false;html=U2Challenge.rush(rushResult)
  }else if(k==='import'&&incoming){
@@ -22344,7 +22267,7 @@ function panel(k,entry){
  }else if(k==='confirm'){
   html='<h2>清空本地存档？</h2><div class="note">仓库、扩容、珍藏馆、背包、穿戴和角色进度都将清空。无法撤销。</div>'+button('取消','pause',true)+button('清空并重新开始','reset')
  }
- else if(k==='help')html=keyText(helpPanel());
+ else if(k==='help'){close=false;html=U2Pause.help()}
  else if(k==='summary'&&lastRunSummary){
   const r=lastRunSummary,dead=r.result==='death';
   el('panel').className='panel summaryPanel';
@@ -22367,6 +22290,7 @@ function panel(k,entry){
   button('回到营地','home')+button('继续探索','roam')+button('迎战第 '+(cycle+1)+' 夜','continue',true)
  }
  el('panel').scrollTop=0;
+ if(['import','confirm','update'].includes(k)){close=false;el('panel').classList.add('uk-sheet')}
  el('panel').innerHTML=(close?'<button class="close" data-do="back" aria-label="关闭">×</button>':'')+html;
  if(k==='gate'||k==='abyssMenu'||k==='exOrders')U2Gate.after();
  if(k==='pause'){if(pauseView==='settings')updateSound();if(fittingWindow&&$('#panel [data-do=full]'))$('#panel [data-do=full]').textContent='退出铺满窗口'}
@@ -22378,7 +22302,7 @@ function panel(k,entry){
  if(k==='exDock'||k==='retreat'&&exActive())U2Dock.after(k);
  if(k==='chronicle'||k==='summary'&&lastRunSummary?.ex)U2Report.after();
  if(el('panel').classList.contains('uj'))U2Challenge.after();
- if(k==='pause'&&(abyss||bossRush)&&el('panel').classList.contains('pauseRibbon'))U2Challenge.pause();
+ if(el('panel').matches('.uk,.uk-sheet'))U2Pause.after();
  el('panel').querySelectorAll('[data-art]').forEach(v=>v.replaceWith(icon(v.dataset.art)));
  hud()
 }
@@ -22453,6 +22377,7 @@ function leavePanel(){
  }
  if(modal==='gallery')U2Codex.remember();
  const prevModal=modal;
+ if(modal==='pause')pauseView='root';
  U2Bag.close();
  cancelDrag();bagCursor.carry=null;batch=null;opened=null;selected=null;galleryPickKey=null;radarTime=0;
  el('panel').className='panel';
@@ -22477,6 +22402,7 @@ el('panel').onclick=e=>{
   return
  }
  let b=e.target.closest('[data-do]');if(!b||b.disabled)return;
+ if(U2Pause.command(b.dataset.do))return;
  if(U2Study.command(b.dataset.do))return;
  if(exPriestAction(b.dataset.do))return;
  if(U2Codex.command(b.dataset.do))return;
@@ -22736,10 +22662,6 @@ function updateKeys(){
  el('help').title=keyText('操作指南 H');el('help').setAttribute('aria-label',el('help').title);
  if(!mobile)el('hint').innerHTML=keyText(home?'<kbd>WASD</kbd> 移动　·　点击摊位或靠近按 <kbd>G</kbd> 交互':'<kbd>Tab</kbd> 查看行图　·　<kbd>B</kbd> 背包　·　<kbd>V</kbd> 回城')
 }
-function bindMenu(){
- return '<div class="sub">设置　 / 　键盘与鼠标</div><h2>键位设置</h2><div class="bindingList">'+Object.entries(keySlots).map(([k,title])=>'<button class="bindRow '+(waitingKey===k?'listen':'')+'" data-do="bind-'+k+'">'+title+'<kbd>'+(waitingKey===k?'按键…':keyName(k))+'</kbd></button>').join('')+'</div>'+
- '<div class="note">'+(bindMessage||'点选操作后按下新键，冲突时自动交换。Esc 取消录入。')+'<br>远征场景中，左键轻击、右键重击、中键交互。Esc 始终可用。</div>'+button('恢复默认','defaults')+(gmMode||LOCAL_ONLY_SAVES?'':button('GitHub 云存档','github'))+button('完成','pause',true)
-}
 function setLayout(action,phys){
  if(action){
   if(!canBind(phys)){bindMessage='请选择字母、数字、方向键、标点、Shift、空格或 Tab';panel('controls');return}
@@ -22764,7 +22686,15 @@ const bindings={Space:'roll',KeyC:'guard',KeyL:'guard',ShiftLeft:'run',ShiftRigh
 const motionKeys=['KeyW','KeyA','KeyS','KeyD','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'];
 document.addEventListener('keydown',e=>{
  if(!p)return; // Native disk restore can still be pending, including the Android back key.
+ if(modal==='pads'){
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(U2Layout.key(e)){e.preventDefault();return}
+  if(e.code==='Escape')closePads(false);
+  else if(e.code==='Enter'&&!e.target.closest('button,input'))closePads(true);
+  return
+ }
  if(modal==='update'){
+  if(U2Pause.key(e)){e.preventDefault();return}
   if(updateState.status!=='downloading'&&e.code==='Escape'){
    if(updateState.confirm){updateState.confirm=false;panel('update')}else panel('pause')
   }
@@ -22781,12 +22711,7 @@ document.addEventListener('keydown',e=>{
  }
  if(modal==='cloud'||modal==='github'){if(e.code==='Escape')panel('pause');return}
  if(e.ctrlKey||e.metaKey||e.altKey)return;
- if(modal==='pads'){
-  if(e.code==='Escape')closePads(false);
-  else if(e.code==='Enter'&&!e.target.closest('button,input'))closePads(true);
-  return
- }
- if(U2Challenge.key(e)||U2Report.key(e)||U2Dock.key(e)||U2Gate.key(e)||U2Field.key(e)||U2Codex.key(e)||U2Trade.key(e)||U2Forge.key(e)||U2Study.key(e)){e.preventDefault();return}
+ if(U2Pause.key(e)||U2Challenge.key(e)||U2Report.key(e)||U2Dock.key(e)||U2Gate.key(e)||U2Field.key(e)||U2Codex.key(e)||U2Trade.key(e)||U2Forge.key(e)||U2Study.key(e)){e.preventDefault();return}
  if(['tree','master','arsenal','bless','respec'].includes(modal)){
   if(e.code==='Escape')closeGrowthPanel();
   return
@@ -23066,7 +22991,7 @@ function choosePad(k){
  padFocus=k;
  el('showTouch').hidden=touchDevice();el('showTouch').setAttribute('aria-pressed',String(draftPads.preview));
  for(let i of padIds)padNode(i).classList.toggle('chosenPad',k===i);
- el('padItem').textContent=padRules[k][0];
+ el('padItem').textContent=skills.includes(k)?equippedSkill(k).name:padRules[k][0];
  el('padSize').value=draftPads.items[k]?.s||100;el('padZoom').value=el('padSize').value+'%';
  el('padAlpha').value=draftPads.alpha;el('padOpacity').value=draftPads.alpha+'%';
  el('padAdvice').textContent='拖动调位置 · 点选调大小'
@@ -23082,7 +23007,7 @@ function openPads(){
  modal='pads';resetInput();el('veil').hidden=true;el('panel').innerHTML='';
  stage.classList.add('touchPlay','padsOpen');el('layoutStudio').hidden=false;
  el('interact').hidden=false;el('interact').textContent='交互 · 拾取';
- draftPads=JSON.parse(JSON.stringify(padPrefs));redrawPads();choosePad('light')
+ draftPads=JSON.parse(JSON.stringify(padPrefs));redrawPads();choosePad('light');U2Layout.open()
 }
 function cancelPadDrag(){
  if(!padDrag)return;
@@ -23090,7 +23015,7 @@ function cancelPadDrag(){
  let node=padNode(k);node.classList.remove('movingPad');if(node.hasPointerCapture(id))node.releasePointerCapture(id)
 }
 function closePads(save){
- cancelPadDrag();
+ cancelPadDrag();U2Layout.close();
  let msg='';
  if(save){
   padPrefs=draftPads;mobile=touchDevice()||padPrefs.preview;
@@ -23268,7 +23193,8 @@ function saveStatus(){
 }
 function saveNotice(error=''){
  saveError=error;el('saveWarning').hidden=!error;el('saveWarning').textContent=error;
- if(el('saveText'))el('saveText').textContent=saveStatus()
+ if(el('saveText'))el('saveText').textContent=saveStatus();
+ if(el('ukNotice')||el('ukWarning'))U2Pause.notice()
 }
 function snapshot(){
  const data=home?parked:{enemies,chests,events,drops,stains,visited,position:{x:p.x,y:p.y}};
@@ -24993,7 +24919,7 @@ function pollGamepad(now){
    if(dKey!==gpState.dirKey){gpState.dirKey=dKey;gpState.dirNextAt=now+260;fireDir=true}
    else if(now>=gpState.dirNextAt){gpState.dirNextAt=now+(isBag()?110:145);fireDir=true}
   }else gpState.dirKey='';
-  if(U2Challenge.pad(just,fireDir,dx,dy)||U2Report.pad(just,fireDir,dx,dy)||U2Dock.pad(just,fireDir,dx,dy)||U2Gate.pad(just,fireDir,dx,dy)||U2Field.pad(just,fireDir,dx,dy)||U2Trade.pad(just,fireDir,dx,dy)||U2Forge.pad(just,fireDir,dx,dy)||U2Study.pad(just,fireDir,dx,dy)||U2Bag.active()&&U2Bag.pad(g,just,fireDir,dx,dy,now)){
+  if(U2Layout.pad(just,fireDir,dx,dy)||U2Pause.pad(just,fireDir,dx,dy)||U2Challenge.pad(just,fireDir,dx,dy)||U2Report.pad(just,fireDir,dx,dy)||U2Dock.pad(just,fireDir,dx,dy)||U2Gate.pad(just,fireDir,dx,dy)||U2Field.pad(just,fireDir,dx,dy)||U2Trade.pad(just,fireDir,dx,dy)||U2Forge.pad(just,fireDir,dx,dy)||U2Study.pad(just,fireDir,dx,dy)||U2Bag.active()&&U2Bag.pad(g,just,fireDir,dx,dy,now)){
    gpState.prev=cur;return
   }else if(modal==='inventory'&&just(4)&&!bagCursor.carry&&!drag&&!batch){
    openAttributes()
@@ -25139,7 +25065,7 @@ function updatePanelHTML(){
   body+='<br><small>'+(LOCAL_ONLY_SAVES?'测试版仅本地存档。':'本地和云存档分开保存，')+'测试进度无法导入正式版。'+reason+'</small>';
   btns+=button('切换到'+otherChannelName,'updSwitch',false,!!reason||busy)
  }
- return head+'<div class="note">'+body+'</div><div style="margin-top:.8cqw">'+btns+button('返回暂停','pause',false,s.status==='downloading')+'</div>'
+ return head+'<div class="note">'+body+'</div><div style="margin-top:.8cqw">'+btns+button(pauseView==='settings'?'返回设置':'返回暂停','pause',false,s.status==='downloading')+'</div>'
 }
 async function runUpdateCheck(silent=false){
  const pf=window.sdcPlatform,s=updateState;

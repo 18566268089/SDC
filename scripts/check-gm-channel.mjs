@@ -41,6 +41,7 @@ await isolated(async(page,origin)=>{
     forged.dataset.do='gmconsole';el('panel').append(forged);forged.click();
     ensure(!gmMode&&modal==='pause','stable accepted a stale GM menu');
     commandClick('pview-settings');
+    commandClick('uk-storage');
     ensure(!document.querySelector('[data-do="gmconsole"]')&&document.querySelector('[data-do="cloud"]'),'stable settings');
     const profile=()=>JSON.stringify([p.gold,p.hp,p.bag.length,localStorage.getItem(GM_SAVE_KEY)]);
     const before=profile();

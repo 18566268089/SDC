@@ -1,5 +1,6 @@
 // Run from the repository root with playwright-core available and Chrome or Edge installed.
 import {createRequire} from 'node:module';
+import {readFileSync} from 'node:fs';
 import {resolve,sep} from 'node:path';
 import {strict as assert} from 'node:assert';
 const {chromium}=createRequire(import.meta.url)('playwright-core');
@@ -15,6 +16,10 @@ try{
  await page.route('**/*',route=>{
   const url=new URL(route.request().url()),path=resolve(root,url.pathname.slice(1));
   if(url.origin!==origin||!path.startsWith(root+sep))return route.abort();
+  // Only the isolated desktop fixture exercises a delayed mock cloud response.
+  // The real beta and the touch fixture retain their local-only policy.
+  if(!touch&&url.pathname==='/platform.js')return route.fulfill({contentType:'application/javascript',
+   body:readFileSync(path,'utf8')+'\nwindow.sdcPlatform.localOnly=false;'});
   if(url.pathname==='/favicon.ico')return route.fulfill({status:204});
   return route.fulfill({path})
  });
@@ -53,7 +58,7 @@ try{
   };
   window.cloudEvents=[];
   const old=window.sdcCloud;
-  window.sdcCloud={...old,saved(data){cloudEvents.push(['save',gmMode,data.hero.bag.length]);old?.saved(data)},
+  window.sdcCloud={draw(){},...old,saved(data){cloudEvents.push(['save',gmMode,data.hero.bag.length]);old?.saved(data)},
    github:{...old?.github,suspend(){cloudEvents.push(['suspend',gmMode]);old?.github?.suspend()},resume(){cloudEvents.push(['resume',gmMode]);old?.github?.resume()}}};
   localStorage.setItem(BACKUP_KEY,'formal-backup');
   panel('gm');runGMCommand('mastery all 5');runGMCommand('god');

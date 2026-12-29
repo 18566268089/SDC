@@ -75,6 +75,8 @@ try{
  await button('pview-settings').click();
  await noCloud();
  assert.match(pause+await page.locator('#panel').innerText(),/仅本地存档/);
+ await button('uk-storage').click();
+ await noCloud();
  const [download]=await Promise.all([page.waitForEvent('download'),button('export').click()]);
  const raw=await readFile(await download.path());
  assert.equal(JSON.parse(raw).channel,'beta');

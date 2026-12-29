@@ -30,7 +30,7 @@ const U2Dock=(()=>{
  function head(title,context,back=''){
   return '<header class="ud-head"><h2><i></i>'+title+'</h2><span>'+context+' · 第 '+cycle+' 夜</span>'+
    '<b>'+art('crown')+'王印 '+trip.ex.seals+'</b>'+
-   (back?'<button type="button" class="u2-close" data-do="'+back+'">'+hint('Esc','B')+(back==='ex-reset'?'取消寄送':'继续探索')+'</button>':'')+'</header>'
+   (back?'<button type="button" class="u2-close" data-do="'+back+'">'+hint('Esc','B')+(back==='ex-reset'?'取消寄送':U2Pause.fromPause()?'返回暂停':'继续探索')+'</button>':'')+'</header>'
  }
  function preview(rows){
   let nav='',pages='';
@@ -142,6 +142,7 @@ const U2Dock=(()=>{
  }
  function action(cmd){
   if(!active())return false;
+  if(modal==='retreat'&&cmd==='back'&&U2Pause.fromPause()){back();return true}
   if(cmd.startsWith('ud-')){select(cmd);return true}
   if(modal==='exDock'){
    if(cmd.startsWith('ex-pick-')){
@@ -192,6 +193,7 @@ const U2Dock=(()=>{
  }
  function back(){
   if(modal==='exDock')exAction(exDock.shipping?'ex-reset':'ex-cancel');
+  else if(U2Pause.fromPause())panel('pause');
   else leavePanel()
  }
  function pad(just,fire,dx,dy){

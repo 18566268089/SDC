@@ -9,7 +9,7 @@
 }
 #ujProgress::first-line{color:var(--u-gold);font-size:max(14px,1.46 * var(--hu));font-weight:bold}
 #game.touchPlay #ujProgress{top:calc(var(--hud-top) + max(32px,4.65cqw))}
-#game:has(#veil:not([hidden]) #panel:is(.uj,.uj-pause)) :is(#weaponUnlock,#bossBanner,#comboHud){visibility:hidden}
+#game:has(#veil:not([hidden]) #panel.uj) :is(#weaponUnlock,#bossBanner,#comboHud){visibility:hidden}
 #veil #panel.uj{
  --gap:1.85cqw;--small:max(12px,1.04cqw);--pad:1cqw;
  display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:var(--pad);
@@ -90,19 +90,6 @@
 @media(hover:hover){
  #panel.uj button:not(:disabled):hover{color:#fff9df;border-color:var(--u-gold);filter:brightness(1.28)}
 }
-#veil #panel.uj-pause{width:52cqw;background:var(--u-base);border:1px solid #66575a}
-#panel.uj-pause .pauseWhisper{color:var(--u-gold);font:500 max(12px,1.14cqw) var(--u-face);font-variant-numeric:tabular-nums}
-#panel.uj-pause .ribbonStack{max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:.62cqw}
-#panel.uj-pause .gRibbon{
- background:#191625;border:1px solid var(--u-line);letter-spacing:normal;
- font:bold max(13px,1.32cqw)/1.34 var(--u-title);padding:.95cqw .25cqw
-}
-#panel.uj-pause .gRibbon:hover{border-color:var(--u-gold)}
-#panel.uj-pause .gRibbon.danger{grid-column:1/-1;background:#281822}
-#panel.uj-pause .gRibbon.primary{background:var(--u-button)}
-#panel.uj-pause .gRibbon small{font-size:max(11px,.95cqw);letter-spacing:normal}
-#panel.uj-pause .gRibbon.danger small{color:#ffb09d}
-#panel.uj-pause :is(.pauseFooterBar,.pauseFooterBar .btn,#archiveMessage){font-size:max(11px,1cqw)}
 @media(max-height:530px),(pointer:coarse),(max-width:930px){
  #veil #panel.uj{
   --small:max(11px,1.41cqw);--pad:.65cqw;--gap:1.45cqw;
@@ -124,10 +111,4 @@
  #panel.uj footer button{height:max(34px,5.15cqw);font-size:max(14px,2cqw)}
  #panel.uj header .u2-close{font-size:1em;padding-inline:1.45cqw}
  html[data-channel=beta] #game:has(#veil:not([hidden]) #panel.uj)::before{bottom:0;left:38.5%;padding:0 .25em;letter-spacing:normal}
- #veil #panel.uj-pause{width:83cqw;padding:1cqw 2cqw 1.6cqw;max-height:95cqh}
- #panel.uj-pause .gRibbon{padding:.46cqw .2cqw;min-height:max(32px,4.6cqw)}
- #panel.uj-pause .sub{font-size:max(10px,1.35cqw)}
- #panel.uj-pause h2{font-size:max(16px,2.55cqw);margin:0}
- #panel.uj-pause .gOrnament{display:none}
- #panel.uj-pause .pauseFooterBar .btn{min-height:25px}
 }
