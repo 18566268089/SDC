@@ -146,3 +146,63 @@
  #panel.uhf-reward .uhf-lines{font-size:1.55cqw}
  #panel.uhf-reward .uhf-foot{font-size:1.26cqw}
 }
+
+/* U2-X · classic expeditions only. Both grids stay at their real scale,
+   including partial pages. Detail text scrolls independently of the actions. */
+#veil #panel.uhf-chest{
+ --uhf-text:max(12px,1.22cqw);--uhf-fine:max(11px,1.1cqw);--uhf-btn:max(34px,3.55cqw);
+ --cell:min(4.1cqw,7.6cqh);width:92cqw;height:min(48cqw,92cqh)
+}
+#panel.uhf-chest .uhf-head>span{font-size:var(--uhf-fine)}
+#panel.uhf-chest .uhf-head>.purse{border:0;font:700 1.46cqw var(--u-title);padding:0}
+#veil #panel.uhf-chest .uhf-head .close{margin-left:0}
+#panel.uhf-chest .ux-columns{display:grid;flex:1;min-height:0;grid-template-columns:24cqw 35.8cqw minmax(0,1fr);gap:1.5cqw;padding:1cqw 1.65cqw 1.3cqw}
+#panel.uhf-chest section{display:flex;flex-direction:column;min-width:0;min-height:0;gap:.8cqw}
+#panel.uhf-chest section:not(:last-child){border-right:var(--uhf-rule);padding-right:1.5cqw}
+#panel.uhf-chest .ux-section{display:flex;align-items:center;justify-content:space-between;min-height:2.8cqw}
+#panel.uhf-chest .ux-section>span{display:flex;align-items:center;gap:1cqw;color:var(--u-gold);font-size:var(--uhf-fine)}
+#panel.uhf-chest .pageBar :is(b,button){font-size:var(--uhf-fine)}
+#panel.uhf-chest .pageBar button{min-width:max(28px,2.55cqw);min-height:max(26px,2.4cqw)}
+#panel.uhf-chest .ux-board{display:grid;place-items:center;flex:1;min-height:0}
+#panel.uhf-chest .board{border-color:#604854;background:#15111e;box-shadow:none}
+#panel.uhf-chest #chestGrid{--cell:min(4.35cqw,7.6cqh)}
+#panel.uhf-chest .tile.locked{background:#251f30;border:1px solid #675968;box-shadow:none}
+#panel.uhf-chest .tile.locked:before{content:"?";color:#a598a5;font:700 max(12px,1.55cqw) Georgia,serif}
+#panel.uhf-chest .tile.scanning{background:#32242c;border-color:var(--u-gold)}
+#panel.uhf-chest .tile.scanning:before{color:var(--u-gold)}
+#panel.uhf-chest #chestGrid .tile:not(.locked):hover:after{display:none}
+#panel.uhf-chest .ux-meter{font-size:var(--uhf-text);color:var(--u-gold);text-align:center}
+#panel.uhf-chest .scanBar{height:max(3px,.36cqw)}
+#panel.uhf-chest #scanFill{background:var(--u-gold);box-shadow:none}
+#panel.uhf-chest :is(.ops,.opsPrimary,.opsIcons){display:flex;flex:none;flex-wrap:nowrap;gap:.57cqw;margin:0}
+#panel.uhf-chest .opsIcons{margin-top:.57cqw}
+#veil #panel.uhf-chest .btn{padding:.24cqw .28cqw;flex:1}
+#veil #panel.uhf-chest .opsIcons .btn{font-size:var(--uhf-fine)}
+#veil #panel.uhf-chest .opsIcons [data-cmd=toSafe]{flex:1.35}
+#panel.uhf-chest .inspector{
+ flex:1;min-height:0;height:auto;touch-action:pan-y;gap:.48cqw!important;padding:.46cqw .55cqw!important;
+ background:radial-gradient(ellipse 74% 12cqw at 50% 0,#27192c,transparent);border:0;box-shadow:none
+}
+#panel.uhf-chest .inspector{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#876646 #15111e}
+#panel.uhf-chest .inspector>*{flex-shrink:0}
+#panel.uhf-chest .inspector :is(.caption,.flavor,.quiet,small){font-size:var(--uhf-fine);line-height:1.55;letter-spacing:0}
+#panel.uhf-chest .inspector b{font:700 1.53cqw/1.36 var(--u-title)}
+#veil #panel.uhf-chest .inspector>canvas:not(#tryOn){width:6.35cqw;height:6.35cqw;max-height:none;image-rendering:pixelated}
+#panel.uhf-chest .ux-fit{text-align:center;font-size:var(--uhf-fine)}
+#panel.uhf-chest .ux-fit:not(.uhf-risk){color:var(--u-cyan)}
+#panel.uhf-chest .uhf-foot{min-height:3.95cqw;line-height:1.38}
+#panel.uhf-chest #feedback{font-size:inherit;overflow-wrap:anywhere}
+#panel.uhf-chest .ux-guide{flex:none}
+@container (max-width:1000px) or (min-aspect-ratio:2/1){
+ #veil #panel.uhf-chest{width:98cqw;height:96cqh;--cell:min(4.33cqw,8cqh);--uhf-btn:max(32px,3.35cqw);--uhf-fine:max(11px,1.26cqw);--uhf-text:max(12px,1.44cqw)}
+ #panel.uhf-chest :is(.uhf-head,.uhf-foot){padding:.32cqw 1.3cqw;min-height:0}
+ #panel.uhf-chest .uhf-head h2{font-size:max(16px,2.14cqw)}
+ #panel.uhf-chest .uhf-head>.purse,#panel.uhf-chest :is(h3,.inspector b){font-size:max(14px,1.8cqw)}
+ #veil #panel.uhf-chest .uhf-head .close{font-size:max(12px,1.5cqw);min-height:32px}
+ #panel.uhf-chest .ux-columns{grid-template-columns:25cqw 37cqw minmax(0,1fr);gap:1.24cqw;padding:.56cqw 1cqw .82cqw}
+ #panel.uhf-chest section{gap:.5cqw}
+ #panel.uhf-chest section:not(:last-child){padding-right:1.24cqw}
+ #panel.uhf-chest #chestGrid{--cell:min(4.38cqw,8.1cqh)}
+ #panel.uhf-chest .uhf-foot{display:grid;grid-template-columns:1fr 1fr;gap:max(62px,6cqw);min-height:max(24px,3cqw)}
+ #panel.uhf-chest .ux-guide{text-align:right}
+}

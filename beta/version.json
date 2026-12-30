@@ -1,20 +1,20 @@
 {
   "channel": "beta",
-  "version": "0.35.0-beta.28",
-  "build": 3528,
-  "time": "2026-12-30T07:38:27.211Z",
-  "notes": "营地与战场的交互提示可与短消息同时显示。优化地面拾取、按键提示和快捷栏说明。测试服仅本地存档。",
+  "version": "0.35.0-beta.29",
+  "build": 3529,
+  "time": "2026-12-30T08:02:07.814Z",
+  "notes": "统一旧远征宝箱和尸骸搜索、历史保险、GM 指令台与训练暂停界面。测试服仅本地存档。",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "12d1d579189793c934143c093fba5c4f0e876c3feb0cae48deb50fdb1b35aaad",
-      "size": 1329530
+      "sha256": "0a311e7d3ccd69531a8a41cfac36aedcadc6a3a0e6c3a46f65289fe379e7c376",
+      "size": 1324680
     },
     {
       "path": "platform.js",
-      "sha256": "0f8dd700b745642e2b4832e6dd0b05cdd607492098c953cfb0f4a71be377ed9b",
-      "size": 15446
+      "sha256": "850ab9ba3933459bdb3bf9dc42af1b751a2461853eb172451691da27030c4923",
+      "size": 15377
     },
     {
       "path": "cloud.js",
@@ -248,13 +248,13 @@
     },
     {
       "path": "u2-field.js",
-      "sha256": "968dac907b88b40013a6b3af38b6d0699e15016033efe3076c26000bb12c2cbf",
-      "size": 16597
+      "sha256": "70e3d2dec15106f9db3df340457afae0488fc4fb3c2b70c9be250cfcec81dca0",
+      "size": 20339
     },
     {
       "path": "u2-field.css",
-      "sha256": "0f966226596901a574375b55508585c89c6392269397841e099d30e129e4af19",
-      "size": 11963
+      "sha256": "16890e2e7aae99da49038d65899f56ec96e46b1f95bcdbfd831af6da4635ca9a",
+      "size": 16400
     },
     {
       "path": "u2-dock.js",
@@ -352,6 +352,11 @@
       "size": 10558
     },
     {
+      "path": "u2-gm.css",
+      "sha256": "6c41fb4ae0e5fcb5a6448d3bbbc9ee28fbb8d1a9f06b75da5da8faea99bf67ad",
+      "size": 8990
+    },
+    {
       "path": "u2-bestiary.js",
       "sha256": "0a282bcb0f81a351ecd4c3f211c6f46ef87b1d6b5cc8e876a0540dc6b4b797b9",
       "size": 11649
@@ -368,13 +373,13 @@
     },
     {
       "path": "u2-strongbox.js",
-      "sha256": "139f3b5004a315cf6b8f053fab6b2f6e106a5309333d59e5a42add9af94020a1",
-      "size": 17134
+      "sha256": "d7ce7c4f8495f757f9473a73a4d3449333b7d297ccfa609142937216dcd283ec",
+      "size": 21016
     },
     {
       "path": "u2-strongbox.css",
-      "sha256": "5a64add834a3f959976503f1c0db84b436739d1133da91cd2646d640cc0c2c5a",
-      "size": 3699
+      "sha256": "e7b417b2ac466ac19872a5aa3baa54f18363a41ebf8bea109ade3f8bfad58e14",
+      "size": 4540
     },
     {
       "path": "assets/camp/strongbox.webp",
