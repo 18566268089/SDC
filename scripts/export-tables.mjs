@@ -298,6 +298,77 @@ export async function exportAllTables({tablesDir=TABLES_DIR,dataDir=DATA_DIR}={}
     }
   }
 
+  if (allSheets.has('expedition_rules')) {
+    const erows = allSheets.get('expedition_rules').rows;
+    const bySecCode = new Map(erows.map(r => [r.section + '.' + r.code, r.settings]));
+    const theaters = bySecCode.get('map.theaters');
+    const sizes = bySecCode.get('map.sizes');
+    if (Array.isArray(theaters)) {
+      const validForms = new Set(['river', 'lake', 'canyon', 'wild', 'dungeon']);
+      const coveredZones = new Set();
+      const coveredBosses = new Set();
+      const bossZones = new Set([0, 2, 6, 7]);
+      const tIds = new Set();
+      for (const th of theaters) {
+        const ctx = `[expedition_rules / map.theaters / ${th?.id}]`;
+        if (!th || typeof th.id !== 'string' || !th.name || tIds.has(th.id)) {
+          errors.push(`${ctx} 战区 id 缺失或重复`); continue;
+        }
+        tIds.add(th.id);
+        if (!sizes || !Object.hasOwn(sizes, th.size)) errors.push(`${ctx} size "${th.size}" 不在 map.sizes`);
+        if (!Array.isArray(th.bounds) || th.bounds.length !== 2 ||
+            !Number.isInteger(th.bounds[0]) || th.bounds[0] < 2640 || th.bounds[0] > 3840 ||
+            !Number.isInteger(th.bounds[1]) || th.bounds[1] < 1398 || th.bounds[1] > 1920) {
+          errors.push(`${ctx} bounds 须在 [2640..3840, 1398..1920]`);
+        }
+        if (!Array.isArray(th.stages) || th.stages.length !== 3 ||
+            !(th.stages[0] > 0 && th.stages[1] > th.stages[0] && th.stages[2] > th.stages[1])) {
+          errors.push(`${ctx} stages 须为 3 段严格递增正数`);
+        }
+        if (!th.formWeights || typeof th.formWeights !== 'object' || !Object.keys(th.formWeights).length ||
+            Object.entries(th.formWeights).some(([k, v]) => !validForms.has(k) || !(v > 0))) {
+          errors.push(`${ctx} formWeights 包含非法地貌或非正权重`);
+        }
+        for (const z of [...(th.coreZones || []), ...(th.poolZones || [])]) {
+          if (!Number.isInteger(z) || z < 0 || z > 8) errors.push(`${ctx} 非法地区索引 ${z}`);
+          else {
+            coveredZones.add(z);
+            if (bossZones.has(z)) coveredBosses.add(z);
+          }
+        }
+      }
+      if (theaters.length !== 5) errors.push(`[expedition_rules / map.theaters] 须定义 5 张战区地图，当前 ${theaters.length}`);
+      if (coveredZones.size !== 9) errors.push(`[expedition_rules / map.theaters] 战区并集须覆盖全部 9 境，当前仅 ${coveredZones.size}`);
+      if (coveredBosses.size !== 4) errors.push(`[expedition_rules / map.theaters] 战区并集须覆盖全部 4 位区域首领，当前仅 ${coveredBosses.size}`);
+    }
+    const dg = bySecCode.get('map.dungeon');
+    if (dg) {
+      if (!Array.isArray(dg.rooms) || dg.rooms[0] < 6 || dg.rooms[1] > 10 || dg.mainCorridor < 80 || dg.sideCorridor < 70 || dg.bossClearRadius < 150) {
+        errors.push('[expedition_rules / map.dungeon] 地宫房数/廊宽/首领区安全半径低于红线');
+      }
+    }
+    const bs = bySecCode.get('map.biomeScenery');
+    if (bs) {
+      if (!Array.isArray(bs.decals) || bs.decals.length !== 9 || !Array.isArray(bs.particles) || bs.particles.length !== 9) {
+        errors.push('[expedition_rules / map.biomeScenery] decals 与 particles 须恰好 9 境');
+      }
+    }
+    const ti = bySecCode.get('map.terrainInteract');
+    if (ti) {
+      if (!(ti.tallGrass?.alertMul >= 0.2 && ti.tallGrass?.alertMul <= 0.8) ||
+          !(ti.explosiveProp?.playerDmgCapPct > 0 && ti.explosiveProp?.playerDmgCapPct <= 0.08)) {
+        errors.push('[expedition_rules / map.terrainInteract] 高草减警或火盆防误伤参数越界');
+      }
+    }
+    const cs = bySecCode.get('search.containerStyles');
+    const sNames = bySecCode.get('search.names');
+    if (cs && sNames) {
+      for (const k of [...Object.keys(sNames), 'vault']) {
+        if (!cs[k] || !cs[k].shape) errors.push(`[expedition_rules / search.containerStyles] 缺少容器样式 "${k}"`);
+      }
+    }
+  }
+
   if (allSheets.has('enemy_spawn')) {
     const defMap = allSheets.has('enemy_def')
       ? new Map(allSheets.get('enemy_def').rows.map(r => [r.code, r]))

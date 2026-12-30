@@ -4,8 +4,8 @@
 function exPlotsInit(m,cfg){
  // Both the source table and saved layout inputs arrive here. Reject invalid
  // dimensions before iterating over wall samples or allocating art surfaces.
- const bounds={micro:[100,108,54,60],small:[130,156,80,100],medium:[218,270,94,104],
-  large:[304,340,96,104],special:[312,340,96,104]};
+ const bounds={micro:[100,108,54,60],small:[130,156,80,104],medium:[218,270,94,144],
+  large:[304,344,96,152],special:[312,368,96,164]};
  const validText=s=>typeof s==='string'&&s.length>0&&s.length<=16&&!/[<>]/.test(s);
  const nine=xs=>Array.isArray(xs)&&xs.length===9;
  if(!nine(cfg.types)||!cfg.types.every((v,z)=>Object.hasOwn(bounds,v)&&(z===7)===(v==='special'))||
@@ -44,11 +44,19 @@ function exPlotsInit(m,cfg){
   const [width,height]=cfg.plans[style],stream=exRiverStream(m.seed,820+z),flip=stream(100)<0?-1:1;
   const micro=style==='micro',special=style==='special',large=style==='large'||special;
   const variant=stream(100)<0?0:1;
-  const x=a.x+stream(Math.min(72,174-width/2)),y=a.y-(micro?75:40);
-  const left=x-width/2,right=x+width/2,top=y-height;
+  const wide=exMapW(m)>=3000;
+  const deepened=!micro&&height>=112&&(large||style==='medium');
+  const effW=wide||micro?width:Math.min(width,style==='special'?328:style==='large'?312:style==='medium'?220:136);
+  const rawH=wide||micro?height:Math.min(height,style==='special'||style==='large'?102:style==='medium'?98:84);
+  const drift=Math.max(0,Math.min(72,174-effW/2));
+  const x=a.x+(drift>0?stream(drift):0),y=a.y-(micro?75:40);
+  const left=x-effW/2,right=x+effW/2,top=micro?y-rawH:Math.max(MINY+14,y-rawH),effH=y-top;
   const entry=x+(style==='medium'?-43*flip:large?stream(14):0);
-  const hall=y-Math.floor(height/2),aisle=hall+(variant?7:-7);
-  const s={x,y,z,left,right,top,entry,tag,title,style,flip,variant,aisle,partitions:[],furniture:[]};
+  const hall=y-Math.floor(effH/2),aisle=hall+(variant?7:-7);
+  const sideGap=deepened?Math.max(30,Math.min(34,Math.floor(effH*.29))):0;
+  const sideY=deepened?Math.max(top+sideGap+14,Math.min(y-sideGap-14,y-Math.round(effH*.44))):aisle;
+  const sideDoor=deepened?{x:flip>0?right:left,y:sideY,side:flip,gap:sideGap}:null;
+  const s={x,y,z,left,right,top,entry,tag,title,style,flip,variant,aisle,sideDoor,partitions:[],furniture:[]};
   structures.push(s);
   function furniture(dx,dy,r,type){
    const o={x:x+dx,y:y+dy,type};
@@ -58,7 +66,10 @@ function exPlotsInit(m,cfg){
    for(const dx of [-29,0,29])cover(x+dx,y-18,21)
   }else{
    wall(left,top,right,top);
-   wall(left,top,left,y);wall(right,top,right,y);
+   if(sideDoor&&sideDoor.side<0){wall(left,top,left,sideDoor.y-sideDoor.gap);wall(left,sideDoor.y+sideDoor.gap,left,y)}
+   else wall(left,top,left,y);
+   if(sideDoor&&sideDoor.side>0){wall(right,top,right,sideDoor.y-sideDoor.gap);wall(right,sideDoor.y+sideDoor.gap,right,y)}
+   else wall(right,top,right,y);
    wall(left,y,entry-39,y);wall(entry+39,y,right,y);
    if(large||style==='medium'){
     const dividers=large?[-56,56]:[flip*14];
@@ -68,27 +79,36 @@ function exPlotsInit(m,cfg){
      wall(xx,top,xx,yy-29);wall(xx,yy+29,xx,y)
     }
     furniture(large?0:-flip*62,top-y+16,12,'rack');
-    if(large)furniture(-flip*130,-20,11,special?'urn':'barrel');
-    if(!special)furniture(flip*(large?130:83),variant?-18:top-y+17,12,'crate')
+    if(large)furniture(-flip*(wide&&special?140:130),-20,11,special?'urn':'barrel');
+    if(!special)furniture(flip*(large?(wide?134:130):wide?84:83),variant?-18:top-y+17,11,'crate')
    }else{
-    furniture(-flip*39,-55,12,z===6?'herbs':'bed');
-    furniture(-flip*39,-33,11,'end')
+    furniture(-flip*39,-Math.min(55,effH-24),12,z===6?'herbs':'bed');
+    furniture(-flip*39,-Math.min(33,Math.floor(effH*.4)),11,'end')
    }
   }
-  const goalX=micro?x:x+flip*(special?105:large?102:style==='medium'?59:30);
+  const goalX=micro?x:x+flip*(special?(wide?114:105):large?(wide?108:102):style==='medium'?(wide?66:59):30);
   const goalY=micro?y+35:style==='small'?hall:aisle;
   doors.push({x:entry,y:micro?goalY:y,z,tag});
+  if(sideDoor)doors.push({x:sideDoor.x,y:sideDoor.y,z,tag,side:true});
   sites.push({x:goalX,y:goalY,z,kind,size:kind==='medical'?3:rich?5:4,rich,danger,tag,title:cfg.sourceTitles[z]});
+  if(deepened){
+   const foyerKinds=['living','military','production','living','magic','living','medical','military','production'];
+   const foyerTitles=['门厅木柜','卫兵补给箱','前厅工具箱','守夜杂物柜','前厅书案','营帐粮箱','候诊药柜','侍卫军需箱','前厅矿料箱'];
+   const fx=style==='medium'?x-flip*(wide?74:68):x-flip*22;
+   const fy=style==='medium'?y-Math.min(34,Math.floor(effH*.34)):y-Math.min(52,Math.floor(effH*.36));
+   sites.push({x:fx,y:fy,z,kind:foyerKinds[z]||'living',size:3,rich:false,danger,tag:'foyer-'+z,title:foyerTitles[z]||'前厅储箱'})
+  }
   if(special){
    // A single loose object in the opposite wing. Discovery is derived from
    // position, so a replay can never duplicate the cache or reroll its contents.
-   const secret={x:x-105*flip,y:2*hall-aisle,z,kind:'loose',size:3,rich:false,
+   const secret={x:x-(wide?112:105)*flip,y:2*hall-aisle,z,kind:'loose',size:3,rich:false,
     danger,tag:'secret-7',title:cfg.secret.title};
    sites.push(secret);
    m.plots.secret={x:secret.x,y:secret.y,room:tag,radius:cfg.secret.radius,hint:cfg.secret.hint}
   }
   if(annexes.has(z)){
-   const side=a.x<1320?-1:1,rng=exRiverStream(m.seed,850+z);
+   const midX=Math.round(exMapW(m)/2);
+   const side=a.x<midX?-1:1,rng=exRiverStream(m.seed,850+z);
    const u=a.x+side*(285+rng(11)),v=a.y-77+rng(7);
    const damaged=(rng(32767)+32767)/65535<cfg.ruinChance;
    structures.push({x:u,y:v,z,tag:'annex-'+z,title:cfg.guestTitles[z],style:'annex',damaged});
@@ -296,6 +316,12 @@ const exPlotArt=(()=>{
    rect(i,-50,6,2+v*.5,'#406036');rect(i,-48,2,v,'#78a564')
   }
   if(z===8)for(const dx of [-r+26,r-26])crystal(dx,t+7,z,1.5);
+  if(s.sideDoor){
+   const sd=s.sideDoor,sx=sd.side>0?r:-r,sy=sd.y-s.y,d=sd.side;
+   rect(sx-4,sy-22,8,34,ink);rect(sx-2,sy-20,5,30,'#22131d');
+   beam(sx-5,sy-26,10,6);lantern(sx+d*9,sy-16,tones[z][2]);
+   line(sx+d*10,sy+2,sx+d*4,sy+2,light,2)
+  }
   threshold(door,0);gable(door,-49,Math.min(40,r*.52),z);plaque(door,-44,s.title)
  }
  function contents(s){
@@ -305,6 +331,11 @@ const exPlotArt=(()=>{
    local(u,v,1,()=>{
     switch(q.type){
      case 'bed':
+      if(z===3){
+       blocks(-16,-14,32,48,'#4f4b5e',false);rect(-12,-10,24,40,'#3b3849');
+       rect(-2,-4,4,24,'#939aa6');rect(-8,4,16,4,'#939aa6');
+       glow(0,-14,14,'#a1d493',.32);break
+      }
       rect(-15,-16,30,54,ink);rect(-13,-14,26,50,'#b98869');
       rect(-11,-13,22,10,'#ffdfaf');rect(-12,-2,24,34,tones[z][0]);
       for(let i=0;i<3;i++)rect(-12,19+3*i,24,1,i===1?gold:tones[z][1]);
@@ -312,13 +343,24 @@ const exPlotArt=(()=>{
      case 'herbs':
       blocks(-15,-12,30,42,timber,true);beam(-17,29,34,7);
       for(let i=0;i<5;i++)for(let d of [-1,1])line(0,i*7,12*d,i*7-13,i%2?'#4ebe75':'#c6d27f',3);
-      break;
+      glow(0,4,18,'#86f3b5',.28);break;
      case 'rack':
-      blocks(-26,-32,52,32,'#663631',true);
+      blocks(-26,-32,52,32,z===4?'#3d2e5c':z===2?'#4e3330':'#663631',z!==4&&z!==2);
       for(let j=0;j<=2;j++)beam(-27,-34+j*15,54,6);
-      for(let j=0;j<2;j++)for(let i=0;i<8;i++){
-       rect(-23+i*6,-28+j*15,4,9,i%2?tones[z][2]:'#ac7759');
-       rect(-23+i*6,-27+j*15,4,1,'#ffebb9')
+      if(z===1){
+       for(let i=0;i<5;i++){rect(-20+i*9,-30,2,26,'#b8c7d9');rect(-21+i*9,-32,4,4,'#e3efff')}
+       oval(0,-14,7,8,ink);oval(0,-14,5,6,'#9b323d');dot(0,-14,light)
+      }else if(z===2){
+       rect(-18,-14,36,10,'#2b2630');rect(-14,-22,28,8,'#565363');rect(-10,-24,20,3,'#8e90a4');
+       glow(0,-12,20,'#ff7224',.35)
+      }else if(z===4){
+       for(let j=0;j<2;j++)for(let i=0;i<7;i++)rect(-22+i*7,-28+j*15,5,10,i%2?'#5b74b8':'#8c62b5');
+       ring(0,-20,10,10,'#88cffb',0,TAU,1.5);glow(0,-20,20,'#88cffb',.35)
+      }else{
+       for(let j=0;j<2;j++)for(let i=0;i<8;i++){
+        rect(-23+i*6,-28+j*15,4,9,i%2?tones[z][2]:'#ac7759');
+        rect(-23+i*6,-27+j*15,4,1,'#ffebb9')
+       }
       }
       break;
      case 'barrel':
@@ -327,10 +369,12 @@ const exPlotArt=(()=>{
       oval(0,-22,10,4,ink);oval(0,-22,7,2,oak);break;
      case 'urn':
       oval(0,-13,10,13,ink);oval(0,-13,8,11,'#bd7337');
-      rect(-7,-27,14,5,ink);rect(-6,-26,12,2,light);rect(-9,-13,18,2,light);break;
+      rect(-7,-27,14,5,ink);rect(-6,-26,12,2,light);rect(-9,-13,18,2,light);
+      if(z===7)glow(0,-18,16,'#ffcb54',.26);break;
      case 'crate':
       blocks(-13,-20,26,21,timber,true);
       beam(-14,-23,28,6);beam(-14,-3,28,5);line(-11,-4,11,-17,oak,3);
+      if(z===8)crystal(0,-21,z,.65);
       break
     }
    })
@@ -341,7 +385,17 @@ const exPlotArt=(()=>{
   blocks(x-8,y-38,2*r+16,42,stone);
   beam(x-9,y-41,2*r+18,7);
   for(const u of [x,r]){
-   beam(u-4,y-38,8,38-y);lantern(u+(u<0?17:-17),y-21,tones[s.z][2])
+   const sd=s.sideDoor&&(u<0?s.sideDoor.side<0:s.sideDoor.side>0)?s.sideDoor:null;
+   if(sd){
+    const sy=sd.y-s.y,g=sd.gap;
+    beam(u-4,y-38,8,Math.max(8,sy-g-(y-38)));
+    beam(u-4,sy+g,8,Math.max(6,-(sy+g)));
+    blocks(u-7,sy-g-8,14,10,stone);blocks(u-7,sy+g-2,14,10,stone);
+    rect(u-3,sy-g+2,6,g*2-4,'#ffe2a040');
+    lantern(u+(u<0?15:-15),sy-g-6,tones[s.z][2])
+   }else{
+    beam(u-4,y-38,8,38-y);lantern(u+(u<0?17:-17),y-21,tones[s.z][2])
+   }
   }
   for(const part of s.partitions){
    const u=part.x-s.x,v=part.y-s.y;
@@ -422,17 +476,43 @@ const exPlotArt=(()=>{
   plaque(0,-61,s.title)
  }
  function ground(plots){
+  const floorTones=['#6e503d','#464a56','#483434','#3c4344','#4c4f69','#7c533c','#3d5244','#523c4e','#413152'];
+  const floorWood=[true,false,false,false,false,true,true,false,false];
   for(const s of plots.structures){
    const {x,y,z,style}=s;
    if(style==='annex'||style==='micro')continue;
-   const palace=style==='special'||style==='large';
-   blocks(s.left,s.top,s.right-s.left,y-s.top,palace?tones[z][3]:'#834737',!palace);
-   rect(s.left,s.top,s.right-s.left,9,'#0d081749');
-   if(palace){
-    rect(x-29,s.top+3,58,y-s.top-3,'#b38548');rect(x-26,s.top+3,52,y-s.top-3,'#731c36');
-    for(let d of [-1,1])rect(x+23*d,s.top+3,1,y-s.top-3,light)
+   const w=s.right-s.left,h=y-s.top,palace=style==='special'||style==='large';
+   // Front paved courtyard & half-open low courtyard border corners (non-blocking)
+   const cy0=y-2,ch=26,cl=s.left-22,cw=w+44;
+   rect(cl,cy0,cw,ch,'#16101e42');
+   for(let u=cl+4;u<cl+cw-10;u+=18)for(let v=cy0+3;v<cy0+ch-4;v+=9){
+    const tone=(u+v)%3?tones[z][3]:'#564b5a';
+    rect(u,v,15,7,'#1a142466');rect(u+1,v+1,13,5,tone+'88');rect(u+1,v+1,13,1,'#f2dec428')
    }
-   for(let i=0;i<3;i++)beam(s.entry-33-i*2,y-3+i*4,66+i*4,5)
+   for(const d of [-1,1]){
+    const px=d<0?cl+2:cl+cw-14;
+    rect(px,cy0+ch-6,12,5,'#2a2030');rect(px+1,cy0+ch-5,10,3,tones[z][3]);
+    rect(px+1,cy0+ch-5,10,1,tones[z][1]+'99')
+   }
+   // Distinct 9-zone indoor floor pattern
+   blocks(s.left,s.top,w,h,floorTones[z]||'#834737',!!floorWood[z]);
+   rect(s.left,s.top,w,9,'#0d081749');
+   if(z===0){rect(x-22,s.top+16,44,h-28,'#4f677d55');rect(x-19,s.top+18,38,h-32,'#8db6cc22')}
+   else if(z===1){rect(x-20,s.top+20,40,h-36,'#252933');for(let i=-16;i<=16;i+=8)rect(x+i,s.top+20,2,h-36,'#677285')}
+   else if(z===2){rect(x-6,s.top+12,12,h-22,'#2c1414');rect(x-3,s.top+14,6,h-26,'#d9531e88')}
+   else if(z===3){for(let i=-1;i<=1;i++)rect(x+i*28-8,s.top+18,16,h-34,'#2b333488')}
+   else if(z===4){ring(x,s.top+h/2,Math.min(34,h*.36),Math.min(26,h*.28),'#88cffb66',0,TAU,2);ring(x,s.top+h/2,14,10,'#e1aa5b88',0,TAU,1)}
+   else if(z===6){rect(x-18,s.top+16,36,h-28,'#2c4d3a77');rect(x-14,s.top+20,28,h-36,'#68b87833')}
+   else if(z===8){for(let i=-2;i<=2;i++)line(s.left+18+i*36,s.top+14,s.left+44+i*36,y-12,'#c07eff44',2)}
+   if(palace){
+    rect(x-29,s.top+3,58,h-3,'#b38548');rect(x-26,s.top+3,52,h-3,'#731c36');
+    for(let d of [-1,1])rect(x+23*d,s.top+3,1,h-3,light)
+   }
+   for(let i=0;i<3;i++)beam(s.entry-33-i*2,y-3+i*4,66+i*4,5);
+   if(s.sideDoor){
+    const sd=s.sideDoor,sx=sd.x,sy=sd.y,d=sd.side;
+    for(let i=0;i<3;i++)rect(sx+(d>0?i*5:-5-i*5),sy-18,5,36,'#3d282c'),rect(sx+(d>0?i*5+1:-4-i*5),sy-17,3,34,tones[z][1]+'77')
+   }
   }
  }
  return {ground,roof,inside,sill,camp,annex}
@@ -449,7 +529,7 @@ function exPlotProps(plots){
   if(s.style==='annex')build('annex',s.y,176,167);
   else if(s.style==='micro')build('camp',s.y,150,146);
   else{
-   const w=s.right-s.left+72,h=s.y-s.top+102;
+   const w=s.right-s.left+84,h=s.y-s.top+112;
    build('inside',s.top,w,h);build('sill',s.y,w,44);build('roof',s.y,w,h)
   }
  }

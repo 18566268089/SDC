@@ -94,6 +94,24 @@
 .ug-config .ug-line>span{color:var(--u-gold)}
 .ug-config .ug-trial{color:var(--u-cyan);min-height:2.45cqw}
 .ug-config .ug-trial[aria-pressed=true]{color:var(--u-gold)}
+.ug-theaters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.38cqw;margin:.46cqw 0}
+.ug-theaters .ug-tcard{display:flex;flex-direction:column;justify-content:center;gap:.12cqw;padding:.42cqw .65cqw;text-align:left;background:#1e1627;border:1px solid #49384a;min-height:4.2cqw;color:#e7dad0}
+.ug-theaters .ug-tcard:last-child:nth-child(odd){grid-column:1 / -1}
+.ug-theaters .ug-tcard b{font:700 1.24cqw/1.25 var(--u-title);color:#f4e3c8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ug-theaters .ug-tcard small{font-size:.94cqw;color:#b9aeb8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#panel.ug-gate .ug-theaters .ug-tcard[aria-pressed=true]{background:#412331;border-color:#d46874;box-shadow:inset .22cqw 0 #f2c06b}
+#panel.ug-gate .ug-theaters .ug-tcard[aria-pressed=true] b{color:var(--u-gold)}
+.ug-th-box{background:#181122;border:1px solid #4c3b4c;padding:.48cqw .7cqw;margin:.42cqw 0}
+.ug-th-head{display:flex;justify-content:space-between;align-items:center;gap:.5cqw;flex-wrap:wrap}
+.ug-th-head b{color:var(--u-gold);font-size:1.12cqw}
+.ug-th-head span{color:var(--u-cyan);font-size:.94cqw}
+#panel.ug-gate .ug-th-box p{margin:.24cqw 0 0;font-size:.96cqw;color:#d6cac3}
+.ug-ztags{display:flex;flex-wrap:wrap;gap:.28cqw;margin:.36cqw 0 .52cqw}
+.ug-ztags span{background:#1d1526;border:1px solid #443547;padding:.14cqw .42cqw;font-size:.92cqw;color:#e0d3c7;white-space:nowrap}
+.ug-ztags i{font-style:normal;color:var(--u-gold);margin-left:.26cqw}
+.ug-rec{width:100%;margin:.3cqw 0;padding:.42cqw .65cqw!important;min-height:2.9cqw;background:#193138;border:1px solid #59b3a8;color:#a8f7e4;text-align:left;font-size:1.02cqw}
+#panel.ug-gate .ug-formtip{margin:-.32cqw 0 -.2cqw;font-size:.98cqw;color:#d6c8bc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#panel.ug-gate .ug-th-brief{color:var(--u-cyan)!important;margin:.28cqw 0!important}
 .ug-config .ug-places{margin-bottom:.9cqw}
 .ug-places button{letter-spacing:0;white-space:nowrap}
 #panel.ug-gate .ug-config p,#panel.ug-gate .ug-config .mHint{margin-top:.52cqw}

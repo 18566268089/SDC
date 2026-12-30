@@ -62,8 +62,8 @@ function exLandBeacon(x,y,s){
 }
 function exLandCliffs(m){
  // Cut the rocks into the abyss itself so no decorative ledge hides a road.
- const random=exRiverStream(m.seed,314),gaps=m.bonus?[...m.passes,m.bonus]:m.passes;
- for(let y=137;y<MAXY;y+=8){
+ const random=exRiverStream(m.seed,314),gaps=m.bonus?[...m.passes,m.bonus]:m.passes,mMaxY=exMapMaxY(m);
+ for(let y=137;y<mMaxY;y+=8){
   const row=exLandBank(m.land,y);
   if(!row||gaps.some(q=>Math.abs(q.y-y)<=q.radius+14))continue;
   for(const side of [0,1]){
@@ -79,8 +79,9 @@ function exLandCliffs(m){
 function exLandMeadow(m){
  // Keep the regional ground colours visible through the grass. The road mask
  // is baked before the canvas, so grass never covers the fast path.
- const random=exRiverStream(m.seed,317);
- for(let y=142;y<MAXY+30;y+=17)for(let x=989;x<=1650;x+=18){
+ const random=exRiverStream(m.seed,317),mw=exMapW(m),mMaxY=exMapMaxY(m),sx=mw/2640;
+ const x0=Math.round(989*sx),x1=Math.round(mw-990*sx);
+ for(let y=142;y<mMaxY+30;y+=17)for(let x=x0;x<=x1;x+=18){
   const px=x+random(8),py=y+random(7);
   if(exTrialRoad(px,py)||random(2)<-1)continue;
   const shade=sin(px*.026+py*.019)+sin(py*.08)*.45;
@@ -152,6 +153,7 @@ function exLandPass(q){
  }
 }
 function exLandPaint(m){
+ if(m.form==='dungeon'&&typeof exDungeonPaint==='function')return exDungeonPaint(m);
  const names=m.input.landforms.passNames,b=m.bonus;
  if(m.form==='canyon')exLandCliffs(m);
  if(m.form==='wild')exLandMeadow(m);
@@ -185,12 +187,14 @@ function exCaravanDraw(b){
 // A camp brief always contains only the public connections. An island,
 // tunnel or caravan must not change either the roads or the rendered SVG.
 function exLandSketch(m,interactive=false){
+ if(m.form==='dungeon'&&typeof exDungeonSketch==='function')return exDungeonSketch(m,interactive);
  const r=exLandRoute(m),xy=a=>a.x+','+a.y,esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
  const names=m.input.landforms.passNames,land=m.land,cliff=m.form==='canyon',field=m.form==='wild';
  const label=(a,txt,dy,col,size)=>'<text x="'+a.x+'" y="'+(a.y+dy)+'" font-size="'+size+'" fill="'+col+'" stroke="#14111d" stroke-width="13" paint-order="stroke">'+esc(txt)+'</text>';
  const west=[],east=[];
- let d='<rect width="2640" height="1700" fill="'+(field?'#253631':'#201f29')+'"/>';
- for(let y=96;y<=1610;y+=12){
+ const mw=exMapW(m),mMaxY=exMapMaxY(m),svgH=mMaxY+147;
+ let d='<rect width="'+mw+'" height="'+svgH+'" fill="'+(field?'#253631':'#201f29')+'"/>';
+ for(let y=96;y<=mMaxY+57;y+=12){
   const bank=exLandBank(land,y);
   if(bank){west.push(bank[0]+','+y);east.push(bank[1]+','+y)}
  }
@@ -228,5 +232,5 @@ function exLandSketch(m,interactive=false){
  }
  for(const q of m.exits)d+='<path d="M'+xy(q)+' m0 -60 l60 60 -60 60 -60 -60Z" fill="#74f5d5"/>';
  const title=m.input.world.names[m.form]+' · '+m.passes.map(q=>names[q.kind]).join('、');
- return '<svg role="img" aria-label="'+esc(title).replaceAll('"','&quot;')+'" style="display:block;width:100%;height:24cqw" text-anchor="middle" font-weight="700" viewBox="-12 100 2664 1500">'+d+'</svg>'
+ return '<svg role="img" aria-label="'+esc(title).replaceAll('"','&quot;')+'" style="display:block;width:100%;height:24cqw" text-anchor="middle" font-weight="700" viewBox="-12 100 '+(mw+24)+' '+(mMaxY-53)+'">'+d+'</svg>'
 }

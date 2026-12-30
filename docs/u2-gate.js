@@ -92,10 +92,27 @@ const U2Gate=(()=>{
    title('深渊祭坛',camp.abyssAltar?'Lv. '+camp.abyssAltar:'未建设')+
    '<p>攻击 +'+pct(cb.abyssPower)+'　奖池 +'+pct(cb.abyssReward)+'</p>'
  }
+ const purposeTag={military:'军需',medical:'医疗',magic:'秘法',production:'工坊',living:'生活',treasure:'珍宝'};
+ function activeTheater(m){
+  if(!m||m.version!==3)return null;
+  return m.mapId?exTheater(m.mapId):null
+ }
+ function formName(m){
+  const cfg=exCfg('map');
+  if(m.form==='dungeon')return '纯室内地宫';
+  return cfg.world.names[m.form]||''
+ }
+ function formTip(m){
+  const cfg=exCfg('map');
+  if(m.form==='dungeon')return '7–9 座石室双环廊 · 塌方改道 · 钥匙密室与三色门灯导引';
+  return cfg.world.tips?.[m.form]||''
+ }
  function routeName(m){
   const cfg=exCfg('map');
   if(m.version===2)return cfg.layout.label;
-  return (m.sample?'样图 · ':'')+cfg.sizes[m.size].name+(m.version===3?' · '+cfg.world.names[m.form]:'')
+  const th=activeTheater(m);
+  if(th)return th.name+' · '+formName(m);
+  return (m.sample?'样图 · ':'')+cfg.sizes[m.size].name+(m.version===3?' · '+formName(m):'')
  }
  const entryName=m=>'入口 '+(m.entryIndex+1)+' · '+exMapSector(m.entries[m.entryIndex].z);
  const estimate=()=>M5_ENABLED&&Econ.active?exPriestEstimate():'';
@@ -106,29 +123,56 @@ const U2Gate=(()=>{
   if(gateTab==='rush')return title('阵亡无损','最快 · '+(chronicle.bestRushTime?duration(chronicle.bestRushTime):'暂无纪录'))+
    '<p class="ug-safe">连续击败四位首领领取通关奖励。中途退出无损，无通关奖励。</p><p>'+challengeSaveNote+'</p>';
   if(!m)return title('四首领撤离')+'<p class="ug-warn">阵亡损失随身装备和行囊。仓库与保险匣保留。</p>';
+  const th=activeTheater(m);
+  const thLine=th?'<p class="ug-th-brief"><b>'+th.featureTitle+'</b> · '+th.lootTags.join(' / ')+' · 约 '+th.durationLabel+'（'+Math.round(th.stages[1]/60)+'分血月）</p>':'';
   const loss=M5_ENABLED&&Econ.active?exRiskText('warning'):'阵亡保留离营穿戴和匣内物，丢失其他随身物与王印。';
-  return title(entryName(m),routeName(m))+restriction()+'<p class="ug-warn">'+loss+'</p>'+estimate()
+  return title(entryName(m),routeName(m))+thLine+restriction()+'<p class="ug-warn">'+loss+'</p>'+estimate()
  }
  function altarPage(m){
-  const part=gateTab==='abyss',rush=gateTab==='rush',hint=m?exMapTrackHint(m):'';
+  const part=gateTab==='abyss',rush=gateTab==='rush',hint=m?exMapTrackHint(m):'',th=activeTheater(m);
+  const planSub=th?(th.name+' · '+th.tag):(m?m.zones.length+' 区 · '+m.bosses.length+' 位首领':'');
   const actions=part?go('跃入深渊 · 第 '+abyssStartFloor+' 层','abyssStart'):rush?go('开启首领连战','bossrush'):
-   (m?btn('<b>规划远征 ›</b><small>'+m.zones.length+' 区 · '+m.bosses.length+' 位首领</small>','exmap-open','ug-plan-link')+orders(m):'')+
-   go('出发 · 九境远征','depart');
+   (m?btn('<b>选择战区与规划 ›</b><small>'+planSub+'</small>','exmap-open','ug-plan-link')+orders(m):'')+
+   go('出发 · '+(th?th.name:'九境远征'),'depart');
   return heading(false)+tabRow()+'<div class="ug-panels"><section class="ug-settings ug-scroll">'+(part?checkpoints():settings(m))+
    (hint?'<p class="ug-track">◎ '+hint+'</p>':'')+'</section><section class="ug-preview">'+banner()+'<div class="ug-read">'+preview(m)+
    '</div></section></div><footer class="ug-foot">'+actions+'</footer>'
  }
  function options(m){
-  const cfg=exCfg('map'),track=exMapTrack(),river=m.version===2;
+  const cfg=exCfg('map'),track=exMapTrack(),river=m.version===2,th=activeTheater(m);
+  const pickCode=exProfile?.cargo?.pick||'';
+  const orderZone=pickCode?exCargoZone(pickCode,m):null;
+  const theaters=exTheaters();
+  const theaterCards=theaters.length?title('选择远征战区','每次出征随机刷新地形')+
+   '<div class="ug-theaters">'+theaters.map(t=>{
+    const on=!river&&!m.sample&&m.mapId===t.id;
+    const allZ=[...t.coreZones,...t.poolZones];
+    const hasTrack=track?.eligible&&allZ.includes(track.z);
+    const hasOrder=orderZone!=null&&allZ.includes(orderZone);
+    const badges=(hasTrack?' ◎':'')+(hasOrder?' ◆':'');
+    return option('<b>'+t.name+badges+'</b><small>'+t.tag+' · '+t.lootTags.join('/')+'</small>',
+     'exmap-theater-'+t.id,on,'ug-tcard')
+   }).join('')+'</div>':'';
+  const thInfo=th&&!river?'<div class="ug-th-box"><div class="ug-th-head"><b>✦ '+th.featureTitle+'</b><span>'+th.indoorLabel+' · 约 '+th.durationLabel+'</span></div><p>'+th.featureDesc+'</p></div>':'';
+  const districtTags=!river?'<div class="ug-ztags">'+m.zones.map(z=>{
+   const [,kind]=cfg.districts[z]||['','living'];
+   return '<span>'+expedition.zones[z][0]+'<i>'+purposeTag[kind]+'</i></span>'
+  }).join('')+'</div>':'';
+  let recJump='';
+  if(!river&&track?.eligible&&!m.zones.includes(track.z)){
+   const rec=exTheaterForZone(track.z);
+   if(rec&&rec.id!==m.mapId)recJump=btn('◎ 切至推荐战区 · '+rec.name+'（含'+expedition.zones[track.z][0]+'）','exmap-theater-'+rec.id,'ug-rec');
+  }
   const sizes=Object.entries(cfg.sizes).map(([id,s])=>option(s.name+' · '+(s.zones[0]===s.zones[1]?s.zones[0]:s.zones.join('–'))+' 区',
-   'exmap-size-'+id,!river&&!m.sample&&m.size===id)).join('');
+   'exmap-size-'+id,!river&&!m.sample&&!th&&m.size===id)).join('');
   const zones=expedition.zones.map(([name],z)=>option(name+(track?.eligible&&z===track.z?' ◎':''),'exmap-prefer-'+z,m.prefer===z&&!m.sample)).join('');
   const sample=cfg.layout?.enabled?option('固定样图 · '+cfg.layout.label,'exmap-river',river,'ug-trial'):'';
-  const target=river?'<p>'+cfg.layout.trialDescription+'</p><p class="ug-warn">选择地图规模可切回随机地图。</p>':
+  const target=river?'<p>'+cfg.layout.trialDescription+'</p><p class="ug-warn">选择战区或地图规模可切回随机地图。</p>':
    title('指定地区','仅保证入图，入口需单独选')+'<div class="ug-places">'+
     option('自由探索','exmap-prefer-any',m.prefer===-1&&!m.sample)+zones+'</div>';
-  const intel=m.version===1&&cfg.world?.enabled?'<p>保留旧简报 · 选择规模启用随机地形。</p>':exIntelControls(m);
-  return title('地图规模',sample)+'<div class="ug-options">'+sizes+'</div>'+target+
+  const intel=m.version===1&&cfg.world?.enabled?'<p>保留旧简报 · 选择战区启用随机地形。</p>':exIntelControls(m);
+  return theaterCards+thInfo+districtTags+recJump+
+   title('自由规模 / 样图',sample)+'<div class="ug-options">'+sizes+'</div>'+target+
    (track?'<p class="ug-track">◎ '+exMapTrackHint(m)+'</p>':'')+intel+'<p>'+exMapCrowns()+'</p>'+restriction()+estimate()
  }
  function plan(m){
@@ -137,8 +181,12 @@ const U2Gate=(()=>{
    return option('<b>入口 '+(i+1)+'　'+exMapSector(q.z)+'</b><small><span>物资 '+intel.loot+'</span><span>守备 '+intel.risk+'</span></small>',
     'exmap-entry-'+i,i===m.entryIndex)
   }).join('');
+  const tip=m.version===3?formTip(m):'';
+  const stages=exMapStages(m);
+  const clockHint=stages?'血月 '+Math.round(stages[1]/60)+'分 / 永夜 '+Math.round(stages[2]/60)+'分':'';
   return heading(true)+'<div class="expeditionPlan"><section class="ug-chart">'+
    title(routeName(m),'<span class="ug-in">● 入口</span>　<span class="ug-safe">◆ 固定出口</span>　'+btn('放大地图','ugZoom','ug-zoom','aria-expanded="false"'))+
+   (tip?'<p class="ug-formtip">'+tip+(clockHint?'　·　'+clockHint:'')+'</p>':'')+
    '<div class="ug-sketch">'+exMapSketch(m)+'</div><div class="ug-entries">'+entries+'</div></section>'+
    '<section class="ug-config ug-scroll">'+options(m)+'</section></div><footer class="ug-foot">'+orders(m)+
    '<span class="ug-route">'+m.zones.length+' 区 · '+m.bosses.length+' 位首领</span>'+go('出发 · '+entryName(m),'depart')+'</footer>'

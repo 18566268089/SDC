@@ -61,11 +61,12 @@ function exTrialTerrain(r){
 }
 function exTrialRoad(x,y){return exTrialRoadMask?.[floor(y/bankSize)*landCols+floor(x/bankSize)]===1}
 function exTrialPreflight(m,{cols:stride,floorMap},publicOnly=false){
- const cols=Math.ceil(W/11),rows=Math.ceil((MAXY-MINY+1)/7),free=new Uint8Array(cols*rows);
+ const mw=m.version===3?exMapW(m):W,mMaxY=m.version===3?exMapMaxY(m):MAXY;
+ const cols=Math.ceil(mw/11),rows=Math.ceil((mMaxY-MINY+1)/7),free=new Uint8Array(cols*rows);
  const onLand=(x,y)=>dry(floorMap[floor(y/bankSize)*stride+floor(x/bankSize)]);
  for(let i=0;i<free.length;i++){
   const x=i%cols*11+5,y=MINY+floor(i/cols)*7+3;
-  free[i]=x>=21&&x<=W-21&&y<=MAXY&&(m.version===3?exLandLane(floorMap,stride,x,y):
+  free[i]=x>=21&&x<=mw-21&&y<=mMaxY&&(m.version===3?exLandLane(floorMap,stride,x,y,m):
    onLand(x,y)&&onLand(x-12,y)&&onLand(x+12,y)&&onLand(x,y-8)&&onLand(x,y+8))
  }
  const blockers=m.version===3?m.plots.walls.concat(m.land.walls||[]):m.mine.walls.concat(m.buildings.map(a=>({x:a.x,y:a.y-26,r:17})));
