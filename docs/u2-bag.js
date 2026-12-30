@@ -24,7 +24,8 @@ const U2Bag=(()=>{
   U2Vault.reset();U2Gear.reset()
  }
  function beforePanel(k){
-  if(active()&&(k==='inventory'||k==='vault')){
+  if(modal==='insure'&&k===U2Strongbox.source()&&U2Strongbox.active())return;
+  if(active()&&(k==='inventory'||k==='vault'||k==='insure'&&exEnabled())){
    pages={bagPage,vaultPage};
    saved[modal]={area:bagCursor.area,x:bagCursor.x,y:bagCursor.y,idx:bagCursor.idx,id:selected?.id};
    if(bagCursor.area==='bag')shared=saved[modal];
@@ -122,7 +123,7 @@ const U2Bag=(()=>{
  function safeHTML(){
   const rows=safeRows(),w=exCargoSafeWidth(),bank=modal==='vault';
   const price=safeUpgradeCost();
-  const expand=home&&!bank&&safe.level<1?cargoBtn(price?'扩容 · '+Econ.format(price)+' 金':'免费扩容','upgradeSafe',campGold()<price):
+  const expand=home&&!bank&&safe.level<1?cargoBtn(price?'扩容 · '+Econ.format(price)+' 金':'免费扩容',exEnabled()?'goInsure':'upgradeSafe',campGold()<price):
     home&&exEnabled()&&(bank||safe.level===1)?cargoBtn('巴顿'+(services.salvageMail?.length?' · 旧邮件 '+services.salvageMail.length:safe.level<2?' · 扩容':''),'goInsure'):
     home&&bank&&!exEnabled()&&(chronicle?.bossKills||services.salvageMail?.length||services.insuredIds?.length)?cargoBtn('投保与打捞','goInsure'):'';
   const title='保险匣 '+capacity(safe.items,w*rows);

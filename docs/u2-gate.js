@@ -15,7 +15,7 @@ const U2Gate=(()=>{
  const option=(html,action,on,cls='',attrs='')=>btn(html,action,cls,'aria-pressed="'+on+'" '+attrs);
  const summary=()=>worldTiers[worldTierChoice].short+' · '+modes[modeChoice].name;
  const current=()=>gateTab==='abyss'?'第 '+abyssStartFloor+' 层起点':summary();
- const backName=()=>source==='astrologer'?'返回占星师':source==='camp'?'返回建设':'返回营地';
+ const backName=()=>source==='insure'?'返回巴顿':source==='astrologer'?'返回占星师':source==='camp'?'返回建设':'返回营地';
  const heading=plan=>'<header class="ug-head"><h2><i aria-hidden="true"></i>'+(plan?'规划远征':'出征圣坛')+
   '</h2><span>'+current()+'</span>'+campNav()+btn((mobile&&!gpState.connected?'':'<kbd>'+(gpState.connected?'B':'Esc')+'</kbd>')+
    (plan?'返回圣坛':backName()),plan?'exmap-close':'back','u2-close')+'</header>';
@@ -36,12 +36,13 @@ const U2Gate=(()=>{
   focusCmd=(wasPad?gpState.focusEl:pane.contains(document.activeElement)?document.activeElement:null)?.dataset.do||'';
   if(modal!=='exOrders')scroll=pane.querySelector('.ug-scroll')?.scrollTop||0;
   if(next==='exOrders'){
-   if(modal!=='exOrders')U2Orders.enter();
+   if(modal!=='exOrders'&&modal!=='insure')U2Orders.enter();
    return
   }
   const resume=modal==='exOrders'&&exCargoFromGate;
   if(!altar(modal)&&!resume){
-   source=modal==='astrologer'||modal==='camp'?modal:'';
+   source=modal==='insure'&&U2Strongbox.source()!=='exOrders'?'insure':
+    modal==='astrologer'||modal==='camp'?modal:'';
    exMapPanel=false
   }
   if(modal==='insure')gateTab='expedition';
@@ -57,7 +58,7 @@ const U2Gate=(()=>{
   if(estimate){estimate.open=false;return}
   if(modal==='exOrders'){el('panel').querySelector('[data-do="exCargo-back"]')?.click();return}
   if(planning()){exMapCommand('exmap-close');return}
-  if(source)panel(source);else leavePanel()
+  if(source)panel(source,source==='insure'?'resume':undefined);else leavePanel()
  }
  function crowns(){
   if(worldTierChoice===worldTiers.length-1)return '';

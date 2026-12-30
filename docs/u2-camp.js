@@ -196,7 +196,7 @@ window.U2Camp=(()=>{
   const replay=k==='summary'&&(modal==='chronicle'||U2Report.reviewing());
   if(!home||!replay&&['pause','gm','summary','win','update'].includes(k))backTo='';
   // Priest → facilities → abyss preview still belongs to the same service visit.
-  if(['gate','abyssMenu'].includes(k)&&!['astrologer','camp','priest'].includes(backTo))backTo=''
+  if(['gate','abyssMenu'].includes(k)&&!['astrologer','camp','priest','insure'].includes(backTo))backTo=''
  }
  function resume(prev){
   if(active())hide();
@@ -223,7 +223,7 @@ window.U2Camp=(()=>{
  function keysInCamp(e){
   if(!home||!p||e.ctrlKey||e.altKey||e.metaKey)return;
   if(!active()){
-   if(backTo&&e.code==='Escape'&&(modal==='insure'||modal==='exOrders'&&backTo==='exOrders')){
+   if(backTo&&e.code==='Escape'&&(modal==='insure'&&!U2Strongbox.active()||modal==='exOrders'&&backTo==='exOrders')){
     e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)leavePanel()
    }
    return

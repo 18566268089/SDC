@@ -1402,6 +1402,7 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
 <link rel="stylesheet" href="./u2-failures.css?v=3520">
 <link rel="stylesheet" href="./u2-haven.css?v=3520">
 <link rel="stylesheet" href="./u2-omens.css?v=3520">
+<link rel="stylesheet" href="./u2-strongbox.css?v=3520">
 </head>
 <body>
 <main id="game" aria-label="烬月城 守夜人">
@@ -1836,6 +1837,7 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
 <script src="./u2-failures.js?v=3520"></script>
 <script src="./u2-haven.js?v=3520"></script>
 <script src="./u2-omens.js?v=3520"></script>
+<script src="./u2-strongbox.js?v=3520"></script>
 <script>
 'use strict';
 if(!window.sdcPlatform||window.sdcPlatform.channel!==document.documentElement.dataset.channel){
@@ -1850,7 +1852,7 @@ const missingUI=typeof U2UI==='undefined'||typeof U2Bag==='undefined'||typeof U2
  typeof U2Gate==='undefined'||typeof U2Orders==='undefined'||typeof U2Hud==='undefined'||typeof U2Search==='undefined'||typeof U2Field==='undefined'||
  typeof U2Dock==='undefined'||typeof U2Report==='undefined'||typeof U2Challenge==='undefined'||
  typeof U2Pause==='undefined'||typeof U2Layout==='undefined'||typeof U2System==='undefined'||typeof U2Failures==='undefined'||typeof U2Haven==='undefined'||
- typeof U2Omens==='undefined'||typeof U2Bestiary==='undefined'||typeof U2Specimens==='undefined';
+ typeof U2Strongbox==='undefined'||typeof U2Omens==='undefined'||typeof U2Bestiary==='undefined'||typeof U2Specimens==='undefined';
 if(missingUI||typeof Econ==='undefined'||typeof Econ.mercy!=='function'||Econ.enabled!==(window.sdcPlatform.channel==='beta')||
  window.sdcPlatform.economyVersion!==Number(Econ.enabled)||!window.__SDC_DATA__?.expedition?.expedition_rules||
  (Econ.enabled&&(!Econ.validate(window.__SDC_DATA__)||typeof ecoModeFor!=='function'||typeof economyTrade!=='function'))||
@@ -19601,7 +19603,7 @@ function vaultCommand(cmd){
   sound('pack');renderCargo();return
  }
  if(cmd==='goSalvage'){smithTab='salvage';bulkSalvageMode=bulkSalvageList('blue').length?'blue':'purple';panel('smith');return}
- if(cmd==='goInsure'){panel('insure');sound('pack');return}
+ if(cmd==='goInsure'){panel('insure',modal);sound('pack');return}
  let cost=Econ.gold(vaultRules.prices[vault.level]||0),o=selected,bank=vault.items.includes(o),ok=false;
  if(cmd==='upgradeVault'){
   if(!cost||!spend(cost))return;
@@ -20083,7 +20085,7 @@ function command(cmd){
   sound('pack');renderCargo();return
  }
  if(cmd==='goSalvage'){smithTab='salvage';bulkSalvageMode=bulkSalvageList('blue').length?'blue':'purple';panel('smith');return}
- if(cmd==='goInsure'){panel('insure');sound('pack');return}
+ if(cmd==='goInsure'){panel('insure',modal);sound('pack');return}
  if(cmd==='bag'){opened=null;panel('inventory');return}
  if(cmd==='purchase'||cmd==='expand'||cmd.startsWith('stock-')){shopCommand(cmd);return}
  if(cmd==='openExpandBag'&&home&&BH>=8&&BH<BAG_MAX_ROWS){openExpandContract('bag',modal);return}
@@ -21949,7 +21951,6 @@ function insureHTML(){
   return '<div class="npcCard active"><div><h4 style="color:'+itemColor(g)+'">'+itemName(g)+'</h4><p>'+gearStat(g)+' · 评分 '+gearScore(g)+'<br><small style="color:#8df2c4">已从地下城尸骸打捞回营</small></p></div>'+
    button('赎回取回 · '+Econ.format(fee)+' 金','insRedeem-'+idx,true,campGold()<fee)+'</div>'
  }).join(''):'<div class="note">尸骸打捞箱当前为空。</div>';
- if(exEnabled())return exCargoBarton(mailCards);
  return campNav()+'<div class="sub">王室军需官 · 巴顿 · 装备投保与尸骸打捞</div><h2>装备投保服务</h2><div class="gOrnament"></div>'+
   '<div class="note" style="margin:.1cqw 0 .45cqw">为穿戴中的神装支付 <b>15% 估值保费</b>：常规远征阵亡时不再遗失，而是由守夜斥候打捞回此处的打捞箱（支付 20% 打捞费取回）。</div>'+
   '<h3 style="text-align:left;font-size:1.02cqw;color:#ffe09c;margin:.3cqw 0">当前穿戴装备投保</h3><div class="npcGrid3">'+wornCards+'</div>'+
@@ -22015,6 +22016,7 @@ function panel(k,entry){
  if(modal==='github'&&k!=='github')window.sdcCloud?.github?.leave();
  if(recall&&!['pause','import','confirm','cloud','github','tree','respec','bless'].includes(k))breakRecall();
  if(k!=='import')incoming=null;
+ if(k==='insure'&&exEnabled())U2Strongbox.enter(entry);
  U2Omens.before(k);U2Haven.before(k);U2System.before(k);U2Pause.before(k);U2Report.before(k);U2Codex.before(k);U2Gate.before(k);
  attributePage=null;
  if(exSearchState)exScanHide();
@@ -22034,6 +22036,7 @@ function panel(k,entry){
  if(k==='smith'||k==='enchanter'){renderSmith();return}
  if(k==='alchemy'||k==='raven'){U2Trade.render(U2Supply.view());return}
  if(k==='master'||k==='tree'){U2Study.render();hud();return}
+ if(k==='insure'&&exEnabled()){U2Strongbox.show();return}
  if(k==='insure'){el('panel').className='panel gallery';el('panel').innerHTML='<button class="close" data-do="back">×</button>'+insureHTML();return}
  if(k==='archive'||k==='gallery'){U2Codex.render(entry);return}
  if(k==='bestiary'){U2Bestiary.render();return}
@@ -22220,7 +22223,7 @@ el('panel').onclick=e=>{
   return
  }
  let b=e.target.closest('[data-do]');if(!b||b.disabled)return;
- if(U2Omens.command(b.dataset.do)||U2Haven.command(b.dataset.do)||U2System.command(b.dataset.do)||U2Pause.command(b.dataset.do))return;
+ if(U2Strongbox.command(b.dataset.do)||U2Omens.command(b.dataset.do)||U2Haven.command(b.dataset.do)||U2System.command(b.dataset.do)||U2Pause.command(b.dataset.do))return;
  if(U2Study.command(b.dataset.do))return;
  if(exPriestAction(b.dataset.do))return;
  if(U2Codex.command(b.dataset.do))return;
@@ -22526,7 +22529,7 @@ document.addEventListener('keydown',e=>{
   e.preventDefault();panel('gm');return
  }
  if(e.ctrlKey||e.metaKey||e.altKey)return;
- if(U2Omens.key(e)||U2Haven.key(e)||U2Pause.key(e)||U2Challenge.key(e)||U2Report.key(e)||U2Dock.key(e)||U2Gate.key(e)||U2Field.key(e)||U2Codex.key(e)||U2Trade.key(e)||U2Forge.key(e)||U2Study.key(e)){e.preventDefault();return}
+ if(U2Strongbox.key(e)||U2Omens.key(e)||U2Haven.key(e)||U2Pause.key(e)||U2Challenge.key(e)||U2Report.key(e)||U2Dock.key(e)||U2Gate.key(e)||U2Field.key(e)||U2Codex.key(e)||U2Trade.key(e)||U2Forge.key(e)||U2Study.key(e)){e.preventDefault();return}
  if(['tree','master','arsenal','bless','respec'].includes(modal)){
   if(e.code==='Escape')closeGrowthPanel();
   return
@@ -24735,7 +24738,7 @@ function pollGamepad(now){
    if(dKey!==gpState.dirKey){gpState.dirKey=dKey;gpState.dirNextAt=now+260;fireDir=true}
    else if(now>=gpState.dirNextAt){gpState.dirNextAt=now+(isBag()?110:145);fireDir=true}
   }else gpState.dirKey='';
-  if(U2Bestiary.pad(just,fireDir,dx,dy)||U2Omens.pad(just,fireDir,dx,dy)||U2Haven.pad(just,fireDir,dx,dy)||U2System.pad(just,fireDir,dx,dy)||U2Layout.pad(just,fireDir,dx,dy)||U2Pause.pad(just,fireDir,dx,dy)||U2Challenge.pad(just,fireDir,dx,dy)||U2Report.pad(just,fireDir,dx,dy)||U2Dock.pad(just,fireDir,dx,dy)||U2Gate.pad(just,fireDir,dx,dy)||U2Field.pad(just,fireDir,dx,dy)||U2Trade.pad(just,fireDir,dx,dy)||U2Forge.pad(just,fireDir,dx,dy)||U2Study.pad(just,fireDir,dx,dy)||U2Bag.active()&&U2Bag.pad(g,just,fireDir,dx,dy,now)){
+  if(U2Strongbox.pad(just,fireDir,dx,dy)||U2Bestiary.pad(just,fireDir,dx,dy)||U2Omens.pad(just,fireDir,dx,dy)||U2Haven.pad(just,fireDir,dx,dy)||U2System.pad(just,fireDir,dx,dy)||U2Layout.pad(just,fireDir,dx,dy)||U2Pause.pad(just,fireDir,dx,dy)||U2Challenge.pad(just,fireDir,dx,dy)||U2Report.pad(just,fireDir,dx,dy)||U2Dock.pad(just,fireDir,dx,dy)||U2Gate.pad(just,fireDir,dx,dy)||U2Field.pad(just,fireDir,dx,dy)||U2Trade.pad(just,fireDir,dx,dy)||U2Forge.pad(just,fireDir,dx,dy)||U2Study.pad(just,fireDir,dx,dy)||U2Bag.active()&&U2Bag.pad(g,just,fireDir,dx,dy,now)){
    gpState.prev=cur;return
   }else if(modal==='inventory'&&just(4)&&!bagCursor.carry&&!drag&&!batch){
    openAttributes()
