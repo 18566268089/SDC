@@ -82,6 +82,18 @@ for(const touch of [true,false])await economyTest(async page=>{
    const labels=count===1?['行囊','待领']:count===9?['行囊5件','仓库10件','待领3件']:['武器·行囊','图纸·待领','武器与图纸·仓库'];
    for(const part of labels)assert.ok(destination.includes(part),destination);
    await fit(width,'#weaponUnlock','weapons '+count);
+   const conflict=await page.evaluate(()=>{
+    const box=el('weaponUnlock').getBoundingClientRect();
+    const zone=stage.getBoundingClientRect();
+    check(home&&!modal&&el('veil').hidden,'camp street');
+    const blocked=['place','waveNum','heroPanel'].filter(id=>{
+     const r=el(id).getBoundingClientRect();
+     return r.width>0&&r.height>0&&box.right>r.left&&box.left<r.right&&box.top<r.bottom&&box.bottom>r.top
+    });
+    if(box.right>zone.left+zone.width*.4)blocked.push('gate');
+    return blocked
+   });
+   if(conflict.length)faults.push([width,count,'camp',conflict]);
   }
  }
  // A field unlock must never intercept a tap or overlap the live boss cues.
