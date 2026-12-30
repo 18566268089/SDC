@@ -104,18 +104,51 @@ function exPriestList(view){
    (shortfall?'　<span class="m5Warn">还差 '+Econ.format(shortfall)+' 金</span>':'')+'</span>'+
    button(exRiskText('recover_all')+' · '+n+' 件','m5-all',false,total===null||!!shortfall)+'</div>'
 }
+// The quote owns eligibility, tier and the old unopened-vault exception.
+// Read the existing family data for previews. Calling loot() would consume an ID.
+function exPriestLoanTier(q){
+ return '普通品质　·　'+worldTiers[q.tier].short+'　·　'+(q.reclaimId?'沿用原阶':'最高已解锁世界阶')
+}
+function exPriestLoanTerms(){
+ return '<div class="m5LoanTerms">可积累熟练度，不能出售、拆解、加工或寄送。'+
+  '<span>阵亡时若留在身上，这把武器会消失。</span></div>'
+}
+function exPriestLoanBlocked(view,q){
+ const held=exMercyWeapon();
+ if(!held)return '<div class="m5Empty"><strong>'+U2UI.escape(q.error)+'</strong><p>'+exRiskText('loan')+'</p>'+
+  button('查看行囊','m5-bag',true)+(npcRebuilt('vault')?button('前往仓库','m5-vault'):'')+'</div>';
+ const {item,where}=held,delivered=!!view.notice&&!view.error&&Econ.mercy(item);
+ // A usable weapon can coexist with an earlier relief item in a different place.
+ const prior=[['穿戴',p.gear],['行囊',p.bag],['保险匣',safe.items],['仓库',vault.items]]
+  .map(([place,items])=>({place,loan:items.find(Econ.mercy)})).find(row=>row.loan);
+ const bank=where==='仓库',saved=prior?.loan;
+ const reason=saved?'<p class="m5LoanLocation">救济武器 · '+U2UI.escape(catalog[saved.key][1])+
+  ' #'+saved.id+'　'+(prior.place==='仓库'&&!npcRebuilt('vault')?'仓库尚未开放':prior.place)+'</p>'+exPriestLoanTerms():
+  '<p>穿戴、行囊、保险匣和已开放仓库中都没有可用武器时，可免费挑选一把已解锁的基础武器。</p>';
+ return '<div class="m5Columns m5LoanRelief m5LoanHeld"><section><span data-sprite="'+item.key+'"></span>'+
+  '<strong>'+U2UI.escape(itemName(item))+'</strong><small>'+where+' · #'+item.id+'</small></section>'+
+  '<section><div class="m5Detail"><strong>'+(delivered?'已装备救济武器':'已有可用武器 · '+where)+'</strong>'+
+  reason+'<p>已保管的原件仍可单独赎回。</p></div><div class="m5LoanDestinations">'+
+  button(where==='保险匣'?'在行囊中查看保险匣':'查看行囊','m5-bag',!bank)+
+  (npcRebuilt('vault')?button('前往仓库','m5-vault',bank):'')+'</div></section></div>'
+}
 function exPriestLoans(view){
  const q=exMercyQuote();
- if(!q.ok)return '<div class="m5Empty"><strong>'+U2UI.escape(q.error)+'</strong><p>'+exRiskText('loan')+'</p>'+
-  button('查看行囊','m5-bag',true)+(npcRebuilt('vault')?button('前往仓库','m5-vault'):'')+'</div>';
+ if(!q.ok)return exPriestLoanBlocked(view,q);
  if(!q.keys.includes(view.key))view.key=q.keys[0];
  const list=q.keys.map(k=>'<button type="button" data-do="m5-pick-'+k+'" aria-pressed="'+(view.key===k)+'">'+
-  '<span data-sprite="'+k+'"></span><span><b>'+weaponFamilies[k].name+'</b><small>'+weaponFamilies[k]['branch'+weaponBranch(k)+'Name']+'</small></span></button>').join('');
- const w=weaponFamilies[view.key];
- return '<div class="m5Columns"><section><div class="m5List m5Weapons">'+list+'</div></section><section>'+
-  '<div class="m5Detail"><div class="m5Title"><span data-sprite="'+view.key+'"></span><div><strong>'+catalog[view.key][1]+
-  '</strong><small>'+(q.reclaimId?'取回原件 · 未开放仓库':'最高已解锁')+' · '+worldTiers[q.tier].short+' · 普通</small></div></div><p>'+w.hookDesc+'</p><p>'+exRiskText('loan')+'</p></div>'+
-  '<div class="m5Bill">免费 · 不消耗金币或待赎装备</div>'+button((q.reclaimId?'取回':'领取')+w.name,'m5-take',true)+'</section></div>'
+  '<span data-sprite="'+k+'"></span><b>'+weaponFamilies[k].name+'</b></button>').join('');
+ const w=weaponFamilies[view.key],reclaim=q.reclaimId;
+ const heading=reclaim?'未开放仓库中的原件':'没有可用武器';
+ return '<div class="m5Columns m5LoanRelief"><section><div class="m5LoanIntro"><b>'+heading+'</b><small>'+
+  (reclaim?'原件编号 #'+reclaim:'已解锁 '+q.keys.length+' 种基础武器')+'</small></div>'+
+  '<div class="m5List m5Weapons">'+list+'</div></section><section>'+
+  '<div class="m5Detail"><div class="m5LoanPreview"><span data-sprite="'+view.key+'"></span><div>'+
+  '<small>免费 · 直接装备</small><strong>'+(reclaim?'取回原有':'领取基础')+w.name+'</strong>'+
+  '<span>'+exPriestLoanTier(q)+'</span></div></div>'+
+  (reclaim?'<p>只能取回原有救济武器，保留原件编号和世界阶。</p>':'')+
+  '<b class="m5LoanBranch">'+w['branch'+weaponBranch(view.key)+'Name']+'</b><p>'+w.hookDesc+'</p></div>'+
+  exPriestLoanTerms()+button(reclaim?'核对救济原件':'核对救济武器','m5-take',true)+'</section></div>'
 }
 // Read the exact one-use offer. Never recompute its placements or issue another quote here.
 function exPriestManifest(q){
@@ -128,23 +161,26 @@ function exPriestManifest(q){
 }
 function exPriestReview(review){
  const q=review.quote,key=review.weapon,all=q.id==='all';
- const title=key?(q.reclaimId?'取回原有救济武器':'确认领取救济武器'):all?exRiskText('review_all'):'确认赎回原件';
- const id=key?q.reclaimId:q.id;
- const subject=all?exPriestManifest(q):'<span data-sprite="'+(key||review.item.key)+'"></span><strong>'+
-  U2UI.escape(key?catalog[key][1]:itemName(review.item))+'</strong><small>'+
-  (key?worldTiers[q.tier].short+' · 普通':'牧师保管')+(id?' · 原件编号 #'+id:'')+'</small>';
- const info=key?'<b>免费 · 直接装备</b><p>'+exRiskText('loan')+'</p>':
-  exPriestBill(q)+'<p>'+exRiskText('cash_hint')+'<br>取回后不会自动替换现有穿戴。</p>';
+ if(key)return '<header>'+U2UI.heading(q.reclaimId?'取回原有救济武器':'确认领取救济武器')+'<span>牧师 · 赛拉斯</span></header>'+
+  '<div class="m5Columns m5Confirm m5LoanReview"><section><span data-sprite="'+key+'"></span><strong>'+catalog[key][1]+
+  '</strong><small>'+exPriestLoanTier(q)+'</small></section><section><strong>免费 · 直接装备</strong>'+
+  (q.reclaimId?'<b class="m5LoanLocation">未开放仓库 · 原件编号 #'+q.reclaimId+'</b>':'')+
+  '<p>不会扣除金币，待赎装备仍由牧师保管。</p>'+exPriestLoanTerms()+'</section></div>'+
+  '<footer>'+button('取消','m5-cancel')+button(q.reclaimId?'免费取回并装备':'免费领取并装备','m5-confirm',true)+'</footer>';
+ const title=all?exRiskText('review_all'):'确认赎回原件';
+ const subject=all?exPriestManifest(q):'<span data-sprite="'+review.item.key+'"></span><strong>'+
+  U2UI.escape(itemName(review.item))+'</strong><small>牧师保管 · 原件编号 #'+q.id+'</small>';
+ const info=exPriestBill(q)+'<p>'+exRiskText('cash_hint')+'<br>取回后不会自动替换现有穿戴。</p>';
  return '<header>'+U2UI.heading(title)+'<span>牧师 · 赛拉斯</span></header>'+
   '<div class="m5Columns m5Confirm"><section>'+subject+'</section><section>'+info+'</section></div>'+
   '<footer>'+button('取消','m5-cancel')+
-  button(key?(q.reclaimId?'免费取回并装备':'免费领取并装备'):'确认支付 '+Econ.format(q.total)+' 金','m5-confirm',true)+'</footer>'
+  button('确认支付 '+Econ.format(q.total)+' 金','m5-confirm',true)+'</footer>'
 }
 function exPriestHTML(){
  const v=exPriestView;
  if(!readyToSave)return '<div class="m5Empty"><strong>已暂停办理</strong><p class="m5Warn">'+(v.error&&v.notice||exRiskText('save_failure'))+'</p>'+button('返回','back')+'</div>';
  if(v.review)return exPriestReview(v.review);
- const hint=v.tab==='loan'?'有可用武器时无法重复领取。':exProfile.priest.length?exRiskText('keep'):exMercyHasWeapon()?exRiskText('cash_hint'):exRiskText('loan_offer');
+ const hint=v.tab==='loan'?(exMercyHasWeapon()?'有可用武器时无法重复领取。':'免费领取不影响待赎装备。'):exProfile.priest.length?exRiskText('keep'):exMercyHasWeapon()?exRiskText('cash_hint'):exRiskText('loan_offer');
  return exPriestTabs(v)+(v.tab==='loan'?exPriestLoans(v):exPriestList(v))+
   '<footer><div role="status" class="'+(v.error?'m5Warn':'')+'">'+(v.notice||hint)+'</div>'+
   (v.tab==='loan'&&exMercyHasWeapon()?'':button('整理行囊','m5-bag'))+button(v.source==='summary'?'返回战报':'返回牧师','back')+'</footer>'
@@ -161,12 +197,24 @@ function exPriestPaint(focus=''){
 }
 function exPriestRefresh(focus=''){
  const node=el('panel');
+ const top=node.querySelector('.m5Weapons')?.scrollTop;
+ if(top!=null)exPriestView.weaponTop=top;
  node.innerHTML=exPriestHTML();
+ const list=node.querySelector('.m5Weapons');
+ if(list)list.scrollTop=exPriestView.weaponTop||0;
  exPriestPaint(focus)
 }
 // The selected row and its action stay adjacent for keyboard and pad,
 // even when a nearby header tab is a shorter screen-space jump.
 function exPriestMove(dx,dy){
+ if(dy&&exPriestView?.tab==='loan'&&!exPriestView.review){
+  const list=el('panel').querySelector('.m5Weapons');
+  if(list){
+   const b=list.contains(gpState.focusEl)?gpState.focusEl:!el('panel').contains(gpState.focusEl)&&list.querySelector('[aria-pressed=true]');
+   const next=b&&(dy<0?b.previousElementSibling:b.nextElementSibling);
+   if(next){gpSetFocus(next);next.click();return true}
+  }
+ }
  if(dy&&exPriestView?.review){
   const list=el('panel').querySelector('.m5Manifest');
   if(list&&list.scrollHeight>list.clientHeight){
@@ -237,9 +285,10 @@ function exPriestAction(raw){
   if(loan!==(v.tab==='loan'))return true;
   const q=loan?exMercyQuote():exRedeemQuote(action==='one'?v.id:'all');
   if(!q.ok){v.error=true;v.notice=q.error}
+  else if(loan&&!q.keys.includes(v.key)){v.error=true;v.notice='可领取的武器已变化，请重新选择。'}
   else v.review={quote:q,weapon:loan?v.key:null,item:loan?null:exProfile.priest.find(r=>r.item.id===v.id)?.item}
  }
- exPriestRefresh(v.review?'m5-cancel':'');
+ exPriestRefresh(v.review?'m5-cancel':action==='pick'&&gpState.connected?raw:'');
  return true
 }
 function exPriestKey(e,code){

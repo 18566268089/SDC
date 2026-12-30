@@ -98,3 +98,61 @@ html[data-channel=beta] #game:has(#veil:not([hidden]) #panel.m5Priest)::before{l
  #panel.m5Priest .m5Confirm .m5Bill{line-height:1.52}
  #panel.m5Priest .m5Empty p{margin:.22em 0}
 }
+
+/* U2-Q · Keep the weapon, its tier and the consequences in one view.
+   Original equipment redemption keeps its own measured layout. */
+#veil #panel.m5Priest:has(.m5LoanRelief,.m5LoanReview){
+ background:linear-gradient(115deg,#12101e,#080615 46%,#0e0a18)
+}
+#panel.m5Priest:has(.m5LoanRelief,.m5LoanReview) :is(header,footer){background:none}
+#panel.m5Priest:has(.m5LoanRelief,.m5LoanReview) .u2-seal{display:none}
+#panel.m5Priest:has(.m5LoanRelief,.m5LoanReview) .u2-heading h2{display:flex;align-items:center;gap:.6em}
+#panel.m5Priest:has(.m5LoanRelief,.m5LoanReview) .u2-heading h2::before{
+ content:'';width:.83em;height:.83em;border-radius:50%;box-shadow:inset .11em .018em var(--u-ink),inset -.06em -.09em #b43e4a
+}
+#panel.m5Priest .m5LoanRelief{grid-template-columns:minmax(0,32fr) minmax(0,68fr)}
+#panel.m5Priest .m5LoanIntro{padding-bottom:.65em;border-bottom:var(--m5-rule)}
+#panel.m5Priest .m5LoanIntro b{font:700 1.2em/1.38 var(--u-title)}
+#panel.m5Priest .m5LoanIntro small{margin-top:.22em}
+#panel.m5Priest .m5Weapons button{min-height:3em;padding:.24em .7em}
+#panel.m5Priest .m5Weapons canvas{width:2.52em;height:2.52em}
+#panel.m5Priest .m5Weapons b{font:700 1.1em/1.32 var(--u-title)}
+#panel.m5Priest .m5LoanPreview{display:flex;align-items:center;gap:1em;padding-bottom:.92em;margin-bottom:1em;border-bottom:var(--m5-rule)}
+#panel.m5Priest .m5LoanPreview canvas,#panel.m5Priest .m5LoanHeld canvas,#panel.m5Priest .m5LoanReview canvas{
+ width:8em;height:8em;background:radial-gradient(ellipse,#42304480,transparent 71%)
+}
+#panel.m5Priest .m5LoanPreview strong{display:block;font-size:1.62em;letter-spacing:.05em;margin:.18em 0}
+#panel.m5Priest .m5LoanPreview small,#panel.m5Priest .m5LoanReview strong:last-of-type{color:var(--u-good)}
+#panel.m5Priest .m5LoanPreview span{color:var(--u-muted)}
+#panel.m5Priest .m5LoanTerms{padding-top:.7em;border-top:var(--m5-rule);color:var(--u-muted)}
+#panel.m5Priest .m5LoanTerms span{display:block;color:var(--u-gold)}
+#panel.m5Priest .m5LoanBranch{font:700 1.12em/1.36 var(--u-title);color:var(--u-gold)}
+#panel.m5Priest .m5LoanRelief .m5Detail>p{margin:.45em 0}
+#panel.m5Priest .m5LoanHeld>section:first-child{align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere}
+#panel.m5Priest .m5LoanHeld .m5Detail{display:flex;flex-direction:column;justify-content:center}
+#panel.m5Priest .m5LoanHeld .m5Detail>strong{margin-bottom:.4em}
+#panel.m5Priest .m5LoanHeld .m5Detail>p{color:var(--u-muted)}
+#panel.m5Priest .m5LoanHeld .m5Detail .m5LoanLocation,#panel.m5Priest .m5LoanLocation{color:var(--u-cyan)}
+#panel.m5Priest .m5LoanDestinations{display:flex;gap:1em}
+#veil #panel.m5Priest .m5LoanDestinations .btn{flex:1}
+#panel.m5Priest .m5LoanReview p{margin:0}
+#panel.m5Priest .m5LoanReview>section:first-child strong{color:var(--u-ink)}
+#panel.m5Priest footer>div.m5Warn{color:var(--u-bad)}
+@media(max-height:510px),(pointer:coarse),(max-width:860px){
+ #panel.m5Priest .m5LoanRelief{grid-template-columns:minmax(0,30fr) minmax(0,70fr)}
+ #panel.m5Priest .m5LoanIntro{padding-bottom:.32em}
+ #panel.m5Priest .m5Weapons button{min-height:2.85em;padding:.16em .5em}
+ #panel.m5Priest .m5LoanPreview{gap:.85em;padding-bottom:.5em;margin-bottom:.5em}
+ #panel.m5Priest .m5LoanPreview canvas{width:5.3em;height:5.3em}
+ #panel.m5Priest .m5LoanTerms{padding-top:.36em;line-height:1.4}
+ #panel.m5Priest .m5LoanPreview strong{font-size:1.42em;margin:.1em 0}
+ #panel.m5Priest .m5LoanRelief .m5Detail>p{margin:.25em 0;line-height:1.36}
+ #panel.m5Priest .m5LoanReview canvas,#panel.m5Priest .m5LoanHeld canvas{width:6em;height:6em}
+}
+@media(max-height:355px){
+ #panel.m5Priest .m5LoanPreview canvas{width:4.4em;height:4.4em}
+ #panel.m5Priest .m5LoanPreview{padding-bottom:.3em;margin-bottom:.3em}
+ #panel.m5Priest .m5LoanPreview strong{font-size:1.32em;margin:0}
+ #panel.m5Priest .m5LoanHeld .m5Detail{justify-content:flex-start}
+ #panel.m5Priest .m5LoanReview p{line-height:1.35}
+}

@@ -468,18 +468,6 @@ let exCargoFromGate=false;
 function exCargoBoard(){
  return U2Orders.board()
 }
-function exCargoBarton(mailCards){
- const cfg=exCfg('cargo'),cost=Econ.feeRow(cfg.upgrade),profile=exProfile.cargo;
- const plan=exCargoUpgradePlan();
- const active=!!profile.liner;
- const requirements=tiers[cost.grade][0]+'以上'+catalog[cost.material][1]+' ×'+cost.count+'、'+tiers[cost.relicGrade][0]+'以上收藏品 ×'+cost.relicCount+'、'+Econ.format(cost.gold)+' 金';
- const deliver=plan.liner?'<div class="note">将交付 '+plan.liner.name+'、'+catalog[cost.material][1]+' ×'+cost.count+' 和 '+Econ.format(cost.gold)+' 金。将消耗的未锁定藏品为 <b>'+((plan.relics.map(itemName).join('、'))||'暂无')+'</b>。锁定要保留的物品后再确认。</div>'+
-  button('确认交付并扩容','exCargo-upgrade',true,!plan.ready):button(active?'已接取 · 前往远征碑':'接取押运挑战',active?'exCargo-go':'exCargo-liner',true);
- const expand=safe.level===2?'<div class="note">守夜保险匣已扩至 3 × 2 格。</div>':safe.level===0?
-  button(safeUpgradeCost()?'先扩至四格 · '+Econ.format(safeUpgradeCost())+' 金':'先免费扩至四格','exCargo-four',true,campGold()<safeUpgradeCost()):deliver;
- return campNav()+'<div class="sub">库房总管 · 巴顿</div><h2>守夜保险匣</h2><div class="note">'+cfg.linerPolicy+'<br>交付需要 '+requirements+'。</div>'+expand+
-  ((services.salvageMail?.length||0)?'<h3>旧版打捞邮件</h3><div class="note">'+(exPriestEnabled()?exRiskText('mail'):'旧件仍可按原费用取回。新远征保护离营时穿戴的原件，无需投保。')+'</div><div class="npcGrid3">'+mailCards+'</div>':'')+button('返回库房','exCargo-vault')
-}
 function exCargoCommand(raw){
  if(!raw?.startsWith('exCargo-')||!home||!exEnabled())return false;
  const [,action,code]=raw.split('-'),profile=exProfile.cargo;
@@ -491,7 +479,7 @@ function exCargoCommand(raw){
  }else if(action==='claim'&&modal==='exOrders'){
   exCargoClaim();panel('exOrders')
  }else if(action==='back')panel(exCargoFromGate?'gate':'board');
- else if(action==='barton')panel('insure');
+ else if(action==='barton')panel('insure','exOrders');
  else if(action==='vault')panel('vault');
  else if(action==='go')panel('gate');
  else if(action==='four'&&modal==='insure'&&safe.level===0){
