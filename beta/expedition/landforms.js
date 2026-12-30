@@ -4,13 +4,14 @@
 // footpoints. The collision mask and the SVG use the same bank controls.
 function exLandInit(m,cfg,bonus=false){
  const random=exRiverStream(m.seed,301),jitter=exRiverStream(m.seed,302);
- const form=m.form,spread=cfg.spread[m.size],bend=cfg.bend;
+ const mw=exMapW(m),mh=exMapH(m),mMaxY=MINY+mh,sx=mw/2640,sy=mh/1398;
+ const form=m.form,spread=Math.round(cfg.spread[m.size]*sy),bend=cfg.bend;
  // Save data carries a snapshot of construction settings. Check it before
  // iterating any ranges, including on the restore path.
- if(!Number.isInteger(spread)||spread<340||spread>560||!Number.isInteger(bend)||bend<0||bend>72||
+ if(!Number.isInteger(cfg.spread[m.size])||cfg.spread[m.size]<340||cfg.spread[m.size]>560||!Number.isInteger(bend)||bend<0||bend>72||
     !Number.isInteger(cfg.roadRadius)||cfg.roadRadius<1||cfg.roadRadius>100||
     !Number.isFinite(cfg.roadSpeed)||cfg.roadSpeed<=0)throw Error('远征地图尺寸或道路配置无效');
- const cx=1320+random(32),cy=853+random(24),north=cy-spread+random(22),south=cy+spread+random(22);
+ const cx=Math.round(mw/2)+random(32),cy=Math.round(MINY+(853-MINY)*sy)+random(24),north=cy-spread+random(22),south=cy+spread+random(22);
  const flip=random(8)<0?-1:1;
  const land=m.land={cx,cy,flip,spread,banks:[],walls:[],roadRadius:cfg.roadRadius,roadSpeed:cfg.roadSpeed};
  m.passes=[];m.bonus=null;
@@ -29,9 +30,10 @@ function exLandInit(m,cfg,bonus=false){
   m.passes.push({kind,x:Math.round((left+right)/2),y,left,right,radius})
  };
  if(form==='river'){
+  const rowStep=m.bounds?Math.ceil((mMaxY+120)/14):128;
   for(let i=0;i<=14;i++){
    const shift=[0,1,1,0,-1,-1][i%6]*bend*flip;
-   row(i*128,cx+shift+random(21),99+random(17))
+   row(i*rowStep,cx+shift+random(21),Math.round((99+random(17))*Math.min(1.22,sx)))
   }
   pass('wood',north);pass('stone',cy+random(49));pass('ford',south);
   land.main=1
@@ -67,7 +69,7 @@ function exLandInit(m,cfg,bonus=false){
   land.main=1;
   if(bonus){
    const y=Math.round((north+gate)/2)+random(27);
-   m.bonus={kind:'tunnel',x:cx,y,left:1017,right:1623,radius:25}
+   m.bonus={kind:'tunnel',x:cx,y,left:Math.round(1017*sx),right:Math.round(mw-1017*sx),radius:25}
   }
  }else if(form==='wild'){
   pass('trade',cy,cx-101,cx+101);
@@ -103,6 +105,7 @@ function exLandBank(land,y){
 }
 
 function exLandRoute(m){
+ if(m.form==='dungeon'&&typeof exDungeonRoute==='function')return exDungeonRoute(m);
  const pt=(x,y)=>({x:Math.round(x),y:Math.round(y)}),copy=q=>pt(q.x,q.y);
  const roads=exRiverStream(m.seed,306),main=m.areas.map(copy),arms=[],links=[],hubs=[];
  function road(nodes,mode){
@@ -115,9 +118,10 @@ function exLandRoute(m){
   return {knots,samples,width:mode==='spine'?91:mode==='arm'?66:54,mode}
  }
  const {cx,flip,spread}=m.land;
+ const mw=exMapW(m),sx=mw/2640;
  // Each hamlet joins the inner lane from the south side of its buildings.
  // A single lane connects every spoke, pass and fixed exit on the same bank.
- const lanes=[875,1765],junctions=[new Set(),new Set()];
+ const lanes=[Math.round(875*sx),Math.round(mw-875*sx)],junctions=[new Set(),new Set()];
  function junction(side,y){
   y=Math.round(y);junctions[side].add(y);
   return pt(lanes[side],y)
@@ -136,7 +140,7 @@ function exLandRoute(m){
   arms.push(road([a,pt((a.x+end.x)/2,a.y+19+roads(12)),end],'arm'))
  }
  for(const e of m.entries){
-  const side=+(e.x>cx),x=side?2396:244;
+  const side=+(e.x>cx),x=side?Math.round(mw-244*sx):Math.round(244*sx);
   const same=main.filter(a=>+(a.x>cx)===side);
   const a=same.reduce((v,q)=>Math.abs(q.y-e.y)<Math.abs(v.y-e.y)?q:v);
   arms.push(road([e,pt(x,e.y),pt(x,a.y+11),a],'arm'))
@@ -171,8 +175,9 @@ function exLandFoot(mask,cols,x,y,r){
 }
 // Two adjacent navigation centres must also allow the intermediate step.
 // A conservative footprint covers diagonal shore corners between centres.
-function exLandLane(mask,cols,x,y){
- if(x<21||x>W-21||y<MINY||y>MAXY)return false;
+function exLandLane(mask,cols,x,y,m){
+ const mw=m?exMapW(m):W,mMaxY=m?exMapMaxY(m):MAXY;
+ if(x<21||x>mw-21||y<MINY||y>mMaxY)return false;
  const left=floor((x-12)/bankSize),right=floor((x+12)/bankSize);
  const bottom=floor((y+7.2)/bankSize)*cols;
  for(let row=floor((y-7.2)/bankSize)*cols;row<=bottom;row+=cols){
@@ -181,9 +186,10 @@ function exLandLane(mask,cols,x,y){
  return true
 }
 function exLandSurface(r,publicOnly=false){
- const m=r.exMap,s=bankSize,cols=Math.ceil(W/s),size=cols*Math.ceil((MAXY+80)/s);
+ if(r.exMap?.form==='dungeon'&&typeof exDungeonSurface==='function')return exDungeonSurface(r);
+ const m=r.exMap,mw=exMapW(m),mMaxY=exMapMaxY(m),s=bankSize,cols=Math.ceil(mw/s),size=cols*Math.ceil((mMaxY+80)/s);
  const floorMap=new Uint8Array(size),roads=new Uint8Array(size),bonus=publicOnly?null:m.bonus;
- for(let y=0;y<MAXY+80;y+=s){
+ for(let y=0;y<mMaxY+80;y+=s){
   const row=y/s*cols;
   const fill=(kind,l,u)=>floorMap.fill(kind,row+Math.floor(l/s),row+Math.ceil(u/s));
   const band=exLandBank(m.land,y);

@@ -2,6 +2,28 @@
 // The camp holds a seed and the player's choices, never rolled loot. The live
 // route holds the actual topology, including routes placed before a save.
 let exMapCache=null,exMapPanel=false;
+function exMapW(m){return m?.bounds?.w||BASE_W}
+function exMapH(m){return m?.bounds?.h||(BASE_MAXY-MINY)}
+function exMapMaxY(m){return MINY+exMapH(m)}
+function exTheaters(){return exCfg('map')?.theaters||[]}
+function exTheater(id){return id?exTheaters().find(t=>t.id===id)||null:null}
+function exInferMapId(choice){
+ if(choice?.mapId&&exTheater(choice.mapId))return choice.mapId;
+ if(choice?.form==='dungeon')return 'catacombs';
+ if(choice?.size==='large'||choice?.prefer===7)return 'citadels';
+ if(choice?.size==='medium'){
+  if([2,5,8].includes(choice?.prefer))return 'ridge';
+  return 'basin'
+ }
+ return 'crossing'
+}
+function exTheaterForZone(z){
+ const list=exTheaters();
+ return list.find(t=>t.coreZones.includes(z))||list.find(t=>t.poolZones.includes(z))||list[list.length-1]||null
+}
+function exMapStages(m){
+ return m?.stages||exTheater(m?.mapId)?.stages||exCfg('map').sizes[m.size].stages
+}
 function exMapTrack(){
  const key=trackedRelicKey(),z=exCustodyZone(key);
  if(!key)return null;
@@ -33,11 +55,13 @@ function exMapPrepare(opts={}){
  const river=!!(opts.river&&!demo&&home&&cfg.layout?.enabled);
  const order=exActive()?trip.ex?.cargo:null;
  const bound=order?.bound&&['survey','relic','forge'].includes(order.code)?order.zone:null;
+ const th=!river&&!demo&&opts.mapId?exTheater(opts.mapId):null;
  const preferred=opts.prefer??(tracking?.eligible?tracking.z:previous.prefer);
  const choice={
   ...(river?{river:true}:!demo&&cfg.world?.enabled?{generation:3,paid:opts.paid||[],
-    ...(opts.form?{form:opts.form}:{}),...(typeof opts.bonus==='boolean'?{bonus:opts.bonus}:{})}:{}),
-  size:river?'medium':demo?.size||(Object.hasOwn(cfg.sizes,opts.size)?opts.size:'small'),
+    ...(th?{mapId:th.id,bounds:{w:th.bounds[0],h:th.bounds[1]}}:{})
+    ,...(opts.form?{form:opts.form}:{}),...(typeof opts.bonus==='boolean'?{bonus:opts.bonus}:{})}:{}),
+  size:river?'medium':demo?.size||(th?th.size:Object.hasOwn(cfg.sizes,opts.size)?opts.size:'small'),
   seed:(demo?.seed??opts.seed??(river?cfg.layout.trialSeed:Math.floor(Math.random()*4294967296)))>>>0,
   prefer:Number.isInteger(preferred)&&preferred>=0&&preferred<expedition.zones.length?preferred:-1,
   entryIndex:[0,1,2].includes(opts.entryIndex)?opts.entryIndex:0,sample:!!demo,
@@ -55,11 +79,11 @@ function exMapPrepare(opts={}){
 }
 function exMapPreview(){
  const choice=exProfile.map;
- if(!Number.isInteger(choice?.seed))return exMapPrepare({size:choice?.size,prefer:choice?.prefer});
+ if(!Number.isInteger(choice?.seed))return exMapPrepare({size:choice?.size,prefer:choice?.prefer,...(choice?.mapId?{mapId:choice.mapId}:!choice?.size&&exTheater('crossing')?{mapId:'crossing'}:{})});
  if(choice.generation===3&&!exCfg('map').world?.enabled)return exMapPrepare({...choice,paid:[]});
  if(choice.river&&!exCfg('map').layout?.enabled)return exMapPrepare({...choice,seed:choice.returnSeed,river:false});
  if(home&&!choice.sample&&!choice.river&&!choice.paid?.length&&choice.tracked!==(trackedRelicKey()||'')){
-  return exMapPrepare({size:choice.size,seed:choice.seed,entryIndex:choice.entryIndex})
+  return exMapPrepare({size:choice.size,seed:choice.seed,entryIndex:choice.entryIndex,...(choice.mapId?{mapId:choice.mapId}:{})})
  }
  if(exMapCache?.choice!==choice)exMapCache={choice,m:exMapPlan(choice)};
  return exMapCache.m
@@ -76,14 +100,24 @@ function exMapPlan(choice){
   for(let i=a.length-1;i>0;i--){const j=int(0,i);[a[i],a[j]]=[a[j],a[i]]}
   return a
  };
+ const th=!demo&&choice.mapId?exTheater(choice.mapId):null;
  const all=expedition.zones.map((_,i)=>i),royal=z=>!!expedition.zones[z][4];
- const required=[...new Set([choice.prefer,choice.bossRequired,...choice.zonesRequired].filter(z=>all.includes(z)))];
+ const zRange=th?th.zoneCount:spec.zones,kRange=th?th.kings:spec.kings;
+ const baseReq=th?th.coreZones:[];
+ const extraReq=[choice.prefer,choice.bossRequired,...choice.zonesRequired].filter(z=>all.includes(z));
+ const required=[...new Set([...baseReq,...extraReq])];
  const enough=(count,kings)=>kings>=required.filter(royal).length&&count-kings>=required.filter(z=>!royal(z)).length&&count-kings<=all.filter(z=>!royal(z)).length;
  const pairs=[];
- for(let n=spec.zones[0];n<=spec.zones[1];n++)for(let k=spec.kings[0];k<=spec.kings[1];k++)if(enough(n,k))pairs.push([n,k]);
+ for(let n=zRange[0];n<=zRange[1];n++)for(let k=kRange[0];k<=kRange[1];k++)if(enough(n,k))pairs.push([n,k]);
+ if(!pairs.length){
+  // Fallback if an out-of-theater tracked/order zone slightly exceeds theater cap
+  const [nMin,nMax]=spec.zones,[kMin,kMax]=spec.kings;
+  for(let n=nMin;n<=nMax;n++)for(let k=kMin;k<=kMax;k++)if(enough(n,k))pairs.push([n,k]);
+ }
  if(!pairs.length)throw Error('委托地区与地图规模不符');
- const [count,kings]=pairs[int(0,pairs.length-1)],pool=mix(all.filter(z=>!required.includes(z)));
- const fill=(boss,total)=>pool.filter(z=>royal(z)===boss).slice(0,total-required.filter(z=>royal(z)===boss).length);
+ const [count,kings]=pairs[int(0,pairs.length-1)];
+ const prefPool=th?[...mix(th.poolZones.filter(z=>!required.includes(z))),...mix(all.filter(z=>!required.includes(z)&&!th.poolZones.includes(z)))]:mix(all.filter(z=>!required.includes(z)));
+ const fill=(boss,total)=>prefPool.filter(z=>royal(z)===boss).slice(0,Math.max(0,total-required.filter(z=>royal(z)===boss).length));
  const zones=demo?demo.zones.slice():mix([...required,...fill(true,kings),...fill(false,count-kings)]);
  const n=zones.length,bosses=zones.filter(royal),candidates=mix(zones);
  const deposits=demo?[demo.deposit]:candidates.slice(0,spec.rich);
@@ -204,8 +238,9 @@ function exMapValidate(r){
    group(r.links,2,6)&&group(r.all,n+6,n+10)&&r.all.length===1+r.arms.length+r.links.length&&
    r.anchors.every(a=>point(a)&&m.zones.includes(a.zone))&&r.main.every(point)&&r.hubs.every(point)
 }
-function exMapValidatePatrol(list){
- const point=a=>a&&Number.isFinite(a.x)&&a.x>=21&&a.x<=W-21&&Number.isFinite(a.y)&&a.y>=MINY&&a.y<=MAXY;
+function exMapValidatePatrol(list,m){
+ const mw=m?exMapW(m):W,mMaxY=m?exMapMaxY(m):MAXY;
+ const point=a=>a&&Number.isFinite(a.x)&&a.x>=21&&a.x<=mw-21&&Number.isFinite(a.y)&&a.y>=MINY&&a.y<=mMaxY;
  return list.every(e=>{
   if(e.exRole!=null&&!['patrol','wander','guard','king'].includes(e.exRole))return false;
   if(e.exHeading!=null&&!Number.isFinite(e.exHeading))return false;
@@ -358,9 +393,21 @@ function exMapStart(){
  exLootCheckOrder(m);
  for(const ev of m.special)if(ev.kind!=='moon')exMapEvent(ev);
  m6GroundStart(m);
+ // Theater feature: crossing freeSupplyIntel reveals nearest supply container & district
+ const th=m.mapId?exTheater(m.mapId):null;
+ if(th?.bonusBoost?.freeSupplyIntel&&m.version===3){
+  const sup=chests.filter(b=>b.exPlace&&(b.exSearch?.purpose==='medical'||b.exSearch?.purpose==='living'||b.exSearch?.purpose==='military'))
+   .sort((a,b)=>range(a,p)-range(b,p))[0];
+  if(sup){
+   sup.exSeen=true;
+   const sz=zoneAt(sup.x,sup.y);
+   if(sz>=0&&!m.intel.includes(sz))m.intel.push(sz);
+   toast('✦ 水陆通衢 · 已免费标出附近补给点',2.6)
+  }
+ }
  // Consume only the preview. The active, fully materialised map is saved on
  // route; subsequent departures should not replay it unintentionally.
- exProfile.map={size:m.size,prefer:m.prefer};exMapCache=null
+ exProfile.map={size:m.size,prefer:m.prefer,...(m.mapId?{mapId:m.mapId}:{})};exMapCache=null
 }
 function exMapStageName(){
  return exCfg('map').stages[route?.exMap?.stage||0]
@@ -368,7 +415,7 @@ function exMapStageName(){
 function exMapTick(dt){
  const m=route?.exMap;if(!m||home||!Number.isFinite(dt)||dt<=0)return;
  if(m.version===3)exWorldScout(m);
- const cfg=exCfg('map'),starts=cfg.sizes[m.size].stages;
+ const cfg=exCfg('map'),starts=exMapStages(m);
  m.clock+=dt;
  while(m.stage<starts.length&&m.clock>=starts[m.stage]){
   m.stage++;
@@ -421,25 +468,34 @@ function exMapTick(dt){
  }
 }
 function exMapMoonSpoils(e){
- if(!e.exMapMoon||e.exMapReward)return;
- const {bonusKey,bonus}=exCfg('map').moon;
- e.exMapReward=true;drop(e,'gear',loot(bonusKey,0,bonus))
+ if(e.exMapMoon&&!e.exMapReward){
+  const {bonusKey,bonus}=exCfg('map').moon;
+  e.exMapReward=true;drop(e,'gear',loot(bonusKey,0,bonus))
+ }
+ if(e.exBloodHunt&&!e.exHuntReward&&route?.exMap?.mapId){
+  const dust=exTheater(route.exMap.mapId)?.bonusBoost?.huntBonusDust||0;
+  if(dust>0){e.exHuntReward=true;drop(e,'gear',loot('dust',0,dust))}
+ }
 }
 function exMapWatch(e,target,d,normal){
  if(!route?.exMap||!e.exRole)return d<normal;
- const cfg=exCfg('map').patrol;
- if(d>=normal*cfg.radius[route.exMap.stage])return false;
- return e.boss||d<=normal*cfg.proximity||e.exHeading==null||cos(dir(e,target)-e.exHeading)>=cfg.viewCos
+ const cfg=exCfg('map'),patrol=cfg.patrol;
+ const stealthMul=target===p&&!e.boss&&typeof exInteractStealth==='function'&&exInteractStealth(e)?(cfg.terrainInteract?.tallGrass?.sightMul||.65):1;
+ const effNormal=normal*stealthMul;
+ if(d>=effNormal*patrol.radius[route.exMap.stage])return false;
+ return e.boss||d<=effNormal*patrol.proximity||e.exHeading==null||cos(dir(e,target)-e.exHeading)>=patrol.viewCos
 }
 // Stealth alert gauge (0.55s yellow '?' before '!' aggro; instant at proximity or boss).
 function exMapAlertStep(e,target,d,normal,dt){
  if(!route?.exMap||!e.exRole||e.boss)return exMapWatch(e,target,d,normal)&&combatSight(e,target);
  const cfg=exCfg('map'),patrol=cfg.patrol,stealth=cfg.stealth||{alertFill:.55,alertDecay:.7,noiseRadius:140,duskAlertMul:.75};
+ const inGrass=target===p&&typeof exInteractStealth==='function'&&exInteractStealth(e);
  const seen=exMapWatch(e,target,d,normal)&&combatSight(e,target);
- if(seen&&d<=normal*patrol.proximity){e.alertMeter=1;return true}
+ if(seen&&d<=normal*patrol.proximity*(inGrass?.65:1)){e.alertMeter=1;return true}
  if(seen){
   const nearExit=route.exMap.stage>=3&&route.exMap.exits?.some(ex=>range(e,ex)<220);
-  const fillTime=max(.15,stealth.alertFill*(route.exMap.stage>=1?stealth.duskAlertMul:1)*(nearExit?.7:1));
+  const grassMul=inGrass?1/Math.max(.1,cfg.terrainInteract?.tallGrass?.alertMul||.5):1;
+  const fillTime=max(.15,stealth.alertFill*(route.exMap.stage>=1?stealth.duskAlertMul:1)*(nearExit?.7:1)*grassMul);
   e.alertMeter=min(1,(e.alertMeter||0)+dt/fillTime);
   if(e.alertMeter>=1)return true;
   e.exHeading=dir(e,target);
@@ -451,7 +507,8 @@ function exMapAlertStep(e,target,d,normal,dt){
 function exAlertCombatNoise(origin){
  if(!route?.exMap||home||!origin)return;
  const stealth=exCfg('map').stealth||{noiseRadius:140};
- const r=stealth.noiseRadius||140;
+ const thNoise=route.exMap.mapId?exTheater(route.exMap.mapId)?.bonusBoost?.noiseRadius:0;
+ const r=Math.max(stealth.noiseRadius||140,thNoise||0);
  for(const e of enemies){
   if(!e.alive||e.aggro||e.returning||e.boss||e.propUnit||!e.exRole||e.delay>0)continue;
   if(range(e,origin)<=r&&combatSight(origin,e)){
@@ -481,6 +538,19 @@ function exCheckDistrictClear(z){
    const rev=trip.flags.revealedSecrets||(trip.flags.revealedSecrets=[]);
    if(!rev.includes(z))rev.push(z);
    revealed++
+  }
+  // Theater feature: citadels clearRevealBoost reveals an adjacent district too
+  if(m.mapId&&exTheater(m.mapId)?.bonusBoost?.clearRevealBoost){
+   const src=m.areas.find(a=>a.z===z);
+   const next=m.areas.filter(a=>a.z!==z&&!cleared.includes(a.z)).sort((a,b)=>(src?range(a,src)-range(b,src):0))[0];
+   if(next){
+    if(!m.intel.includes(next.z))m.intel.push(next.z);
+    for(const b of chests){
+     if(zoneAt(b.x,b.y)===next.z&&(b.exPlace==='secret-7'||b.exKind==='locked'||b.exKind==='key'||!b.exSeen)){
+      b.exSeen=true;b.exRevealed=true;revealed++
+     }
+    }
+   }
   }
  }
  toast('✦ '+expedition.zones[z][0]+' 据点已清剿'+(revealed?' · 已揭晓 '+revealed+' 处隐藏暗格/宝匣':''),3);
@@ -606,8 +676,8 @@ function exMapCommand(raw){
   }
   panel('gate');return true
  }
- if(m.paid?.length&&['river','size','prefer'].includes(op)){
-  if(op==='size'&&m.size===value||op==='prefer'&&m.prefer===(value==='any'?-1:Number(value)))return true;
+ if(m.paid?.length&&['river','size','prefer','theater'].includes(op)){
+  if(op==='size'&&m.size===value||op==='theater'&&m.mapId===value||op==='prefer'&&m.prefer===(value==='any'?-1:Number(value)))return true;
   if(m6Active()){if(!offer)return exMapAsk(m,op,value)}
   else if(!window.confirm('更改出征计划后，本图已购情报失效。确认换图？'))return true
  }
@@ -617,6 +687,12 @@ function exMapCommand(raw){
   try{exMapChange({river:true,entryIndex:m.entryIndex,prefer:-1},offer)}
   catch(err){console.error('河流样图预检失败',err);toast('地图暂不可用，已保留原计划');return true}
   exMapPanel=true
+ }
+ else if(op==='theater'&&exTheater(value)){
+  const th=exTheater(value);
+  const keepPrefer=th.coreZones.includes(m.prefer)||th.poolZones.includes(m.prefer)?m.prefer:-1;
+  try{exMapChange({mapId:th.id,size:th.size,prefer:keepPrefer,seed:m.version===2?exProfile.map.returnSeed:m.seed,entryIndex:0},offer)}
+  catch(err){console.warn('战区切换失败',err);toast('当前战区暂不可用，已保留原计划');return true}
  }
  else if(op==='entry'&&m.entries[+value]){
   m.entryIndex=+value;exProfile.map.entryIndex=+value

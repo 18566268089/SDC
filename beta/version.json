@@ -1,20 +1,20 @@
 {
   "channel": "beta",
-  "version": "0.35.0-beta.30",
-  "build": 3530,
-  "time": "2026-12-30T09:31:44.836Z",
-  "notes": "怪物系统深化 2.0（三色攻防信号、通用架势破韧、四大异常与控制、五大防御原型、全41怪普攻与联动、7精英词缀、八王三段主场与反站撸、九境潜行联防与深渊10异变）。测试服仅本地存档。",
+  "version": "0.35.0-beta.31",
+  "build": 3531,
+  "time": "2026-12-30T12:10:46.941Z",
+  "notes": "地图与场景系统深化 2.0（五大远征战区与动态宽幅地形、全11类容器一物一型重塑、九境地表贴花/双门多室院落/路外群落与氛围粒子、高草潜行/浅水灭火/火盆爆破/矮墙挡箭四类交互地形、纯室内《烬月地牢》）。测试服仅本地存档。",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "3911ee7bc1d9dd1e3d421de3f85334a029a6068dfa8f5ae52b33b9e4812f539c",
-      "size": 1364599
+      "sha256": "26d4ed1c68f0d3df38075b3cf0d7dba60b05749daadcc41372cd6c715a03c79f",
+      "size": 1366988
     },
     {
       "path": "platform.js",
-      "sha256": "e4e8543ab603b948ae33df9040240de27d6ad62d1c6258996201e4d69bf697c6",
-      "size": 16052
+      "sha256": "7c2ef1648595979e0159feaba43f37f0f0a498148207ed1b8a77bc81cdc56a79",
+      "size": 16210
     },
     {
       "path": "cloud.js",
@@ -208,13 +208,13 @@
     },
     {
       "path": "u2-gate.js",
-      "sha256": "6c897657b3d363bdc39033e9470c522bb27d50a165e813af7823d533239c4fef",
-      "size": 14815
+      "sha256": "b542c8770e8fc68bbe299ea624f62285870101e0d854fc7bd1b73209a27da996",
+      "size": 17567
     },
     {
       "path": "u2-gate.css",
-      "sha256": "b68c50c3b646a50cdf87bc4871a52eeaf10b993c427c8dd2425d826937e2c84f",
-      "size": 9470
+      "sha256": "2a6511188fd07874ae03235c9928a70ca69176aca4c4aa0de5af6566d7fe4ab0",
+      "size": 11369
     },
     {
       "path": "u2-orders.js",
@@ -493,8 +493,8 @@
     },
     {
       "path": "data/bundle.js",
-      "sha256": "14f8ab2fa9644d5797156dd6a676a88ed73b63995beb816039d261443c82a5fa",
-      "size": 238935
+      "sha256": "04ad2e31ca8d66091996f98c6b219f51373378e5e41bb339ab0805b9ffb5f60c",
+      "size": 244095
     },
     {
       "path": "data/camp.json",
@@ -503,8 +503,8 @@
     },
     {
       "path": "data/expedition.json",
-      "sha256": "00e5ca11267b72628c424d04ffc4abbc3c0010b2b450b28680cd6f793bb28556",
-      "size": 14093
+      "sha256": "07f15caa10e43f17a9c93fab77fe92fc4b8546ce3a866922b9f5d70ae2998a5e",
+      "size": 19253
     },
     {
       "path": "data/growth.json",
@@ -547,6 +547,11 @@
       "size": 5986
     },
     {
+      "path": "expedition/biome-art.js",
+      "sha256": "ef93789c48ba4b923cdcf079152a326d6aabfdf9c1d99f6fef97987717b42296",
+      "size": 15914
+    },
+    {
       "path": "expedition/camp-services.js",
       "sha256": "38a67fb336940d62ffb289d32b8a73da5fb7252c01e837068f625c67c259660e",
       "size": 3500
@@ -557,14 +562,24 @@
       "size": 37013
     },
     {
+      "path": "expedition/container-art.js",
+      "sha256": "f6332f34d342128f9bebc9c482801d21ea71fb76ac5ac63d179d99a72ac18946",
+      "size": 13483
+    },
+    {
       "path": "expedition/core.js",
-      "sha256": "1688fd0c27e3ffa4d667b41eff0d8780202d84694415ca4a12f29c47174fc2de",
-      "size": 27338
+      "sha256": "562cd279b194ed78f7fc5ee229e4b6df2beb02adc07a809a583c834c99d5ab9f",
+      "size": 27672
     },
     {
       "path": "expedition/custody.js",
       "sha256": "7561f3fc0544220d99aa133fce9875215f053c4a61e2d23b0e9f7cff09969c73",
       "size": 3321
+    },
+    {
+      "path": "expedition/dungeon.js",
+      "sha256": "ca83227738e7cd31ccb0101609d1bb715f7a490540ebdd51c54c51431c8f4dc2",
+      "size": 30844
     },
     {
       "path": "expedition/economy-save.js",
@@ -618,18 +633,18 @@
     },
     {
       "path": "expedition/landart.js",
-      "sha256": "1289fe8ba23eac660baf8a2526eac298b3a3273288242833ef08e45df5704a23",
-      "size": 9883
+      "sha256": "21a32969b647b8fdf3a11d260bad4b126f4bb10379be5b8f1614f7667d2d376d",
+      "size": 10265
     },
     {
       "path": "expedition/landforms.js",
-      "sha256": "510a25df3db0231082fa7d6aa59fca90d31b9ccc70d00659bf55380803a3172e",
-      "size": 9643
+      "sha256": "b688745080d27812b1b4ad4982316d01f5fda45aaead10ec7f69dbdf47a4b67c",
+      "size": 10295
     },
     {
       "path": "expedition/map.js",
-      "sha256": "c244820e24ccd78136f76ee15d2e7a16e640369c55b386d46ef0d19dfc54e9b9",
-      "size": 36692
+      "sha256": "6316295161d2ec9fdef4cd7ddcdef82d3413a01da87c7af42976d03b379af18e",
+      "size": 40893
     },
     {
       "path": "expedition/mine.js",
@@ -638,8 +653,8 @@
     },
     {
       "path": "expedition/plots.js",
-      "sha256": "97400f5c4fba95fd3265144910fdfa2ff07200ab13a4d98b607543d89a54d87e",
-      "size": 18700
+      "sha256": "3ca167d613b34de6a81505b2224a39f70c2d6589831ca01ac58d70e4361b596f",
+      "size": 23729
     },
     {
       "path": "expedition/raven-service.js",
@@ -687,6 +702,11 @@
       "size": 27523
     },
     {
+      "path": "expedition/terrain-interact.js",
+      "sha256": "583c9ef5992242429dfa51a84bb72b9c2cec88de8b198e45ea2c8b5fc1a32820",
+      "size": 17082
+    },
+    {
       "path": "expedition/travel.js",
       "sha256": "bda900cef0ccf54d544f2249a78df379fa5025686eb28c77d72e81624fb40c31",
       "size": 7229
@@ -713,13 +733,13 @@
     },
     {
       "path": "expedition/trial.js",
-      "sha256": "c54f26bf853e3faf57bff426c89226c72838702ed3ac7fa77404ad3c4f36e9c9",
-      "size": 12610
+      "sha256": "6315aadf2eb5467f6651bbd978d819cbbc84f7af7e2f7b16af91b6e6f0d82fc4",
+      "size": 12691
     },
     {
       "path": "expedition/world.js",
-      "sha256": "e6b4ca146ed4d385fc83a4032259bb07197c402af82ac13371b626d48ab25b55",
-      "size": 16376
+      "sha256": "74ed18d00b375fac33d2703062579c48535efa703a1cbdb96b4c1a4062074f98",
+      "size": 18690
     },
     {
       "path": "combat/monster-data.js",

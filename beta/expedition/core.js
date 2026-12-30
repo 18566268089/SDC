@@ -213,7 +213,7 @@ function exAdvance(){
  exBusy=true;
  try{
   rollback=decodeProgress(before);
-  const next=exMapPrepare({size:route.exMap.size});
+  const next=exMapPrepare({size:route.exMap.size,...(route.exMap.mapId?{mapId:route.exMap.mapId}:{})});
   if(!next?.exits?.length)throw Error('下一夜无出口');
   if(q.fee&&!spend(q.fee,false))throw Error('随身金币不足');
   for(const o of q.items){
@@ -430,7 +430,9 @@ function exValidate(s,valid,num,int,item){
  valid(object(a)&&object(a.map)&&int(a.bestNet,0,moneyMax)&&a.crowns?.length===3&&list(a.crowns,l=>distinct(l,z=>[0,2,6,7].includes(z))),'区域首领进度无效');
  valid(a.map.river===undefined||a.map.river===true&&a.map.size==='medium'&&a.map.sample===false&&int(a.map.returnSeed,0,4294967295)&&a.map.seed!==undefined,'河流样图选择无效');
  if(a.map.generation!==undefined)valid(a.map.generation===3&&!a.map.sample&&!a.map.river&&a.map.seed!==undefined&&
-  distinct(a.map.paid,zone)&&(a.map.form===undefined||exForms.includes(a.map.form))&&
+  distinct(a.map.paid,zone)&&(a.map.form===undefined||exAllForms.includes(a.map.form))&&
+  (a.map.mapId===undefined||!!exTheater(a.map.mapId))&&
+  (a.map.bounds===undefined||object(a.map.bounds)&&int(a.map.bounds.w,2640,3840)&&int(a.map.bounds.h,1398,1920))&&
   (a.map.bonus===undefined||typeof a.map.bonus==='boolean'),'地形或情报选择无效');
  valid(a.map.size===undefined||['small','medium','large'].includes(a.map.size));
  if(a.map.seed!==undefined)valid(int(a.map.seed,0,4294967295)&&int(a.map.entryIndex,0,2)&&int(a.map.prefer,-1,8)&&
@@ -492,6 +494,7 @@ function exValidate(s,valid,num,int,item){
    num(x.seconds,0,1e12)&&int(x.highest,0,s.unlockedWorldTier)&&x.seals+x.spent===x.earned&&x.spent===s.cycle-1&&
    list(x.shipped,o=>row(o)&&int(o.fresh,0,moneyMax))&&distinct(x.areas,zone)&&distinct(x.weapons,k=>Object.hasOwn(weaponFamilies,k))&&
    (exRecoveryVersion(s)||M6_ENABLED&&s.version===32||distinct(x.gear,k=>int(k,1,s.serial-1))&&x.gear.length<=GEAR_SLOTS)&&x.cargo,'王印或出征清单无效');
+  if(x.brokenProps!==undefined)valid(distinct(x.brokenProps,n=>int(n,0,500)),'交互地物状态无效');
   if(x.ledgerVersion!==undefined)valid(modern&&x.ledgerVersion===1&&!x.cargo.result&&int(x.opened??0,0,1e10)&&
    ids(x.shipped)&&x.shipped.every(shipment)&&x.gold<=x.start,'在途寄送账本不一致');
   if(m.version===3){
@@ -499,7 +502,7 @@ function exValidate(s,valid,num,int,item){
    valid(exWorldPosition(s.level,s.hero),'角色位置与地形或在途记录不符')
   }
   if(m.version===2)valid(exTrialEntities(s.level),'矿区物资或室内状态无效');
-  valid(exMapValidatePatrol(s.level.enemies),'巡逻状态无效');
+  valid(exMapValidatePatrol(s.level.enemies,m),'巡逻状态无效');
   const bosses=s.level.enemies.filter(e=>e.exSeat!==undefined);
   valid(bosses.length===m.bosses.length&&distinct(bosses.map(e=>e.exSeat),z=>m.bosses.includes(z))&&
    bosses.every(e=>e.boss&&e.zone===e.exSeat)&&bosses.filter(e=>e.exClaimed).length===s.slain,'区域首领状态无效');
