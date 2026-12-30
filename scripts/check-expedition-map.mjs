@@ -29,13 +29,13 @@ try {
   exMapPrepare({size:'small',seed:330615,prefer:8,entryIndex:2});
   panel('gate');click('mode-1');click('exmap-open');
   check(el('panel').textContent.includes('禁用')&&el('panel').textContent.includes('尚缺'),'difficulty or missing crowns');
-  click('exmap-size-large');click('exmap-prefer-4');click('exmap-entry-1');
+  click('exmap-theater-citadels');click('exmap-entry-1');
   const choice=exMapPreview();
   check(choice.zones.includes(4)&&choice.entryIndex===1,'entry click');
   click('exCargo-open');click('exCargo-back');
   check(exMapPreview().seed===choice.seed&&exMapPreview().entryIndex===choice.entryIndex,'order board changed preview');
   click('depart');
-  check(!home&&route.exMap.size==='large'&&range(route.entry,choice.entries[1])===0,'departure');
+  check(!home&&route.exMap.mapId==='citadels'&&route.exMap.size==='large'&&range(route.entry,choice.entries[1])===0,'departure');
   panel('map');check(el('atlas')&&el('panel').textContent.includes('固定出口'),'field map');
   const clock=route.exMap.clock;step(1/60);check(route.exMap.clock===clock,'map failed to pause');leavePanel();
   // Re-run the old broken shoreline seed after the geometry fix.

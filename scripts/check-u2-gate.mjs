@@ -25,7 +25,7 @@ for(const touch of [false,true])await economyTest(async page=>{
  const marked=async cmd=>assert.equal(await button(cmd).getAttribute('aria-pressed'),'true',cmd);
  const map=()=>page.evaluate(()=>{
   const m=exMapPreview();
-  return {version:m.version,seed:m.seed,size:m.size,prefer:m.prefer,entry:m.entryIndex,
+  return {version:m.version,seed:m.seed,mapId:m.mapId,form:m.form,size:m.size,prefer:m.prefer,entry:m.entryIndex,
    zones:m.zones.slice(),survey:m.survey.z,entries:m.entries.map(q=>[q.x,q.y,q.z]),exits:m.exits.map(q=>[q.x,q.y,q.z])}
  });
  const gate=async (tab,launch)=>{
@@ -65,7 +65,7 @@ for(const touch of [false,true])await economyTest(async page=>{
  };
  const fresh=()=>page.evaluate(()=>{
   empty();worldBubbles=[];readyToSave=true;
-  exMapPrepare({size:'large',prefer:7,seed:340803,form:'lake',bonus:true});
+  exMapPrepare({mapId:'citadels',seed:340803,form:'lake',bonus:true});
   updateRadar();render();hud()
  });
 
@@ -145,11 +145,34 @@ for(const touch of [false,true])await economyTest(async page=>{
  await back('exCargo-back');await gate('expedition','depart');
  await press('exmap-open');assert.ok(await pane.locator('.expeditionPlan').isVisible());
  assert.match(await pane.innerText(),/固定出口/);
- assert.match(await pane.innerText(),/保证.*入图/);
+ assert.equal(await pane.locator('.ug-tcard[aria-pressed=true]').count(),1);
+ await marked('exmap-theater-citadels');
+ assert.equal(await pane.locator('[data-do^="exmap-size-"],[data-do^="exmap-prefer-"]').count(),0);
  assert.equal(await pane.locator('[data-do^="exmap-intel-"]').count(),0,'unapproved paid intel');
- await press('exmap-size-small');await press('exmap-prefer-3');
+ await press('exmap-theater-crossing');await marked('exmap-theater-crossing');
+ assert.equal((await map()).size,'small');
+ if(!touch){
+  // Keyboard and controller navigation must select a card without launching the trip.
+  await page.evaluate(()=>U2UI.focus(document.querySelector('[data-do="exmap-theater-crossing"]')));
+  await page.keyboard.press('ArrowRight');await page.keyboard.press('Enter');
+  await marked('exmap-theater-catacombs');
+  assert.equal((await map()).form,'dungeon');
+  const result=await page.evaluate(()=>{
+   const pad={connected:true,index:0,buttons:Array.from({length:18},()=>({pressed:false})),axes:[0,0]};
+   Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>[pad]});
+   let now=performance.now();gpState.nextProbe=0;
+   try{
+    for(const code of [13,0]){
+     pad.buttons[code].pressed=true;pollGamepad(now+=40);pad.buttons[code].pressed=false;pollGamepad(now+=40)
+    }
+    return [home,exMapPreview().mapId,gpState.focusEl?.dataset.do]
+   }finally{delete navigator.getGamepads;gpState.nextProbe=0;pollGamepad(now+100)}
+  });
+  assert.deepEqual(result,[true,'basin','exmap-theater-basin'])
+ }else await press('exmap-theater-basin');
+ await marked('exmap-theater-basin');
  const target=await map();
- assert.equal(target.size,'small');assert.equal(target.prefer,3);assert.ok(target.zones.includes(3));
+ assert.equal(target.mapId,'basin');assert.ok([3,4,6].every(z=>target.zones.includes(z)));
  await press('exmap-entry-1');assert.deepEqual(await map(),{...target,entry:1});
  const reports=await page.evaluate(()=>{
   const m=exMapPreview();
@@ -177,7 +200,9 @@ for(const touch of [false,true])await economyTest(async page=>{
  const river=await map();assert.equal(river.version,2);assert.equal(river.entry,2);
  assert.equal(await pick(),'survey');
  await inspect('river');
- await press('exmap-size-large');assert.equal((await map()).seed,target.seed);
+ await press('exmap-theater-citadels');await marked('exmap-theater-citadels');
+ const restored=await map();
+ assert.equal(restored.mapId,'citadels');assert.equal(restored.size,'large');assert.equal(restored.seed,target.seed);
  await back('exmap-close');await gate('expedition','depart');
  await back();await view('');
  assert.equal(await inventory(),original,'browsing consumed inventory or started a trip');
@@ -229,16 +254,19 @@ for(const touch of [false,true])await economyTest(async page=>{
  await page.evaluate(()=>{unlockedWorldTier=2});
  await dock('gate');await press('monolith-expedition');await press('wt-2');await press('mode-1');
  await press('cov-bossFury');await press('exmap-open');
+ await press('exmap-theater-ridge');
  await press('exCargo-open');await order('survey');await press('exCargo-order-survey');
  await press('exCargo-back');await press('exmap-entry-2');
  const plan=await map();
+ assert.equal(plan.mapId,'ridge');assert.equal(plan.entry,2);
+ assert.match(await button('depart').innerText(),/赤焰矿岭.*入口\s*3/s);
  await press('depart');
  const actual=await page.evaluate(()=>({
   playing:!home&&!!exActive(),mode,worldTier,contracts:activeCovenants,
-  entry:route?.exMap?.entryIndex,seed:route?.exMap?.seed,order:trip.ex?.cargo?.code,
+  mapId:route?.exMap?.mapId,form:route?.exMap?.form,entry:route?.exMap?.entryIndex,seed:route?.exMap?.seed,order:trip.ex?.cargo?.code,
   bound:trip.ex?.cargo?.bound,zone:trip.ex?.cargo?.zone,suspended:saveSuspended()
  }));
  assert.deepEqual(actual,{playing:true,mode:1,worldTier:2,contracts:['bossFury'],
-  entry:plan.entry,seed:plan.seed,order:'survey',bound:true,zone:plan.survey,suspended:false});
+  mapId:plan.mapId,form:plan.form,entry:plan.entry,seed:plan.seed,order:'survey',bound:true,zone:plan.survey,suspended:false});
  console.log('U2-G',device,{altar:true,orders:true,checkpoints:31,river:river.seed,actual})
 },{touch});

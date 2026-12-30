@@ -53,6 +53,7 @@ const U2Gate=(()=>{
  }
  function back(){
   const pane=el('panel');
+  if(find('exmap-cancel')){exMapCommand('exmap-cancel');return}
   if(pane.classList.contains('ug-expanded')){toggleChart();return}
   const estimate=pane.querySelector('.exRiskQuote[open]');
   if(estimate){estimate.open=false;return}
@@ -115,6 +116,7 @@ const U2Gate=(()=>{
   return (m.sample?'样图 · ':'')+cfg.sizes[m.size].name+(m.version===3?' · '+formName(m):'')
  }
  const entryName=m=>'入口 '+(m.entryIndex+1)+' · '+exMapSector(m.entries[m.entryIndex].z);
+ const destination=m=>activeTheater(m)?.name||(m?.version===2?exCfg('map').layout.label:'九境远征');
  const estimate=()=>M5_ENABLED&&Econ.active?exPriestEstimate():'';
  const restriction=()=>'<p class="'+(modeChoice?'ug-warn':'ug-safe')+'">'+exMapRetreatHint()+'</p>';
  function preview(m){
@@ -133,7 +135,7 @@ const U2Gate=(()=>{
   const planSub=th?(th.name+' · '+th.tag):(m?m.zones.length+' 区 · '+m.bosses.length+' 位首领':'');
   const actions=part?go('跃入深渊 · 第 '+abyssStartFloor+' 层','abyssStart'):rush?go('开启首领连战','bossrush'):
    (m?btn('<b>选择战区与规划 ›</b><small>'+planSub+'</small>','exmap-open','ug-plan-link')+orders(m):'')+
-   go('出发 · '+(th?th.name:'九境远征'),'depart');
+   go('出发 · '+destination(m),'depart');
   return heading(false)+tabRow()+'<div class="ug-panels"><section class="ug-settings ug-scroll">'+(part?checkpoints():settings(m))+
    (hint?'<p class="ug-track">◎ '+hint+'</p>':'')+'</section><section class="ug-preview">'+banner()+'<div class="ug-read">'+preview(m)+
    '</div></section></div><footer class="ug-foot">'+actions+'</footer>'
@@ -150,7 +152,7 @@ const U2Gate=(()=>{
     const hasTrack=track?.eligible&&allZ.includes(track.z);
     const hasOrder=orderZone!=null&&allZ.includes(orderZone);
     const badges=(hasTrack?' ◎':'')+(hasOrder?' ◆':'');
-    return option('<b>'+t.name+badges+'</b><small>'+t.tag+' · '+t.lootTags.join('/')+'</small>',
+    return option('<b>'+t.name+badges+'</b><span>'+t.tag+'</span><small>'+t.lootTags.join(' / ')+'</small>',
      'exmap-theater-'+t.id,on,'ug-tcard')
    }).join('')+'</div>':'';
   const thInfo=th&&!river?'<div class="ug-th-box"><div class="ug-th-head"><b>✦ '+th.featureTitle+'</b><span>'+th.indoorLabel+' · 约 '+th.durationLabel+'</span></div><p>'+th.featureDesc+'</p></div>':'';
@@ -163,16 +165,10 @@ const U2Gate=(()=>{
    const rec=exTheaterForZone(track.z);
    if(rec&&rec.id!==m.mapId)recJump=btn('◎ 切至推荐战区 · '+rec.name+'（含'+expedition.zones[track.z][0]+'）','exmap-theater-'+rec.id,'ug-rec');
   }
-  const sizes=Object.entries(cfg.sizes).map(([id,s])=>option(s.name+' · '+(s.zones[0]===s.zones[1]?s.zones[0]:s.zones.join('–'))+' 区',
-   'exmap-size-'+id,!river&&!m.sample&&!th&&m.size===id)).join('');
-  const zones=expedition.zones.map(([name],z)=>option(name+(track?.eligible&&z===track.z?' ◎':''),'exmap-prefer-'+z,m.prefer===z&&!m.sample)).join('');
-  const sample=cfg.layout?.enabled?option('固定样图 · '+cfg.layout.label,'exmap-river',river,'ug-trial'):'';
-  const target=river?'<p>'+cfg.layout.trialDescription+'</p><p class="ug-warn">选择战区或地图规模可切回随机地图。</p>':
-   title('指定地区','仅保证入图，入口需单独选')+'<div class="ug-places">'+
-    option('自由探索','exmap-prefer-any',m.prefer===-1&&!m.sample)+zones+'</div>';
+  const sample=cfg.layout?.enabled?option('演练样图 · '+cfg.layout.label,'exmap-river',river,'ug-trial'):'';
+  const target=river?'<p>'+cfg.layout.trialDescription+'</p><p class="ug-warn">选择上方战区即可退出演练样图。</p>':'';
   const intel=m.version===1&&cfg.world?.enabled?'<p>保留旧简报 · 选择战区启用随机地形。</p>':exIntelControls(m);
-  return theaterCards+thInfo+districtTags+recJump+
-   title('自由规模 / 样图',sample)+'<div class="ug-options">'+sizes+'</div>'+target+
+  return theaterCards+thInfo+districtTags+recJump+sample+target+
    (track?'<p class="ug-track">◎ '+exMapTrackHint(m)+'</p>':'')+intel+'<p>'+exMapCrowns()+'</p>'+restriction()+estimate()
  }
  function plan(m){
@@ -187,11 +183,12 @@ const U2Gate=(()=>{
   return heading(true)+'<div class="expeditionPlan"><section class="ug-chart">'+
    title(routeName(m),'<span class="ug-in">● 入口</span>　<span class="ug-safe">◆ 固定出口</span>　'+btn('放大地图','ugZoom','ug-zoom','aria-expanded="false"'))+
    (tip?'<p class="ug-formtip">'+tip+(clockHint?'　·　'+clockHint:'')+'</p>':'')+
-   '<div class="ug-sketch">'+exMapSketch(m)+'</div><div class="ug-entries">'+entries+'</div></section>'+
+   '<div class="ug-sketch">'+exMapSketch(m,m6Active()&&m6ServiceEnabled('intel'))+'</div><div class="ug-entries">'+entries+'</div></section>'+
    '<section class="ug-config ug-scroll">'+options(m)+'</section></div><footer class="ug-foot">'+orders(m)+
-   '<span class="ug-route">'+m.zones.length+' 区 · '+m.bosses.length+' 位首领</span>'+go('出发 · '+entryName(m),'depart')+'</footer>'
+   '<span class="ug-route">'+m.zones.length+' 区 · '+m.bosses.length+' 位首领</span>'+go('出发 · '+destination(m)+' · 入口 '+(m.entryIndex+1),'depart')+'</footer>'
  }
  function html(){
+  if(planning()&&exMapReview)return exMapReview;
   worldTierChoice=clamp(worldTierChoice,0,unlockedWorldTier);
   const cps=abyssCheckpoints();
   if(!cps.includes(abyssStartFloor))abyssStartFloor=cps[cps.length-1];

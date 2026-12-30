@@ -78,12 +78,20 @@ function exMapPrepare(opts={}){
  return exMapCache.m
 }
 function exMapPreview(){
- const choice=exProfile.map;
- if(!Number.isInteger(choice?.seed))return exMapPrepare({size:choice?.size,prefer:choice?.prefer,...(choice?.mapId?{mapId:choice.mapId}:!choice?.size&&exTheater('crossing')?{mapId:'crossing'}:{})});
- if(choice.generation===3&&!exCfg('map').world?.enabled)return exMapPrepare({...choice,paid:[]});
- if(choice.river&&!exCfg('map').layout?.enabled)return exMapPrepare({...choice,seed:choice.returnSeed,river:false});
- if(home&&!choice.sample&&!choice.river&&!choice.paid?.length&&choice.tracked!==(trackedRelicKey()||'')){
-  return exMapPrepare({size:choice.size,seed:choice.seed,entryIndex:choice.entryIndex,...(choice.mapId?{mapId:choice.mapId}:{})})
+ const choice=exProfile.map,cfg=exCfg('map');
+ if(!Number.isInteger(choice?.seed))return exMapPrepare({size:choice?.size,prefer:choice?.prefer,mapId:exInferMapId(choice)});
+ if(choice.generation===3&&!cfg.world?.enabled)return exMapPrepare({...choice,paid:[]});
+ if(choice.river&&!cfg.layout?.enabled)return exMapPrepare({mapId:exInferMapId(choice),seed:choice.returnSeed,entryIndex:choice.entryIndex});
+ // Upgrade a restored v3 camp briefing without rerolling its seed. Keep explicit
+ // layouts, paid intel, v1/v2 briefings and expeditions already in progress intact.
+ if(home&&choice.generation===3&&!choice.sample&&!choice.river&&!choice.paid?.length){
+  if(!choice.mapId&&(!choice.form||choice.form==='dungeon')&&(modal==='gate'||exMapCache?.choice!==choice)){
+   const mapId=exInferMapId(choice);
+   if(exTheater(mapId))return exMapPrepare({...choice,mapId})
+  }
+  if(choice.tracked!==(trackedRelicKey()||'')){
+   return exMapPrepare({size:choice.size,seed:choice.seed,entryIndex:choice.entryIndex,mapId:choice.mapId})
+  }
  }
  if(exMapCache?.choice!==choice)exMapCache={choice,m:exMapPlan(choice)};
  return exMapCache.m
@@ -657,7 +665,7 @@ function exMapCommand(raw){
   return false
  }
  let [,op,value]=raw.split('-'),offer;
- const m=exMapPreview(),cfg=exCfg('map');
+ const m=exMapPreview();
  if((op==='peek'||op==='intel')&&!m.zones.some(z=>raw==='exmap-'+op+'-'+z)){toast('请选择本图地区');return true}
  if(op==='peek'){if(!m6Active())return true;op='intel'}
  if(op==='confirm'){
@@ -676,8 +684,8 @@ function exMapCommand(raw){
   }
   panel('gate');return true
  }
- if(m.paid?.length&&['river','size','prefer','theater'].includes(op)){
-  if(op==='size'&&m.size===value||op==='theater'&&m.mapId===value||op==='prefer'&&m.prefer===(value==='any'?-1:Number(value)))return true;
+ if(op==='theater'&&m.mapId===value||op==='river'&&m.version===2)return true;
+ if(m.paid?.length&&(op==='river'||op==='theater')){
   if(m6Active()){if(!offer)return exMapAsk(m,op,value)}
   else if(!window.confirm('更改出征计划后，本图已购情报失效。确认换图？'))return true
  }
@@ -696,11 +704,6 @@ function exMapCommand(raw){
  }
  else if(op==='entry'&&m.entries[+value]){
   m.entryIndex=+value;exProfile.map.entryIndex=+value
- }else if(op==='prefer'||op==='size'){
-  const size=op==='size'&&Object.hasOwn(cfg.sizes,value)?value:m.size;
-  const prefer=op==='prefer'?(value==='any'?-1:Number(value)):m.prefer;
-  try{exMapChange({size,prefer,seed:m.version===2?exProfile.map.returnSeed:m.seed,entryIndex:m.entryIndex},offer)}
-  catch(err){console.warn('出征计划未更改',err);toast('当前地形不可用，已保留原计划');return true}
  }else return true;
  panel('gate');sound('arrange');saveSoon();return true
 }

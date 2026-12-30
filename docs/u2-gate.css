@@ -34,15 +34,15 @@
 #panel.ug-gate h3{color:var(--u-ink);font:700 1.53cqw/1.27 var(--u-title)}
 .ug-settings>.ug-line:not(:first-child){margin-top:1.5cqw}
 .ug-settings .ug-line>span{color:var(--u-gold)}
-.ug-options,.ug-covs,.ug-floors,.ug-places,.ug-entries{display:grid;gap:.4cqw;margin:.54cqw 0}
+.ug-options,.ug-covs,.ug-floors,.ug-entries{display:grid;gap:.4cqw;margin:.54cqw 0}
 .ug-options,.ug-entries{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ug-covs{grid-template-columns:1fr 1fr}
-.ug-floors,.ug-places{grid-template-columns:repeat(5,minmax(0,1fr))}
+.ug-floors{grid-template-columns:repeat(5,minmax(0,1fr))}
 .ug-floors{max-height:14.4cqw}
-.ug-gate :is(.ug-options,.ug-floors,.ug-places,.ug-covs,.ug-entries) button{
+.ug-gate :is(.ug-options,.ug-floors,.ug-covs,.ug-entries) button{
  background:#201827;min-height:var(--ug-option);color:#e3d6cb;border:1px solid transparent;font-size:var(--ug-size)
 }
-#panel.ug-gate :is(.ug-options,.ug-floors,.ug-places,.ug-covs,.ug-entries) button[aria-pressed=true]{
+#panel.ug-gate :is(.ug-options,.ug-floors,.ug-covs,.ug-entries) button[aria-pressed=true]{
  background:#412331;color:var(--u-ink);border-color:#aa475b;box-shadow:inset .22cqw 0 #ec5766
 }
 #panel.ug-gate button:disabled{color:#938894;background:#17121d;cursor:default}
@@ -92,13 +92,17 @@
 #panel.ug-gate .ug-entries [aria-pressed=true] b{color:var(--u-gold)}
 .ug-config .ug-line:not(:first-child){margin-top:.83cqw}
 .ug-config .ug-line>span{color:var(--u-gold)}
-.ug-config .ug-trial{color:var(--u-cyan);min-height:2.45cqw}
-.ug-config .ug-trial[aria-pressed=true]{color:var(--u-gold)}
+.ug-config .ug-trial{width:100%;color:var(--u-cyan);min-height:var(--ug-option);border:1px solid #405259;background:#151820;font-size:var(--ug-size)}
+.ug-config .ug-trial[aria-pressed=true]{color:var(--u-gold);border-color:#d46874;background:#412331}
+.ug-gate .m5Confirm{margin:auto;padding:2cqw;text-align:center;line-height:2}
+#panel.ug-gate .m5Confirm h2{font:bold 2cqw var(--u-title)}
+.ug-gate .m5Confirm .btn{min-height:var(--ug-option);margin:.8cqw .4cqw}
 .ug-theaters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.38cqw;margin:.46cqw 0}
-.ug-theaters .ug-tcard{display:flex;flex-direction:column;justify-content:center;gap:.12cqw;padding:.42cqw .65cqw;text-align:left;background:#1e1627;border:1px solid #49384a;min-height:4.2cqw;color:#e7dad0}
+.ug-theaters .ug-tcard{display:grid;grid-template-columns:1fr auto;align-content:center;align-items:center;gap:.12cqw .32cqw;padding:.42cqw .65cqw;text-align:left;background:#1e1627;border:1px solid #49384a;min-height:4.6cqw;color:#e7dad0}
 .ug-theaters .ug-tcard:last-child:nth-child(odd){grid-column:1 / -1}
-.ug-theaters .ug-tcard b{font:700 1.24cqw/1.25 var(--u-title);color:#f4e3c8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ug-theaters .ug-tcard small{font-size:.94cqw;color:#b9aeb8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#panel.ug-gate .ug-tcard b{font:700 1.4cqw/1.25 var(--u-title);color:#f4e3c8;white-space:nowrap}
+.ug-tcard>span{font-size:1.06cqw;color:#d6c8bc;white-space:nowrap}
+.ug-tcard small{grid-column:1 / -1}
 #panel.ug-gate .ug-theaters .ug-tcard[aria-pressed=true]{background:#412331;border-color:#d46874;box-shadow:inset .22cqw 0 #f2c06b}
 #panel.ug-gate .ug-theaters .ug-tcard[aria-pressed=true] b{color:var(--u-gold)}
 .ug-th-box{background:#181122;border:1px solid #4c3b4c;padding:.48cqw .7cqw;margin:.42cqw 0}
@@ -112,8 +116,6 @@
 .ug-rec{width:100%;margin:.3cqw 0;padding:.42cqw .65cqw!important;min-height:2.9cqw;background:#193138;border:1px solid #59b3a8;color:#a8f7e4;text-align:left;font-size:1.02cqw}
 #panel.ug-gate .ug-formtip{margin:-.32cqw 0 -.2cqw;font-size:.98cqw;color:#d6c8bc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #panel.ug-gate .ug-th-brief{color:var(--u-cyan)!important;margin:.28cqw 0!important}
-.ug-config .ug-places{margin-bottom:.9cqw}
-.ug-places button{letter-spacing:0;white-space:nowrap}
 #panel.ug-gate .ug-config p,#panel.ug-gate .ug-config .mHint{margin-top:.52cqw}
 #panel.ug-gate .ug-config .mCovGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:.3cqw}
 #panel.ug-gate .ug-config .btn{margin:0;font:var(--ug-caption) var(--u-face);min-height:2.9cqw}
@@ -125,7 +127,6 @@ html[data-channel=beta] #game:has(#veil:not([hidden]) .ug-gate)::before{top:calc
  #panel.ug-gate .ug-entries button{min-height:6.2cqw}
  #panel.ug-gate h3,.ug-head .u2-close,.ug-modes button{font-size:1.75cqw}
  .ug-floors{max-height:13.6cqw}
- #panel.ug-gate .ug-places button{font-size:1.31cqw}
  #panel.ug-gate .ug-go{height:4.8cqw;font-size:1.81cqw}
 }
 @container (min-aspect-ratio:19/10){

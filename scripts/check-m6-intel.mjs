@@ -52,7 +52,7 @@ for(const touch of [false,true])await m6Test(async page=>{
  await click(action('exmap-close'));
  await click(action('mode-0'));
  await click(action('exmap-open'));
- await click(action('exmap-size-medium'));
+ await click(action('exmap-theater-ridge'));
  assert.ok((await page.locator('#panel').innerText()).includes('已购情报失效'));
  await click(action('exmap-cancel'));
  await page.evaluate(({zone,layout})=>{
@@ -72,10 +72,10 @@ for(const touch of [false,true])await m6Test(async page=>{
   exMapCommand('exmap-intel-'+m.order.at(-2));
   check(!el('panel').querySelector('[data-do^="exmap-confirm-"]'),'disabled service offered');
   if(touch){
-   exMapCommand('exmap-size-medium');
+   exMapCommand('exmap-theater-ridge');
    const change=el('panel').querySelector('[data-do^="exmap-confirm-"]');
    check(change,'replan with service off');change.click();
-   check(exMapPreview().size==='medium'&&!exMapPreview().paid.length&&campGold()===108000,'new map');
+   check(exMapPreview().mapId==='ridge'&&exMapPreview().size==='medium'&&!exMapPreview().paid.length&&campGold()===108000,'new map');
    check(!JSON.parse(localStorage.getItem(SAVE_KEY)).exProfile.map.paid.length,'replan not saved');
    return {replanned:true}
   }
@@ -140,7 +140,7 @@ await m6Test(async page=>{
   const key=relicPools[0][0];
   check(setTrackedRelic(key)===key&&exMapPreview()===fresh&&exProfile.map.paid.includes(z),'tracking reset paid plan');
   setTrackedRelic(null);
-  refuse(()=>exMapCommand('exmap-prefer-'+fresh.zones[0]));
+  refuse(()=>exMapCommand('exmap-theater-crossing'));
   check(fresh.paid.includes(z),'lost old paid info');
   d.price=12;
   for(const i of fresh.zones)if(!exMapIntelligence(fresh,i).known){ask(i);review().click()}

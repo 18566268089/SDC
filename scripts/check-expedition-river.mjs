@@ -116,8 +116,8 @@ async function checkRiver(page){
    commandClick('exmap-entry-'+index);
    ensure(exMapPreview().entryIndex===index&&summary(exMapPreview())===before,'entry rerolled trial')
   }
-  commandClick('exmap-size-small');
-  ensure(exMapPreview().version===3&&exMapPreview().seed===330615,'trial silently rerolled camp seed');
+  commandClick('exmap-theater-crossing');
+  ensure(exMapPreview().version===3&&exMapPreview().mapId==='crossing'&&exMapPreview().seed===330615,'trial silently rerolled camp seed');
   commandClick('exmap-river');commandClick('exmap-entry-0');
   commandClick('exCargo-open');commandClick('exCargo-back');
   ensure(summary(exMapPreview())===before,'job board rerolled layout');
