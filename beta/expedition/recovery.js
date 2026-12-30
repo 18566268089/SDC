@@ -1,7 +1,10 @@
 'use strict';
 // The v31 reader, priest inventory and recovery transactions stay beta-only.
-// A missing economy module is reported by the entry page before any save is read.
+// Defer missing-script handling to the entry page before the first save read.
 const M5_ENABLED=typeof Econ!=='undefined'&&Econ.enabled;
+const M6_ENABLED=M5_ENABLED&&window.sdcPlatform?.m6Enabled===true;
+// A restored trip retains its reward policy until its home snapshot commits.
+let m6LegacyVersion=0;
 // Emergency maintenance can pause new departures without disabling the
 // v31 reader, settling an existing run twice or stranding priest inventory.
 const M5_NEW_RUNS=true;
@@ -79,9 +82,9 @@ function exRecoveryVersion(s){return s.version===31||s.version===33}
 function exRiskSaveVersion(){
  if(!M5_ENABLED)return SAVE_VERSION;
  if(!Econ.active||(!home&&!trip?.ex?.riskVersion&&exProfile.priest===undefined))return 30;
- // A v31 client would silently miss a later return. Only an earned archive
- // requires the newer reader. Keep v32 reserved for the local M6 economy.
- return exProfile.emberHeart?33:SAVE_VERSION
+ // M6 is a private v32 laboratory slot. It cannot read or publish v33.
+ if(!M6_ENABLED&&exProfile.emberHeart)return 33;
+ return m6LegacyVersion?31:SAVE_VERSION
 }
 function exValidRiskQuote(q,o){
  // The first immutable price revision is the installed 3501 catalogue.
@@ -92,7 +95,7 @@ function exValidRiskQuote(q,o){
 }
 function exValidateRisk(s,valid,int,item){
  const a=s.exProfile,x=s.trip?.ex,r=a.last;
- if(!exRecoveryVersion(s)){
+ if(!(exRecoveryVersion(s)||M6_ENABLED&&s.version===32)){
   valid(a.priest===undefined&&x?.riskVersion===undefined&&x?.recoverable===undefined&&
    x?.departureSerial===undefined&&x?.safeGear===undefined&&x?.forfeited===undefined,'旧存档混入赎回记录');
   return
@@ -145,7 +148,7 @@ function exValidateRiskReport(s,r,valid,int,row){
   valid(r.held===undefined&&r.heldValue===undefined&&r.mercyLost===undefined,'旧战报混入赎回明细');
   return
  }
- valid(exRecoveryVersion(s)&&r.riskVersion===EX_RISK_VERSION&&r.ledgerVersion===1&&Array.isArray(r.held)&&
+ valid((exRecoveryVersion(s)||M6_ENABLED&&s.version===32)&&r.riskVersion===EX_RISK_VERSION&&r.ledgerVersion===1&&Array.isArray(r.held)&&
   r.held.length<=GEAR_SLOTS+BW*s.BH&&int(r.mercyLost,0,GEAR_SLOTS+BW*s.BH)&&
   r.held.every(o=>row(o)&&catalog[o.key][4]==='gear'&&o.count===1&&o.value===o.fee&&o.fee>0&&
    o.priceVersion===Econ.rule('version'))&&Econ.validGold(r.heldValue)&&r.heldValue===exTotal(r.held)&&

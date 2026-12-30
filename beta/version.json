@@ -1,25 +1,25 @@
 {
   "channel": "beta",
-  "version": "0.35.0-beta.29",
-  "build": 3529,
-  "time": "2026-12-30T08:02:07.814Z",
-  "notes": "统一旧远征宝箱和尸骸搜索、历史保险、GM 指令台与训练暂停界面。测试服仅本地存档。",
+  "version": "0.35.0-beta.30",
+  "build": 3530,
+  "time": "2026-12-30T09:31:44.836Z",
+  "notes": "怪物系统深化 2.0（三色攻防信号、通用架势破韧、四大异常与控制、五大防御原型、全41怪普攻与联动、7精英词缀、八王三段主场与反站撸、九境潜行联防与深渊10异变）。测试服仅本地存档。",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "0a311e7d3ccd69531a8a41cfac36aedcadc6a3a0e6c3a46f65289fe379e7c376",
-      "size": 1324680
+      "sha256": "3911ee7bc1d9dd1e3d421de3f85334a029a6068dfa8f5ae52b33b9e4812f539c",
+      "size": 1364599
     },
     {
       "path": "platform.js",
-      "sha256": "850ab9ba3933459bdb3bf9dc42af1b751a2461853eb172451691da27030c4923",
-      "size": 15377
+      "sha256": "e4e8543ab603b948ae33df9040240de27d6ad62d1c6258996201e4d69bf697c6",
+      "size": 16052
     },
     {
       "path": "cloud.js",
-      "sha256": "7ac824946996b6686d5f2d3dd8e5f463030eb8b74ecd7e3861da6cbd644183f2",
-      "size": 45234
+      "sha256": "3eed4a714889a7db499f16246af915375f896aa25035bd39507abb501eba5bce",
+      "size": 46871
     },
     {
       "path": "cloud.css",
@@ -493,28 +493,28 @@
     },
     {
       "path": "data/bundle.js",
-      "sha256": "ca652f4471688c068171f1d81f58049a081a2896cf06d32dd03a1705436a14b1",
-      "size": 209131
+      "sha256": "14f8ab2fa9644d5797156dd6a676a88ed73b63995beb816039d261443c82a5fa",
+      "size": 238935
     },
     {
       "path": "data/camp.json",
-      "sha256": "d1f5b35b917e22195a732dde5e8a935d9dfa3985b8d3cb4bd105d0adbf7118a3",
-      "size": 7440
+      "sha256": "e8b0990fc78c6d3709654b24c774c8ee29f00db53966578f5df9a3b95a94c32c",
+      "size": 7441
     },
     {
       "path": "data/expedition.json",
-      "sha256": "8e10f115b4ea7059a13f967f30f3af16da904e6a8f89f1e11fbea6877445fe90",
-      "size": 10909
+      "sha256": "00e5ca11267b72628c424d04ffc4abbc3c0010b2b450b28680cd6f793bb28556",
+      "size": 14093
     },
     {
       "path": "data/growth.json",
-      "sha256": "9c521ab8133a44de991c0d2e93c59890aa607b4ed9213a55c740744f0b3e99dc",
-      "size": 62772
+      "sha256": "4598acb2078f4e93cde765b7035a4376f49b0c333ab4c385ba58c561b195c2be",
+      "size": 62766
     },
     {
       "path": "data/item.json",
-      "sha256": "2babf4f472864679318b0a6d0e93a334210ec40929ae0b98344930e048da2961",
-      "size": 98337
+      "sha256": "0e55d438eb5661dc49ef510324e0bb80fb3e937ecffc858ae185ee7d4700d32c",
+      "size": 98481
     },
     {
       "path": "data/locale.json",
@@ -538,18 +538,28 @@
     },
     {
       "path": "data/world.json",
-      "sha256": "c4f19656f064988b97040c133856aa87d1bc77e597069136fb3def9aa7b31bff",
-      "size": 4976
+      "sha256": "45f2c384c861414b4596f418975cf3ebfb90a146ad196a319436dd564d1fca82",
+      "size": 31457
+    },
+    {
+      "path": "expedition/advanced-reforge.js",
+      "sha256": "1aa5a2e3e20e785a91556e626c1346952071260d4df1ed251199a0664e94e93e",
+      "size": 5986
+    },
+    {
+      "path": "expedition/camp-services.js",
+      "sha256": "38a67fb336940d62ffb289d32b8a73da5fb7252c01e837068f625c67c259660e",
+      "size": 3500
     },
     {
       "path": "expedition/cargo.js",
-      "sha256": "a73ce41f87c234fd108bb7c663efbae6d3fd73df1ce0ac8147abe119dcc448f2",
-      "size": 34793
+      "sha256": "683327a91206826c183da639e0d982be1ef66185e667c82300f36ed08d54e370",
+      "size": 37013
     },
     {
       "path": "expedition/core.js",
-      "sha256": "7aae395a78f6724657b5fd5d7183ca928d020bd984329e90f0cdc3a898b21e14",
-      "size": 24183
+      "sha256": "1688fd0c27e3ffa4d667b41eff0d8780202d84694415ca4a12f29c47174fc2de",
+      "size": 27338
     },
     {
       "path": "expedition/custody.js",
@@ -558,18 +568,18 @@
     },
     {
       "path": "expedition/economy-save.js",
-      "sha256": "17e764a894e8a70c4cf86f4c6bfaa97cb4c37b1144a7ac5853fad5a6923d101d",
-      "size": 9720
+      "sha256": "2ea400331e99c28a6f264d4178a28b4ab58c10b1a40be4f754999fe25240f229",
+      "size": 10555
     },
     {
       "path": "expedition/economy-trade.js",
-      "sha256": "901a4983b2252664cff0035e8b9284a9f37445014d4b640f3c92106618820f95",
-      "size": 5372
+      "sha256": "59085db065747a6495a02ecc28f9017f7061abe89040661889cc4c8fe31dce96",
+      "size": 5678
     },
     {
       "path": "expedition/economy.js",
-      "sha256": "0a2263a461da2f00be7e180f06c2658d0c2e075128cfae8417697953f987ec2c",
-      "size": 9253
+      "sha256": "95b63b332f9a077439bb354210a36231f1a0a401d99031a17a5591088c0ede5d",
+      "size": 9328
     },
     {
       "path": "expedition/ember-altar.js",
@@ -602,9 +612,14 @@
       "size": 8335
     },
     {
+      "path": "expedition/ground-gold.js",
+      "sha256": "20fc28123b78d2d07edf7489f26f114952609f6c4a40911d54be17d9e108ab21",
+      "size": 11250
+    },
+    {
       "path": "expedition/landart.js",
-      "sha256": "742334d43117f15c4247f365c2538ec20f6adacc6bd9b2cf76a99c1c6286b053",
-      "size": 9730
+      "sha256": "1289fe8ba23eac660baf8a2526eac298b3a3273288242833ef08e45df5704a23",
+      "size": 9883
     },
     {
       "path": "expedition/landforms.js",
@@ -613,8 +628,8 @@
     },
     {
       "path": "expedition/map.js",
-      "sha256": "54eabb3199bfa7fcf9c21044b732a8d284ad66237a0f94f8ac12d6015816ac30",
-      "size": 29114
+      "sha256": "c244820e24ccd78136f76ee15d2e7a16e640369c55b386d46ef0d19dfc54e9b9",
+      "size": 36692
     },
     {
       "path": "expedition/mine.js",
@@ -627,9 +642,14 @@
       "size": 18700
     },
     {
+      "path": "expedition/raven-service.js",
+      "sha256": "09bb0c072daaf7cba6fba192dc293b0dc3ffba706947fbe8f609b3b798f1da7e",
+      "size": 4496
+    },
+    {
       "path": "expedition/recovery-mercy.js",
-      "sha256": "ca79d2f5dc24f9e3ccf9faac5eaf762fcff5a37dee8d908a8e76dafb4a9a1da8",
-      "size": 3587
+      "sha256": "b3f2072d38edfb132437a76639b574926880e8cfa211ec2827a5576c1d50ee2e",
+      "size": 3617
     },
     {
       "path": "expedition/recovery-trade.js",
@@ -643,8 +663,13 @@
     },
     {
       "path": "expedition/recovery.js",
-      "sha256": "9d413476d5dd6c8a41372044d6f0de434b7beb89acf4a3b228f36161758de1a0",
-      "size": 7585
+      "sha256": "5eabd29324d62b6cf9c54fd6e83c5e6325fb45ce714e9219d0fdaa879246c547",
+      "size": 7774
+    },
+    {
+      "path": "expedition/reforge-ui.js",
+      "sha256": "1c5f8abe5d1fa61341b813161afa17a94a69773eb5c6796c45727e726d18eb48",
+      "size": 6027
     },
     {
       "path": "expedition/river.js",
@@ -653,13 +678,13 @@
     },
     {
       "path": "expedition/scouting.js",
-      "sha256": "57a21995df5304db9c76c965f5874be1929fa2bd35e59380277d4037f53dce82",
-      "size": 4672
+      "sha256": "223ac1f3bc0f2b4c700df20054816d970f7f1902446e6af9d7f6b95772d966a5",
+      "size": 6523
     },
     {
       "path": "expedition/search.js",
-      "sha256": "23df3ffcaa5f761a17f5568e1657b3a9c36360f9f27781d3b0616492c46fd673",
-      "size": 26867
+      "sha256": "c15240e4dbe09b1a6ad2312d5fe27eb85b86b73c1621297821e0ab25cfcebaf0",
+      "size": 27523
     },
     {
       "path": "expedition/travel.js",
@@ -688,13 +713,33 @@
     },
     {
       "path": "expedition/trial.js",
-      "sha256": "13cec4d65ad665e83517d188c6f09c67718f71a9af35b3c3e71cd75fca0d6996",
-      "size": 12101
+      "sha256": "c54f26bf853e3faf57bff426c89226c72838702ed3ac7fa77404ad3c4f36e9c9",
+      "size": 12610
     },
     {
       "path": "expedition/world.js",
-      "sha256": "51519217b459b4079ae2b363ab423ae771320c739062d9f65492d0f225c78ccd",
-      "size": 15273
+      "sha256": "e6b4ca146ed4d385fc83a4032259bb07197c402af82ac13371b626d48ab25b55",
+      "size": 16376
+    },
+    {
+      "path": "combat/monster-data.js",
+      "sha256": "8b84d21368cf55d6950318078a612901b11f68303c518c6507bc5cb0b6ae0e91",
+      "size": 4639
+    },
+    {
+      "path": "combat/monster-defense.js",
+      "sha256": "da2c34bf1193266e0d69e91af31e607228a4a8f7220abab0edac9441fecf5b25",
+      "size": 19938
+    },
+    {
+      "path": "combat/monster-skills.js",
+      "sha256": "e6dbebfafe3f29a823c4e58478141bead6d0be152e95cee2da393c7d38412c9d",
+      "size": 19135
+    },
+    {
+      "path": "combat/monster-status.js",
+      "sha256": "7eaa2d00fa56a88cdf9be10ba5a6cdf9e5c846b845bea7cc8366aaae8b2026fd",
+      "size": 13675
     },
     {
       "path": "assets/hero/hero_sheet.png",

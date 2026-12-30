@@ -2,7 +2,9 @@
 const ECO_GOLD_LIMIT=1e15-1; // matches the global scanner's strict < 1e15 bound
 const ecoExpected=new Map();
 const ecoImportText=new WeakMap();
-function ecoModeFor(s){return (s.version===30||exRecoveryVersion(s)&&M5_ENABLED)&&s.economyVersion===1}
+function ecoModeFor(s){
+ return s.economyVersion===1&&(s.version===30||(exRecoveryVersion(s)||s.version===32&&M6_ENABLED)&&M5_ENABLED)
+}
 function ecoAmount(n,signed=false){
  if(!Number.isSafeInteger(n)||(!signed&&n<0)||Math.abs(n)>ECO_GOLD_LIMIT)
   throw Error('金币金额超出安全范围，已保留原始存档');
@@ -52,10 +54,18 @@ function ecoRepairOrder(keys){
 // Input has passed the original item/grid checks and all pre-v29 grants. Work
 // on a detached copy, retaining instance IDs, claims and original market stock.
 function ecoUpgradeCamp(input){
- if(!Econ.enabled||!input.home||input.trip?.ex||(input.version!==30&&!(M5_ENABLED&&exRecoveryVersion(input)&&ecoModeFor(input)))||![0,1].includes(input.economyVersion))
+ if(!Econ.enabled||!input.home||input.trip?.ex||(input.version!==30&&!ecoModeFor(input))||![0,1].includes(input.economyVersion))
   throw Error('经济迁移须先按原规则结清在途远征');
  const s=structuredClone(input);
  if(M5_ENABLED&&input.version===30){s.version=31;s.exProfile.priest=[]}
+ if(M6_ENABLED&&s.version<32){
+  s.version=32;
+  // Preserve the exact quote shown by the legacy board, even mid-contract.
+  // Conversion only labels the source. Never multiply v30/1 or v31 money.
+  for(const c of s.contracts)c.goldRules=c.rewardGold?0:1;
+  const claim=s.exProfile.cargo?.pending;
+  if(claim)claim.goldRules=0
+ }
  if(ecoModeFor(input))return decodeProgress(JSON.stringify(s));
  const was=Econ.active;
  try{
@@ -118,6 +128,13 @@ function ecoBackup(key,raw){
  if(localStorage.getItem(key)!==raw)throw Error('存档备份回读失败')
 }
 function ecoPreserveRaw(slot,raw,version){
+ if(M6_ENABLED&&version<32){
+  // One byte-exact original covers every skipped format. Repeating the
+  // same multi-megabyte camp for each version can exhaust browser storage.
+  const key=slot+'.beforeM6';
+  if(!localStorage.getItem(key))ecoBackup(key,raw);
+  return localStorage.getItem(key)===raw
+ }
  if(M5_ENABLED&&version===30&&!localStorage.getItem(slot+'.beforeM5'))ecoBackup(slot+'.beforeM5',raw);
  if(version<29&&!localStorage.getItem(slot+'.before29'))ecoBackup(slot+'.before29',raw);
  if(version<30&&!localStorage.getItem(slot+'.beforeEconomy'))ecoBackup(slot+'.beforeEconomy',raw)
@@ -139,10 +156,10 @@ function ecoCommit(raw,forceDisk=true){
  try{window.sdcPlatform?.saveFile?.(slot,raw,forceDisk)}
  catch(e){console.warn('本机已保存，平台同步待重试',e)}
 }
-function ecoAfterSettlement(raw){
- if(!Econ.enabled||Econ.active||!home)return false;
+function ecoAfterSettlement(raw,originalArchived=false){
+ if(!Econ.enabled||!home||Econ.active&&!m6LegacyVersion)return false;
  const slot=activeSaveKey(),old=decodeProgress(raw);
- ecoBackup(slot+'.beforeEconomy.settled',raw);
+ if(!M6_ENABLED||!originalArchived)ecoBackup(slot+(M6_ENABLED?'.beforeM6.settled':'.beforeEconomy.settled'),raw);
  const next=ecoUpgradeCamp(old);
  const nextRaw=JSON.stringify(next);
  const storyQueue=pendingStoryQueue,summary=lastRunSummary,wasReady=readyToSave;
@@ -166,12 +183,12 @@ function ecoOpen(raw,data){
  const previousReady=readyToSave;
  readyToSave=false;
  try{
-  ecoPreserveRaw(slot,raw,data.version);
+  const archived=ecoPreserveRaw(slot,raw,data.version);
   if(data.version===31&&data.exProfile?.emberHeart&&!localStorage.getItem(slot+'.beforeM7'))
    ecoBackup(slot+'.beforeM7',raw);
   const granted=restoreProgress(data);
-  if(!Econ.active&&home)ecoAfterSettlement(JSON.stringify(snapshot()));
-  else if(data.version<exRiskSaveVersion()||granted||ecoExpected.get(slot)!==raw){
+  if((!Econ.active||m6LegacyVersion)&&home)ecoAfterSettlement(JSON.stringify(snapshot()),archived);
+  else if(data.version<SAVE_VERSION||data.version<exRiskSaveVersion()||granted||ecoExpected.get(slot)!==raw){
    const serialized=JSON.stringify(snapshot());
    decodeProgress(serialized);ecoCommit(serialized)
   }
@@ -194,7 +211,7 @@ function ecoInstall(target){
   init();restoreProgress(target);
   const normalized=JSON.stringify(snapshot());
   decodeProgress(normalized);
-  if(!Econ.active&&home)ecoAfterSettlement(normalized);
+  if((!Econ.active||m6LegacyVersion)&&home)ecoAfterSettlement(normalized,!!original);
   else ecoCommit(normalized);
  }catch(error){
   // Undo may itself be rejected. Keep its source available for retry,

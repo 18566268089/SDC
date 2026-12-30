@@ -126,13 +126,23 @@ function exSearchPrepare(box,{fixed=false,purpose='cargo',zone=zoneAt(box.x,box.
   if(!o.exLots)exCargoMark(o,'search',zone);
   meta.order.push(o.id);
   const earn=!fixed&&o!==bonusItem&&o!==reserved&&o!==treasure&&purpose!=='key'&&!(purpose==='medical'&&o===(medical||box.items[0]));
-  const locked=!earn||!['gear','material','relic','rune','plan'].includes(o.kind);
-  const supply=!!(earn&&locked&&o.kind!=='currency'&&exCfg('search').pools[purpose]?.includes(o.key));
+  // A former cash slot earns search progress but never another quality roll.
+  const filler=o.m6Filler===true;
+  delete o.m6Filler;
+  const locked=filler||!earn||!['gear','material','relic','rune','plan'].includes(o.kind);
+  const supply=!!(!filler&&earn&&locked&&o.kind!=='currency'&&exCfg('search').pools[purpose]?.includes(o.key));
   meta.slots[o.id]={fixed:locked,earn,supply,seconds:0}
  }
  return box
 }
+function m6Replacement(kind,z){
+ const value=m6Config().replacement[kind];
+ if(!value)throw Error('未配置实物替换 '+kind);
+ const key=value==='material'?localPick(materials.filter(k=>catalog[k][2]===1&&catalog[k][3]===1),z):value;
+ return Object.assign(loot(key,0,1),{m6Filler:true})
+}
 function exSearchSeed(kind,size,z,compact){
+ if(kind==='coin'&&m6Active())throw Error('新版搜索池不允许直接金币');
  if(kind==='gear')return loot(pickEquipment(unlockedGearKeys(),z),0,1,worldTier);
  if(kind==='material'){
   const pool=compact?materials.filter(k=>catalog[k][2]===1&&catalog[k][3]===1):materials;
@@ -163,7 +173,7 @@ function exSearchSpawn(site){
   for(let j=0;j<=20;j++){
    const required=i===reserve;
    const cat=required||j===20?'material':kind==='medical'&&i===0?'bottle':pick(pool);
-   o=exSearchSeed(cat,size,z,j===20||required);
+   o=cat==='filler'?m6Replacement(kind,z):exSearchSeed(cat,size,z,j===20||required);
    if(required)o.grade=guarantee;
    if(box.items.reduce((n,v)=>n+v.w*v.h,0)+o.w*o.h>size*size-(total-i-1))continue;
    cell=chestSpace(box,o);if(cell)break
@@ -563,6 +573,7 @@ function exSearchValid(raw,level,valid,num,int){
  exLootValidate(raw,level,valid,num,int);
  for(const b of exVaultPages(level?.chests||[])){
   const m=b.exSearch;
+  if(raw.version===32)valid(b.items.every(o=>o.key!=='coin'),'新版容器不得含金币');
   if(!m&&!level.route?.exMap)continue;
   valid(m&&(Object.hasOwn(cfg.names,m.purpose)||m.purpose==='vault'&&level.route?.exMap?.lootVersion===1)&&int(m.zone,0,8)&&typeof m.full==='boolean'&&typeof m.quick==='boolean'&&typeof m.locked==='boolean','搜索来源无效');
   valid(Array.isArray(m.order)&&int(b.total,1,b.size*b.size)&&m.order.length===b.total&&new Set(m.order).size===b.total&&dict(m.slots)&&Object.keys(m.slots).length===b.total,'搜索顺序无效');

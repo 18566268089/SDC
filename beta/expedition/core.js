@@ -1,13 +1,43 @@
 // Nine-region expeditions. Classic script, intentionally shares the game's single simulation.
 let exProfile, exLegacy=false, exDock=null, exBusy=false, exRetry=false;
 const exConfigCache=new Map();
+// The rule set belongs to the loaded expedition, including every later night.
+function m6Active(){return M6_ENABLED&&Econ.active&&!m6LegacyVersion}
+function m6Config(){return exCfg('gold')}
+let m6CurrentFields;
+function m6SyncTables(){
+ const policy=m6Config();
+ if(!policy)return;
+ const old=policy.legacyFields;
+ // The equipment registries keep a mixture of shared rows and shallow copies.
+ m6CurrentFields??=old.map(([t,id,k])=>[t,id,k,DB.get(t,id)[k]]);
+ for(const [t,id,k,v] of m6Active()?m6CurrentFields:old){
+  const row=DB.get(t,id);
+  row[k]=v;
+  if(t==='set_def')gearSets[row.code][k]=v;
+  if(t==='rune_def')runeDefs[row.code].weapon=runeDefs[row.code].weaponJson=v;
+ }
+ if(services?.divination?.code==='star_coin'){
+  const {desc,statKey,val}=DB.byCode('divination_pool','star_coin');
+  Object.assign(services.divination,{desc,statKey,val})
+ }
+}
 function exCfg(key){
  const rows=window.__SDC_DATA__?.expedition?.expedition_rules;
  if(!rows)return null;
- if(exConfigCache.get(key)?.rows===rows)return exConfigCache.get(key).config;
+ const legacy=(key==='search'||key==='cargo'||key==='core'||key==='map')&&!m6Active(),cacheKey=legacy?'old:'+key:key;
+ if(exConfigCache.get(cacheKey)?.rows===rows)return exConfigCache.get(cacheKey).config;
  const group=rows.filter(row=>row.section===key);
  const config=group.length?Object.fromEntries(group.map(row=>[row.code,row.settings])):null;
- exConfigCache.set(key,{rows,config});
+ if(key==='gold'&&config)config.sizes=config.goldSizes; // "sizes" is already the map table handle.
+ if(legacy&&config&&m6Config()){
+  const {legacySeal,legacyOrderGold}=m6Config();
+  if(key==='core')config.sealGold=legacySeal;
+  if(key==='map'&&config.discoveries)config.discoveries={...config.discoveries,paid:false,price:0};
+  if(key==='cargo')config.orders=config.orders.map(row=>{const r=row.slice();r[3]=legacyOrderGold[r[0]];return r});
+  if(key==='search')config.pools=Object.fromEntries(Object.entries(config.pools).map(([k,a])=>[k,a.map(x=>x==='filler'?'coin':x)]))
+ }
+ exConfigCache.set(cacheKey,{rows,config});
  return config
 }
 function exBlank(){return {map:{},cargo:{},crowns:[[],[],[]],pending:[],bestNet:0,last:null}}
@@ -28,6 +58,10 @@ function exBegin(){
  if(M5_ENABLED&&Econ.active)exBeginRisk(trip.ex);
  else trip.ex.gear=p.gear.filter(Boolean).map(o=>o.id);
  if(Econ.active)trip.ex.ledgerVersion=1;
+ if(m6Active()){
+  trip.ex.goldRules=1;
+  trip.ex.cashFlow={paid:0,discarded:0,debug:0}
+ }
  if(typeof exCargoBegin==='function')exCargoBegin();
 }
 function exStartMap(){
@@ -36,6 +70,10 @@ function exStartMap(){
  if(typeof exCargoMap==='function')exCargoMap();
 }
 function exMastery(){return Object.values(career.weaponXp).reduce((s,n)=>s+n,0)}
+function m6Balanced(flow,ground,delta,sales,purchases,fees){
+ return !!flow&&[flow.paid,flow.discarded,flow.debug].every(Econ.validGold)&&
+  flow.paid>=purchases+fees&&delta===ground.picked+ground.bonus+sales+flow.debug-flow.paid-flow.discarded
+}
 function exNightLoot(){const cfg=exCfg('core');return min(cfg.maxNightLoot,1+cfg.nightLootStep*(cycle-1))}
 function exDefeat(e){
  const z=e.exSeat;
@@ -207,7 +245,7 @@ function exSealRewards(count){
   rows.push(line)
  };
  if(count){
-  grant(loot('coin',0,Econ.gold(cfg.sealGold*count)));
+  if(!m6Active()&&cfg.sealGold)grant(loot('coin',0,Econ.gold(cfg.sealGold*count)));
   for(let i=0;i<count;i++)grant(loot('dust',0,1+worldTier));
   for(const [need,key,n] of cfg.steps)if(count>=need)grant(loot(key,0,n),need)
  }
@@ -295,6 +333,10 @@ function exSettle(win,reason){
  if(x.riskVersion)Object.assign(r,{riskVersion:x.riskVersion,held:recovery?.held||[],
   heldValue:recovery?.heldValue||0,mercyLost:recovery?.mercyLost||0});
  if(x.ledgerVersion===1)exSettleLedger(r,x,order,first);
+ if(x.goldRules===1){
+  exProfile.goldIntroSeen=true;
+  r.goldRules=1;r.ground=m6GroundReport(x.ground);r.cashFlow={...x.cashFlow}
+ }
  exHeartRecord(x,r,first);
  exProfile.bestNet=max(exProfile.bestNet,net);
  recordRun(result,lootVal,r.elapsed);checkAchievements();
@@ -317,6 +359,7 @@ function exFinish(win,reason){
   return exCommitSummary()
  }finally{exBusy=false}
 }
+
 function exAction(raw){
  if(!raw.startsWith('ex-'))return false;
  if(exBusy||exRetry&&raw!=='ex-retry'&&raw!=='ex-download')return true;
@@ -392,11 +435,17 @@ function exValidate(s,valid,num,int,item){
  valid(a.map.size===undefined||['small','medium','large'].includes(a.map.size));
  if(a.map.seed!==undefined)valid(int(a.map.seed,0,4294967295)&&int(a.map.entryIndex,0,2)&&int(a.map.prefer,-1,8)&&
   distinct(a.map.zonesRequired,zone)&&a.map.zonesRequired.length<=1&&[a.map.orderSurvey,a.map.orderRelic,a.map.bossRequired].every(z=>z==null||zone(z)),'出征准备无效');
- valid(Array.isArray(a.pending)&&exCargoValidateProfile(a.cargo,x?.cargo),'待领或委托记录无效');
+ valid(Array.isArray(a.pending)&&exCargoValidateProfile(a.cargo,x?.cargo,s.version),'待领或委托记录无效');
  for(const o of a.pending){item(o);valid(o.exLots===undefined||exCargoValidate(o))}
  exValidateRisk(s,valid,int,item);
+ valid(a.goldIntroSeen===undefined||s.version===32&&a.goldIntroSeen===true&&a.last?.goldRules===1,'首次拾金提示与最近战报不符');
  if(a.last){
   const r=a.last;
+  if(r.goldRules!==undefined||r.ground!==undefined||r.cashFlow!==undefined){
+   valid(s.version===32&&a.goldIntroSeen===true&&r.goldRules===1&&r.ledgerVersion===1&&m6GroundReportValid(r.ground)&&
+    m6Balanced(r.cashFlow,r.ground,r.cashDelta,r.sales,r.purchases,r.fees)&&
+    r.credited===0&&r.orderGold===0&&Array.isArray(r.rewards)&&r.rewards.every(o=>o.key!=='coin'),'露天金币战报无效')
+  }
   exValidateRiskReport(s,r,valid,int,row);
   valid(r.ex===true&&['death','extract'].includes(r.result)&&int(r.id,0,1e14)&&zone(r.zone)&&int(r.wt,0,2)&&int(r.mode,0,2)&&
    list(r.unlocked,k=>Object.hasOwn(weaponFamilies,k))&&list(r.areas,zone)&&[r.lost,r.retained,r.rewards,r.shipped].every(arr=>list(arr,row))&&
@@ -427,16 +476,22 @@ function exValidate(s,valid,num,int,item){
     funds(r.treasures,['removedInitialValue','placedValue','keptValue'])&&r.treasures.keptCells<=r.treasures.placedCells,'战报发现记录无效')
   }
  }
- valid(!!x===!!m&&!(s.home&&x),'远征状态与地图不一致');
+ valid(!!x===!!m&&!(s.home&&x)&&(s.version!==32||s.home||!!x),'远征状态与地图不一致');
  if(s.home||x){
   valid([...s.hero.bag,...s.hero.gear.filter(Boolean),...s.safe.items,...s.vault.items].every(exCargoValidate),'物品来源或堆叠数量无效');
   valid(s.safe.items.every(exCustodySafeType),'保险匣内存在禁存物品')
  }
  if(x){
+  if(s.version===32){
+   valid(x.goldRules===1&&x.ledgerVersion===1,'金币规则缺失');
+   m6GroundValidate(s,valid)
+   const wallet=s.hero.bag.reduce((n,o)=>n+(o.key==='coin'?o.count:0),0);
+   valid(m6Balanced(x.cashFlow,x.ground,wallet-x.gold,x.cargo.sales,x.cargo.purchases,x.fees),'随身现金与拾金、交易或支出记录不符')
+  }else valid(x.goldRules===undefined&&x.ground===undefined&&x.cashFlow===undefined,'旧局不得包含露天金币记录');
   valid(funds(x,['start','gold','fees'])&&fields(x,['earned','spent','seals','mastery','xp','regular','elite','searched'])&&
    num(x.seconds,0,1e12)&&int(x.highest,0,s.unlockedWorldTier)&&x.seals+x.spent===x.earned&&x.spent===s.cycle-1&&
    list(x.shipped,o=>row(o)&&int(o.fresh,0,moneyMax))&&distinct(x.areas,zone)&&distinct(x.weapons,k=>Object.hasOwn(weaponFamilies,k))&&
-   (exRecoveryVersion(s)||distinct(x.gear,k=>int(k,1,s.serial-1))&&x.gear.length<=GEAR_SLOTS)&&x.cargo,'王印或出征清单无效');
+   (exRecoveryVersion(s)||M6_ENABLED&&s.version===32||distinct(x.gear,k=>int(k,1,s.serial-1))&&x.gear.length<=GEAR_SLOTS)&&x.cargo,'王印或出征清单无效');
   if(x.ledgerVersion!==undefined)valid(modern&&x.ledgerVersion===1&&!x.cargo.result&&int(x.opened??0,0,1e10)&&
    ids(x.shipped)&&x.shipped.every(shipment)&&x.gold<=x.start,'在途寄送账本不一致');
   if(m.version===3){

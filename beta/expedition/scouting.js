@@ -53,16 +53,48 @@ function exPublicTerrain(m){
  if(!b||m.discoveries.includes(b.kind)||b.kind==='caravan')return null;
  return exLandSurface(route,true)
 }
+function exIntelTip(m){
+ return '<div class="mHint">'+exCfg('map').world.tips[m.form]+' · 靠近侦察旗补全情报</div>'
+}
 function exIntelControls(m){
  if(m.version!==3)return '';
- const cfg=exCfg('map'),d=cfg.discoveries;
- const tip='<div class="mHint">'+cfg.world.tips[m.form]+' · 靠近侦察旗补全情报</div>';
- if(!d.paid)return tip;
+ const d=exCfg('map').discoveries,tip=m6Active()?'':exIntelTip(m);
+ if(!d.paid||m6Active()&&!m6ServiceEnabled('intel'))return tip;
  const ids=m.zones.filter(z=>!exMapIntelligence(m,z).known);
+ if(!ids.length)return tip;
+ if(m6Active()){
+  const price=m6ServiceConfig().intelGold,short=Math.max(0,price-campGold());
+  return '<div class="mHint" style="color:#ffd782">点未知区查看物资与守备 · 每区 '+Econ.format(price)+' 金 · 换图失效'+
+   (short?' · 还差 '+Econ.format(short)+' 金':'')+'</div><div class="diffRow" style="display:grid;grid-template-columns:repeat(4,1fr)">'+
+   ids.map(z=>'<button type="button" data-do="exmap-intel-'+z+'" '+(short?'disabled':'')+'>情报 · '+exMapSector(z)+'</button>').join('')+'</div>'
+ }
  return tip+'<div class="mHint">购买本图情报 · 每区 '+Econ.format(Econ.gold(d.price))+' 金，换图失效</div><div class="mCovGrid">'+
   ids.map(z=>button('购买 · '+exMapSector(z),'exmap-intel-'+z,false,campGold()<Econ.gold(d.price))).join('')+'</div>'
 }
-function exIntelBuy(m,z){
+function exIntelCheck(m,z,price){
+ if(!m6ServiceEnabled('intel')||!Number.isSafeInteger(price)||price<=0||price!==m6ServiceConfig().intelGold)return '情报报价已变化，请重新选择';
+ if(!home||!exMapPanel||modal!=='gate'||m.version!==3||exMapPreview()!==m||!m.zones.includes(z))return '地图已更换，请重新选择';
+ if(exMapIntelligence(m,z).known||exProfile.map.paid.includes(z))return '该区情报已知';
+ if(campGold()<price)return '还差 '+Econ.format(price-campGold())+' 金';
+ return ''
+}
+function exIntelBuy(m,z,offer){
+ if(m6Active()){
+  if(!offer||offer.m!==m||offer.op!=='intel'||Number(offer.value)!==z)return false;
+  const result=m6ServiceCommit(()=>{
+   const error=exIntelCheck(m,z,offer.price);
+   if(error)throw Error(error);
+   if(!spend(offer.price))throw Error('金币不足');
+   exProfile.map.paid=[...m.paid,z]
+  });
+  // The generated preview is a cache. Do not reveal a region before the
+  // corresponding payment and entitlement have reached local storage.
+  if(!result.ok){toast(result.error,2.5);return false}
+  m.paid=exProfile.map.paid.slice();
+  const info=exMapIntelligence(m,z);
+  toast(exMapSector(z)+' · 物资'+info.loot+' · 守备'+info.risk,2.5);
+  return true
+ }
  const d=exCfg('map').discoveries;
  if(!d.paid||!Number.isSafeInteger(d.price)||d.price<=0||exBusy||!home||m.version!==3||
   exMapPreview()!==m||!m.zones.includes(z)||exMapIntelligence(m,z).known||campGold()<Econ.gold(d.price))return false;

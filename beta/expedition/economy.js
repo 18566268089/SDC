@@ -147,9 +147,10 @@ const Econ=(()=>{
   const coreKey=t>=1&&g>=3?gearTiers[t].core:null;
   const materialGold=money(unitPrice(meta(matKey),g)*matCount+unitPrice(meta('dust'))*stones+
    (coreKey?unitPrice(meta(coreKey)):0));
-  const p=quoteItem(o).total,budget=scaleRate(p,rule('salv')),coinCount=budget-materialGold;
+  const p=quoteItem(o).total,physical=m6Active();
+  const budget=physical?materialGold:scaleRate(p,rule('salv')),coinCount=budget-materialGold;
   const [low,high]=rule('salvRange');
-  if(coinCount<0||budget<p*low||budget>p*high)throw Error('拆解预算越界 '+o.key);
+  if(physical?materialGold>p:coinCount<0||budget<p*low||budget>p*high)throw Error('拆解预算越界 '+o.key);
   return {matKey,matGrade:g,matCount,dustCount:stones+Math.floor((o.plus||0)/2),coinCount,coreKey,
    runes:(o.runes||[]).slice(),materialGold,budget}
  }

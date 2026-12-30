@@ -1,7 +1,7 @@
 (() => {
   const CHANNEL = 'beta';
-  const RELEASE = { version: '0.35.0-beta.29', build: 3529 };
-  const RELEASE_LOG = [{"channel":"beta","version":"0.35.0-beta.29","build":3529,"time":"2026-12-30T08:02:07.814Z","notes":"统一旧远征宝箱和尸骸搜索、历史保险、GM 指令台与训练暂停界面。测试服仅本地存档。"},{"channel":"beta","version":"0.35.0-beta.28","build":3528,"time":"2026-12-30T07:38:27.211Z","notes":"营地与战场的交互提示可与短消息同时显示。优化地面拾取、按键提示和快捷栏说明。测试服仅本地存档。"},{"channel":"beta","version":"0.35.0-beta.27","build":3527,"time":"2026-12-30T07:14:07.172Z","notes":"神话符文重铸可先比较部位效果、共鸣搭配和成品去向，核对消耗后再确认。测试服仅本地存档。"},{"channel":"beta","version":"0.35.0-beta.26","build":3526,"time":"2026-12-30T06:37:44.848Z","notes":"旧版远征统一四王胜利、撤离和战报。分清随身估值、实际遗失与投保打捞，修复旧档首次胜利回营时的剧情衔接。"},{"channel":"beta","version":"0.35.0-beta.25","build":3525,"time":"2026-12-30T04:08:46.398Z","notes":"调整营地进阶武器解锁提示，避开任务标题和远征之门。测试版仅本地存档。"}];
+  const RELEASE = { version: '0.35.0-beta.30', build: 3530 };
+  const RELEASE_LOG = [{"channel":"beta","version":"0.35.0-beta.30","build":3530,"time":"2026-12-30T09:31:44.836Z","notes":"怪物系统深化 2.0（三色攻防信号、通用架势破韧、四大异常与控制、五大防御原型、全41怪普攻与联动、7精英词缀、八王三段主场与反站撸、九境潜行联防与深渊10异变）。测试服仅本地存档。"},{"channel":"beta","version":"0.35.0-beta.29","build":3529,"time":"2026-12-30T08:02:07.814Z","notes":"统一旧远征宝箱和尸骸搜索、历史保险、GM 指令台与训练暂停界面。测试服仅本地存档。"},{"channel":"beta","version":"0.35.0-beta.28","build":3528,"time":"2026-12-30T07:38:27.211Z","notes":"营地与战场的交互提示可与短消息同时显示。优化地面拾取、按键提示和快捷栏说明。测试服仅本地存档。"},{"channel":"beta","version":"0.35.0-beta.27","build":3527,"time":"2026-12-30T07:14:07.172Z","notes":"神话符文重铸可先比较部位效果、共鸣搭配和成品去向，核对消耗后再确认。测试服仅本地存档。"},{"channel":"beta","version":"0.35.0-beta.26","build":3526,"time":"2026-12-30T06:37:44.848Z","notes":"旧版远征统一四王胜利、撤离和战报。分清随身估值、实际遗失与投保打捞，修复旧档首次胜利回营时的剧情衔接。"}];
   const CHANNEL_URLS = {
     stable: 'https://18566268089.github.io/SDC/',
     beta: 'https://18566268089.github.io/SDC/beta/'
@@ -13,6 +13,12 @@
   const economyEnabled = CHANNEL === 'beta';
   const isAndroid = !!(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform() && cap.getPlatform?.() === 'android');
   const isNative = isDesktop || isAndroid;
+  // The economy fixture never starts a cloud client. A separate intercepted
+  // origin exercises both sync providers and mock native file bridges.
+  const m6Enabled = economyEnabled && (
+    (!isNative && location.origin === 'https://sdc-economy.invalid' && window.SDC_M6_TEST === true) ||
+    (location.origin === 'https://sdc-cloud.invalid' && window.SDC_M6_SYNC_TEST === true)
+  );
   const canUpdate = isDesktop || (isAndroid && !!andUpd);
   // A stale script or misplaced Pages tree must never open a different profile.
   if (document.documentElement.dataset.channel !== CHANNEL ||
@@ -97,7 +103,8 @@
         if (economyEnabled) {
           // Timestamp alone cannot establish which currency a disk file uses.
           // A valid existing slot wins cross-version conflicts, even when older.
-          const compatible = data => [31,33].includes(data.version) ? data.economyVersion === 1
+          const compatible = data => data.version === 32 ? m6Enabled && data.economyVersion === 1
+            : (data.version === 31 || !m6Enabled && data.version === 33) ? data.economyVersion === 1
             : data.version === 30
             ? data.economyVersion === 0 || data.economyVersion === 1
             : Number.isInteger(data.version) && data.version <= 29 && data.economyVersion === undefined;
@@ -345,7 +352,8 @@
     isAndroid,
     isNative,
     canUpdate,
-    saveVersion: economyEnabled ? 31 : 29,
+    m6Enabled,
+    saveVersion: m6Enabled ? 32 : economyEnabled ? 31 : 29,
     heartSaveVersion: economyEnabled ? 33 : null,
     prepareSaves,
     hydrateSave,

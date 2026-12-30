@@ -8,17 +8,19 @@
  const channel=window.sdcPlatform?.channel;
  // A stale or missing platform script must never open the other channel's credentials.
  if(!['stable','beta'].includes(channel)||channel!==document.documentElement.dataset.channel)return;
- const beta=channel==='beta', suffix=beta?'.beta':'';
+ const beta=channel==='beta',v32=beta&&window.sdcPlatform.saveVersion===32;
+ if(beta&&(![31,32].includes(window.sdcPlatform.saveVersion)||v32!==(window.sdcPlatform.m6Enabled===true)))return;
+ const suffix=v32?'.beta.m6':beta?'.beta':'',writeVersion=v32?32:31;
  // Stop before touching either provider's credentials, handlers or timers.
  // Old beta platform bundles have no explicit opt-in and must stay offline.
- if(beta&&window.sdcPlatform.localOnly!==false)return;
+ if(beta&&!v32&&window.sdcPlatform.localOnly!==false)return;
  // Android may still be restoring a disk-only save. Read the local link,
  // install event handlers and connect only after that slot has been chosen.
  if(beta&&window.sdcPlatform.startup){
   try{await window.sdcPlatform.startup}catch{return}
  }
  const LINK='sdc.pages.sync.v1'+suffix, AUTH='sdc.pages.auth.v1'+suffix;
- const table=beta?'sdc_beta_saves':'sdc_saves', commit=beta?'sdc_beta_commit_v31':'sdc_commit';
+ const table=beta?'sdc_beta_saves':'sdc_saves', commit=v32?'sdc_beta_commit_v32':beta?'sdc_beta_commit_v31':'sdc_commit';
  const oldTrip='本局沿用旧版存档，已保存在本机。请先回营结清，再同步新版进度。';
  const base = new URL('.',location.href);
  let client, user, remote, linked, pending, lastState, timer, interval=60000;
@@ -36,7 +38,9 @@
  const differentUnits=(a,b)=>beta&&a&&b&&units(a)!==units(b);
  const differentFormat=(a,b)=>beta&&a&&b&&a.version!==b.version;
  const stateOf = data => JSON.stringify({...data,time:0,t:0});
- const isFreshProgress = d => !d || (
+ // A level-one v32 save can already own paid services and a non-default
+ // wallet. It is never safe to infer "empty" from combat counters alone.
+ const isFreshProgress = d => !d || (!v32 &&
   (d.career?.level||1)<=1 &&
   (d.runNumber||0)===0 &&
   (d.kills||0)===0 &&
@@ -79,9 +83,17 @@
   const row=document.createElement('div');row.className='cloudSlot';
   const strong=document.createElement('strong');strong.textContent=title+(data?' · '+(data.career?.level||1)+' 级':'');row.append(strong);box.append(row);
   if(!data){text(row,empty||'暂无存档','quiet');return}
-  const gold=data.hero.bag.filter(o=>o.kind==='currency').reduce((n,o)=>n+o.count,0);
+  const wallet=v32&&data.home?data.hero.bag.concat(data.vault.items):data.hero.bag;
+  const gold=wallet.filter(o=>o.kind==='currency').reduce((n,o)=>n+o.count,0);
   text(row,(data.home?'余烬营地':'远征中')+' · 第 '+data.cycle+' 夜 · 击杀 '+data.kills);
   text(row,'仓库 '+data.vault.items.length+' 组 · 金币 '+(units(data)?gold.toLocaleString('en-US'):gold));
+  if(v32){
+   const a=data.exProfile,marks=['存档 v'+data.version];
+   if(a?.reforge)marks.push('洗练待选');
+   if(a?.cargo?.ravenExtra)marks.push('已补购');
+   if(a?.map?.paid?.length)marks.push('已购情报 '+a.map.paid.length);
+   text(row,marks.join(' · '),'quiet')
+  }
   text(row,(at?date(at):'当前进度')+(rev?' · 版本 '+rev:''),'quiet')
  }
  function compare(box,title,data,at,empty,rev){
@@ -171,14 +183,15 @@
   const copy=decodeCloud(row.payload);
   incoming=copy;saveSource='cloud';modal='import';installSave();
   if(incoming||!readyToSave){if(modal==='import')panel('pause');throw Error('storage')}
-  bind(row.revision,beta&&row.data.version<31);message='已载入云端进度，旧进度已在本机备份。';warn=false;
+  bind(row.revision,beta&&row.data.version<writeVersion);message='已载入云端进度，旧进度已在本机备份。';warn=false;
+  if(v32&&!home&&row.data.version<writeVersion){conflict=true;message=oldTrip;warn=true}
   if(home)toast('已读取云端进度 · 本机旧档已备份',3);
   else if(modal==='pause')archiveMessage(message)
  }
  async function upload(expected){
   requireSafe();
   const raw=rawSave(),local=decodeCloud(raw);
-  if(beta&&!exRecoveryVersion(local)){
+  if(beta&&(v32?local.version!==writeVersion:!exRecoveryVersion(local))){
    conflict=true;pending=null;say(oldTrip,true);return
   }
   if(new Blob([raw]).size>MAX_SAVE_BYTES)throw Error('size');
@@ -222,6 +235,9 @@
   }
   if(differentFormat(localData,row?.data)&&(row.revision!==linked.revision||!linked.dirty)){
    conflict=true;say('云端与本机的存档版本不同，已暂停自动覆盖。请核对后选择进度。',true);return
+  }
+  if(v32&&row?.revision!==linked.revision){
+   conflict=true;say('云端进度已变化。请核对两份进度后选择保留哪份。',true);return
   }
   const localFresh=isFreshProgress(localData),remoteProgressed=!!row&&!isFreshProgress(row.data);
   if(mode!=='sync'&&(row?.revision!==linked.revision||localFresh&&remoteProgressed)){
@@ -382,7 +398,8 @@
  // Direct saves are opt-in. Only the fixed private repository may receive this session credential.
  function createGitHubPanel(){
   const repo='18566268089/SDC_backup', endpoint='https://api.github.com/repos/'+repo;
-  const path=beta?'saves/github-beta-v31.json':'saves/github.json', file='/contents/'+path, branch='main';
+  const recoveryPath='saves/github-beta-v31.json';
+  const path=v32?'saves/github-beta-v32.json':beta?recoveryPath:'saves/github.json', file='/contents/'+path, branch='main';
   const economyPath='saves/github-beta-v30.json',legacyPath='saves/github-beta.json';
   const shaOK=value=>typeof value==='string'&&/^[0-9a-f]{40}$/.test(value);
   let token='', record, operation, confirmGit='', notice='', failed=false;
@@ -664,8 +681,16 @@
    try{info=await request('/contents/'+source+'?ref='+branch,undefined,'application/vnd.github.object+json')}
    catch(e){
     if(e.message!=='404')throw e;
-    if(beta&&source===path)return getRecord(request,economyPath);
+    // A missing private repository or branch can also return 404. Verify
+    // access before consulting any older file on the v32 route.
+    if(v32&&source===path){
+     const head=await request('/branches/'+branch);
+     if(head.name!==branch)fail('repo');
+     return getRecord(request,recoveryPath)
+    }
+    if(beta&&source===recoveryPath)return getRecord(request,economyPath);
     if(beta&&source===economyPath)return getRecord(request,legacyPath);
+    if(v32)return null;
     // A private file and an inaccessible branch can both return 404. A create never supplies a SHA.
     const head=await request('/branches/'+branch);
     if(head.name!==branch)fail('repo');
@@ -682,7 +707,8 @@
     for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
     const raw=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
     const data=decodeCloud(raw);
-    if(beta&&(source===path?!exRecoveryVersion(data):source===economyPath?data.version!==30:data.version>=30))fail('invalid');
+    if(beta&&(source===path?(v32?data.version!==writeVersion:!exRecoveryVersion(data)):source===recoveryPath?data.version!==31:
+       source===economyPath?data.version!==30:data.version>=30))fail('invalid');
     return {sha:info.sha,raw,data,legacy:source!==path}
    }catch{fail('invalid')}
   }
@@ -760,7 +786,7 @@
       if(!anchor.dirty){needsChoice=false;status('已同步 · '+date(latest.data.time));return}
       if(viewOnly){status('本机有新进度，等待自动上传。');return}
       action='upload'
-     }else if(!viewOnly&&latest&&!anchor.dirty&&background&&
+     }else if(!v32&&!viewOnly&&latest&&!anchor.dirty&&background&&
        (!modal&&phase==='ready'||modal==='pause')&&!busy&&!linked&&!document.hidden){
       action='download'
      }else{
@@ -768,7 +794,7 @@
      }
     }
     if(action==='upload'){
-     if(beta&&!exRecoveryVersion(data)){
+     if(beta&&(v32?data.version!==writeVersion:!exRecoveryVersion(data))){
       requireChoice(oldTrip);return
      }
      if(beta&&latest?.data.version===33&&data.version!==33){requireChoice('云端已有烬月之心档案，已阻止旧版覆盖。请先核对云端进度。');return}
@@ -786,7 +812,8 @@
      incoming=decodeCloud(latest.raw);saveSource='github';modal='import';
      if(!installSave())fail('storage');
      bindGit(latest.sha,latest.legacy?cloudState:undefined);
-     if(latest.legacy)requireChoice('已读取旧版进度。核对后手动上传至新版位置，旧文件将保留。');
+     if(v32&&latest.legacy&&!home)requireChoice(oldTrip);
+     else if(latest.legacy)requireChoice('已读取旧版进度。核对后手动上传至新版位置，旧文件将保留。');
      else status('已读取 GitHub 存档。');
      if(home)toast('已读取 GitHub 存档 · 本机旧进度已备份',3);
      else if(modal==='pause')archiveMessage('已读取 GitHub 存档，旧进度已备份。')
