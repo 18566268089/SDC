@@ -1,4 +1,4 @@
-// Real 3508 and M7 clients, isolated browser profiles. All requests are served
+// Real pre-M7 (--3512 selects 4699cf4) and M7 clients, isolated browser profiles. All requests are served
 // locally. The two in-memory transports model revision/SHA conflicts; database
 // migration tests exercise the SQL independently.
 import assert from 'node:assert/strict';
@@ -6,7 +6,7 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createRequire} from 'node:module';
 import {resolve,sep} from 'node:path';
-import {baseline,audit} from './m7-fixture.mjs';
+import {baseBuild,baseline,audit} from './m7-fixture.mjs';
 const {chromium}=createRequire(import.meta.url)('playwright-core');
 const browser=await chromium.launch({channel:process.env.SDC_BROWSER||'chrome'});
 const root=resolve('docs'),origin='https://sdc-m7-cloud.invalid',profile='emberWatch.camp.v22.beta';
@@ -74,6 +74,8 @@ function serve(route,old){
  const type={js:'text/javascript',html:'text/html',css:'text/css',json:'application/json'}[rel.split('.').pop()];
  if(!type)return route.fulfill({path});
  if(old&&!history.has(rel))history.set(rel,execFileSync('git',['show',baseline+':docs/'+rel],{maxBuffer:16000000}));
+ // Only this intercepted fixture enables the dormant beta transports.
+ if(!old&&rel==='platform.js')return route.fulfill({contentType:type,body:readFileSync(path,'utf8')+'\nwindow.sdcPlatform.localOnly=false;'});
  return route.fulfill({contentType:type+'; charset=utf-8',body:old?history.get(rel):readFileSync(path)})
 }
 async function device({old=false,data,revision}={}){
@@ -209,7 +211,7 @@ try{
  await restore.page.waitForFunction(()=>chronicle.runs===7);
  assert.equal((await restore.read()).chronicle.runs,7);
  assert.equal(remote.revision,9);assert.deepEqual(errors,[]);
- const result={baseline,mode:'mock-transports',calls,gitWrites:writes,gitReads:reads,
+ const result={baseBuild,baseline,mode:'mock-transports',calls,gitWrites:writes,gitReads:reads,
   readback:{version:33,firstZone:expected.firstZone,returnTrips:expected.returnTrips},
   oldClientBlocked:true,missingRpcBlocked:true,revisionConflict:true,shaConflict:true,
   retiredArchiveProtected:true,blankRecovered:true};

@@ -1,0 +1,130 @@
+/* U2-P · Enemy field notes and the archivist share a reading spread. */
+#game:has(#veil:not([hidden]) #panel:is(.up-book,.up-archive)) :is(#weaponUnlock,#bossBanner,#comboHud){visibility:hidden}
+html[data-channel=beta] #game:has(#veil:not([hidden]) #panel:is(.up-book,.up-archive))::before{left:.7cqw;transform:none}
+#veil #panel:is(.up-book,.up-archive){
+ --rule:1px solid #554350;--g:1.5cqw;--body:max(14px,1.22cqw);--small:max(12px,1.05cqw);
+ --row:max(34px,3.42cqw);--rail:23%;width:84cqw;height:min(46.6cqw,92cqh);
+ background:linear-gradient(115deg,#12101e,#080615 46%,#0e0a18);
+ font-size:var(--body);font-variant-numeric:tabular-nums
+}
+#panel:is(.up-book,.up-archive) .uf-head{background:none;height:5.15cqw}
+#panel:is(.up-book,.up-archive) .uf-head h2 i{
+ width:1.72cqw;height:1.72cqw;background:none;clip-path:none;border-radius:50%;
+ box-shadow:inset .24cqw .04cqw var(--u-ink),inset -.12cqw -.19cqw #b43e4a
+}
+#panel:is(.up-book,.up-archive) .uf-head>span{color:var(--u-muted)}
+#panel:is(.up-book,.up-archive) :is(button,.u2-close){text-indent:0;letter-spacing:0;white-space:nowrap;margin:0}
+#panel:is(.up-book,.up-archive) .uf-head .u2-close{margin-left:auto;font-size:max(13px,1.28cqw)}
+#panel:is(.up-book,.up-archive) .uf-head .uCampSwitch+.u2-close{margin:0}
+#panel:is(.up-book,.up-archive) .uCampSwitch button{font-size:var(--small)}
+#panel:is(.up-book,.up-archive) :is(main,aside,article,nav,.up-items,.up-page,.up-study,.up-spread,.up-list){min-width:0;min-height:0}
+#panel:is(.up-book,.up-archive) :is(.up-items,.up-study,.up-page,.up-rail){display:flex;flex-direction:column}
+.up-spread,.up-archive .uf-library{
+ display:grid;grid-template-columns:var(--rail) 26% minmax(0,1fr);gap:var(--g);flex:1
+}
+.up-archive .uf-library{grid-template-columns:var(--rail) minmax(0,1fr)}
+.up-archive .up-spread{grid-template-columns:36% minmax(0,1fr)}
+#panel:is(.up-book,.up-archive) :is(main,.uf-library){padding:var(--g) 1.8cqw}
+.up-rail,.up-archive .uf-library nav,.up-items{border-right:var(--rule);padding-right:var(--g)}
+.up-book .up-rail:has([data-do="up-mode-kind"][aria-pressed=true])::before{
+ content:"";background:url("./assets/codex/reading-room.webp?v=3509") center 58% / cover;
+ image-rendering:pixelated;display:block;aspect-ratio:2.5;margin-bottom:1cqw
+}
+.up-groups,.up-list{flex:1;scroll-padding-block:.15cqw}
+.up-modes,.up-label,.up-summary,.up-progress>div,.up-range,.up-foot{
+ display:flex;align-items:center;justify-content:space-between;gap:.6cqw
+}
+#panel .up-modes,#panel .up-label{min-height:var(--row);font-size:var(--small);color:var(--u-muted);border-bottom:var(--rule)}
+#panel .up-modes button,#panel .up-list button,#panel .up-groups button{
+ display:flex;align-items:center;justify-content:space-between;gap:.3cqw;background:none;
+ border:0;min-width:0;text-align:left;padding:.4cqw .75cqw;color:#e2dad0;font:500 var(--body)/1.3 var(--u-face)
+}
+#panel .up-modes button{flex:1;justify-content:center;padding:0;height:var(--row)}
+#panel .up-modes button[aria-pressed=true]{color:var(--u-gold);box-shadow:inset 0 -.18cqw var(--u-gold)}
+#panel .up-groups button,#panel .up-list button{min-height:var(--row);width:100%}
+#panel .up-list button{border-bottom:1px solid #302631}
+#panel .up-list button small{white-space:nowrap}
+#panel .up-list button:has(small.up-long){flex-wrap:wrap;white-space:normal;row-gap:0}
+#panel .up-list button small.up-long{margin-left:auto}
+#panel .up-list button b{font:700 max(14px,1.3cqw) var(--u-title)}
+#panel .up-groups button[aria-pressed=true]{background:#402332;color:var(--u-ink);box-shadow:inset .24cqw 0 #d65364;font-weight:700}
+#panel .up-list button[aria-pressed=true]{background:#29202d;color:var(--u-ink);box-shadow:inset .23cqw 0 var(--u-gold)}
+#panel .up-list .up-known,#panel .up-groups [aria-pressed=true] small{color:var(--u-cyan)}
+#panel .up-detail{font-size:var(--body);display:flex;flex:1;flex-direction:column;gap:1.05cqw;padding-right:.32cqw}
+#panel .up-detail>*,#panel .up-lead canvas{flex:none}
+#panel .up-lead{display:flex;gap:1.3cqw;align-items:center}
+#panel .up-lead canvas{
+ width:12.5cqw;height:10cqw;image-rendering:pixelated;
+ background:radial-gradient(ellipse at center,#352738 0%,#241b2d77 42%,transparent 72%)
+}
+#panel .up-lead h3{margin:.25cqw 0;font:700 2.17cqw/1.3 var(--u-title);letter-spacing:.055em}
+#panel .up-lead span{color:var(--u-cyan)}
+#panel .up-range{justify-content:flex-start;gap:1.25cqw}
+#panel .up-range small{white-space:nowrap}
+#panel .up-tip{border-top:var(--rule);padding-top:.92cqw}
+#panel .up-tip b,#panel .up-summary b{color:var(--u-gold);font:700 1.42cqw/1.35 var(--u-title)}
+#panel .up-detail p{margin:.36cqw 0 0;color:#e3dbcd;line-height:1.56}
+.up-loot{display:flex;flex-direction:column;gap:.2cqw;color:#ffad69}
+.up-progress{margin-top:auto;border-top:var(--rule);padding-top:1cqw}
+.up-effect{font-size:var(--small);color:var(--u-muted)}
+.up-effect.lit{color:var(--u-good)}
+#panel .up-track{margin:.68cqw 0 .5cqw;gap:.34cqw}
+#panel .up-track>div{flex:1;display:grid;text-align:center;gap:.4cqw}
+#panel .up-track i{height:max(3px,.31cqw);background:linear-gradient(90deg,#c79557 var(--progress),#302736 var(--progress))}
+#panel .up-track .done i{background:var(--u-gold)}
+#panel .up-track .done small{color:var(--u-gold)}
+#panel .up-empty{margin:auto;text-align:center}
+#panel .up-empty p,#panel .up-list>p{color:var(--u-muted);font-size:var(--small)}
+#panel .up-list>p{margin:1cqw .5cqw}
+#panel .up-foot{padding:.92cqw 1.8cqw;border-top:var(--rule);color:var(--u-muted);font-size:var(--small)}
+#panel .up-summary{padding-bottom:.8cqw;border-bottom:var(--rule);margin-bottom:.7cqw}
+#panel .up-summary b{font-size:1.8cqw;color:var(--u-ink)}
+#panel .up-summary span{color:var(--u-gold)}
+#panel.up-archive .uf-library nav button{font-size:max(14px,1.34cqw);gap:.7cqw;min-height:4.4cqw;padding:.42cqw .66cqw}
+#panel.up-archive .uf-library nav small{padding:0}
+#panel.up-archive .up-study small{padding:0;margin:0;color:var(--u-muted)}
+#panel.up-archive .up-study small.up-known{color:var(--u-cyan)}
+#panel.up-archive .up-study .done small{color:var(--u-gold)}
+#panel.up-archive .uf-library nav svg{flex:none;width:1.55cqw}
+#panel.up-archive .uf-cover .uf-room{max-height:21.4cqw;background-size:cover;background-position:center}
+#panel.up-archive .uf-cover p{font-size:var(--body)}
+#panel.up-archive .uf-cover .uf-summary{flex-wrap:wrap}
+#panel.up-archive .uf-cover .uf-summary strong{font-size:var(--body)}
+#panel.up-archive .up-progress{margin-top:.85cqw}
+#panel .up-study .up-summary small{color:var(--u-muted)}
+#panel .up-study .up-summary span{display:flex;align-items:center;gap:1.4cqw}
+#panel .up-track strong{font-size:var(--body);font-family:var(--u-title);color:var(--u-muted)}
+#panel .up-track .done strong{color:var(--u-good)}
+#panel.up-archive .up-page button{margin-top:.9cqw;clip-path:var(--u-notch);background:var(--u-button)}
+@media(max-width:1000px),(max-aspect-ratio:3/2),(min-aspect-ratio:2/1){
+ #veil #panel:is(.up-book,.up-archive){width:94cqw;height:min(50cqw,94cqh);--g:1.2cqw;--rail:24%;--body:max(12px,1.57cqw);--small:max(11px,1.37cqw);--row:max(30px,4.35cqw)}
+ #panel:is(.up-book,.up-archive) .uf-head{height:max(35px,5.25cqw)}
+ #panel:is(.up-book,.up-archive) .uf-head h2{font-size:max(16px,2.26cqw)}
+ #panel:is(.up-book,.up-archive) .uf-head .u2-close{font-size:var(--body)}
+ #panel .up-lead h3{font-size:max(16px,2.35cqw)}
+ #panel .up-tip b,#panel .up-summary b{font-size:max(13px,1.68cqw)}
+ #panel .up-list button b{font-size:var(--body)}
+ #panel .up-detail{gap:.72cqw}
+ #panel .up-lead canvas{width:11cqw;height:8.8cqw}
+ #panel .up-detail p{line-height:1.4}
+ #panel.up-archive .uf-library nav button{min-height:5.44cqw;font-size:var(--body)}
+ #panel.up-archive .uf-cover .uf-room{max-height:min(20cqw,37cqh)}
+ #panel.up-archive .uf-library nav svg{width:1.9cqw}
+ #panel.up-archive .up-page button{font-size:var(--body);min-height:max(32px,4.3cqw)}
+ #panel .up-foot{padding:.52cqw 1.8cqw .52cqw 6cqw}
+ #panel .up-track{margin:.42cqw 0}
+}
+@media(max-width:735px),(max-height:350px){
+ #panel .up-lead canvas{width:9cqw;height:7.2cqw}
+ #panel .up-list button,#panel .up-groups button{padding-inline:.45cqw}
+ #panel .up-lead>div{display:grid;grid-template-columns:auto auto;gap:0 .6cqw;align-items:baseline}
+ #panel .up-lead>div>small{grid-column:1/-1}
+ #panel .up-lead span{font-size:var(--small)}
+ #panel .up-lead h3{margin:0}
+ #panel .up-foot{padding-left:6.8cqw}
+ #panel .up-detail p{margin:0;line-height:1.3}
+ #panel .up-progress,#panel .up-tip{padding-top:.54cqw}
+ #panel .up-detail{gap:.54cqw}
+ #panel.up-archive .uf-library nav button{min-height:5.2cqw}
+ #panel.up-archive .uf-library nav small{font-size:10px}
+}

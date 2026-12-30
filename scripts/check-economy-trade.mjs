@@ -24,7 +24,10 @@ for(const touch of [false,true]){
   empty();const g=sword();smithTab='salvage';chosenGear=g;panel('smith');
   const quote=el('panel').querySelector('.salvageQuote'),area=quote.getBoundingClientRect();
   ensure(['42,200','46,000','88,200','126,000'].every(s=>quote.textContent.includes(s))&&area.width&&area.top>=0&&area.bottom<=innerHeight,'visible sale and salvage amounts');
+  const beforeConfirm=state();
   el('panel').querySelector('[data-work="apply"]').click();
+  ensure(beforeConfirm===state(),'salvage preview mutated inventory');
+  el('panel').querySelector('[data-work="uw-confirm"]').click();
   ensure(!items().includes(g)&&campGold()===42200&&count('ingot')===2&&count('dust')===2&&count('nightCore')===1,'real salvage');
   ensure(items().filter(x=>x.kind!=='currency').reduce((s,x)=>s+price(x),0)===46000,'material value');
   const after=state();

@@ -15,7 +15,7 @@ const result=await m7Test(async page=>{
     h.firstZone===where&&h.firstDay===today(),'archive '+JSON.stringify({h,where,count,saveError}));
    check(exProfile.returned.filter(k=>k===key).length===1&&shown()===Number(auto),'history or ceremony count');
    const saved=JSON.parse(localStorage.getItem(SAVE_KEY));
-   check(saved.version===(M6_ENABLED?32:33)&&JSON.stringify(saved.exProfile.emberHeart)===JSON.stringify(h),'not committed');
+   check(saved.version===33&&JSON.stringify(saved.exProfile.emberHeart)===JSON.stringify(h),'not committed');
    check(replay().exProfile.emberHeart.returnTrips===count,'receipt did not survive decoding');
    if(auto)exHeartDismiss();
    return {...h}

@@ -22,7 +22,14 @@ await isolated(async(page,origin)=>{
    init();pendingStoryQueue=[];dialogueState=null;
    panel('pause');
    ensure(!!document.querySelector('[data-do="gmconsole"]')===beta,'pause GM entry');
-   ensure(document.querySelector('[data-do="cloud"]'),'missing cloud entry');
+   ensure(window.sdcPlatform.localOnly===beta,'wrong local save policy');
+   ensure(!!document.querySelector('[data-do="cloud"]')===!beta,'wrong cloud entry');
+   if(beta){
+    panel('github');
+    const stale=document.createElement('button');
+    stale.dataset.do='cloud';el('panel').append(stale);stale.click();stale.remove();
+    ensure(modal==='pause'&&!window.sdcCloud,'stale cloud command opened a panel')
+   }
    ensure(!!el('gmBadge')===beta&&!!el('trainingBar')===beta,'GM overlays');
   },channel);
   if(channel==='stable'){
@@ -34,6 +41,7 @@ await isolated(async(page,origin)=>{
     forged.dataset.do='gmconsole';el('panel').append(forged);forged.click();
     ensure(!gmMode&&modal==='pause','stable accepted a stale GM menu');
     commandClick('pview-settings');
+    commandClick('uk-storage');
     ensure(!document.querySelector('[data-do="gmconsole"]')&&document.querySelector('[data-do="cloud"]'),'stable settings');
     const profile=()=>JSON.stringify([p.gold,p.hp,p.bag.length,localStorage.getItem(GM_SAVE_KEY)]);
     const before=profile();

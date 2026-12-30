@@ -4,7 +4,7 @@ import {mkdirSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import assert from 'node:assert/strict';
 const honors=process.argv.includes('--honors');
-const folder=honors?join(auditDir,'../part2'):auditDir;
+const folder=honors?join(auditDir,'../exhibit'):auditDir;
 mkdirSync(folder,{recursive:true});
 await m7Test(async page=>{
  const cdp=await page.context().newCDPSession(page);

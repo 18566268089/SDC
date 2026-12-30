@@ -1,6 +1,6 @@
-// H16 / H17 / H18 writer compatibility. Use real 3508 profiles and decoder,
+// H16 / H17 / H18 writer compatibility. Use real pre-M7 profiles and decoder,
 // retaining all full snapshots in memory in isolated offline browser contexts.
-import {audit,baseline,m7Test,referenceSamples} from './m7-fixture.mjs';
+import {audit,baseBuild,baseline,m7Test,referenceSamples} from './m7-fixture.mjs';
 import assert from 'node:assert/strict';
 
 const report=await m7Test(async old=>{
@@ -157,7 +157,7 @@ const report=await m7Test(async old=>{
   check(error&&before===localStorage.getItem(SAVE_KEY),'old client accepted v33');
   return {version:SAVE_VERSION,rejected:true,reason:error}
  },toCheck);
- return {...summary,oldWriter}
+ return {baseBuild,baseline,...summary,oldWriter}
 },{revision:baseline});
 
 assert.equal(report.oldWriter.version,31);

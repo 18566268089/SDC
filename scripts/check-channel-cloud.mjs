@@ -9,6 +9,7 @@ try{
  const page=await browser.newPage(),origin='https://sdc-cloud.invalid',root=resolve('docs'),errors=[];
  const html=readFileSync(resolve(root,'index.html'),'utf8');
  const platform=readFileSync(resolve(root,'platform.js'),'utf8');
+ let simulateCloudBeta=false;
  page.setDefaultTimeout(6000);
  page.on('pageerror',e=>errors.push(e.message));
  const requests=[],files=new Map(),repo='18566268089/SDC_backup';
@@ -38,6 +39,7 @@ try{
    '<html data-channel="beta"><script>if(location.search)window.sdcPlatform={channel:"stable"}</script><script src="cloud.js"></script></html>'});
   if(url.pathname==='/platform.js')return route.fulfill({contentType:'text/javascript',
    body:platform.replace(/const CHANNEL = '(stable|beta)'/,"const CHANNEL = '"+channel+"'")+
+    (channel==='beta'&&simulateCloudBeta?'\nwindow.sdcPlatform.localOnly=false;':'')+
     (channel==='beta'?'\nwindow.sdcPlatform.prepareSaves=()=>new Promise(r=>window.diskReady=r);':'')});
   if(url.pathname==='/config.json')return route.fulfill({json:{
    supabaseUrl:'https://'+'a'.repeat(20)+'.supabase.co',publishableKey:'sb_publishable_fixture'}});
@@ -69,6 +71,16 @@ try{
   await page.goto(origin+'/guard.html'+query);
   assert.equal(await page.evaluate(()=>window.sdcCloud),undefined)
  }
+ // Exercise the shipping beta before testing the dormant transports in isolation.
+ await page.goto(origin+'/beta/index.html');
+ await page.evaluate(()=>window.diskReady());
+ await page.waitForFunction(()=>readyToSave);
+ assert.deepEqual(await page.evaluate(()=>{
+  panel('pause');panel('cloud');panel('github');
+  return [sdcPlatform.localOnly,typeof window.sdcCloud,typeof window.calls,modal]
+ }),[true,'undefined','undefined','pause']);
+ console.log('Shipping beta: disk ready, cloud providers inactive, stale entry points rejected.');
+ simulateCloudBeta=true;
  const v30path='saves/github-beta-v30.json';
  let stable,oldField;
  for(const beta of [false,true]){

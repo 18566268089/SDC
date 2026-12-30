@@ -1,0 +1,127 @@
+/* U2-T · Ordinary mythic finds share the collection book's palette.
+   The Ember Heart has its own sequence and does not enter this sheet. */
+#game:has(#veil:not([hidden]) #panel.ut) :is(#bossBanner,#weaponUnlock,#comboHud){visibility:hidden}
+#veil #panel.ut{
+ --fine:max(12px,1.06cqw);--gap:1.25cqw;
+ display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:var(--gap);
+ width:63cqw;height:min(33cqw,84cqh);padding:1.35cqw 1.8cqw;
+ text-align:left;overflow:hidden;letter-spacing:normal;
+ font:500 max(14px,1.3cqw)/1.45 var(--u-face)
+}
+#veil #panel.ut-single{height:min(31.5cqw,79cqh)}
+#panel.ut :is(header,footer,.ut-name,h2){display:flex;align-items:center;justify-content:space-between;gap:.65em}
+#panel.ut header{padding-bottom:.8cqw;border-bottom:1px solid var(--u-line)}
+#panel.ut h2{
+ font:700 2.17cqw/1.27 var(--u-title);margin:0;letter-spacing:.09em;color:var(--u-ink);padding:0
+}
+#panel.ut h2::before{
+ content:"";width:1.7cqw;aspect-ratio:1;border-radius:50%;
+ box-shadow:inset .27cqw .02cqw var(--u-ink),inset -.11cqw -.18cqw #b43e4a
+}
+#panel.ut :is(small,header>span,p){color:var(--u-muted);font:500 var(--fine)/1.48 var(--u-face);margin:0}
+#panel.ut header b{color:var(--u-gold);font-size:1.16em}
+#panel.ut main{display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:43% minmax(0,1fr);min-height:0;gap:var(--gap)}
+#panel.ut canvas,#weaponUnlock canvas{width:100%;height:auto;display:block;margin:0;box-shadow:none;image-rendering:pixelated}
+#panel.ut .ut-niche{
+ align-self:center;position:relative;aspect-ratio:10/7;width:100%;
+ background:center/100% 100% no-repeat url(./assets/codex/relic-niche.webp?v=3524);image-rendering:pixelated
+}
+#panel.ut .ut-niche .ut-sprite{
+ display:block;position:absolute;width:34%;left:33%;top:20%;
+ filter:drop-shadow(0 .3cqw #0d0817) drop-shadow(0 0 .55cqw #10071f)
+}
+#panel.ut:not(.ut-still) .ut-niche .ut-sprite{animation:ut-reveal .32s steps(7) both}
+@keyframes ut-reveal{from{opacity:.1;transform:translateY(7%)}to{opacity:1;transform:none}}
+#panel.ut .ut-list{
+ min-height:0;align-self:stretch;overflow:auto;scrollbar-width:thin;scrollbar-color:#776170 #171322;
+ overscroll-behavior:contain;touch-action:pan-y;padding-right:.5cqw
+}
+#panel.ut .ut-relic{display:flex;align-items:center;gap:.73em;padding:.66cqw 0;border-bottom:1px solid #3f3543}
+#panel.ut .ut-relic:last-child{border:0}
+#panel.ut:not(.ut-single) .ut-relic.ut-featured{background:linear-gradient(90deg,#521e315c,transparent 93%);box-shadow:inset .17cqw 0 #bd4c5b}
+#panel.ut:not(.ut-single) .ut-relic{padding-left:.45em}
+#panel.ut .ut-relic>div{flex:1;min-width:0}
+#panel.ut .ut-relic .ut-sprite{width:2.75em;flex-shrink:0}
+#panel.ut .ut-name small{white-space:nowrap}
+#panel.ut .ut-lit{color:var(--u-good)}
+#panel.ut h3{font:700 1.12em/1.36 var(--u-title);color:#ff465d;letter-spacing:.04em;text-shadow:none;margin:0}
+#panel.ut h3 strong{color:var(--u-ink);font-size:.9em}
+#panel.ut-single .ut-list{display:grid;align-content:center}
+#panel.ut-single .ut-relic>div>small{color:var(--u-gold)}
+#panel.ut-single .ut-name{margin:.74cqw 0 1.1cqw;border-bottom:1px solid var(--u-line);padding-bottom:1.1cqw}
+#panel.ut-single h3{font-size:1.56em}
+#panel.ut-single p{font-size:1em;color:#ddd8d1}
+#panel.ut footer{padding-top:.86cqw;border-top:1px solid var(--u-line)}
+#veil #panel.ut .btn{
+ margin:0;display:flex;align-items:center;gap:.8em;min-height:max(33px,2.89cqw);
+ padding:.42em 1.35em;letter-spacing:normal;font:600 max(13px,1.15cqw)/1.26 var(--u-face)
+}
+#veil #panel.ut .btn:is(.gpFocus,:focus-visible){outline:2px solid var(--u-cyan)!important;outline-offset:1px;box-shadow:none}
+#panel.ut kbd{font:600 .9em/1.25 var(--u-face);padding:0 .34em;border:1px solid #d89e99;background:transparent;border-radius:0}
+#panel.ut kbd:empty{display:none}
+#panel.ut .ut-time{height:max(2px,.17cqw);position:absolute;bottom:0;left:0;width:100%;background:#261a28}
+#panel.ut .ut-time i{display:block;height:100%;background:#be874f;transform-origin:left}
+#panel.ut-still .ut-time{display:none}
+
+/* The unlock notice never takes focus or blocks combat. */
+#weaponUnlock{
+ position:absolute;z-index:1050;top:9.2%;left:50%;transform:translateX(-50%);
+ pointer-events:none;width:max-content;max-width:64cqw;box-sizing:border-box;
+ background:linear-gradient(100deg,#221622fa,#100d1cf5 65%);padding:.66em 1.25em;
+ border-left:.23cqw solid #bb834e;border-bottom:1px solid #685041;
+ font:500 max(12px,1.04cqw)/1.43 var(--u-face);text-align:center;letter-spacing:normal;
+ color:var(--u-ink);text-shadow:none;font-variant-numeric:tabular-nums
+}
+#weaponUnlock .ut-gifts,#weaponUnlock [data-weapon]{display:flex;align-items:center;justify-content:center;gap:.57em}
+#weaponUnlock .ut-gifts{gap:1.05em;flex-wrap:wrap}
+#weaponUnlock strong{font-weight:500;color:var(--u-gold);letter-spacing:.08em}
+#weaponUnlock b{font:700 1.41em/1.23 var(--u-title);letter-spacing:.07em}
+#weaponUnlock .ut-sprite{width:2.35em}
+#weaponUnlock .ut-destination{margin-top:.24em;color:#e2dada}
+#weaponUnlock .ut-pair{display:flex;align-items:center;justify-content:space-between;gap:1em;text-align:right}
+#weaponUnlock .ut-pair [data-weapon]{white-space:nowrap}
+#weaponUnlock .ut-pair .ut-sprite{width:1.8em}
+#weaponUnlock .ut-pair b{font-size:1.12em;color:var(--u-ink)}
+#weaponUnlock small{display:block;color:var(--u-gold);font-size:1em}
+#weaponUnlock.ut-many .ut-gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:.2em 1.45em}
+#weaponUnlock.ut-many strong{grid-column:1/-1}
+#weaponUnlock.ut-many .ut-sprite{width:1.6em}
+#weaponUnlock.ut-many b{font-size:1.06em}
+#weaponUnlock.ut-many [data-weapon]{justify-content:start}
+/* On the camp street, reserve the title, objective and gate label at center. */
+#game.inCamp:has(#veil[hidden]) #weaponUnlock{
+ left:calc(var(--sl) + 2cqw);top:calc(var(--st) + max(15cqh,56px));
+ max-width:36cqw;transform:none;padding:.48em .8em
+}
+/* Keep the center clear for the player, boss, countdown and attack warnings. */
+#game.uh-field #weaponUnlock{
+ left:calc(var(--sl) + 1.55cqw);top:calc(var(--hud-top) + max(23cqh,72px));
+ max-width:32cqw;transform:none;padding:.48em .8em
+}
+#game.uh-field #weaponUnlock:not(.ut-many) .ut-gifts{gap:.38em .64em}
+#game:has(#emberHeartShow) #weaponUnlock{visibility:hidden}
+@media(max-height:540px),(max-width:990px),(pointer:coarse){
+ #veil #panel.ut{width:82cqw;height:81cqh;--gap:1.3cqw;padding:1.15cqw 2cqw}
+ #veil #panel.ut-single{height:76cqh}
+ #panel.ut h2{font-size:max(17px,2.4cqw)}
+ #panel.ut header,#panel.ut footer{padding-block:.14cqw .44cqw}
+ #panel.ut .ut-relic{padding:.57cqw 0}
+ #panel.ut .ut-niche{max-width:69cqh;justify-self:center}
+ #panel.ut-single .ut-niche{max-width:64cqh}
+ #panel.ut-single .ut-list p{font-size:var(--fine)}
+ #weaponUnlock{top:10.2%;padding:.4em .95em;max-width:76cqw}
+ #weaponUnlock b{font-size:1.2em}
+ #weaponUnlock .ut-sprite{width:2em}
+}
+@media(max-height:365px),(max-width:710px){
+ #veil #panel.ut{width:93cqw;--gap:1cqw}
+ #panel.ut .ut-name{gap:.2em}
+ #panel.ut .ut-relic .ut-sprite{width:2em}
+ #panel.ut-single h3{font-size:1.32em}
+ #weaponUnlock .ut-gifts{gap:.2em .75em}
+ #game.inCamp:has(#veil[hidden]) #weaponUnlock{padding:.4em .5em;font-size:11px}
+ #game.inCamp:has(#veil[hidden]) #weaponUnlock.ut-many .ut-gifts{gap:.1em .42em}
+ #game.uh-field #weaponUnlock{padding:.38em .45em;font-size:11px}
+ #game.uh-field #weaponUnlock.ut-many .ut-gifts{grid-template-columns:repeat(2,1fr);gap:.1em .5em}
+ #weaponUnlock .ut-sprite{width:1.75em}
+}

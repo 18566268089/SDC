@@ -11,7 +11,7 @@ const root=resolve('docs'),origin='https://sdc-offline.invalid',game=origin+'/in
 const beta='emberWatch.camp.v22.beta',stable='emberWatch.camp.v22';
 const expectedPath='emberwatch/'+beta+'.json';
 const scripts=Array.from(readFileSync(resolve(root,'index.html'),'utf8').matchAll(/<script src="\.\/([^"?]+)/g),m=>m[1])
- .filter(path=>path.startsWith('expedition/')||['platform.js','data/bundle.js'].includes(path));
+ .filter(path=>path.startsWith('expedition/')||path.startsWith('u2-')||['platform.js','data/bundle.js'].includes(path));
 assert(scripts.includes('expedition/world.js')&&scripts.includes('platform.js')&&scripts.includes('data/bundle.js'));
 const browser=await chromium.launch({channel:process.env.SDC_BROWSER||'chrome'});
 try{

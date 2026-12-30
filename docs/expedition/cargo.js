@@ -511,38 +511,11 @@ function exCargoValidateProfile(profile,current,version){
 
 // Small, shared surfaces in the gate, bounty board, backpack and quartermaster.
 function exCargoGate(m){
- if(!exEnabled())return '';
- const profile=exProfile.cargo,code=profile.pick;
- const label=profile.pending?'委托可领奖':code?'已接 · '+exCargoOrder(code)[1]:'出征委托';
- let brief=profile.pending?'上次任务已核验，先领取报酬':code?exCargoTarget(code,exCargoZone(code,m)):'可选 · 带回实物或调查遗迹';
- if(profile.liner&&!profile.linerId)brief+=' · '+(modeChoice?'内胆在'+expedition.zones[m.cargo.z][0]:'内胆限困难以上');
- return button(label,'exCargo-open',!!profile.pending)+'<small>'+brief+'</small>'
+ return exEnabled()?U2Orders.gate(m):''
 }
 let exCargoFromGate=false;
 function exCargoBoard(){
- const cfg=exCfg('cargo'),m=exMapPreview(),profile=exProfile.cargo;
- const cards=cfg.orders.map(([code,name,count,gold,key,n])=>{
-  const z=exCargoZone(code,m),active=profile.pick===code,waiting=profile.pending?.code===code;
-  const title=waiting?'本趟已核验，可领取报酬':exCargoTarget(code,z);
-  const label=waiting?'领取报酬':active?'取消接取':'接取';
-  const reward=waiting?profile.pending:{gold:Econ.gold(gold),key,n};
-  return '<div class="npcCard'+(active||waiting?' active':'')+'"><div><h4>'+name+'</h4><p>'+title+'<br><span style="color:#ffd174">'+(reward.gold?Econ.format(reward.gold)+' 金 · ':'')+catalog[reward.key][1]+' ×'+reward.n+'</span></p></div>'+
-   button(label,waiting?'exCargo-claim':'exCargo-order-'+code,active||waiting,!waiting&&!!profile.pending)+'</div>'
- }).join('');
- return '<div class="sub">守夜悬赏板　/　自选一项</div><h2>出征委托</h2><div class="note">'+cfg.orderPolicy+' 目标地点随出征预览变化，离营后锁定。</div><div class="npcGrid4">'+cards+'</div>'+
-  button(exCargoFromGate?'返回出征':'返回悬赏板','exCargo-back',true)+button('巴顿 · 保险匣押运','exCargo-barton')
-}
-function exCargoBarton(mailCards){
- const cfg=exCfg('cargo'),cost=Econ.feeRow(cfg.upgrade),profile=exProfile.cargo;
- const plan=exCargoUpgradePlan();
- const active=!!profile.liner;
- const requirements=tiers[cost.grade][0]+'以上'+catalog[cost.material][1]+' ×'+cost.count+'、'+tiers[cost.relicGrade][0]+'以上收藏品 ×'+cost.relicCount+'、'+Econ.format(cost.gold)+' 金';
- const deliver=plan.liner?'<div class="note">将交付 '+plan.liner.name+'、'+catalog[cost.material][1]+' ×'+cost.count+' 和 '+Econ.format(cost.gold)+' 金。将消耗的未锁定藏品为 <b>'+((plan.relics.map(itemName).join('、'))||'暂无')+'</b>。锁定要保留的物品后再确认。</div>'+
-  button('确认交付并扩容','exCargo-upgrade',true,!plan.ready):button(active?'已接取 · 前往远征碑':'接取押运挑战',active?'exCargo-go':'exCargo-liner',true);
- const expand=safe.level===2?'<div class="note">守夜保险匣已扩至 3 × 2 格。</div>':safe.level===0?
-  button(safeUpgradeCost()?'先扩至四格 · '+Econ.format(safeUpgradeCost())+' 金':'先免费扩至四格','exCargo-four',true,campGold()<safeUpgradeCost()):deliver;
- return campNav()+'<div class="sub">库房总管 · 巴顿</div><h2>守夜保险匣</h2><div class="note">'+cfg.linerPolicy+'<br>交付需要 '+requirements+'。</div>'+expand+
-  ((services.salvageMail?.length||0)?'<h3>旧版打捞邮件</h3><div class="note">'+(exPriestEnabled()?exRiskText('mail'):'旧件仍可按原费用取回。新远征保护离营时穿戴的原件，无需投保。')+'</div><div class="npcGrid3">'+mailCards+'</div>':'')+button('返回库房','exCargo-vault')
+ return U2Orders.board()
 }
 function exCargoCommand(raw){
  if(!raw?.startsWith('exCargo-')||!home||!exEnabled())return false;
@@ -555,7 +528,7 @@ function exCargoCommand(raw){
  }else if(action==='claim'&&modal==='exOrders'){
   exCargoClaim();panel('exOrders')
  }else if(action==='back')panel(exCargoFromGate?'gate':'board');
- else if(action==='barton')panel('insure');
+ else if(action==='barton')panel('insure','exOrders');
  else if(action==='vault')panel('vault');
  else if(action==='go')panel('gate');
  else if(action==='four'&&modal==='insure'&&safe.level===0){

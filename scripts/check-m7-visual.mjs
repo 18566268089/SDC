@@ -4,7 +4,7 @@ import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-const dir=resolve('../docs/reviews/C3-M7/part3/visual');
+const dir=resolve('../docs/reviews/C3-M7/part3/return/visual');
 const report=process.argv.includes('--report');
 if(report)mkdirSync(dir,{recursive:true});
 const results=[];
@@ -56,7 +56,9 @@ for(const touch of [false,true]){
    const tile=el('exScanGrid').querySelector('[data-item="'+o.id+'"]'),a=tile.getBoundingClientRect(),b=r.cv.getBoundingClientRect();
    const delta=Math.hypot(a.x+a.width/2-b.x-b.width/2,a.y+a.height/2-b.y-b.height/2);
    check(delta<2&&getComputedStyle(r.node).pointerEvents==='none','drifting effect');
-   return {clock:route.exMap.clock,age:performance.now()-r.at,hp:p.hp,delta}
+   const ribbon=r.node.querySelector('div'),box=ribbon.getBoundingClientRect(),clearance=exScan.getBoundingClientRect().top-box.bottom;
+   check(clearance>0&&box.left>=0&&box.right<innerWidth/2&&ribbon.scrollWidth<=ribbon.clientWidth+1,'notification obstructs U2 search or overflows');
+   return {clock:route.exMap.clock,age:performance.now()-r.at,hp:p.hp,delta,clearance}
   });
   assert(facts.burst.clock>facts.unknown.clock);
   await shot('B1-burst');
@@ -123,7 +125,9 @@ for(const touch of [false,true]){
   });
   await step(150);await shot('C1-after');
   await page.evaluate(()=>{
-   panel('achievements');const button=el('panel').querySelector('[data-do=achTitle-exUltimateCurio]');
+   panel('achievements');el('panel').querySelector('[data-do=uo-filter-titles]').click();
+   el('panel').querySelector('[data-do=uo-title-exUltimateCurio]').click();
+   const button=el('panel').querySelector('[data-do=achTitle-exUltimateCurio]');
    check(!!button,'no title picker');button.click();
    check(achievements.title==='执月者','failed manual wear');fullCamp()
   });
@@ -273,5 +277,3 @@ if(report&&process.argv.includes('--clip'))await m7Test(async page=>{
  writeFileSync(join(dir,'B1-roll.webm'),Buffer.from(data,'base64'));
  writeFileSync(join(dir,'capture.json'),JSON.stringify({frames,probe})+'\n');console.log('M7.5 B1',frames,probe)
 });
-
-

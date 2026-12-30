@@ -94,37 +94,68 @@ try{
   const hit=action=>press('[data-do="'+action+'"]');
   await hit('alcCraft-32009');
   assert.deepEqual(await page.evaluate(()=>[countCampItem('tomePlague'),campGold()]),[1,prep[4]-180]);
-  await page.evaluate(()=>{giveCampItem(loot('tomeMirror',3,3));panel('master')});
+  await page.evaluate(()=>{
+   // Open the glyph tab by level. A boss kill would also grant backstepTrap,
+   // changing the paid skill acquisition fixture below.
+   career.level=10;experienceGoal=experienceFor(career.level);
+   giveCampItem(loot('tomeMirror',3,3));panel('master')
+  });
   await hit('mSkills');
-  assert.equal(await page.locator('.skillCards').count(),3);
-  assert.equal(await page.locator('.skillCard').count(),12);
-  assert.equal(await page.locator('.glyphCard:disabled').count(),2);
-  assert.match(await page.locator('.glyphTitle').textContent(),/升至 Ⅱ 阶自动解锁铭文变体/);
+  assert.equal(await page.locator('.uk-slot').count(),3);
+  const equipped=()=>page.evaluate(()=>({...career.skills.equipped}));
+  const originals=await equipped();
+  for(const [slot,ids] of Object.entries(slots)){
+   await hit('ukSlot-'+slot);
+   assert.deepEqual(await page.locator('.uk-choice').evaluateAll(nodes=>nodes.map(n=>n.dataset.do)),ids.map(id=>'skPick-'+id))
+  }
+  assert.deepEqual(await equipped(),originals);
+  const lockedGlyphs=async()=>{
+   await hit('ukView-glyphs');
+   assert.equal(await page.locator('.uk-glyph').count(),2);
+   assert.match(await page.locator('.uk-glyph-action').textContent(),/Ⅱ 阶/);
+   for(const branch of ['A','B']){
+    await hit('ukGlyph-'+branch);
+    assert.equal(await page.locator('[data-do^="skGlyph-"]:enabled').count(),0)
+   }
+  };
+  const activate=async(id,branch)=>{
+   const before=await page.evaluate(id=>[activeSkillGlyph(id),campGold(),career.skills.equipped],id);
+   await hit('ukView-glyphs');await hit('ukGlyph-'+branch);
+   assert.deepEqual(await page.evaluate(id=>[activeSkillGlyph(id),campGold(),career.skills.equipped],id),before);
+   await hit('skGlyph-'+branch);
+   assert.deepEqual(await page.evaluate(id=>[activeSkillGlyph(id),campGold(),career.skills.equipped],id),[branch,before[1],before[2]])
+  };
+  await hit('ukSlot-dash');await lockedGlyphs();
   assert.equal(await page.evaluate(()=>switchSkillGlyph('dash','B')),false);
   if(!touch){
-   await page.keyboard.press('ArrowRight');
-   assert.equal(await page.evaluate(()=>focusedSkill),'shadowStep');
+   await page.locator('[data-do=skPick-dash]').focus();
    await page.keyboard.press('ArrowDown');
+   assert.equal(await page.evaluate(()=>focusedSkill),'shadowStep');
+   await page.keyboard.press('ArrowRight');
    assert.equal(await page.evaluate(()=>document.activeElement.dataset.do),'skPick-bloodCleave');
   }
   for(const [slot,id] of [['dash','backstepTrap'],['wheel','plagueNova'],['star','mirrorEcho']]){
+   await hit('ukSlot-'+slot);
    await hit('skPick-'+id);const before=await page.evaluate(()=>campGold());
    await hit('skUp-'+id);
    assert.equal(await page.evaluate(()=>campGold()),before-(slot==='dash'?150:0));
-   assert.equal(await page.locator('.glyphCard:disabled').count(),2);
+   await lockedGlyphs();assert.equal((await equipped())[slot],originals[slot]);
    await hit('skEquip-'+id);await hit('skUp-'+id);
    assert.deepEqual(await page.evaluate(s=>[equippedSkill(s).id,slotSkillRank(s),activeSkillGlyph(equippedSkill(s).id)],slot),[id,2,'A']);
    const coins=await page.evaluate(()=>campGold());
-   await hit('skGlyph-B');assert.equal(await page.evaluate(()=>campGold()),coins);
+   await activate(id,'B');assert.equal(await page.evaluate(()=>campGold()),coins);
    await hit('skUp-'+id);
    assert.deepEqual(await page.evaluate(k=>[skillRank(k),skillGlyph(k)],id),[3,'B']);
-   assert.equal(await page.evaluate(()=>[...document.querySelectorAll('.skillRows,.skillDetail,.skillBook,.skillInfo,#panel')].every(e=>e.scrollWidth<=e.clientWidth+1)),true)
+   assert.equal(await page.evaluate(()=>['.uk-slots','.uk-list','.uk-book','.uk-inspect','.uk-rows','#panel'].every(sel=>{
+    const e=document.querySelector(sel);return e&&e.clientWidth>0&&e.scrollWidth<=e.clientWidth+1
+   })),true)
   }
   assert.deepEqual(await page.evaluate(()=>[countCampItem('tomePlague'),countCampItem('tomeMirror')]),[0,0]);
-  await press('.growthTabs [data-do="pause"]');
+  await press('.uc-head [data-do="back"]');
   assert.equal(await page.evaluate(()=>modal),'master');
   await hit('mTab-presets');await hit('mSaveBD-0');await hit('mSkills');
-  await hit('skGlyph-A');await press('.growthTabs [data-do="pause"]');await hit('mLoadBD-0');
+  await hit('ukSlot-star');await activate('mirrorEcho','A');
+  await press('.uc-head [data-do="back"]');await hit('mLoadBD-0');
   assert.equal(await page.evaluate(()=>skillGlyph('mirrorEcho')),'B');
   const result=await page.evaluate(()=>{
    const check=(ok,name)=>{if(!ok)throw Error(name)};
@@ -155,7 +186,12 @@ try{
    }
    leavePanel();startExpedition();openGrowthPanel('tree','skills');const initial=glyphs();
    check(!home&&!switchSkillGlyph('mirrorEcho','A')&&!applyLoadout(0)&&!equipSkill('star')&&!upgradeSkill('dash').ok,'field guard');
-   check(initial===glyphs()&&document.querySelectorAll('.glyphCard:disabled').length===2,'field UI guard');
+   const pane=el('panel');pane.querySelector('[data-do=ukView-glyphs]').click();
+   check(pane.querySelectorAll('.uk-glyph').length===2,'field glyph previews');
+   for(const b of ['A','B']){
+    pane.querySelector('[data-do="ukGlyph-'+b+'"]').click();
+    check(initial===glyphs()&&!pane.querySelector('[data-do^="skGlyph-"]:enabled,[data-do^="skEquip-"]:enabled,[data-do^="skUp-"]:enabled'),'field UI guard')
+   }
    return [currentWeapon(),SAVE_VERSION]
   });
   assert.equal(result[1],27);

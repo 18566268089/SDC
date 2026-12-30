@@ -76,17 +76,9 @@ function exRiskHeadroom(s){
  const {entries,held,coins,lost,heldValue,mercyLost}=exPlanDeath(s.trip.ex,s.trip.id,s.hero.bag,s.hero.gear);
  return {entries,held,heldValue,mercyLost,lost,retained:[...coins,...s.safe.items].map(o=>exDescribe(o))}
 }
-function exRiskReportLine(r){
- const f=Econ.format;
- return exRiskText('saved')+' '+f(r.gold)+' 金 · '+exRiskText('held')+' '+r.held.length+' 件 / '+f(r.heldValue)+
-  ' 金<br>'+exRiskText('lost')+' '+f(r.loss)+' 金 · 未兑现 '+(r.earned-r.spent)+' 印<br>'+
-  (r.mercyLost?exRiskText('mercy_lost')+'<br>':'')
-}
-function exRiskDetails(r){
- return r.held.length?'<details><summary>'+exRiskText('held')+' · '+Econ.format(r.heldValue)+' 金</summary>'+exList(r.held)+'</details>':''
-}
 // Save gates use the version of the imported record, never the currently
 // displayed screen. Old in-flight contracts keep the existing v30 format.
+function exRecoveryVersion(s){return s.version===31||s.version===33}
 function exRiskSaveVersion(){
  if(!M5_ENABLED)return SAVE_VERSION;
  if(!Econ.active||(!home&&!trip?.ex?.riskVersion&&exProfile.priest===undefined))return 30;
@@ -103,7 +95,7 @@ function exValidRiskQuote(q,o){
 }
 function exValidateRisk(s,valid,int,item){
  const a=s.exProfile,x=s.trip?.ex,r=a.last;
- if(s.version<31){
+ if(!(exRecoveryVersion(s)||M6_ENABLED&&s.version===32)){
   valid(a.priest===undefined&&x?.riskVersion===undefined&&x?.recoverable===undefined&&
    x?.departureSerial===undefined&&x?.safeGear===undefined&&x?.forfeited===undefined,'旧存档混入赎回记录');
   return
@@ -156,7 +148,7 @@ function exValidateRiskReport(s,r,valid,int,row){
   valid(r.held===undefined&&r.heldValue===undefined&&r.mercyLost===undefined,'旧战报混入赎回明细');
   return
  }
- valid(s.version>=31&&r.riskVersion===EX_RISK_VERSION&&r.ledgerVersion===1&&Array.isArray(r.held)&&
+ valid((exRecoveryVersion(s)||M6_ENABLED&&s.version===32)&&r.riskVersion===EX_RISK_VERSION&&r.ledgerVersion===1&&Array.isArray(r.held)&&
   r.held.length<=GEAR_SLOTS+BW*s.BH&&int(r.mercyLost,0,GEAR_SLOTS+BW*s.BH)&&
   r.held.every(o=>row(o)&&catalog[o.key][4]==='gear'&&o.count===1&&o.value===o.fee&&o.fee>0&&
    o.priceVersion===Econ.rule('version'))&&Econ.validGold(r.heldValue)&&r.heldValue===exTotal(r.held)&&

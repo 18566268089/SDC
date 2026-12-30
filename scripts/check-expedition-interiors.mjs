@@ -283,6 +283,7 @@ await isolated(async page=>{
  await open();
  log.search=await until(null,r=>r.revealed===1);
  await still('scan');
+ await page.locator('#exScanBag').click({timeout:2000});
  const known=page.locator('#exScanGrid .exScanTile.known').first();
  const cell=page.locator('#exScanBagGrid .cell').last();
  const point=async target=>{const b=await target.boundingBox({timeout:1800});return [b.x+b.width/2,b.y+b.height/2]};

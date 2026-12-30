@@ -1,0 +1,138 @@
+/* U2-X · GM tools and the training pause share the U2-K header. */
+#veil #panel:is(.gmPanel,.gxTraining){
+ --gmEdge:var(--u-line);--gmGold:var(--u-gold);--gx-height:max(32px,2.52cqw);
+ width:88cqw;height:92cqh;max-height:96cqh;max-width:98cqw;padding:1.2cqw 2.1cqw;
+ background:linear-gradient(113deg,#151120,#080615 53%,#100c1b);
+ color:var(--u-ink);text-align:left;font:500 clamp(12px,1.12cqw,23px)/1.42 var(--u-face);
+ font-variant-numeric:tabular-nums;letter-spacing:normal;gap:.64cqw;overflow:hidden
+}
+#panel:is(.gmPanel,.gxTraining) .gmHead{padding:0;gap:1em;flex:none}
+#panel:is(.gmPanel,.gxTraining) .gmHead h2{
+ display:flex;align-items:center;gap:.5em;font:700 1.8em/1.22 var(--u-title);
+ color:var(--u-ink);margin:0;padding:0;letter-spacing:.05em;white-space:nowrap
+}
+#panel .gmHead h2::before{
+ content:"";display:block;width:.8em;aspect-ratio:1;border-radius:50%;
+ box-shadow:inset .11em .02em var(--u-ink),inset -.05em -.08em #b43e4a
+}
+#panel .gmHead strong{background:none;border:none;color:var(--u-cyan);font-size:1em;padding:0}
+#panel .gmHead .gmStatus{color:var(--u-muted);font-size:1em;visibility:visible}
+#veil #panel .gmHead .close{
+ display:flex;gap:.5em;align-items:center;position:static;width:auto;
+ padding:.2em .5em;color:var(--u-ink);font:600 1em/1.25 var(--u-face);
+ min-height:var(--gx-height);border:0;box-shadow:none;background:none
+}
+#panel .gmHead .close kbd{
+ border:1px solid currentColor;box-shadow:none;border-radius:0;background:none;
+ color:inherit;font:600 1em/1.13 Georgia,serif;padding:.1em .4em
+}
+#veil #panel .gmHead .close:hover{color:var(--u-gold)}
+
+/* Fixed tabs and command line. The middle pane keeps the per-tab scroll position. */
+#panel.gmPanel button:not(.close),#panel.gmPanel :is(input,select):not([type=checkbox],[type=range]){
+ background:#1b1726;border:1px solid var(--u-line);border-radius:0;box-shadow:none;
+ color:var(--u-ink);text-shadow:none;font:600 1em/1.26 var(--u-face);
+ min-height:var(--gx-height);padding:.34em .72em;letter-spacing:0
+}
+#panel.gmPanel :is(input,select):not([type=checkbox],[type=range]){
+ background:#090714;border-color:#534756;color:var(--u-ink);font-weight:500;
+ padding:.25em .42em;min-width:0;max-width:100%
+}
+#panel.gmPanel :is(input,select):disabled{color:var(--u-muted);opacity:.72}
+#panel.gmPanel button.primary:not(:disabled){border-color:#87434e;background:#311c29}
+#panel.gmPanel button[data-gm=run]{border:0;background:var(--u-button);clip-path:var(--u-notch);padding-inline:1.7em}
+#panel.gmPanel button.danger,#panel.gxTraining button[data-do=postExit]{color:#ffaca3;border-color:#73404a;background:#24131f}
+#panel.gmPanel button:not(.close):is(.on,[aria-pressed=true]){background:#10242c;color:var(--u-cyan);border-color:#356169;box-shadow:inset .2em 0 #77c9cc}
+#panel.gmPanel button:not(.close):disabled{opacity:.72;color:#aba4ab;background:#16131e;border-color:#373040}
+#panel.gmPanel button:not(.close):enabled:hover{color:var(--u-ink);border-color:var(--u-gold);filter:brightness(1.15)}
+#panel.gmPanel :is(input,select):focus-visible{outline:2px solid var(--u-cyan);outline-offset:-1px}
+#panel.gmPanel .gmNav{flex:none;gap:.4cqw;padding:0;border-bottom:1px solid var(--u-line)}
+#panel.gmPanel .gmNav button{
+ background:none;border:0;box-shadow:none;color:var(--u-muted);padding:.33em .2em .58em;
+ font:700 1.23em/1.24 var(--u-title);letter-spacing:.065em;position:relative
+}
+#panel.gmPanel .gmNav button.active{color:var(--u-ink)}
+#panel.gmPanel .gmNav button.active::before{
+ content:"";position:absolute;bottom:.24em;left:6%;right:6%;background:#ba384d;height:2px
+}
+#panel.gmPanel .gmNav button.active::after{
+ content:"";position:absolute;bottom:.1em;left:calc(50% - .21em);width:.42em;height:.42em;
+ background:var(--u-ink);transform:rotate(45deg)
+}
+#panel.gmPanel .gmScroll{scrollbar-color:#857175 transparent;padding:.36em .4em .52em .2em}
+#panel.gmPanel .gmGrid{gap:1em 2.8em}
+#panel.gmPanel .gmCol{gap:1em}
+#panel.gmPanel .gmSec{background:none;border:0;padding:0;min-width:0}
+#panel.gmPanel .gmCol>.gmSec+.gmSec{border-top:1px solid var(--u-line);padding-top:.78em}
+#panel.gmPanel .gmWide{padding-bottom:.8em;border-bottom:1px solid var(--u-line)}
+#panel.gmPanel h3,#panel.gxTraining h3{
+ padding:0;letter-spacing:.035em;color:var(--u-gold);font:700 1.19em/1.25 var(--u-title);margin:0 0 .55em
+}
+#panel.gmPanel h3 small{letter-spacing:0;font:500 .8em/1.4 var(--u-face)}
+#panel .gmPracticeEntry{gap:.8em}
+#panel .gmPracticeEntry h3,#panel .gmRow h3{margin-bottom:0}
+#panel.gmPanel :is(.gmHint,.gmField,small,.gmFeedback time,.gmBranch span){color:var(--u-muted)}
+#panel.gmPanel .gmHint{font-size:.94em;line-height:1.5;margin:.46em 0}
+#panel.gmPanel .gmGiveRow{display:grid;grid-template-columns:1fr 1fr 1.2fr 1fr;gap:.46em}
+#panel.gmPanel #gmItemSel{grid-column:1/-1}
+#panel.gmPanel .gmGiveRow>*{width:100%}
+#panel.gmPanel .gmSheet div{border-color:var(--u-line)}
+#panel.gmPanel :is(.gmSheet b,.gmWItem b:last-child,.gmBranch small,.gmHelp code,.gmLog div.cmd){color:var(--u-gold)}
+#panel.gmPanel .gmWItem{padding:.24em .65em;border-width:0 0 1px;min-height:3.32em;background:transparent}
+#panel.gmPanel .gmBranch{padding:.72em;text-align:left}
+#panel.gmPanel .gmBranch span{line-height:1.45}
+#panel.gmPanel .gmcZones span{background:#161120;color:var(--u-muted);border-color:var(--u-line)}
+#panel.gmPanel .gmHelp button{font-family:Consolas,var(--u-face);text-align:left;overflow-wrap:anywhere}
+#panel.gmPanel .gmHelp small{color:var(--u-muted);font:500 .94em/1.45 var(--u-face);margin-top:.2em}
+#panel.gmPanel .gmLog{background:none;border:none;scrollbar-color:#857175 transparent;padding:0}
+#panel.gmPanel :is(.gmFeedback span,.gmLog .ok){color:var(--u-good)}
+#panel.gmPanel :is(.gmFeedback span.err,.gmLog .err){color:var(--u-bad)}
+#panel.gmPanel .gmShellFooter{border-color:var(--u-line);padding-top:.55em;gap:.5em;grid-template-columns:minmax(0,1fr)}
+#panel.gmPanel .gmFeedback{min-height:1.35em;gap:.8em}
+#panel.gmPanel .gmCli{gap:.65em}
+#panel.gmPanel .gmCli label{color:var(--u-gold);font:700 1.15em var(--u-title)}
+#panel.gmPanel #gmCmdInput{font-size:1.1em}
+
+/* Training reuses the normal pause navigation rail, with eight live metrics. */
+#veil #panel.gxTraining{
+ width:69cqw;height:auto;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+ gap:1.4cqw;padding:1.55cqw 2.15cqw;font-size:clamp(13px,1.24cqw,26px)
+}
+#panel.gxTraining .gmHead{border-bottom:1px solid var(--u-line);padding:0 0 1cqw}
+#panel.gxTraining .gxReview{display:grid;grid-template-columns:30% 1fr;gap:2cqw;min-height:0}
+#panel.gxTraining :is(nav,section){overflow:auto;min-width:0;scrollbar-width:thin;overscroll-behavior:contain}
+#panel.gxTraining nav{display:flex;flex-direction:column;gap:.65em;padding:.25em 1.7cqw .25em .25em;border-right:1px solid var(--u-line)}
+#panel.gxTraining nav button{width:100%;padding:.48em .45em;min-height:max(36px,3.28cqw);margin:0;font:600 1.07em/1.3 var(--u-face)}
+#panel.gxTraining nav .primary{clip-path:var(--u-notch);border:none}
+#panel.gxTraining .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.94em .4em;text-align:left;margin:1.12em 0 0;padding:0;background:none}
+#panel.gxTraining .stats div{display:flex;flex-direction:column-reverse;gap:.2em}
+#panel.gxTraining .stats b{color:var(--u-ink);font:700 1.45em var(--u-title);overflow-wrap:anywhere}
+#panel.gxTraining .stats small{color:var(--u-muted);font-size:1em}
+#panel.gxTraining p,#panel.gxTraining footer{color:var(--u-muted);margin:1em 0 0;font-size:.96em;line-height:1.5}
+#panel.gxTraining footer{margin:0;border-top:1px solid var(--u-line);padding-top:.9em}
+@container (max-width:1000px) or (max-height:540px){
+ #veil #panel:is(.gmPanel,.gxTraining){width:96cqw;padding:1.05cqw 1.75cqw;--gx-height:34px;gap:.6cqw;font-size:clamp(12px,min(1.6cqw,3.4cqh),16px)}
+ #veil #panel.gmPanel{height:96cqh}
+ #panel:is(.gmPanel,.gxTraining) .gmHead{gap:.7em}
+ #panel:is(.gmPanel,.gxTraining) .gmHead h2{font-size:1.4em}
+ #panel.gmPanel .gmNav button{font-size:1.1em}
+ #panel.gmPanel b{font-size:1.02em}
+ #panel.gmPanel .gmGrid{gap:.72em 1.35em}
+ #panel.gmPanel .gmShellFooter{padding-top:.3em;gap:.28em}
+ #panel.gmPanel .gmPracticeEntry small{display:block;font-size:.92em}
+ #panel.gmPanel #gmCmdInput{font-size:1em}
+ #veil #panel.gxTraining{width:86cqw;padding:1.5cqw 2.3cqw;gap:1.32cqw}
+ #panel.gxTraining .gmHead{padding-bottom:.6cqw}
+ #panel.gxTraining nav{gap:.45em}
+ #panel.gxTraining footer{padding-top:.5em}
+ html[data-channel=beta] #game:has(#veil:not([hidden]) .gmPanel)::before{
+  left:1cqw;bottom:0;transform:none;padding:0 .25em;line-height:1.12;letter-spacing:.04em
+ }
+}
+@container (max-width:700px){
+ #panel.gmPanel .gmGrid,#panel.gmPanel .gmHelp{grid-template-columns:minmax(0,1fr)}
+ #panel.gmPanel .gmScroll[data-tab=weapon] .gmGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #panel.gmPanel .gmScroll[data-tab=weapon] .gmBtns button{padding-inline:.5em}
+ #panel.gmPanel .gmPracticeEntry small{width:100%}
+ #panel.gmPanel .gmStatus span{display:none}
+}

@@ -272,7 +272,7 @@ const content={
  legend:'quantiles/gaps P25 P50 P90 P99. gaps count completed inter-arrival intervals, including first, omitting unfinished final interval. bySource/byZone/byFloor count per site, byForm per route. mediumWithVault uses identical medium keys plus one uniform-zone vault. packing checks first 500 runs per size without plan memoisation.',
  W,alpha,lambda,expected,reference,client,firstSeen,courtSummary,checks,failures
 };
-const path=process.argv.includes('--m7')?'../docs/reviews/C3-M7/part1':process.env.SDC_M6_REPORT?process.env.SDC_M6_REPORT+'/legacy':'../docs/reviews/C3-M4';
+const path=process.argv.includes('--m75')?'../docs/reviews/C3-M7/part3/return':process.argv.includes('--m7')?'../docs/reviews/C3-M7/part1':process.env.SDC_M6_REPORT?process.env.SDC_M6_REPORT+'/legacy':'../docs/reviews/C3-M4';
 mkdirSync(path,{recursive:true});
 writeFileSync(path+'/distribution.json',JSON.stringify(content,null,2)+'\n');
 console.log('T11 client counts',Object.fromEntries(Object.entries(client.all).map(([k,v])=>[k,v.counts])));

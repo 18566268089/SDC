@@ -5,9 +5,12 @@
   "type": "module",
   "scripts": {
     "init-table": "node scripts/init-table.mjs",
-    "export-tables": "node scripts/export-tables.mjs"
+    "export-tables": "node scripts/export-tables.mjs",
+    "build:shops": "node scripts/shop-pixels/build.cjs",
+    "check:shops": "node scripts/shop-pixels/build.cjs --check"
   },
   "devDependencies": {
-    "exceljs": "^4.4.0"
+    "exceljs": "^4.4.0",
+    "sharp": "0.35.5"
   }
 }

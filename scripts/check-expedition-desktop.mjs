@@ -19,6 +19,10 @@ if(candidate){
  }
 }
 const env={...process.env};delete env.ELECTRON_RUN_AS_NODE;
+if(process.argv.includes('--honors')){
+ env.SDC_TEST_CAPTURE=resolve('../docs/reviews/C3-M7/part3/return/windows');
+ mkdirSync(env.SDC_TEST_CAPTURE,{recursive:true})
+}
 mkdirSync(profile);
 
 // This function is serialized as a CommonJS launcher next to the copied main.js.
@@ -170,6 +174,37 @@ function launch(){
       if(step!=='heart-sold'){readyToSave=false;localStorage.removeItem(SAVE_KEY)}
       return {version:saved.version,archive:h,gold:campGold(),copies:Number(!!held()),autoPlayed}
      }.toString()+')('+JSON.stringify(step)+')')
+     if(step==='heart-sold'&&process.env.SDC_TEST_CAPTURE){
+      // Native desktop rendering after a cold launch from the disk copy,
+      // using only the temporary test profile and the real app:// assets.
+      w.setContentSize(1280,720);
+      const shot=async name=>{
+       await new Promise(done=>setTimeout(done,480));
+       const frame=await w.webContents.capturePage();
+       if(frame.isEmpty())throw Error('Missing native '+name);
+       fs.writeFileSync(require('path').join(process.env.SDC_TEST_CAPTURE,name+'.png'),frame.toPNG());
+       return frame.getSize()
+      };
+      await run(()=>{
+       pendingStoryQueue=[];dialogueState=null;leavePanel();begin();hud();render();
+       if(!exHeartWearsTitle()||!exHeartAltar())throw Error('Missing title or altar after sale')
+      });
+      data.camp=await shot('camp');
+      await run(()=>{
+       if(!exHeartOpenExhibit()||!el('heartExhibit').innerText.includes('持有 ×0'))throw Error('Missing archive')
+      });
+      data.gallery=await shot('sold');
+      await run(()=>el('heartExhibit').querySelector('[data-do=heartReplay]').click());
+      await until(()=>exHeartPlaying());
+      await new Promise(done=>setTimeout(done,1550));
+      data.replay=await shot('replay');
+      await run(()=>{
+       exHeartDismiss();
+       if(modal!=='gallery'||document.activeElement.dataset.do!=='heartReplay'||exProfile.emberHeart.returnTrips!==1)
+        throw Error('Replay changed archive');
+       leavePanel();if(modal)throw Error('Unexpected return target')
+      })
+     }
     }else if(step==='read-error'){
      data.protected=await run(()=>!readyToSave&&saveError.includes('磁盘')&&!saveGame()&&!localStorage.getItem(SAVE_KEY))
     }else if(step==='missing'){

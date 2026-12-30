@@ -79,7 +79,7 @@ async function currentSave(page){
    init();leavePanel();pendingStoryQueue=[];dialogueState=null;resetInput();
    modeChoice=d;unlockedWorldTier=worldTierChoice=0;
    exMapPrepare({form,size,seed:340610,entryIndex:d,prefer:7,bonus:true});
-   panel('gate');commandClick('exCargo-open');commandClick('exCargo-order-survey');commandClick('exCargo-back');
+   panel('gate');commandClick('exCargo-open');commandClick('ugOrder-survey');commandClick('exCargo-order-survey');commandClick('exCargo-back');
    commandClick('depart');
    const m=route.exMap,c=trip.ex.cargo;
    ensure(exActive()&&m.version===3&&m.size===size&&m.form===form&&mode===d,'wrong deployment '+form);
@@ -157,7 +157,7 @@ async function currentSave(page){
    }
    ensure(best,'no eligible supply and survey route');
    exMapPrepare({form,size:'medium',seed:best.seed,entryIndex:best.index,prefer:7,bonus:false});
-   panel('gate');commandClick('exCargo-open');commandClick('exCargo-order-survey');commandClick('exCargo-back');commandClick('depart');
+   panel('gate');commandClick('exCargo-open');commandClick('ugOrder-survey');commandClick('exCargo-order-survey');commandClick('exCargo-back');commandClick('depart');
    begin();
    ensure(exActive()&&mode===d&&route.exMap.version===3&&trip.ex.cargo.code==='survey','missing survey departure');
    const box=chests.find(o=>o.x===best.site.x&&o.y===best.site.y);

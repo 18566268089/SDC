@@ -1,6 +1,7 @@
 (() => {
   const CHANNEL = 'beta';
-  const RELEASE = { version: '0.35.0-beta.2', build: 3502 };
+  const RELEASE = { version: '0.35.0-beta.30', build: 3530 };
+  const RELEASE_LOG = [{"channel":"beta","version":"0.35.0-beta.30","build":3530,"time":"2026-12-30T09:31:44.836Z","notes":"怪物系统深化 2.0（三色攻防信号、通用架势破韧、四大异常与控制、五大防御原型、全41怪普攻与联动、7精英词缀、八王三段主场与反站撸、九境潜行联防与深渊10异变）。测试服仅本地存档。"},{"channel":"beta","version":"0.35.0-beta.29","build":3529,"time":"2026-12-30T08:02:07.814Z","notes":"统一旧远征宝箱和尸骸搜索、历史保险、GM 指令台与训练暂停界面。测试服仅本地存档。"},{"channel":"beta","version":"0.35.0-beta.28","build":3528,"time":"2026-12-30T07:38:27.211Z","notes":"营地与战场的交互提示可与短消息同时显示。优化地面拾取、按键提示和快捷栏说明。测试服仅本地存档。"},{"channel":"beta","version":"0.35.0-beta.27","build":3527,"time":"2026-12-30T07:14:07.172Z","notes":"神话符文重铸可先比较部位效果、共鸣搭配和成品去向，核对消耗后再确认。测试服仅本地存档。"},{"channel":"beta","version":"0.35.0-beta.26","build":3526,"time":"2026-12-30T06:37:44.848Z","notes":"旧版远征统一四王胜利、撤离和战报。分清随身估值、实际遗失与投保打捞，修复旧档首次胜利回营时的剧情衔接。"}];
   const CHANNEL_URLS = {
     stable: 'https://18566268089.github.io/SDC/',
     beta: 'https://18566268089.github.io/SDC/beta/'
@@ -342,6 +343,8 @@
   window.sdcPlatform = {
     channel: CHANNEL,
     isBeta: CHANNEL === 'beta',
+    // Beta playtest: keep the existing beta save slots and disk bridge.
+    localOnly: CHANNEL === 'beta',
     economyVersion: economyEnabled ? 1 : 0,
     otherChannelUrl: CHANNEL_URLS[CHANNEL === 'beta' ? 'stable' : 'beta'],
     env: isDesktop ? 'electron' : isAndroid ? 'android' : 'web',
@@ -359,6 +362,7 @@
     toggleFullscreen,
     isFullscreen,
     getVersionInfo,
+    getReleaseLog: () => RELEASE_LOG.filter(entry => entry.channel === CHANNEL),
     checkUpdate,
     applyUpdate,
     resetHotUpdate,

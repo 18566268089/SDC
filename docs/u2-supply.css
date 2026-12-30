@@ -1,0 +1,97 @@
+/* Physical goods are anchored to the shelf lips and the trays inside the travelling case. */
+.usv-market{font:700 1.63cqw/1.35 var(--u-title);color:var(--u-ink)}
+.usv-shelf{position:absolute;inset:0}
+#panel .usv-choice{
+ position:absolute;left:var(--x);top:var(--y);transform:translateX(-50%);
+ width:16.8%;height:23%;text-shadow:0 1px 3px #100612
+}
+#panel .usv-choice .ue-piece{width:93%;height:76%}
+/* Fit differently shaped sprites into the same transparent target, keeping their base on the shelf. */
+.usv-shelf .ue-art,.usv-take .ue-art{overflow:clip;overflow-clip-margin:.6cqw}
+.usv-shelf .ue-display{width:min(108cqw,108cqh)}
+[data-station=raven] [data-idx="0"] .ue-display{width:min(104cqw,142cqh)}
+[data-station=raven] [data-idx="4"] .ue-display{width:min(100cqw,96cqh)}
+.usv-take .ue-display{width:min(110cqw,118cqh)}
+.usv-sold .ue-art{opacity:.44;filter:grayscale(.72)}
+.usv-label{
+ position:absolute;bottom:0;left:50%;transform:translateX(-50%);padding:.16cqw .4cqw;white-space:nowrap;
+ color:var(--u-ink);background:#100a19d9;font:700 1.25cqw/1.28 var(--u-title)
+}
+.usv-price{
+ display:flex;align-items:center;justify-content:center;flex:none;height:24%;
+ font:700 1.58cqw/1.12 var(--u-title);color:var(--u-gold);white-space:nowrap;
+ text-shadow:0 1px 2px #0a0411,0 0 5px #0a0411
+}
+[data-station=alchemy] .usv-choice{--y:23.5%}
+[data-station=alchemy] .usv-choice[data-idx="0"]{--x:12%}
+[data-station=alchemy] .usv-choice[data-idx="1"]{--x:30%}
+[data-station=alchemy] .usv-choice[data-idx="2"]{--x:48%}
+[data-station=alchemy] .usv-choice[data-idx="3"]{--x:19%;--y:47.5%}
+[data-station=alchemy] .usv-choice[data-idx="4"]{--x:39%;--y:47.5%}
+[data-station=alchemy] [data-count="4"] .usv-choice:nth-child(odd){--x:19%}
+[data-station=alchemy] [data-count="4"] .usv-choice:nth-child(even){--x:39%}
+[data-station=alchemy] [data-count="4"] .usv-choice:nth-child(3){--y:47.5%}
+[data-trade-page=mod] [data-idx="0"] .ue-art>*{filter:hue-rotate(32deg)}
+[data-trade-page=mod] [data-idx="1"] .ue-art>*{filter:hue-rotate(184deg)}
+[data-trade-page=mod] [data-idx="3"] .ue-art>*{filter:grayscale(.9) brightness(1.5)}
+[data-trade-page=trans] [data-idx="2"] .ue-art>*{filter:hue-rotate(74deg)}
+[data-trade-page=trans] [data-idx="3"] .ue-art>*{filter:hue-rotate(213deg)}
+.usv-bench,.usv-empty{
+ position:absolute;left:23%;bottom:5%;width:60%;height:21.5%;pointer-events:none;
+ display:flex;align-items:center;justify-content:space-evenly;color:var(--u-ink);
+ font:700 1.5cqw/1.3 var(--u-title);text-shadow:0 1px 2px #080615,0 0 6px #080615
+}
+.usv-take{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;width:33%;white-space:nowrap}
+#panel .usv-take .ue-art{width:86%;height:53%;margin-bottom:.4cqw}
+#panel .usv-take strong{font-size:1.42cqw}
+#panel .usv-take small{color:var(--u-ink);font:600 1.28cqw/1.4 var(--u-title)}
+.usv-empty{bottom:2%;height:16%}
+#panel[data-station=raven] .usv-choice{width:21%;height:24%}
+#panel[data-station=raven] .usv-choice[data-idx="0"]{width:24%}
+[data-station=raven] .usv-choice{--y:35.5%}
+[data-station=raven] .usv-choice[data-idx="0"]{--x:31%}
+[data-station=raven] .usv-choice[data-idx="1"]{--x:56%}
+[data-station=raven] .usv-choice[data-idx="2"]{--x:78%}
+[data-station=raven] .usv-choice[data-idx="3"]{--x:40%;--y:58.5%}
+[data-station=raven] .usv-choice[data-idx="4"]{--x:67%;--y:58.5%}
+/* Keep payment and disclosure fixed when switching previews, even on double taps. */
+.usv-quote{
+ display:grid;grid-template-rows:minmax(0,1fr) 4.64cqw 3.65cqw;gap:1.06cqw;padding-bottom:4.6cqw;
+ min-height:0;height:100%;font:600 1.55cqw/1.53 var(--u-title);text-wrap:balance
+}
+.usv-preview{display:flex;flex-direction:column;justify-content:center;min-height:0;gap:1.6cqw}
+.usv-preview>.usv-hero{flex:none}
+.usv-hero{font:700 2.82cqw/1.28 var(--u-title);color:var(--u-ink)}
+.usv-body{display:flex;flex-direction:column;gap:1.5cqw;overflow:auto;min-height:0;overscroll-behavior:contain}
+.usv-body>*{flex:none}
+.usv-after b{font:700 1.94cqw/1.36 var(--u-title);color:var(--u-gold);margin-left:.52cqw}
+.usv-effect strong,.usv-gain{color:var(--u-good)}
+.usv-original{margin-bottom:-.72cqw;color:var(--u-muted)}
+.usv-original s{text-decoration-color:var(--u-bad)}
+.usv-odds{display:flex;justify-content:space-between;margin:.6cqw 0 1.1cqw}
+.usv-odds span{display:flex;flex-direction:column;align-items:center;min-width:24%;font-size:1.78cqw}
+.usv-odds b{font:700 2.13cqw/1.3 var(--u-title)}
+.usv-bad{color:var(--u-bad)}
+.usv-open{font:500 1.23cqw/1.38 var(--u-face);gap:.65cqw}
+.usv-line{display:flex;gap:.75cqw;justify-content:space-between;align-items:center}
+.usv-line b{white-space:nowrap}
+#panel.u2-trade .usv-go{
+ display:flex;justify-content:center;align-items:center;gap:1.6cqw;width:100%;font:700 1.94cqw/1.3 var(--u-title);
+ margin:0;min-height:0;white-space:nowrap
+}
+#panel .usv-go span{display:inline-flex;gap:.46cqw;align-items:center}
+#panel button.usv-detail{
+ background:none;border:0;box-shadow:none;text-shadow:none;margin:-.72cqw 0 0;padding:.75cqw;
+ color:var(--u-muted);font:700 1.38cqw/1.35 var(--u-title);min-height:3.6cqw
+}
+#panel button.usv-detail:hover{color:var(--u-ink)}
+@container (aspect-ratio>1.85){
+ .usv-quote{gap:.68cqw;font-size:1.51cqw;padding-bottom:1.84cqw}
+ .usv-preview{gap:1cqw}
+ .usv-hero{font-size:2.52cqw}
+ .usv-body{gap:1.2cqw}
+ .usv-open{gap:.38cqw}
+ .usv-open .ue-balance{margin:0}
+ .usv-odds{margin:.24cqw 0 .36cqw}
+ .usv-price{font-size:1.58cqw}
+}

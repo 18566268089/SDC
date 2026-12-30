@@ -13,32 +13,6 @@ function exHeartOpenExhibit(){
  panel('gallery','heart');
  return true
 }
-function exHeartChooseGroup(heart){
- galleryPickKey=null;galleryFilter='all';
- if(galleryView==='milestones')galleryView='sets';
- const groups=exCustodyTabs(galleryView==='sets');
- galleryGroup=groups.find(g=>g.standalone&&g.keys.includes(EX_EMBER_HEART_KEY)===heart)?.name||''
-}
-function exHeartGalleryCommand(cmd,btn){
- if(!Econ.active)return false;
- if(cmd==='heartView'||cmd==='heartLarge'){
-  exHeartChooseGroup(cmd==='heartView');refreshRelicGallery();return true
- }
- if(!el('heartExhibit'))return false;
- if(cmd==='heartReplay'){
-  btn.focus({preventScroll:true});
-  if(exHeartHonored()&&!exRetry)exHeartPlay();
-  return true
- }
- if(cmd==='relicView'||cmd==='relicFilter'){
-  galleryFilter='all';galleryGroup='';
-  // Open the actual first group, even when the heart is the tracked item.
-  if(btn.dataset.do==='relicView-sets'){
-   galleryView='sets';galleryGroup=relicSets[0].name;refreshRelicGallery();return true
-  }
- }
- return false
-}
 function exHeartGallery(held,pending,track){
  const txt=exHeartText,k=EX_EMBER_HEART_KEY;
  const h=exHeartHonored()&&!exRetry?exProfile.emberHeart:null;
@@ -96,7 +70,8 @@ function exHeartGlyph(canvas){
 }
 function exHeartMountGallery(){
  const root=el('heartExhibit');if(!root)return;
- const pane=el('panel'),close=pane.querySelector('.close');
+ const pane=el('panel'),close=document.createElement('button');
+ close.type='button';close.className='close';close.dataset.do='back';close.textContent='×';
  pane.className='panel gallery heartBook';
  close.setAttribute('aria-label',exHeartText('back'));
  root.querySelector('header').append(close);

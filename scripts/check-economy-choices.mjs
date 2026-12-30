@@ -257,7 +257,10 @@ report.workshop=await run(()=>{
   reforgeLocks.clear();check(!countCampItem('dust'),'reforge materials');
   const before=weapon.mythicMod;
   choose('reforge');panel('enchanter');chosenGear=weapon;renderSmith();
-  pay('mythic reroll',72000,()=>el('panel').querySelector('[data-work="rerollMythic"]').click());
+  pay('mythic reroll',72000,()=>{
+   el('panel').querySelector('[data-work="rerollMythic"]').click();
+   el('panel').querySelector('[data-work="uw-confirm"]').click()
+  });
   check(before!==weapon.mythicMod&&!countCampItem('nightCore'),'mythic reroll');
   check(price(weapon)===advanced&&advanced-initial<spent[0][1],'post-upgrade arbitrage');
   study.push({forge,spent,total:3000000-campGold(),materials:{dust:48,erodeCore:2,nightCore:5},initial,advanced})

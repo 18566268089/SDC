@@ -4,9 +4,9 @@
 import {m7Test} from './m7-fixture.mjs';
 import {mkdirSync,writeFileSync} from 'node:fs';
 import {resolve,join} from 'node:path';
-const out=resolve('../docs/reviews/C3-M7/part3/combined'),report=process.argv.includes('--report');
+const out=resolve('../docs/reviews/C3-M7/part3/return/combined'),report=process.argv.includes('--report');
 const m6=process.argv.includes('--m6');
-const label=m6?'m6':process.argv.includes('--integrated')?'integrated':process.argv.includes('--3510')?'3510':'beta';
+const label=m6?'m6':process.argv.includes('--integrated')?'integrated':process.argv.includes('--3512')?'3512':'beta';
 if(report)mkdirSync(out,{recursive:true});
 const proof=[];
 for(const touch of [false,true]){
@@ -46,35 +46,43 @@ for(const touch of [false,true]){
      check(JSON.stringify(pendingStoryQueue)===JSON.stringify(storyCodes),'story '+pendingStoryQueue);
      check(exHeartPlaying()===auto&&document.querySelectorAll('#emberHeartShow').length===Number(auto),'ceremony count');
      check(r.promotion===!first&&r.seats===(first?3:4)&&unlockedWorldTier===(first?1:2),'wrong promotion');
-     check(txt.includes('新世界阶已解锁')===!first,'promotion absent from report');
      check(r.unlocked.length===expected.length&&expected.every(k=>r.unlocked.includes(k)&&
-      txt.includes(weaponFamilies[k].name)&&career.unlockedWeapons.includes(k)),'weapon report '+r.unlocked);
+      career.unlockedWeapons.includes(k)),'weapon unlock '+r.unlocked);
      const gifts=[...p.bag,...vault.items,...exProfile.pending,...career.weaponGifts];
      for(const k of expected)for(const key of [k,'bp_'+k])check(gifts.filter(g=>g.key===key).length===1,'weapon or plan '+key);
      check(r.earned===seats.length&&r.redeemed===(dead?0:seats.length),'seal settlement');
      check(r.lootVal===r.reward+(item?fixed:0),'duplicated value '+JSON.stringify([r.lootVal,r.reward]));
      check(r.cashDelta===r.rewards.filter(o=>o.key==='coin'&&!o.pending).reduce((n,o)=>n+o.value,0),'cash adjustment');
      check((h?.returnTrips||0)===prior+Number(take),'archive count');
+     const highlights=[...el('panel').querySelectorAll('.ur-side .exHighlight,.ur-side .exHeartReturn')].map(n=>n.innerText);
      if(item){
       check(r.retained.some(o=>o.itemId===item.id&&o.fresh===1&&o.value===fixed),'receipt');
-      check(h.firstZone===(first||prior?2:6)&&txt.includes('烬月之心')&&
-       txt.includes(prior?'再次带回':'首次带回'),'archive label or provenance');
+      check(h.firstZone===(first||prior?2:6)&&highlights.filter(t=>t.includes('烬月之心')).length===1&&
+       highlights.some(t=>t.includes(prior?'再次带回':'首次带回')),'archive label or provenance');
+      if(r.highlight==='wealth')check(highlights.includes('千万收获 · 安全撤离'),'lost wealth highlight');
+      if(r.highlight==='record')check(highlights.includes('单次带回价值刷新纪录'),'lost record highlight');
      }
      if(dead){
       check(!r.reward&&r.held.some(o=>o.itemId===ring.id)&&exProfile.priest.some(o=>o.item.id===ring.id),'missing ring');
-      check(r.held.every(o=>o.key!==m7.key)&&txt.includes('保险匣保住')&&txt.includes(exRiskText('held')),'wrong priest');
-      if(prior)check(r.lost.some(o=>o.key===m7.key&&o.itemId!==item.id)&&r.loss>=fixed&&txt.includes(exRiskText('lost')),'prior heart loss')
+      check(r.held.every(o=>o.key!==m7.key)&&txt.includes('保险匣保住')&&txt.includes('结算时待赎')&&txt.includes('牧师保管中'),'wrong priest');
+      if(prior)check(r.lost.some(o=>o.key===m7.key&&o.itemId!==item.id)&&r.loss>=fixed&&txt.includes('真正遗失'),'prior heart loss')
      }
      const data=JSON.parse(localStorage.getItem(SAVE_KEY));
      check(data.exProfile.last.id===r.id&&data.exProfile.last.promotion===r.promotion&&
       (data.exProfile.emberHeart?.returnTrips||0)===(h?.returnTrips||0)&&data.unlockedWorldTier===unlockedWorldTier,'not committed');
      window.receipt14=JSON.stringify([r,h,exProfile.priest,campGold(),career.unlockedWeapons]);
-     return {seed,dead,take,prior,retry,auto,storyCodes,earned:r.earned,unlocked:r.unlocked,world:unlockedWorldTier+1,
+     return {seed,dead,take,prior,retry,auto,storyCodes,highlights,earned:r.earned,unlocked:r.unlocked,world:unlockedWorldTier+1,
       reward:r.reward,loot:r.lootVal,gold:r.cashDelta,held:r.held.length,loss:r.loss,firstZone:h?.firstZone??null,count:h?.returnTrips||0}
     },
     drain(codes,dead){
      check(modal==='summary'&&!exHeartPlaying()&&!el('veil').inert,'skip through');
      const btn=q=>el('panel').querySelector('[data-do="'+q+'"]');
+     const r=exProfile.last,heart=exHeartReturnText(r);
+     btn('ur-stats').click();
+     const stats=el('panel').querySelector('.ur-detail').innerText;
+     check(stats.includes('新世界阶已解锁')===!!r.promotion,'promotion absent from stats');
+     check(r.unlocked.every(k=>stats.includes(weaponFamilies[k].name)),'weapon absent from stats');
+     btn('ur-items').click();
      btn(dead?'m5-open':'back').click();
      const seen=[];
      for(const code of codes){
@@ -93,6 +101,12 @@ for(const touch of [false,true]){
       exPriestBack();check(modal==='summary'&&!exHeartPlaying(),'back replayed ceremony');
       btn('back').click()
      }
+     check(!modal,'stale modal');
+     panel('chronicle');
+     check(btn('ex-review')&&(!heart||el('panel').innerText.includes(heart)),'missing preview');
+     btn('ex-review').click();
+     check(modal==='summary'&&(!heart||el('panel').innerText.includes(heart))&&!exHeartPlaying(),'review mismatch');
+     btn('back').click();check(modal==='chronicle','review exit');btn('back').click();
      check(!modal&&receipt14===JSON.stringify([exProfile.last,exProfile.emberHeart,exProfile.priest,campGold(),career.unlockedWeapons]),'changed ledger');
      return seen
     }
@@ -108,10 +122,10 @@ for(const touch of [false,true]){
       if(touch)await page.locator('#emberHeartShow button').tap({timeout:4000});
       else await page.keyboard.press('Escape')
      }
-     if(report&&(label==='beta'||label==='3510')&&((!setup&&dead&&!first)||(!setup&&!dead&&first))){
+     if(report&&(label==='beta'||label==='3512')&&((!setup&&dead&&!first)||(!setup&&!dead&&first))){
       await page.locator('#b35Death').waitFor({state:'detached',timeout:6500});
       await page.waitForTimeout(320);
-      await page.screenshot({path:join(out,(label==='3510'?'3510-':'')+(touch?'touch-':'desktop-')+(dead?'death':'extract')+'.png')})
+      await page.screenshot({path:join(out,(label==='3512'?'3512-':'')+(touch?'touch-':'desktop-')+(dead?'death':'extract')+'.png')})
      }
      row.walked=await page.evaluate(({storyCodes,dead})=>h14.drain(storyCodes,dead),row);rows.push(row)
     }

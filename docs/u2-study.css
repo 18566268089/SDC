@@ -1,0 +1,112 @@
+/* Growth and the training hall. Page chrome is shared, body modules own their scroll areas. */
+#veil #panel.u2-study,#veil #panel.uc-training{
+ width:100cqw;height:100cqh;max-width:none;max-height:none;overflow:hidden;display:grid;
+ padding:0 max(2.5cqw,var(--sr)) 0 max(2.5cqw,var(--sl));grid-template-rows:6.22cqw minmax(0,1fr) 4.75cqw;
+ border:0;box-shadow:none;background:linear-gradient(90deg,#090714f5,#080615 19%,#0b0818 84%,#090714f5);
+ color:var(--u-ink);font:1.24cqw/1.4 var(--u-face);text-align:left;letter-spacing:normal
+}
+#panel .uc-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-bottom:1px solid #4c4755a6}
+.uc-head .uc-context,.uc-path,.uc-foot,.uc-test,.uc-tabs{display:flex;align-items:center;gap:1.15cqw}
+.uc-head .uc-context{justify-content:flex-end}
+.uc-head .u2-heading{text-align:center}
+#panel .uc-head .u2-heading h2{font-size:2.03cqw}
+#panel .uc-head .u2-seal{height:1.36cqw}
+#panel .uc-head .uc-back,#panel button.uc-link{
+ position:static;display:inline-flex;align-items:center;justify-content:center;gap:.65cqw;white-space:nowrap;
+ padding:.44cqw .65cqw;background:transparent;box-shadow:none;border:none;border-radius:0;
+ width:auto;height:auto;min-height:3.1cqw;line-height:1.22;letter-spacing:.03em;color:var(--u-ink);
+ font:600 1.32cqw/1.2 var(--u-title);text-shadow:none;transform:none
+}
+#panel .uc-head .uc-back{padding-left:1.4cqw;padding-right:.26cqw;border-left:1px solid var(--u-line);color:var(--u-ink)}
+#panel .uc-head .uc-back kbd{font:600 1.04cqw/1.1 Georgia;color:var(--u-muted);background:none;border:1px solid #746b69;box-shadow:none;padding:.18cqw .32cqw}
+#panel .uc-head .uc-tabs{gap:.44cqw}
+#panel .uc-tabs button{font:700 1.51cqw/1.26 var(--u-title);padding:.62cqw .83cqw;min-height:3cqw}
+#panel .uc-head .uc-link{color:var(--u-muted)}
+#panel .uc-link:hover,#panel .uc-back:hover{color:var(--u-gold)}
+.uc-body{min-height:0;min-width:0;height:100%}
+#panel .uc-foot{border-top:1px solid #4c4755a6;font-size:1.19cqw;line-height:1.35;gap:0}
+.uc-foot .uc-link+.uc-link{border-left:1px solid var(--u-line)!important;padding-left:1.5cqw!important}
+.uc-muted,.uc-test span,.uc-context span{color:var(--u-muted)}
+.uc-foot .uc-muted,.uc-foot .uc-test{margin-left:auto}
+.uc-foot .uc-muted:empty{display:none}
+.uc-test b{color:var(--u-ink)}
+#panel .uc-test button.uc-link{color:var(--u-cyan);border:1px solid #4b626c;padding:.52cqw 1.25cqw}
+#panel .uc-path .uc-link{color:var(--u-gold)}
+#panel:is(.u2-study,.uc-training) button:focus-visible{outline:2px solid var(--u-cyan);outline-offset:-2px}
+#panel:is(.u2-study,.uc-training) button.gpFocus{outline:2px solid var(--u-cyan)!important;outline-offset:-2px!important}
+@container (aspect-ratio > 1.85){
+ #veil #panel.u2-study,#veil #panel.uc-training{grid-template-rows:5.12cqw minmax(0,1fr) 3.98cqw}
+ #panel .uc-head .u2-heading h2{font-size:1.9cqw}
+ #panel .uc-head .u2-seal{height:1.14cqw}
+}
+@container (width < 1050px){
+ #panel .uc-head .uc-back,#panel button.uc-link,#panel .uc-tabs button{min-height:3.55cqw;font-size:max(12px,1.49cqw)}
+ #panel .uc-foot{font-size:max(10px,1.26cqw)}
+}
+
+/* Attribute breakdown keeps the original snapshot and parent DOM. */
+#veil #panel.attributes{
+ --edge:#4f4856;width:96cqw;background:var(--u-base);border:none;padding-inline:1.5cqw;box-shadow:none;color:var(--u-ink)
+}
+#panel.attributes .attrHead h2{color:var(--u-ink);font-family:var(--u-title)}
+#panel.attributes .attrHead button{background:transparent;border:1px solid var(--u-line);color:var(--u-ink);box-shadow:none;border-radius:0}
+#panel.attributes .attrWeapon small{color:var(--u-muted);font-size:1.02cqw}
+#panel.attributes .attrColumn section,#panel.attributes .attrBody aside{border:none;background:none;border-radius:0}
+#panel.attributes .attrBody aside{border-left:1px solid var(--u-line)}
+#panel.attributes .attrColumn h3{background:none;font:700 1.46cqw/1.2 var(--u-title);border-bottom:1px solid var(--u-line);color:var(--u-gold)}
+#panel.attributes .attrRow[aria-pressed=true]{background:#341b2a;box-shadow:inset .22cqw 0 #bc3652;color:var(--u-ink)}
+#panel.attributes .attrRow:hover{background-color:#342131}
+#panel.attributes .attrDetail{padding-top:.5cqw}
+#panel.attributes .attrHero{background:none;border-bottom:1px solid var(--u-line);color:var(--u-ink)}
+#panel.attributes .attrSource strong{font-variant-numeric:tabular-nums}
+/* Both training modes keep the combat canvas and its original clock. */
+#panel.uc-training .uc-head{margin:0;padding:0;gap:0}
+#panel.uc-training .uc-head [data-fit]{flex:none;height:auto;color:var(--u-muted);background:none;box-shadow:none;border:none;border-bottom:2px solid transparent}
+#panel.uc-training .uc-head [data-fit][aria-pressed=true]{color:var(--u-ink);border-bottom-color:#c93655}
+#panel.uc-training .uc-training-body{display:flex;flex-direction:column;min-height:0;padding:.8cqw 0;gap:.7cqw}
+#panel.uc-training nav{margin:0;gap:.3cqw .7cqw}
+#panel.uc-training nav [data-fit]{justify-content:flex-start;gap:.6cqw;padding-left:.8cqw;font:600 1.17cqw/1.15 var(--u-face);height:3.05cqw;background:#100d1e;border:none;box-shadow:none;color:var(--u-muted)}
+#panel.uc-training nav [aria-pressed=true]{box-shadow:inset .2cqw 0 #c73645;background:#321a29;color:var(--u-ink)}
+#panel.uc-training .uc-room{display:grid;grid-template-columns:1.28fr 1fr;align-items:stretch;gap:2.85cqw;flex:1;min-height:0}
+.uc-actor{min-height:0;min-width:0;display:grid;grid-template-rows:minmax(0,1fr) auto;align-content:center;justify-items:center}
+#panel.uc-training #exhibit{width:100%;height:100%;min-height:0;object-fit:contain;box-shadow:none;border:none;background:none}
+#panel.uc-training .cue{align-self:center;width:100%;height:3cqw;color:var(--u-ink);padding:0 .3cqw}
+.uc-training #actionLabel{width:auto;min-width:6.8cqw}
+.uc-training #tempo{background:#373044;height:.2cqw}
+.uc-live #tempo i{display:none}
+.uc-reading{min-width:0;overflow:auto;scrollbar-width:thin;display:flex;flex-direction:column;justify-content:safe center;gap:.62cqw;line-height:1.45;font-variant-numeric:tabular-nums}
+#panel.uc-training .uc-reading h3{display:flex;align-items:center;justify-content:space-between;text-align:left;font:700 2cqw/1.4 var(--u-title);letter-spacing:.04em;margin:0}
+#panel.uc-training .uc-reading h4{margin:.62cqw 0 0;font:700 1.3cqw/1.5 var(--u-title);text-align:left;color:var(--u-gold);padding-top:.78cqw;border-top:1px solid var(--u-line)}
+.uc-reading small,.uc-values{font:1.12cqw/1.45 var(--u-face);color:var(--u-muted)}
+#panel.uc-training .uc-value,.uc-kit,.uc-metrics,.uc-toggles,.uc-hits{display:flex;gap:.65cqw;align-items:center}
+#panel.uc-training .uc-value{justify-content:space-between}
+.uc-kit,.uc-value{color:var(--u-muted)}
+.uc-kit strong,.uc-value b{color:var(--u-ink)}
+.uc-kit strong.uc-lit,#dmWeapon{color:var(--u-cyan)}
+.uc-wait{color:var(--u-gold)}
+.uc-metrics{justify-content:space-between;padding:1.18cqw .23cqw;border-block:1px solid var(--u-line);margin:.65cqw 0;color:var(--u-muted);font-size:1.14cqw}
+.uc-metrics b{display:block;font:600 1.87cqw/1.5 Georgia;color:var(--u-ink)}
+.uc-metrics #dmDps{color:var(--u-gold)}
+.uc-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.83cqw 1.35cqw;margin:.72cqw 0}
+.uc-bars strong{float:right;font-weight:500}
+.uc-bars i{display:block;background:#333040;height:.31cqw;margin-top:.3cqw}
+.uc-bars i b{display:block;height:100%;width:0;background:var(--bar)}
+#panel .uc-toggles{border-top:1px solid var(--u-line);gap:.57cqw;justify-content:center}
+#panel .uc-toggles span{margin-left:1.36cqw;color:var(--u-muted)}
+#panel .uc-toggles button,#panel .uc-hits button{background:#100e1c;border:1px solid var(--u-line);border-radius:0;box-shadow:none;color:var(--u-ink);padding:0 .41cqw;height:3.18cqw;font:600 1.17cqw/1.18 var(--u-face);flex:1;white-space:nowrap}
+#panel.uc-live .uc-toggles button{flex:0 1 auto;min-width:7.22cqw;padding-inline:1cqw}
+html[data-channel=beta] #game:has(#veil:not([hidden]) .uc-training)::before{bottom:auto;left:33%;top:1.86cqw}
+#panel.uc-training button[data-dummy=reset]{margin-left:auto;color:var(--u-muted)}
+#panel .uc-toggles button[aria-pressed=true],#panel .uc-toggles button.on,#panel .uc-hits button.on{background:#391c2b;border-color:#a54b55;color:var(--u-ink)}
+#panel .uc-hits button[data-dummy=auto]{background:var(--u-button)}
+#panel .uc-hits button:hover,#panel .uc-toggles button:hover{color:var(--u-gold);border-color:var(--u-gold)}
+@container (aspect-ratio > 1.85){
+ #panel.uc-training .uc-training-body{padding:.53cqw 0;gap:.44cqw}
+ .uc-reading{gap:.32cqw}
+ #panel.uc-training .uc-reading h4{padding-top:.46cqw;margin-top:.33cqw}
+ .uc-bars,.uc-metrics{margin:.38cqw 0}
+}
+@container (width < 1050px){
+ .uc-reading,#panel .uc-toggles button,#panel .uc-hits button,#panel.uc-training nav [data-fit]{font-size:max(10px,1.29cqw)}
+ #panel .uc-hits button,#panel .uc-toggles button{height:3.55cqw}
+}

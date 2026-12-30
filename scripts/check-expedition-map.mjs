@@ -143,7 +143,7 @@ try {
    let state=330341;Math.random=()=>((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296);
    init();pendingStoryQueue=[];dialogueState=null;leavePanel();modeChoice=d;
    exMapPrepare({sample:true,entryIndex:2});panel('gate');
-   click('exCargo-open');click('exCargo-order-survey');click('exCargo-back');click('depart');
+   click('exCargo-open');click('ugOrder-survey');click('exCargo-order-survey');click('exCargo-back');click('depart');
    const m=route.exMap;
    const travel=q=>{
     const {from,parents}=flood(p),path=[];

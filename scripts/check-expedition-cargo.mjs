@@ -95,7 +95,7 @@ for(const touch of [false,true])await testExpedition(touch=>{
  };
  click('goInsure','cmd');click('exCargo-liner');check(exProfile.cargo.liner,'missing escort');
  click('exCargo-go');exMapPrepare({sample:true});modeChoice=1;panel('gate');
- click('exCargo-open');click('exCargo-order-survey');click('exCargo-back');click('depart');
+ click('exCargo-open');click('ugOrder-survey');click('exCargo-order-survey');click('exCargo-back');click('depart');
  const replay=()=>decodeProgress(JSON.stringify(snapshot()));
  const start=replay(),visit=target=>{p.x=target.x;p.y=target.y};
  check(start.trip.ex.cargo.liner&&start.trip.ex.cargo.code==='survey','gate assignment');

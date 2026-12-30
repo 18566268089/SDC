@@ -1,0 +1,208 @@
+/* U2-H · Paused field views use one reading surface and one explicit decision. */
+#veil #panel.uhf{
+ --uhf-rule:1px solid #513b49;--uhf-fine:1.12cqw;--uhf-text:1.32cqw;--uhf-btn:3.7cqw;
+ display:flex;flex-direction:column;width:82cqw;height:min(45.6cqw,91cqh);max-height:none;
+ overflow:hidden;padding:0;margin:0;background:#0f0a18;border:1px solid #604856;border-radius:0;
+ color:var(--u-ink);font:var(--uhf-text)/1.55 var(--u-face);text-align:left;letter-spacing:0
+}
+#panel.uhf :is(h2,h3,p,small){margin:0;padding:0;font:inherit;letter-spacing:0;text-shadow:none}
+#panel.uhf h3{font:700 1.75cqw/1.36 var(--u-title)}
+#panel.uhf button{border-radius:0;letter-spacing:0;box-shadow:none;line-height:1.4}
+#panel.uhf button:is(.gpFocus,:focus-visible){outline-offset:-2px}
+#veil #panel.uhf .btn{display:flex;align-items:center;justify-content:center;margin:0;min-height:var(--uhf-btn);padding:.38cqw 1cqw;font:600 var(--uhf-text)/1.3 var(--u-face);white-space:normal}
+#panel.uhf [hidden]{display:none!important}
+#panel.uhf :is(.uhf-head,.uhf-foot){display:flex;align-items:center;flex:none;gap:1.45cqw;padding:.65cqw 1.9cqw;background:#160f20}
+#panel.uhf .uhf-head{border-bottom:var(--uhf-rule);min-height:5cqw}
+#panel.uhf .uhf-foot{border-top:var(--uhf-rule);justify-content:space-between;min-height:4.9cqw;color:var(--u-muted);font-size:var(--uhf-fine)}
+#panel.uhf .uhf-head h2{display:flex;align-items:center;gap:.9cqw;font:700 2.05cqw/1.1 var(--u-title)}
+#panel.uhf .uhf-head i{width:1.62cqw;aspect-ratio:.89;background:var(--u-gold);clip-path:polygon(100% 0,100% 12%,62% 12%,62% 23%,37% 23%,37% 36%,25% 36%,25% 63%,37% 63%,37% 76%,62% 76%,62% 87%,100% 87%,100% 100%,37% 100%,37% 87%,13% 87%,13% 75%,0 75%,0 25%,13% 25%,13% 12%,37% 12%,37% 0)}
+#panel.uhf .uhf-head>span{color:var(--u-gold);padding-left:1.35cqw;border-left:var(--uhf-rule);font-size:var(--uhf-fine)}
+#veil #panel.uhf .uhf-head .close{display:flex;width:auto;height:auto;position:static;margin-left:auto;padding:.45cqw .3cqw;background:none;border:0;font:700 1.35cqw/1.35 var(--u-title)}
+#panel.uhf .uhf-risk,#panel.uhf #feedback.bad{color:var(--u-bad)}
+#panel.uhf .uhf-foot b{color:var(--u-ink)}
+#panel.uhf #feedback{color:var(--u-cyan)}
+#panel.uhf .uhf-split{display:grid;grid-template-columns:34% 1fr;flex:1;min-height:0;gap:2.25cqw;padding:2cqw}
+#panel.uhf .uhf-split>*{min-height:0;min-width:0}
+#panel.uhf .uhf-split>:first-child{padding-right:1.9cqw;border-right:var(--uhf-rule)}
+#panel.uhf .uhf-split nav,.uhf-stock,.uhf-inspect,.uhf-read,.uhf-read .uhf-preview,.uhf-chart aside{display:flex;flex-direction:column;gap:1cqw}
+#panel.uhf .uhf-split nav,.uhf-story,.uhf-lines,.uhf-chart aside{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;touch-action:pan-y}
+#panel.uhf :is(.uhf-option,.uhf-row){position:relative;display:flex;flex-shrink:0;align-items:center;gap:1.2cqw;min-height:4.85cqw;background:none;border:0;border-left:.23cqw solid transparent;padding:.65cqw .8cqw;text-align:left;color:var(--u-ink);font:700 1.44cqw/1.4 var(--u-title)}
+#panel.uhf :is(.uhf-option,.uhf-row):hover{background:#261a2b}
+#panel.uhf :is(.uhf-option,.uhf-row)[aria-pressed=true]{border-color:#ec4a62;background:#3e202e}
+#panel.uhf :is(.uhf-option,.uhf-row) canvas{flex:none;width:3cqw;height:3cqw;box-shadow:none;margin:0;image-rendering:pixelated}
+#panel.uhf .uhf-option small,.uhf-row span{color:var(--u-muted);font:var(--uhf-fine)/1.3 var(--u-face);margin-left:auto}
+#panel.uhf .uhf-split nav{gap:.45cqw}
+#panel.uhf .uhf-read .uhf-preview{flex:1;min-height:0}
+#panel.uhf .uhf-note{color:#c8bac3;border-bottom:var(--uhf-rule);padding-bottom:1.75cqw;line-height:1.75}
+#panel.uhf .uhf-story{flex:1;padding:1cqw 0;color:#dfd1c3;font-size:1.46cqw;line-height:1.7}
+#panel.uhf .uhf-story h3{color:var(--u-ink);margin-bottom:1.52cqw}
+#panel.uhf .uhf-story :is(small,p){display:block;margin-top:.6cqw}
+#panel.uhf .uhf-story small{font-size:var(--uhf-text);color:var(--u-gold)}
+#panel.uhf .uhf-story .m5Warn{margin-top:1cqw}
+#panel.uhf .uhf-read .uhf-preview>.btn{min-height:4.2cqw;font-size:1.54cqw}
+#veil #panel.uhf-single{width:64cqw;height:min(29cqw,85cqh)}
+#panel.uhf-single .uhf-split{grid-template-columns:22% minmax(0,1fr)}
+#panel.uhf-single .uhf-split nav{display:grid;place-items:center}
+#panel.uhf-single nav canvas{width:9.5cqw;height:9.5cqw;box-shadow:none;margin:0;image-rendering:pixelated}
+#panel.uhf-single .uhf-story{color:var(--u-gold);padding:0}
+/* The actual map canvas and hit testing keep their native aspect ratio. */
+#veil #panel.uhf-map{width:94cqw;height:auto;max-height:94cqh}
+#panel.uhf-map .uhf-chart{display:grid;grid-template-columns:min(63cqw,127cqh) 1fr;gap:2cqw;min-height:0;padding:1.6cqw 1.9cqw}
+#panel.uhf-map .uhf-chart>div{min-width:0}
+#panel.uhf-map .uhf-chart aside{border-left:var(--uhf-rule);padding-left:1.92cqw;min-height:0;color:#cdc1b7;gap:1.25cqw}
+#panel.uhf-map .uhf-chart h3{color:var(--u-ink)}
+#panel.uhf-map #mapPane{border:0;box-shadow:0 0 0 1px #56444e}
+#panel.uhf-map #atlas{width:100%;height:auto;display:block}
+#panel.uhf-map #mapPane span{letter-spacing:0}
+#panel.uhf-map #legend{justify-content:flex-start;gap:.96cqw;margin:1cqw 0 .35cqw;font-size:var(--uhf-fine)}
+#panel.uhf-map #legend+small{color:var(--u-muted);font-size:var(--uhf-fine);display:block}
+#panel.uhf-map #uhf-marker{color:var(--u-gold)}
+#panel.uhf-map .uhf-trail{color:var(--u-cyan)}
+#panel.uhf-map .uhf-pins{display:grid;gap:.45cqw}
+#panel.uhf-map .uhf-option{gap:.65cqw;background-color:#1d1626;min-height:4cqw}
+#panel.uhf-map .uhf-option[aria-pressed=true]{background:#3e202e}
+#panel.uhf-map .uhf-option i,#panel.uhf-map .uhf-option span{color:var(--u-cyan);font:600 var(--uhf-fine)/1.22 var(--u-face)}
+#panel.uhf-map .uhf-option span{margin-left:auto}
+/* Ground list and on-demand grid share a column, leaving the comparison visible. */
+#veil #panel.uhf-ground{width:86cqw;height:min(47cqw,94cqh);--cell:min(4.15cqw,8cqh)}
+#panel.uhf-ground .uhf-split{grid-template-columns:36cqw 1fr;gap:1.9cqw;padding:1.2cqw 1.8cqw}
+#panel.uhf-ground .uhf-stock{gap:.72cqw;align-items:stretch}
+#panel.uhf-ground .uhf-bagBar{display:flex;align-items:center;justify-content:space-between;color:var(--u-gold)}
+#panel.uhf-ground .groundList{flex:1;height:auto;min-height:0;box-shadow:none;gap:.3cqw;grid-auto-rows:minmax(5.3cqw,auto);padding:0;scrollbar-width:thin;background:none;touch-action:pan-y}
+#panel.uhf-ground .uhf-row{gap:1cqw}
+#panel.uhf-ground .uhf-row b{font-size:1.4cqw;display:flex;flex-direction:column;gap:.35cqw}
+#panel.uhf-ground .uhf-row small{font:var(--uhf-fine)/1.3 var(--u-face);color:var(--u-muted)}
+#panel.uhf-ground .uhf-row span{white-space:nowrap}
+#panel.uhf-ground .uhf-room{color:var(--u-good)}
+#panel.uhf-ground .uhf-room.uhf-risk{color:var(--u-bad)}
+#panel.uhf-ground .inspector{height:auto;min-height:0;flex:1;box-shadow:none;border:0;border-block:var(--uhf-rule);background:none;touch-action:pan-y}
+#panel.uhf-ground .inspector :is(.flavor,.caption,.quiet,.cmpLine,.cmpHead){font:var(--uhf-fine)/1.55 var(--u-face);letter-spacing:0}
+#panel.uhf-ground .inspector b{font-family:var(--u-title)}
+#panel.uhf-ground .inspector>canvas:not(#tryOn){max-height:5.3cqw;height:5.3cqw}
+#panel.uhf-ground .ops{gap:.55cqw}
+#panel.uhf-ground .opsPrimary:empty{display:none}
+#panel.uhf-ground .opsIcons{display:flex;gap:.5cqw}
+#panel.uhf-ground .uhf-stock .ops{margin-top:auto}
+#veil #panel.uhf-ground .ops .btn{padding-inline:.3cqw;font-size:var(--uhf-text);min-width:max-content}
+#veil #panel.uhf-ground .ops .opsIcons .btn{font-size:var(--uhf-fine)}
+#veil #panel.uhf-ground #feedback{font-size:var(--uhf-fine)}
+#panel.uhf-ground .uhf-foot .btn{min-width:15cqw;flex:none}
+#panel.uhf-ground #bagGrid{align-self:center}
+/* Blessings have equal visual weight. Only an explicit choice grants a stack. */
+#veil #panel.uhf-reward{width:85cqw;height:min(47cqw,93cqh)}
+#panel.uhf-reward .uhf-deck{display:flex;justify-content:center;gap:1.35cqw;flex:none;padding:1.55cqw 2cqw 1cqw}
+#panel.uhf-reward .uhf-card{display:flex;flex-direction:column;flex:1;max-width:27cqw;position:relative}
+#panel.uhf-reward .uhf-card>.uhf-option{flex-direction:column;justify-content:center;align-items:center;border:0;border-bottom:.2cqw solid #392d40;background:#17111f;gap:.5cqw;padding:1cqw;min-height:17cqw}
+#panel.uhf-reward .uhf-card>.uhf-option:hover{background:#20182a}
+#panel.uhf-reward .uhf-card>[aria-pressed=true]{background:linear-gradient(#181221,#242032);border-color:var(--u-cyan)}
+#panel.uhf-reward .uhf-option>span:first-child{color:var(--u-gold);align-self:flex-start;font:var(--uhf-fine) var(--u-face);margin-bottom:.5cqw}
+#panel.uhf-reward .uhf-option>canvas{width:6.35cqw;height:6.35cqw}
+#panel.uhf-reward .uhf-option>b{font:700 1.82cqw/1.35 var(--u-title)}
+#panel.uhf-reward .trackMark{font:var(--uhf-fine)/1.3 var(--u-face);margin:0}
+#veil #panel.uhf-reward .uhf-card>.btn{position:absolute;right:.42cqw;top:.42cqw;min-height:2.8cqw;font-size:var(--uhf-fine);padding:.3cqw .8cqw;color:var(--u-muted);background:#191420}
+#panel.uhf-reward .uhf-choice{flex:1;min-height:0;padding:0 2cqw 1.45cqw}
+#panel.uhf-reward .uhf-preview{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.8cqw;height:100%;justify-content:space-between}
+#panel.uhf-reward .uhf-lines{width:100%;font-size:1.42cqw;flex:1;display:block;align-content:center}
+#panel.uhf-reward .uhf-lines b{color:var(--u-cyan)}
+#panel.uhf-reward .uhf-lines small{display:block;color:#bfb4b2;font-size:var(--uhf-fine);margin-top:.4cqw}
+#panel.uhf-reward .uhf-preview .btn{width:28cqw;min-height:4.1cqw;background:#312338}
+#panel.uhf-reward kbd{font:600 var(--uhf-fine) Georgia;border:1px solid;padding:.2cqw .35cqw;margin-left:.6cqw}
+#panel.uhf-reward .uhf-foot{gap:.6cqw}
+#panel.uhf-reward .uhf-foot>.btn{flex:none}
+@container (max-width:1000px) or (min-aspect-ratio:2/1){
+ #veil #panel.uhf{--uhf-fine:1.31cqw;--uhf-text:1.49cqw;--uhf-btn:4.1cqw;width:93cqw;height:93cqh}
+ #panel.uhf .uhf-head h2{font-size:2.22cqw}
+ #panel.uhf .uhf-head>span{font-size:1.42cqw}
+ #veil #panel.uhf .uhf-head .close{font-size:1.72cqw}
+ #panel.uhf :is(.uhf-head,.uhf-foot){padding:.45cqw 1.45cqw;min-height:5cqw}
+ #panel.uhf .uhf-split{padding:1.25cqw 1.55cqw;gap:1.45cqw}
+ #panel.uhf .uhf-option{font-size:1.68cqw;min-height:5cqw}
+ #panel.uhf .uhf-split .uhf-story{font-size:1.6cqw;padding:.4cqw 0}
+ #panel.uhf .uhf-split nav{gap:.35cqw}
+ #veil #panel.uhf-single{width:80cqw;height:min(33cqw,85cqh)}
+ #panel.uhf .uhf-note{padding-bottom:1cqw}
+ #panel.uhf .uhf-story h3{margin-bottom:.65cqw}
+ #veil #panel.uhf-map{height:auto;max-height:96cqh;width:96cqw}
+ #panel.uhf-map .uhf-chart{grid-template-columns:min(64cqw,121cqh) 1fr;padding:1.1cqw 1.5cqw;gap:1.3cqw}
+ #panel.uhf-map .uhf-chart aside{font-size:1.44cqw;gap:.65cqw;padding-left:1.35cqw}
+ #panel.uhf-map #mapPane span:not(#atlasCursor){font-size:1.24cqw!important}
+ #panel.uhf-map #legend{margin-top:.6cqw;gap:.75cqw}
+ #panel.uhf-map .uhf-option{min-height:4.3cqw}
+ #veil #panel.uhf-ground{--cell:min(4.45cqw,7.4cqh);height:95cqh}
+ #panel.uhf-ground .uhf-split{grid-template-columns:39cqw 1fr;padding:1cqw 1.5cqw}
+ #panel.uhf-ground .uhf-stock{gap:.3cqw}
+ #panel.uhf-ground .uhf-inspect .ops{flex:none}
+ #panel.uhf-ground .uhf-row b{font-size:1.63cqw}
+ #panel.uhf-ground .uhf-bagBar{min-height:2.6cqw}
+ #panel.uhf-ground .uhf-inspect{gap:.45cqw}
+ #panel.uhf-ground .uhf-foot .btn{min-width:18cqw}
+ #panel.uhf-ground .inspector b{font-size:1.6cqw}
+ #panel.uhf-reward .uhf-deck{padding:1cqw 1.5cqw .6cqw}
+ #panel.uhf-reward .uhf-card>.uhf-option{padding:.7cqw;gap:.4cqw;min-height:15.5cqw}
+ #panel.uhf-reward .uhf-option>span:first-child{margin-bottom:.4cqw}
+ #panel.uhf-reward .uhf-option>canvas{width:5.8cqw;height:5.8cqw}
+ #veil #panel.uhf-reward .uhf-card>.btn{min-height:3.6cqw;font-size:1.4cqw}
+ #panel.uhf-reward .uhf-choice{padding:0 1.5cqw .85cqw}
+ #panel.uhf-reward .uhf-lines{font-size:1.55cqw}
+ #panel.uhf-reward .uhf-foot{font-size:1.26cqw}
+}
+
+/* U2-X · classic expeditions only. Both grids stay at their real scale,
+   including partial pages. Detail text scrolls independently of the actions. */
+#veil #panel.uhf-chest{
+ --uhf-text:max(12px,1.22cqw);--uhf-fine:max(11px,1.1cqw);--uhf-btn:max(34px,3.55cqw);
+ --cell:min(4.1cqw,7.6cqh);width:92cqw;height:min(48cqw,92cqh)
+}
+#panel.uhf-chest .uhf-head>span{font-size:var(--uhf-fine)}
+#panel.uhf-chest .uhf-head>.purse{border:0;font:700 1.46cqw var(--u-title);padding:0}
+#veil #panel.uhf-chest .uhf-head .close{margin-left:0}
+#panel.uhf-chest .ux-columns{display:grid;flex:1;min-height:0;grid-template-columns:24cqw 35.8cqw minmax(0,1fr);gap:1.5cqw;padding:1cqw 1.65cqw 1.3cqw}
+#panel.uhf-chest section{display:flex;flex-direction:column;min-width:0;min-height:0;gap:.8cqw}
+#panel.uhf-chest section:not(:last-child){border-right:var(--uhf-rule);padding-right:1.5cqw}
+#panel.uhf-chest .ux-section{display:flex;align-items:center;justify-content:space-between;min-height:2.8cqw}
+#panel.uhf-chest .ux-section>span{display:flex;align-items:center;gap:1cqw;color:var(--u-gold);font-size:var(--uhf-fine)}
+#panel.uhf-chest .pageBar :is(b,button){font-size:var(--uhf-fine)}
+#panel.uhf-chest .pageBar button{min-width:max(28px,2.55cqw);min-height:max(26px,2.4cqw)}
+#panel.uhf-chest .ux-board{display:grid;place-items:center;flex:1;min-height:0}
+#panel.uhf-chest .board{border-color:#604854;background:#15111e;box-shadow:none}
+#panel.uhf-chest #chestGrid{--cell:min(4.35cqw,7.6cqh)}
+#panel.uhf-chest .tile.locked{background:#251f30;border:1px solid #675968;box-shadow:none}
+#panel.uhf-chest .tile.locked:before{content:"?";color:#a598a5;font:700 max(12px,1.55cqw) Georgia,serif}
+#panel.uhf-chest .tile.scanning{background:#32242c;border-color:var(--u-gold)}
+#panel.uhf-chest .tile.scanning:before{color:var(--u-gold)}
+#panel.uhf-chest #chestGrid .tile:not(.locked):hover:after{display:none}
+#panel.uhf-chest .ux-meter{font-size:var(--uhf-text);color:var(--u-gold);text-align:center}
+#panel.uhf-chest .scanBar{height:max(3px,.36cqw)}
+#panel.uhf-chest #scanFill{background:var(--u-gold);box-shadow:none}
+#panel.uhf-chest :is(.ops,.opsPrimary,.opsIcons){display:flex;flex:none;flex-wrap:nowrap;gap:.57cqw;margin:0}
+#panel.uhf-chest .opsIcons{margin-top:.57cqw}
+#veil #panel.uhf-chest .btn{padding:.24cqw .28cqw;flex:1}
+#veil #panel.uhf-chest .opsIcons .btn{font-size:var(--uhf-fine)}
+#veil #panel.uhf-chest .opsIcons [data-cmd=toSafe]{flex:1.35}
+#panel.uhf-chest .inspector{
+ flex:1;min-height:0;height:auto;touch-action:pan-y;gap:.48cqw!important;padding:.46cqw .55cqw!important;
+ background:radial-gradient(ellipse 74% 12cqw at 50% 0,#27192c,transparent);border:0;box-shadow:none
+}
+#panel.uhf-chest .inspector{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#876646 #15111e}
+#panel.uhf-chest .inspector>*{flex-shrink:0}
+#panel.uhf-chest .inspector :is(.caption,.flavor,.quiet,small){font-size:var(--uhf-fine);line-height:1.55;letter-spacing:0}
+#panel.uhf-chest .inspector b{font:700 1.53cqw/1.36 var(--u-title)}
+#veil #panel.uhf-chest .inspector>canvas:not(#tryOn){width:6.35cqw;height:6.35cqw;max-height:none;image-rendering:pixelated}
+#panel.uhf-chest .ux-fit{text-align:center;font-size:var(--uhf-fine)}
+#panel.uhf-chest .ux-fit:not(.uhf-risk){color:var(--u-cyan)}
+#panel.uhf-chest .uhf-foot{min-height:3.95cqw;line-height:1.38}
+#panel.uhf-chest #feedback{font-size:inherit;overflow-wrap:anywhere}
+#panel.uhf-chest .ux-guide{flex:none}
+@container (max-width:1000px) or (min-aspect-ratio:2/1){
+ #veil #panel.uhf-chest{width:98cqw;height:96cqh;--cell:min(4.33cqw,8cqh);--uhf-btn:max(32px,3.35cqw);--uhf-fine:max(11px,1.26cqw);--uhf-text:max(12px,1.44cqw)}
+ #panel.uhf-chest :is(.uhf-head,.uhf-foot){padding:.32cqw 1.3cqw;min-height:0}
+ #panel.uhf-chest .uhf-head h2{font-size:max(16px,2.14cqw)}
+ #panel.uhf-chest .uhf-head>.purse,#panel.uhf-chest :is(h3,.inspector b){font-size:max(14px,1.8cqw)}
+ #veil #panel.uhf-chest .uhf-head .close{font-size:max(12px,1.5cqw);min-height:32px}
+ #panel.uhf-chest .ux-columns{grid-template-columns:25cqw 37cqw minmax(0,1fr);gap:1.24cqw;padding:.56cqw 1cqw .82cqw}
+ #panel.uhf-chest section{gap:.5cqw}
+ #panel.uhf-chest section:not(:last-child){padding-right:1.24cqw}
+ #panel.uhf-chest #chestGrid{--cell:min(4.38cqw,8.1cqh)}
+ #panel.uhf-chest .uhf-foot{display:grid;grid-template-columns:1fr 1fr;gap:max(62px,6cqw);min-height:max(24px,3cqw)}
+ #panel.uhf-chest .ux-guide{text-align:right}
+}

@@ -3,7 +3,7 @@ const ECO_GOLD_LIMIT=1e15-1; // matches the global scanner's strict < 1e15 bound
 const ecoExpected=new Map();
 const ecoImportText=new WeakMap();
 function ecoModeFor(s){
- return s.economyVersion===1&&(s.version===30||s.version===31&&M5_ENABLED||s.version===32&&M6_ENABLED||s.version===33&&M5_ENABLED&&!M6_ENABLED)
+ return s.economyVersion===1&&(s.version===30||(exRecoveryVersion(s)||s.version===32&&M6_ENABLED)&&M5_ENABLED)
 }
 function ecoAmount(n,signed=false){
  if(!Number.isSafeInteger(n)||(!signed&&n<0)||Math.abs(n)>ECO_GOLD_LIMIT)

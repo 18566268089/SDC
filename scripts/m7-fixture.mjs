@@ -6,8 +6,12 @@ import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 
-export const baseline='758ed24';
-export const auditDir=resolve('../docs/reviews/C3-M7/part1');
+const versions={'3508':'758ed24','3510':'eb09e7a','3511':'bfc43d9','3512':'4699cf4'};
+const requested=Object.keys(versions).filter(build=>process.argv.includes('--'+build));
+assert(requested.length<=1,'select one source build');
+export const baseBuild=requested[0]??'3508';
+export const baseline=versions[baseBuild];
+export const auditDir=resolve('../docs/reviews/C3-M7/part3/return',baseBuild==='3508'?'core':'upgrade-'+baseBuild);
 export function audit(file,record){
  if(!process.argv.includes('--report'))return;
  mkdirSync(auditDir,{recursive:true});
@@ -81,7 +85,7 @@ export function m7Test(fn,opts={}){
  },opts)
 }
 
-// Only the redacted, inspectable facts below go into a report. Full 3508
+// Only the redacted, inspectable facts below go into a report. Full source
 // snapshots remain in memory for the live upgrade probes in check-m7-save.
 export function referenceSamples(page){
  return page.evaluate(()=>{
@@ -124,6 +128,6 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
  assert.equal(facts.bag.lost,1);
  assert.equal(facts[926624].lootVal,26280000);
  assert.equal(facts.shipped.pending,true);
- audit('m7-baseline-3508.json',{revision:baseline,source:'isolated synthetic runs',facts});
- console.log('M7.0 3508',JSON.stringify(facts));
+ audit('m7-baseline-'+baseBuild+'.json',{revision:baseline,source:'isolated synthetic runs',facts});
+ console.log('M7.0',baseline,JSON.stringify(facts));
 }

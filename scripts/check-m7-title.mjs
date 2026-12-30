@@ -5,7 +5,7 @@ import {mkdirSync,writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import assert from 'node:assert/strict';
 const report=process.argv.includes('--report'),m6=process.argv.includes('--m6');
-const dir=resolve('../docs/reviews/C3-M7/part2');
+const dir=resolve('../docs/reviews/C3-M7/part3/return/exhibit');
 if(report)mkdirSync(dir,{recursive:true});
 const out=[];
 for(const touch of [false,true]){
@@ -14,7 +14,8 @@ for(const touch of [false,true]){
    if(report&&!m6)await page.screenshot({path:resolve(dir,'title-'+(touch?'touch':'desktop')+'-'+label+'.png')})
   };
   const result=await page.evaluate(()=>{
-   empty();panel('achievements');
+   empty();panel('achievements');el('panel').querySelector('[data-do=uo-filter-titles]').click();
+   check(!el('panel').querySelector('[data-do=uo-title-exUltimateCurio]'),'premature title row');
    const button='[data-do="achTitle-exUltimateCurio"]';
    check(!document.querySelector(button),'premature title');
    const ac=JSON.parse(JSON.stringify(replay()));
@@ -45,11 +46,16 @@ for(const touch of [false,true]){
   await shot('camp');
   await page.evaluate(()=>{
    panel('achievements');claimAchievement(m7.key);
+   el('panel').querySelector('[data-do=uo-filter-titles]').click();
    check(titleBefore===titleFacts(),'title paid an achievement');
   });
   if(report&&!m6)await page.waitForTimeout(350);
   await shot('picker');
   const toggle=async id=>{
+   const tab=page.locator('[data-do="uo-filter-titles"]');
+   if(await tab.getAttribute('aria-pressed')!=='true')await (touch?tab.tap():tab.click());
+   const row=page.locator('[data-do="uo-title-'+id+'"]');
+   await (touch?row.tap():row.click());
    const el=page.locator('[data-do="achTitle-'+id+'"]');
    if(touch)await el.tap();else await el.click()
   };

@@ -23,7 +23,8 @@ try{
  await page.evaluate(()=>{
   init();dialogueState=null;pendingStoryQueue=[];
   equip(p.bag.find(o=>o.key==='knife'));career.weaponXp.knife=120;
-  if(weaponSchoolHTML().includes('weaponBranch-B'))throw Error('初始角色提前开放进阶分支');
+  panel('master');
+  if(el('panel').querySelector('[data-do="weaponBranch-B"]'))throw Error('初始角色提前开放进阶分支');
   chronicle.bossKills=1;panel('master')
  });
  await press('[data-do="mTab-weapons"]');

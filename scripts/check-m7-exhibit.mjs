@@ -6,7 +6,7 @@ import {resolve} from 'node:path';
 import assert from 'node:assert/strict';
 
 const report=process.argv.includes('--report'),m6=process.argv.includes('--m6');
-const dir=resolve('../docs/reviews/C3-M7/part2');
+const dir=resolve('../docs/reviews/C3-M7/part3/return/exhibit');
 if(report)mkdirSync(dir,{recursive:true});
 const result=[];
 for(const touch of [false,true]){
@@ -51,6 +51,10 @@ for(const touch of [false,true]){
   });
   await shot('index');
   await pick('relicView-types');await pick('relicGroup-5');
+  await pick('heartDetail');await pick('back');
+  await page.evaluate(()=>check(modal==='gallery'&&document.activeElement.dataset.do==='heartDetail'&&
+   galleryView==='types'&&el('panel').querySelector('.uRelicDetail').dataset.key===m7.key,'lost catalogue page'));
+  await pick('heartDetail');
   await page.evaluate(()=>{
    const text=roomCheck();
    check(text.includes('首次带回后永久点亮')&&text.includes('持有 ×1')&&
@@ -142,6 +146,8 @@ for(const touch of [false,true]){
     check(modal==='gallery','U2 did not open gallery');
     el('panel').querySelector('[data-do=heartView]').click();
     el('heartExhibit').querySelector('[data-do=back]').click();
+    check(modal==='gallery'&&document.activeElement.dataset.do==='heartView','lost original book');
+    el('panel').querySelector('[data-do=back]').click();
     check(modal==='u2Services','did not return to service directory');
     document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',code:'Escape',bubbles:true}));
     check(!modal,'service drawer still open')

@@ -1,0 +1,158 @@
+/* U2-I · Priest custody, original item verification and relief. */
+html[data-channel=beta] #game:has(#veil:not([hidden]) #panel.m5Priest)::before{left:1cqw;transform:none}
+#veil #panel.m5Priest{
+ --m5-rule:1px solid #513b49;--m5-size:clamp(14px,1.3cqw,32px);--m5-pad:2cqw;
+ display:flex;flex-direction:column;gap:1.1cqw;width:82cqw;height:min(45.6cqw,91cqh);max-height:none;max-width:none;
+ margin:0;padding:0;overflow:hidden;border:1px solid #604856;border-radius:0;background:#0f0a18;
+ color:var(--u-ink);font:var(--m5-size)/1.5 var(--u-face);font-variant-numeric:tabular-nums;
+ text-align:left;letter-spacing:0
+}
+#panel.m5Priest :is(header,nav,footer,.m5Title,.m5All,.m5Pages){display:flex;align-items:center;gap:1em}
+#panel.m5Priest :is(header,footer){flex:none;padding:.72cqw var(--m5-pad);background:#160f20}
+#panel.m5Priest header{min-height:5cqw;border-bottom:var(--m5-rule)}
+#panel.m5Priest .u2-heading h2{font-size:1.5em;letter-spacing:.04em;color:var(--u-ink);white-space:nowrap}
+#panel.m5Priest .u2-seal{width:7.6em;height:.9em}
+#panel.m5Priest header>span{margin-left:auto;color:var(--u-muted)}
+#panel.m5Priest b{font-size:inherit}
+#panel.m5Priest :is(header,.m5All) b{color:var(--u-gold)}
+#panel.m5Priest nav{gap:.48em;margin-left:.8em}
+#panel.m5Priest .u2-tab{font-size:1.08em;padding:.55em .72em}
+#veil #panel.m5Priest .btn{
+ display:inline-flex;justify-content:center;align-items:center;padding:.44em 1.08em;min-width:0;min-height:2.6em;
+ margin:0;letter-spacing:0;border-radius:0;font:600 1em/1.28 var(--u-face);white-space:nowrap
+}
+#veil #panel.m5Priest .btn.primary:enabled:not(:focus-visible,.gpFocus){clip-path:var(--u-notch);border:0}
+#panel.m5Priest button:is(.gpFocus,:focus-visible){outline:2px solid var(--u-cyan)!important;outline-offset:-2px;box-shadow:none!important}
+#panel.m5Priest .m5Warn{color:var(--u-bad)}
+#panel.m5Priest .m5Columns{
+ display:grid;grid-template-columns:minmax(0,49fr) minmax(0,51fr);min-height:0;flex:1;
+ gap:var(--m5-pad);padding:0 var(--m5-pad)
+}
+#panel.m5Priest .m5Columns>section{min-height:0;min-width:0;display:flex;flex-direction:column;gap:.7em}
+#panel.m5Priest .m5Columns>section:first-child{padding-right:var(--m5-pad);border-right:var(--m5-rule)}
+#panel.m5Priest :is(.m5List,.m5Detail,.m5Manifest){
+ flex:1;min-height:0;overflow-y:auto;scrollbar-color:#765665 transparent;
+ scrollbar-width:thin;touch-action:pan-y;overscroll-behavior:contain;overflow-wrap:anywhere
+}
+#panel.m5Priest .m5List button{
+ display:flex;align-items:center;text-align:left;width:100%;min-height:4.6em;
+ gap:.7em;margin:0;padding:.47em .65em;color:var(--u-ink);font:inherit;
+ border:0;border-radius:0;border-left:.23cqw solid transparent;background:none;box-shadow:none
+}
+#panel.m5Priest .m5List button:hover{background:#261a2b}
+#panel.m5Priest .m5List button[aria-pressed=true]{border-color:#ec4a62;background:#3e202e}
+#panel.m5Priest .m5List em{margin-left:auto;color:var(--u-gold);font-style:normal;white-space:nowrap}
+#panel.m5Priest canvas{margin:0;width:3.3em;height:3.3em;image-rendering:pixelated;flex:none;box-shadow:none}
+#panel.m5Priest small{display:block;font:.91em/1.46 var(--u-face);color:var(--u-muted);margin:0}
+#panel.m5Priest .m5Title{border-bottom:var(--m5-rule);padding-bottom:.65em}
+#panel.m5Priest .m5Title canvas{width:4.65em;height:4.65em}
+#panel.m5Priest strong{font:700 1.36em/1.25 var(--u-title);color:var(--u-ink)}
+#panel.m5Priest .m5Title strong{display:block;margin-bottom:.17em}
+#panel.m5Priest .m5Pages{justify-content:center}
+#panel.m5Priest p{color:#d9ccb9;font:inherit;margin:.55em 0}
+#panel.m5Priest .m5Stats{color:var(--u-cyan);margin-top:.65em;line-height:1.6}
+#panel.m5Priest .m5Stats :is(.impLine,.mythLine){font-size:.92em;line-height:1.45}
+#panel.m5Priest .m5Bill{line-height:1.65;border-top:var(--m5-rule);padding-top:.5em}
+#panel.m5Priest .m5Bill>div{display:flex;justify-content:space-between;gap:.5em}
+#panel.m5Priest .m5Bill>div:first-child b{color:var(--u-bad)}
+#panel.m5Priest .m5Dest{color:var(--u-cyan)}
+#panel.m5Priest .m5All{
+ justify-content:space-between;margin:0 var(--m5-pad);padding-top:.75em;border-top:var(--m5-rule)
+}
+#panel.m5Priest footer{border-top:var(--m5-rule);justify-content:space-between}
+#panel.m5Priest footer>div{margin-right:auto;color:var(--u-cyan);font-size:.93em}
+#panel.m5Priest .m5Empty{margin:auto;max-width:36em;text-align:center;padding:.3em}
+#veil #panel.m5Priest .m5Empty .btn{margin:.6em .45em 0}
+#veil #panel.m5Priest:has(.m5Confirm){width:70cqw;height:min(34.5cqw,84cqh)}
+#panel.m5Priest .m5Confirm>section{justify-content:center}
+#panel.m5Priest .m5Confirm>section:first-child{text-align:center;overflow-wrap:anywhere}
+#panel.m5Priest .m5Confirm canvas{width:7.8em;height:7.8em;margin:0 auto}
+#panel.m5Priest .m5Confirm .m5Bill{font-size:1.07em;line-height:2;border:0;padding:0}
+#panel.m5Priest .m5Confirm p{color:var(--u-muted)}
+#veil #panel.m5Priest .m5Confirm + footer .btn.primary{min-width:42%}
+#panel.m5Priest .m5Manifest>div{display:flex;align-items:center;gap:.7em;text-align:left;padding:.55em 0;border-bottom:var(--m5-rule)}
+#panel.m5Priest .m5Manifest b{margin-left:auto;color:var(--u-gold);font-weight:500;white-space:nowrap}
+#panel.m5Priest .m5Manifest em{color:var(--u-cyan);white-space:nowrap;font-style:normal}
+@media(max-height:510px),(pointer:coarse),(max-width:860px){
+ #veil #panel.m5Priest{
+  --m5-size:clamp(12px,1.55cqw,22px);--m5-pad:1.6cqw;gap:.66cqw;width:96cqw;height:96cqh
+ }
+ #veil #panel.m5Priest:has(.m5Confirm){width:89cqw;height:min(41cqw,94cqh)}
+ #panel.m5Priest :is(header,footer){padding-block:.47cqw;gap:.6em}
+ html[data-channel=beta] #panel.m5Priest:not(:has(.m5Confirm)) footer{padding-left:max(63px,7.4cqw)}
+ #panel.m5Priest .u2-tab{padding:.55em .64em}
+ #veil #panel.m5Priest .btn{padding:.35em .85em;min-height:2.7em}
+ #panel.m5Priest .m5List button{min-height:4.1em;padding:.35em .5em}
+ #panel.m5Priest .m5Title canvas{width:3.6em;height:3.6em}
+ #panel.m5Priest .m5Title{padding-bottom:.35em;gap:.65em}
+ #panel.m5Priest .m5Columns>section{gap:.38em}
+ #panel.m5Priest .m5Bill{padding-top:.2em;line-height:1.4}
+ #panel.m5Priest .m5Columns:not(.m5Confirm) .m5Bill{display:flex;flex-wrap:wrap;column-gap:1em}
+ #panel.m5Priest .m5Columns:not(.m5Confirm) .m5Bill .m5Dest{width:100%}
+ #panel.m5Priest .m5Detail .m5Stats{margin-top:.26em;line-height:1.38}
+ #panel.m5Priest .m5Detail .m5Stats small{font-size:inherit}
+ #panel.m5Priest .m5All{padding-top:.38em}
+ #panel.m5Priest .m5Confirm canvas{width:6.4em;height:6.4em}
+}
+@media(max-height:355px){
+ #panel.m5Priest .m5Confirm .m5Bill{line-height:1.52}
+ #panel.m5Priest .m5Empty p{margin:.22em 0}
+}
+
+/* U2-Q · Keep the weapon, its tier and the consequences in one view.
+   Original equipment redemption keeps its own measured layout. */
+#veil #panel.m5Priest:has(.m5LoanRelief,.m5LoanReview){
+ background:linear-gradient(115deg,#12101e,#080615 46%,#0e0a18)
+}
+#panel.m5Priest:has(.m5LoanRelief,.m5LoanReview) :is(header,footer){background:none}
+#panel.m5Priest:has(.m5LoanRelief,.m5LoanReview) .u2-seal{display:none}
+#panel.m5Priest:has(.m5LoanRelief,.m5LoanReview) .u2-heading h2{display:flex;align-items:center;gap:.6em}
+#panel.m5Priest:has(.m5LoanRelief,.m5LoanReview) .u2-heading h2::before{
+ content:'';width:.83em;height:.83em;border-radius:50%;box-shadow:inset .11em .018em var(--u-ink),inset -.06em -.09em #b43e4a
+}
+#panel.m5Priest .m5LoanRelief{grid-template-columns:minmax(0,32fr) minmax(0,68fr)}
+#panel.m5Priest .m5LoanIntro{padding-bottom:.65em;border-bottom:var(--m5-rule)}
+#panel.m5Priest .m5LoanIntro b{font:700 1.2em/1.38 var(--u-title)}
+#panel.m5Priest .m5LoanIntro small{margin-top:.22em}
+#panel.m5Priest .m5Weapons button{min-height:3em;padding:.24em .7em}
+#panel.m5Priest .m5Weapons canvas{width:2.52em;height:2.52em}
+#panel.m5Priest .m5Weapons b{font:700 1.1em/1.32 var(--u-title)}
+#panel.m5Priest .m5LoanPreview{display:flex;align-items:center;gap:1em;padding-bottom:.92em;margin-bottom:1em;border-bottom:var(--m5-rule)}
+#panel.m5Priest .m5LoanPreview canvas,#panel.m5Priest .m5LoanHeld canvas,#panel.m5Priest .m5LoanReview canvas{
+ width:8em;height:8em;background:radial-gradient(ellipse,#42304480,transparent 71%)
+}
+#panel.m5Priest .m5LoanPreview strong{display:block;font-size:1.62em;letter-spacing:.05em;margin:.18em 0}
+#panel.m5Priest .m5LoanPreview small,#panel.m5Priest .m5LoanReview strong:last-of-type{color:var(--u-good)}
+#panel.m5Priest .m5LoanPreview span{color:var(--u-muted)}
+#panel.m5Priest .m5LoanTerms{padding-top:.7em;border-top:var(--m5-rule);color:var(--u-muted)}
+#panel.m5Priest .m5LoanTerms span{display:block;color:var(--u-gold)}
+#panel.m5Priest .m5LoanBranch{font:700 1.12em/1.36 var(--u-title);color:var(--u-gold)}
+#panel.m5Priest .m5LoanRelief .m5Detail>p{margin:.45em 0}
+#panel.m5Priest .m5LoanHeld>section:first-child{align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere}
+#panel.m5Priest .m5LoanHeld .m5Detail{display:flex;flex-direction:column;justify-content:center}
+#panel.m5Priest .m5LoanHeld .m5Detail>strong{margin-bottom:.4em}
+#panel.m5Priest .m5LoanHeld .m5Detail>p{color:var(--u-muted)}
+#panel.m5Priest .m5LoanHeld .m5Detail .m5LoanLocation,#panel.m5Priest .m5LoanLocation{color:var(--u-cyan)}
+#panel.m5Priest .m5LoanDestinations{display:flex;gap:1em}
+#veil #panel.m5Priest .m5LoanDestinations .btn{flex:1}
+#panel.m5Priest .m5LoanReview p{margin:0}
+#panel.m5Priest .m5LoanReview>section:first-child strong{color:var(--u-ink)}
+#panel.m5Priest footer>div.m5Warn{color:var(--u-bad)}
+@media(max-height:510px),(pointer:coarse),(max-width:860px){
+ #panel.m5Priest .m5LoanRelief{grid-template-columns:minmax(0,30fr) minmax(0,70fr)}
+ #panel.m5Priest .m5LoanIntro{padding-bottom:.32em}
+ #panel.m5Priest .m5Weapons button{min-height:2.85em;padding:.16em .5em}
+ #panel.m5Priest .m5LoanPreview{gap:.85em;padding-bottom:.5em;margin-bottom:.5em}
+ #panel.m5Priest .m5LoanPreview canvas{width:5.3em;height:5.3em}
+ #panel.m5Priest .m5LoanTerms{padding-top:.36em;line-height:1.4}
+ #panel.m5Priest .m5LoanPreview strong{font-size:1.42em;margin:.1em 0}
+ #panel.m5Priest .m5LoanRelief .m5Detail>p{margin:.25em 0;line-height:1.36}
+ #panel.m5Priest .m5LoanReview canvas,#panel.m5Priest .m5LoanHeld canvas{width:6em;height:6em}
+}
+@media(max-height:355px){
+ #panel.m5Priest .m5LoanPreview canvas{width:4.4em;height:4.4em}
+ #panel.m5Priest .m5LoanPreview{padding-bottom:.3em;margin-bottom:.3em}
+ #panel.m5Priest .m5LoanPreview strong{font-size:1.32em;margin:0}
+ #panel.m5Priest .m5LoanHeld .m5Detail{justify-content:flex-start}
+ #panel.m5Priest .m5LoanReview p{line-height:1.35}
+}

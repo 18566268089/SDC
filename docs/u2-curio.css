@@ -1,0 +1,78 @@
+/* Antique cabinet: two shelves for the 7 orders (8 with extra bounty),
+   velvet mat for the 2–5 payments. Only the detail pane scrolls. */
+.uq-nav{color:var(--u-ink);font:700 1.68cqw/1.22 var(--u-title)}
+.uq-shelf,.uq-mat,.uq-tools{position:absolute;display:flex;justify-content:center}
+.uq-shelf{left:47%;width:50%}
+.uq-upper{top:9%;height:25%}
+.uq-lower{top:34.5%;height:21%}
+#panel .uq-offer{height:100%;flex:1;min-width:0;gap:.22cqw;justify-content:end;color:var(--u-ink);font:700 1.3cqw/1.25 var(--u-title);text-shadow:0 1px 2px #000,0 0 .35cqw #070311}
+#panel .uq-offer .ue-piece{height:73%;width:86%}
+.uq-shelf .ue-display{width:min(105cqw,106cqh)}
+#panel .uq-lower .ue-piece{height:66%}
+#panel .uq-lower .ue-piece:after{top:-.72cqw;border-width:.56cqw;left:calc(50% - .56cqw)}
+#panel .uq-offer .ue-piece b{position:absolute;z-index:2;right:4%;bottom:4%;font-size:1.45cqw;text-shadow:1px 1px 1px #000,0 0 .34cqw #000}
+#panel .uq-offer .uq-ready{color:#8bfff2}
+#panel .uq-offer.uq-sold .ue-art{opacity:.44;filter:grayscale(1)}
+#panel .uq-offer.uq-sold{color:#b7afa9}
+.uq-mat{top:63%;height:23.5%;left:4%;width:92%;gap:1%}
+#panel .uq-need{max-width:36%;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.1cqw;
+ background:transparent;border:0;color:var(--u-ink);font:700 1.35cqw/1.3 var(--u-title);text-shadow:0 1px 2px #000,0 0 .34cqw #090619}
+#panel .uq-need .ue-art{height:0;flex:1;min-height:0;margin-bottom:.25cqw}
+/* Keep the last line above the gold stitch at row 98. The wide icons have a transparent top and bottom. */
+.uq-mat .ue-display{width:min(100cqw,108cqh)}
+.uq-mat .uq-wide .ue-display{width:min(100cqw,122cqh)}
+#panel .uq-need b{font-size:1.68cqw}
+#panel .uq-mat[data-count="5"] b{font-size:1.4cqw}
+#panel .uq-mat[data-count="5"] .uq-need[data-curio^="copies-"] .uq-source{font-size:1.15cqw}
+#panel .uq-need:enabled:hover .ue-art{filter:brightness(1.2)}
+#panel .uq-need:enabled:hover .uq-source{color:var(--u-gold)}
+#panel .uq-need[aria-pressed=false] .ue-art,#panel .uq-need:disabled .ue-art{opacity:.8}
+#panel .uq-need>span:not(.ue-art,.uq-source){font:1.06cqw/1.3 var(--u-face)}
+#panel .uq-need[data-curio^="track-"] .uq-source{color:var(--u-cyan)}
+#panel .uq-need .uq-source{color:#dfc7aa}
+#panel .uq-need.uq-precious .uq-source::before{content:'!';color:#ffc069;font-weight:900;margin-right:.32em}
+.uq-tools{height:8%;left:3%;bottom:0;justify-content:flex-start;align-items:center;gap:1.45cqw;width:92%;color:var(--u-muted);font-size:1.12cqw}
+#panel .uq-tools button{display:inline-flex;align-items:center;justify-content:center;color:var(--u-ink);
+ background:none;border:0;box-shadow:none;height:100%;font:700 1.54cqw/1.2 var(--u-title);padding:0 .5cqw}
+#panel .uq-tools button:enabled:hover{color:var(--u-gold)}
+#panel .uq-tools button:disabled{opacity:.63}
+#panel .uq-tools .ue-price{font:inherit}
+.uq-inspect,.uq-picks,.uq-preview,.uq-send{display:flex;flex-direction:column;min-height:0}
+.uq-inspect{height:100%;padding:2.4cqw 0 1.5cqw}
+.uq-picks,.uq-preview{flex:1}
+.uq-inspect:not(.choosing) .uq-picks,.uq-inspect.choosing .uq-preview{display:none}
+.uq-title,.uq-label{display:flex;align-items:center;gap:.5cqw;justify-content:space-between}
+.uq-title{flex:none;padding:.2cqw 0}
+.uq-title strong,.uq-send strong{font:700 1.85cqw/1.4 var(--u-title)}
+.uq-title>span,.uq-label>span:last-child,.uq-send>span{color:var(--u-muted);font-size:1.19cqw}
+#panel .uq-jump{color:var(--u-gold);font:600 1.22cqw/1.42 var(--u-face);padding:.32cqw .4cqw;background:none;border:0;box-shadow:none}
+.uq-scroll,.uq-choices{min-height:0;flex:auto;overflow:auto;overscroll-behavior:contain}
+#panel .uq-inspect small{display:block;color:var(--u-muted);font:1.19cqw/1.5 var(--u-face);margin:0}
+#panel .uq-risk{color:var(--u-bad)}
+.uq-reward{padding:1.3cqw 0 .36cqw;font:700 2.62cqw/1.3 var(--u-title);overflow-wrap:anywhere}
+#panel .uq-reward>b{font:inherit}
+.uq-desc{color:var(--u-ink);font:1.37cqw/1.62 var(--u-face);padding:1.14cqw 0 0}
+#panel .uq-desc .scoreBadge{background:none;box-shadow:none;border:0;margin:0;padding:0}
+#panel .uq-desc small{margin-top:.45cqw}
+.uq-send{min-height:min-content;gap:.72cqw;flex:none;padding:.65cqw 0 0}
+#panel .uq-send button{width:100%;margin:1.55cqw 0 0}
+#panel .uq-send .warnBox{color:#ffc069;font:700 1.54cqw/1.4 var(--u-title);border:0;background:none;margin:0;padding:.38cqw 0;overflow-wrap:anywhere}
+#panel .uq-send .warnBox:before{content:"!";display:inline-block;border:1px solid currentColor;border-radius:50%;font:bold 1.18cqw/1.32 Georgia;width:1.58cqw;text-align:center;margin-right:.6cqw;vertical-align:.16cqw}
+.uq-choices{display:flex;flex-direction:column;gap:.48cqw;padding-top:1.06cqw}
+#panel.u2-trade .uq-choices button{flex:none;min-height:3.42cqw}
+#panel .uq-choices button[aria-pressed=true]{color:var(--u-cyan);background:#12242d;border-color:#46777c}
+.uq-receipt{margin:0 .28cqw .76cqw}
+.uq-receipt .uq-title{padding:.22cqw 0 .48cqw;margin-bottom:.28cqw}
+.uq-receipt .uq-title strong{font-size:1.36cqw}
+.uq-receipt .uq-label{font-size:1.14cqw;padding:.24cqw 0}
+#panel .uq-receipt .warnBox{border:0;border-left:.17cqw solid #c54d54;background:#4e1d2938;padding:.4cqw .55cqw;color:var(--u-bad);font:1.08cqw/1.45 var(--u-face)}
+@container (aspect-ratio>1.85){
+ .uq-inspect{padding:.52cqw 0}
+ .uq-reward{padding:.7cqw 0 .32cqw;font-size:2.42cqw}
+ #panel .uq-lower .ue-piece{height:63%}
+ #panel .uq-lower .ue-piece:after{top:-.66cqw;border-width:.53cqw;left:calc(50% - .53cqw)}
+ .uq-send{padding:.24cqw 0 0;gap:.28cqw}
+ #panel .uq-send button{margin:.62cqw 0 0}
+ #panel .uq-send .warnBox{padding:0}
+ .uq-desc{padding-top:.47cqw}
+}

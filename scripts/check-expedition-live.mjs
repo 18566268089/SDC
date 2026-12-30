@@ -49,17 +49,19 @@ for(const touch of [false,true])await isolated(async page=>{
  });
  await start();
  await page.waitForFunction(()=>exSearchState===window.box&&box.items[0].progress>0,undefined,{timeout:3000});
+ await live(false);
+ await click('#exScanBag');
  await live(true);
  const bounds=await page.evaluate(()=>{
   const scan=el('exScan'),game=el('game').getBoundingClientRect();
   const r=scan.getBoundingClientRect();
-  ensure(!modal&&r.width&&r.left>=game.left+game.width*.4,'live view missing');
+  ensure(!modal&&r.width&&r.left>=game.left-1&&r.right<=game.left+game.width*.6,'live view missing or covering combat');
   const tiles=[...scan.querySelectorAll('.exScanTile.unknown')];
   ensure(tiles.length===3&&box.items.every(o=>!scan.innerHTML.includes(o.name)),'revealed names too early');
   ensure(tiles[0].classList.contains('active')&&el('exScanAll').disabled,'search cursor or transfer state');
   const grids=['exScanGrid','exScanSafeGrid','exScanBagGrid'].map(id=>el(id).getBoundingClientRect());
   const [chest,insured,pack]=grids;
-  ensure(insured.top>=chest.bottom-1&&pack.left>=Math.max(chest.right,insured.right)-1,'inventory grid overlap');
+  ensure((insured.top>=chest.bottom-1||insured.left>=chest.right-1)&&pack.left>=Math.max(chest.right,insured.right)-1,'inventory grid overlap');
   ensure(el('exScanSafeGrid').querySelectorAll('.cell').length===6&&el('exScanBagGrid').querySelectorAll('.cell').length===48,'wrong capacity');
   for(const g of grids)ensure(g.left>=r.left-1&&g.right<=r.right+1&&g.top>=r.top-1&&g.bottom<=r.bottom+1,'clipped grid');
   const [small,large,last]=tiles.map(o=>o.getBoundingClientRect()).sort((a,b)=>a.top-b.top);
@@ -115,7 +117,7 @@ for(const touch of [false,true])await isolated(async page=>{
  await live(false);
  if(touch)await click('#exScanClose');else await page.keyboard.press('Escape');
  await page.evaluate(()=>{ensure(!exSearchState&&!modal,'did not close');updateRadar()});
- await start();await live(true);
+ await start();await live(false);
  if(touch)await click('#exScanAll');else await page.keyboard.press('t');
  assert.deepEqual(await page.evaluate(()=>[!!modal,!!exSearchState,box.items.length,p.bag.map(o=>o.key).sort()]),[false,false,0,['leaf','mail','ore']]);
  await page.evaluate(()=>{
@@ -126,9 +128,10 @@ for(const touch of [false,true])await isolated(async page=>{
    items:[Object.assign(loot('leaf'),{gx:0,gy:0})]},{fixed:true,purpose:'production'});
   chests.push(box);openBox(box);exSearchTick(31)
  });
- await live(true);
- await click('#exScanAll');await live(true);
+ await live(false);
+ await click('#exScanAll');await live(false);
  assert.deepEqual(await page.evaluate(()=>[box.items.length,p.bag.length,box.items[0].key]),[1,88,'leaf']);
+ await toggle();await live(true);
  await click('#exScanPages [data-cmd=bagNext]');
  assert.equal(await page.locator('#exScanBagGrid .tile').count(),40);
  await drag('#exScanBagGrid .tile:first-of-type',page.locator('#exScanSafeGrid .cell').first());

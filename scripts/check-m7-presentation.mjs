@@ -117,16 +117,21 @@ for(const touch of [false,true]){
     m7.take(m7.start({seed:fresh?6004:10744,fresh}));
     const r=m7.finish(),before=JSON.stringify(exProfile);
     check(!!emberShow===fresh&&modal==='summary'&&!exRetry,'wrong automatic show');
-    const w=Object.keys(weaponFamilies)[0];
-    const report=exSummaryHTML({...r,promotion:true,unlocked:[w]});
-    check(report.includes('新世界阶已解锁')&&report.includes('解锁 '+weaponFamilies[w].name)&&
-     report.includes('烬月之心')&&el('weaponUnlock').hidden,'promotion or weapon conflict');
     pendingStoryQueue=['S3B','S4'];
     if(fresh){
      window.dispatchEvent(new Event('blur'));
      leavePanel();
      check(!emberShow&&modal==='summary'&&pendingStoryQueue.length===2,'lost report after blur')
     }
+    // U2-I exposes unlocks in the stats tab. Navigate the real receipt first
+    // and render a separate copy for the simulated progression flags.
+    const card=el('panel'),w=Object.keys(weaponFamilies)[0];
+    card.querySelector('[data-do="ur-stats"]').click();
+    check(card.querySelector('[data-do="ur-stats"][aria-pressed="true"]')&&
+     card.querySelector('.ur-side').innerText.includes('烬月之心')&&!emberShow,'lost heart on stats tab');
+    const report=U2Report.report({...r,promotion:true,unlocked:[w]});
+    check(report.includes('新世界阶已解锁')&&report.includes('已解锁 '+weaponFamilies[w].name)&&
+     report.includes('烬月之心')&&el('weaponUnlock').hidden,'promotion or weapon conflict');
     check(JSON.stringify(exProfile)===before,'queue changed settlement');
     leavePanel();
     for(const code of ['S3B','S4']){

@@ -1,16 +1,15 @@
 // M7.5 H16–18 / H20. Chromium contexts use only the synthetic origin in
 // economy-fixture. The original saves never leave memory or the test browser.
-import {baseline as source,m7Test,referenceSamples} from './m7-fixture.mjs';
+import {baseBuild,baseline as source,m7Test,referenceSamples} from './m7-fixture.mjs';
 import {execFileSync} from 'node:child_process';
 import {mkdirSync,writeFileSync} from 'node:fs';
-import {resolve,basename} from 'node:path';
+import {resolve} from 'node:path';
 import assert from 'node:assert/strict';
-const trees={'SDC-pages':'integrated','SDC-M7-beta':'beta','SDC-M7-3510':'beta3510'};
-const label=trees[basename(process.cwd())];
-assert(label,'unknown checkout');
-const baseline=label==='beta3510'?'eb09e7a':source;
+// A clean beta checkout can have any directory name. M6 is a separate build.
+const label=process.argv.includes('--m6')?'integrated':'local-from-'+baseBuild;
+const baseline=source;
 const head=execFileSync('git',['rev-parse','--short','HEAD'],{encoding:'utf8'}).trim();
-const folder=resolve('../docs/reviews/C3-M7/part3/rollback');
+const folder=resolve('../docs/reviews/C3-M7/part3/return/rollback');
 const evidence={baseline,head,label,isolated:true};
 function record(){
  if(process.argv.includes('--report')){
@@ -54,7 +53,7 @@ try{
   assert.equal(JSON.parse(raw.sold).version,31);
   // Place the old sold file in a fresh fixture slot and force backup denial.
   await page.evaluate(source=>{
-   check(typeof exHeartPlay==='undefined'&&SAVE_VERSION===31,'3508 client required');
+   check(typeof exHeartPlay==='undefined'&&SAVE_VERSION===31,'pre-M7 v31 client required');
    readyToSave=false;
    localStorage.setItem(SAVE_KEY,source);
    localStorage.setItem(GM_SAVE_KEY,'gm-sentinel');

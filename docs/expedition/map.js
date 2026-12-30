@@ -517,18 +517,6 @@ function exMapRetreatHint(){
  const held=[...p.bag,...safe.items].some(o=>o.kind==='return');
  return (held?'已带回城卷轴，本局禁用':'禁用回城卷轴')+' · 不可原路返回'
 }
-function exMapGateBody(m,wt,d,seals,diff,cov){
- const scale=m.version===2?exCfg('map').layout.label:exCfg('map').sizes[m.size].name;
- const picker=m.version===3?exCfg('map').world.names[m.form]+' · 选图与入口 ›':'选图与入口 ›';
- const entry=exMapSector(m.entries[m.entryIndex].z),hint=exMapTrackHint(m);
- return '<div class="mBody"><div class="waxRow">'+seals+'</div><div class="mHint" style="color:'+wt.color+'">'+wt.name+' · 掉率 ×'+wt.luck+'</div>'+
-  '<div class="diffRow">'+diff+'</div>'+cov+
-  '<div class="mHint" style="color:'+(modeChoice?'#ffbe8c':'#98ebd0')+'">'+exMapRetreatHint()+'</div>'+
-  (m6Active()&&!exProfile.goldIntroSeen?'<div class="mHint">'+m6Config().intro+'</div>':'')+
-  button(scale+' · '+entry+'　'+picker,'exmap-open')+(hint?'<div class="mHint">◇ '+hint+'</div>':'')+exCargoGate(m)+
-  (M5_ENABLED&&Econ.active?exPriestEstimate():'')+'</div>'+
-  button('⚔ 出征 '+wt.short+' · '+d.name,'depart',true)
-}
 function exMapSketch(m,interactive=false){
  if(m.version===3)return exLandSketch(m,interactive);
  if(m.version===2)return exTrialSketch(m);
@@ -589,37 +577,6 @@ function exMapChange(opts,offer){
   if(!result.committed){exProfile.map=prev;exMapCache=cache}
   toast(result.error,2.5)
  }
-}
-function exMapBriefing(m){
- if(exMapReview)return exMapReview;
- const interactive=home&&exMapPanel&&modal==='gate'&&m6ServiceEnabled('intel')&&campGold()>=m6ServiceConfig().intelGold;
- const cfg=exCfg('map'),tracking=exMapTrack();
- const item=(action,title,on)=>'<button type="button" data-do="exmap-'+action+'" aria-pressed="'+on+'">'+title+'</button>';
- const river=m.version===2;
- const chips=Object.entries(cfg.sizes).map(([id,v])=>item('size-'+id,v.name+' · '+(v.zones[0]===v.zones[1]?v.zones[0]:v.zones.join('–'))+' 区',!river&&!m.sample&&m.size===id)).join('');
- const targets=expedition.zones.map((row,z)=>item('prefer-'+z,row[0]+(tracking?.eligible&&z===tracking.z?' ◇':''),m.prefer===z&&!m.sample)).join('');
- const entry=m.entries.map((q,i)=>{
-  const info=exMapIntelligence(m,q.z);
-  return item('entry-'+i,(i+1)+' · '+exMapSector(q.z)+'<br>物资'+info.loot+' · 守备'+info.risk,m.entryIndex===i)
- }).join('');
- const play=m.version===3?cfg.world.names[m.form]+' · ':river?'河流分岸 · ':m.sample?'样图 · ':cfg.sizes[m.size].name+' · ';
- return campNav()+'<div class="sub">九境远征　 / 　'+modes[modeChoice].name+' · '+worldTiers[worldTierChoice].short+'</div><h2>规划远征</h2>'+
-  '<div class="expeditionPlan'+(m6Active()&&m.version===3?' m6MapPlan':'')+'" style="display:grid;grid-template-columns:2fr 1fr;gap:1cqw">'+
-   '<div class="mBody" style="background:#100e19;border:1px solid #59444a">'+
-    '<div class="mHint">'+play+m.zones.length+' 区 · '+m.bosses.length+' 位首领　<span style="color:#ffd782">● 候选入口</span>　◆ 固定出口</div>'+
-    exMapSketch(m,interactive)+'<div class="diffRow">'+entry+'</div>'+(m6Active()?exIntelControls(m):'')+
-   '</div>'+
-   '<div class="mBody"><div class="diffRow">'+chips+'</div>'+
-    (cfg.layout?.enabled?'<div class="diffRow trialToggle">'+item('river','固定样图 · '+cfg.layout.label+(river?'　✓':'　›'),river)+'</div>':'')+
-    (river?'<div class="mHint">'+cfg.layout.trialDescription+'</div><div class="mHint">已选独立样图 · 点上方规模切回随机地图</div>':
-    '<div class="mHint" style="color:#ffd782">指定一个地区 · 仅保证入图</div><div class="mCovGrid">'+item('prefer-any','自由探索',m.prefer===-1&&!m.sample)+targets+'</div>')+
-    (m.version===1&&cfg.world?.enabled?'<div class="mHint">保留旧简报 · 点击上方规模启用随机地形</div>':m6Active()&&m.version===3?exIntelTip(m):exIntelControls(m))+
-   (tracking?'<div class="mHint">◇ '+exMapTrackHint(m)+'</div>':m.version===3?'':'<div class="mHint">富集提高资源潜力，危险由守备单独表示。</div>')+
-    '<div class="mHint" style="color:#f1c995">'+exMapCrowns()+'</div>'+
-    '<div class="mHint" style="color:#ffbe8c">'+exMapRetreatHint()+'</div>'+
-    (M5_ENABLED&&Econ.active?exPriestEstimate():'')+
-    exCargoGate(m)+
-   '</div></div>'+button('返回圣坛','exmap-close')+button('从 '+exMapSector(m.entries[m.entryIndex].z)+' 出发','depart',true)
 }
 function exMapCommand(raw){
  if(!home||!exEnabled()||modal!=='gate')return false;
