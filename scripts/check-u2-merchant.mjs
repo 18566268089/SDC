@@ -85,7 +85,7 @@ for(const touch of [false,true])await economyTest(async page=>{
  await page.keyboard.press('f');assert.equal(await page.evaluate(()=>campGold()),gold-92340);
  await press('expand');await page.keyboard.press('Escape');
  assert.equal(await page.evaluate(()=>BH),6);
- await press('expand');await press('ue-confirm');assert.equal(await page.evaluate(()=>BH),7);
+ await press('expand');await press('#panel [data-expand=commit]');assert.equal(await page.evaluate(()=>BH),7);
  await page.keyboard.press('Tab');
  await page.evaluate(()=>check(bagCursor.area==='bag'&&p.bag.includes(selected),'switched bag'));
  await page.keyboard.press('ArrowLeft');assert.equal(await find('purchase').count(),0);

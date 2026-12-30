@@ -398,15 +398,6 @@ html[data-channel=beta] #game:has(#veil:not([hidden]) #panel.atlas)::before{left
 #panel.cargo .inspector>canvas:not(#tryOn){max-height:4.2cqw;object-fit:contain;flex-shrink:0}
 .gearRack .gearEntry{padding:.22cqw .42cqw!important}
 .gearRack .attr{padding:.2cqw 0!important;line-height:1.45!important}
-.recipeSlot{background:#15111f;border:1px solid #57444c;padding:.42cqw .55cqw;margin-bottom:.38cqw;text-align:left}
-.recipeSlot.ok{border-color:#68b39e;background:#132425}
-.recipeSlot header{display:flex;justify-content:space-between;align-items:center;font-size:.92cqw;margin-bottom:.25cqw;gap:.35cqw}
-.recipeSlot header b{font-weight:bold}
-.recipeSlot header small{color:#a99db5;font-size:.82cqw}
-.recipeSlot .slotPicks{display:flex;flex-wrap:wrap;gap:.3cqw}
-.recipeSlot .slotPicks button{display:flex;align-items:center;gap:.3cqw;padding:.22cqw .48cqw;background:#221b2d;border:1px solid #6b5664;color:#e6d6c8;font-size:.84cqw}
-.recipeSlot .slotPicks button.on{border-color:#78e4c5;background:#193e3a;color:#e6fff6}
-.recipeSlot .slotPicks canvas{width:1.45cqw;height:1.45cqw}
 .bagScroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;justify-content:center;align-items:flex-start;padding:.2cqw 0;scrollbar-width:thin;scrollbar-color:#956442 #0e0b16}
 #gmBadge{position:absolute;top:.45cqw;left:50%;transform:translateX(-50%);z-index:26;padding:.22cqw .85cqw;background:linear-gradient(90deg,#3a1120ee,#521828ee);border:1px solid #ff6b7d;color:#ffe6b8;font:bold .96cqw SimSun,serif;letter-spacing:.08cqw;cursor:pointer;box-shadow:0 0 1cqw #ff385066;pointer-events:auto}
 .gmPracticeEntry{display:flex;gap:.65em;align-items:center;flex-wrap:wrap}
@@ -1403,6 +1394,7 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
 <link rel="stylesheet" href="./u2-haven.css?v=3521">
 <link rel="stylesheet" href="./u2-omens.css?v=3521">
 <link rel="stylesheet" href="./u2-strongbox.css?v=3521">
+<link rel="stylesheet" href="./u2-expand.css?v=3521">
 </head>
 <body>
 <main id="game" aria-label="烬月城 守夜人">
@@ -1838,6 +1830,7 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
 <script src="./u2-haven.js?v=3521"></script>
 <script src="./u2-omens.js?v=3521"></script>
 <script src="./u2-strongbox.js?v=3521"></script>
+<script src="./u2-expand.js?v=3521"></script>
 <script>
 'use strict';
 if(!window.sdcPlatform||window.sdcPlatform.channel!==document.documentElement.dataset.channel){
@@ -1852,7 +1845,7 @@ const missingUI=typeof U2UI==='undefined'||typeof U2Bag==='undefined'||typeof U2
  typeof U2Gate==='undefined'||typeof U2Orders==='undefined'||typeof U2Hud==='undefined'||typeof U2Search==='undefined'||typeof U2Field==='undefined'||
  typeof U2Dock==='undefined'||typeof U2Report==='undefined'||typeof U2Challenge==='undefined'||
  typeof U2Pause==='undefined'||typeof U2Layout==='undefined'||typeof U2System==='undefined'||typeof U2Failures==='undefined'||typeof U2Haven==='undefined'||
- typeof U2Strongbox==='undefined'||typeof U2Omens==='undefined'||typeof U2Bestiary==='undefined'||typeof U2Specimens==='undefined';
+ typeof U2Expand==='undefined'||typeof U2Strongbox==='undefined'||typeof U2Omens==='undefined'||typeof U2Bestiary==='undefined'||typeof U2Specimens==='undefined';
 if(missingUI||typeof Econ==='undefined'||typeof Econ.mercy!=='function'||Econ.enabled!==(window.sdcPlatform.channel==='beta')||
  window.sdcPlatform.economyVersion!==Number(Econ.enabled)||!window.__SDC_DATA__?.expedition?.expedition_rules||
  (Econ.enabled&&(!Econ.validate(window.__SDC_DATA__)||typeof ecoModeFor!=='function'||typeof economyTrade!=='function'))||
@@ -19443,9 +19436,8 @@ function shopCommand(cmd){
   ok('神秘游商 · 鸦羽已现身西街暗角');return
  }
  if(cmd==='expand'){
-  let cost=Econ.gold(market.expansion[BH-6]||0);
-  if(!cost||!spend(cost))return;
-  BH++;sound('trade');saveSoon();status('行囊已扩容至 '+BW*BH+' 格')
+  if(!payGoldExpansion('bag'))return;
+  status('行囊已扩容至 '+BW*BH+' 格')
  }else if(cmd==='purchase'){
   let row=stock[shopIndex],c=row?shopPrice(row.cost,row.o):0;
   if(!row||row.sold||c>campGold())return;
@@ -19604,10 +19596,10 @@ function vaultCommand(cmd){
  }
  if(cmd==='goSalvage'){smithTab='salvage';bulkSalvageMode=bulkSalvageList('blue').length?'blue':'purple';panel('smith');return}
  if(cmd==='goInsure'){panel('insure',modal);sound('pack');return}
- let cost=Econ.gold(vaultRules.prices[vault.level]||0),o=selected,bank=vault.items.includes(o),ok=false;
+ let o=selected,bank=vault.items.includes(o),ok=false;
  if(cmd==='upgradeVault'){
-  if(!cost||!spend(cost))return;
-  vault.level++;sound('trade');status('仓库已扩容至 '+VW*vaultRows()+' 格')
+  if(goldExpansionCost('vault'))openExpandContract('vault','vault');
+  return
  }else if(cmd==='openExpandVault'&&vault.level>=vaultRules.prices.length&&vault.level<VAULT_MAX_LEVEL){
   openExpandContract('vault','vault');return
  }else if(cmd==='depositAll'){
@@ -20853,72 +20845,17 @@ function ensureExpandReq(kind){
  let fi=0;
  return {spec:{...spec,gold:Econ.gold(spec.gold)},curLv,slots:spec.slots.map(s=>({grade:s.grade,fixed:s.fixed,key:s.fixed?stored.keys[fi++]:''}))}
 }
-function openExpandContract(kind,backModal){
- if(!home)return;
- const req=ensureExpandReq(kind);if(!req)return;
- expandModal={kind,back:backModal,picks:req.slots.map(()=>0)};
- panel('expand')
+function goldExpansionCost(kind){
+ return Econ.gold((kind==='vault'?vaultRules.prices[vault.level]:market.expansion[BH-6])||0)
 }
-function renderExpandContract(note=''){
- if(!expandModal||!home){panel('vault');return}
- const {kind,back}=expandModal,isVault=kind==='vault';
- const req=ensureExpandReq(kind);
- if(!req){panel(back||'vault');return}
- const {spec,curLv,slots:rSlots}=req,allPool=curioPoolAll();
- if(expandModal.picks.length!==rSlots.length)expandModal.picks=rSlots.map(()=>0);
- const usedIds=new Set(),usedKeys=new Set();
- expandModal.picks=expandModal.picks.map((id,idx)=>{
-  if(!id||usedIds.has(id))return 0;
-  const s=rSlots[idx],m=allPool.find(x=>x.o.id===id&&x.o.grade===s.grade&&(s.fixed?x.o.key===s.key:true));
-  if(!m||usedKeys.has(m.o.key))return 0;
-  usedIds.add(id);usedKeys.add(m.o.key);return id
- });
- const chosen=expandModal.picks.map(id=>allPool.find(x=>x.o.id===id)).filter(Boolean);
- const relicCounts=new Map();
- for(let o of [...p.bag,...vault.items])if(o.kind==='relic')relicCounts.set(o.key,(relicCounts.get(o.key)||0)+1);
- const roadMap=Object.entries(isVault?vaultRelicReqs:bagRelicReqs).map(([lvStr,sp])=>{
-  const lv=Number(lvStr),done=curLv>lv,now=curLv===lv;
-  const capText=isVault?(VW*(vaultRules.rows+vaultRules.addRows*(lv+1)))+' 格':(BW*(lv+1))+' 格';
-  const reqDesc=sp.slots.map(s=>(s.fixed?'指定':'任意')+(s.grade===4?'红':'金')).join(' + ');
-  return '<div class="recipeSlot'+(done?' ok':'')+'" style="'+(now?'border-color:#ffcf70;background:#261d2b':'')+'">'+
-   '<header><b>'+(done?'✓ ':now?'▶ ':'◇ ')+(isVault?'Lv.'+(lv+1)+' · ':'')+capText+'</b><small>'+Econ.format(Econ.gold(sp.gold))+' 金</small></header>'+
-   '<small style="color:#c8b8c0">'+reqDesc+'（互不重复）</small></div>'
- }).join('');
- const slotCards=rSlots.map((s,idx)=>{
-  const col=tiers[s.grade][1],pickedId=expandModal.picks[idx];
-  const otherKeys=new Set();
-  expandModal.picks.forEach((id,j)=>{if(j!==idx&&id){const m=allPool.find(x=>x.o.id===id);if(m)otherKeys.add(m.o.key)}});
-  const fixedKeys=new Set(rSlots.filter((q,j)=>j!==idx&&q.fixed).map(q=>q.key));
-  const copies=allPool.filter(({o})=>o.grade===s.grade&&(s.fixed?o.key===s.key:!otherKeys.has(o.key)&&!fixedKeys.has(o.key)))
-   .sort((a,b)=>Number(discoveredRelics.includes(b.o.key))-Number(discoveredRelics.includes(a.o.key)));
-  const title=s.fixed?tiers[s.grade][0]+' · '+catalog[s.key][1]:'任意不同'+tiers[s.grade][0]+'藏品';
-  const orig=s.fixed?(originText(s.key)||'全境通用'):'不可与其他槽位重复';
-  const picksHTML=copies.length?copies.map(({o,where})=>{
-   const on=pickedId===o.id,only=relicCounts.get(o.key)===1&&!discoveredRelics.includes(o.key);
-   return '<button data-expand="pick-'+idx+'-'+o.id+'" class="'+(on?'on':'')+'"><span data-sprite="'+o.key+'"></span>'+(on?'✓ ':'')+(s.fixed?(where==='vault'?'仓库':'行囊'):o.name+'·'+(where==='vault'?'仓':'包'))+(only?' ⚠未陈列':'')+'</button>'
-  }).join(''):'<small style="color:#a99098">暂无可用的未锁定藏品（'+orig+'）</small>';
-  return '<div class="recipeSlot'+(pickedId?' ok':'')+'"><header><b style="color:'+col+'">'+title+'</b><small>'+orig+' · '+(pickedId?'✓ 已选':'待选')+'</small></header><div class="slotPicks">'+picksHTML+'</div></div>'
- }).join('');
- const missing=rSlots.length-chosen.length,goldShort=campGold()<spec.gold;
- const reason=goldShort?'金币不足（需 '+Econ.format(spec.gold)+' 金）':missing>0?'还需选择 '+missing+' 件藏品':'';
- const warnKeys=undisplayedLastRelics(chosen.map(m=>m.o));
- const warnHTML=warnKeys.length?'<div class="warnBox">⚠ 包含未陈列的最后一件藏品：'+warnKeys.map(k=>catalog[k][1]).join('、')+'（建议先去珍藏馆陈列）</div>':'';
- const curCap=isVault?VW*vaultRows():BW*BH,nextCap=isVault?VW*(vaultRows()+vaultRules.addRows):BW*(BH+1);
- const pane=el('panel');
- pane.className='panel cargo workshop';
- pane.innerHTML='<button class="close" data-expand="back">×</button>'+campNav()+
-  '<div class="cargoHead"><h2>'+(isVault?'仓库藏品终局扩充':'背包高难藏品扩充')+'</h2><span class="where">'+curCap+' 格 → '+nextCap+' 格　·　指定藏品按存档固定</span>'+purseHTML()+'</div>'+
-  '<div class="cols">'+
-   '<div class="col"><div class="colTitle">扩充阶梯一览<small>'+(isVault?'Lv.5 → Lv.10（最高 208 格）':'8×8 → 8×11（最高 88 格）')+'</small></div><div class="workList">'+roadMap+'</div></div>'+
-   '<div class="col"><div class="colTitle">选择本阶所需藏品<small>已选 '+chosen.length+' / '+rSlots.length+' · 跨行囊与仓库</small></div><div class="workList">'+slotCards+'</div><div class="ops"><button class="btn" data-expand="autofill">一键匹配库存藏品</button></div></div>'+
-   '<div class="col"><div class="colTitle">扩充契约预览<small>附加金币 '+Econ.format(spec.gold)+' 金</small></div>'+
-    '<div class="inspector"><span data-sprite="'+(isVault?'crown':'compass')+'"></span><b style="color:#ffda8e">'+(isVault?'营地仓库 Lv.'+(curLv+1):'随身行囊 '+BW+' × '+(BH+1))+'</b>'+
-    '<div class="caption">'+curCap+' 格 → '+nextCap+' 格（+'+(nextCap-curCap)+' 格）</div><div class="filigree"></div>'+
-    '<div class="curioNeed"><b>本阶契约条件：</b><br>· 金币 '+Econ.format(campGold())+' / '+Econ.format(spec.gold)+' 金<br>'+rSlots.map((s,idx)=>'· <span style="color:'+tiers[s.grade][1]+'">'+(expandModal.picks[idx]?'✓ ':'◇ ')+(s.fixed?'指定 '+catalog[s.key][1]:'任意不同'+tiers[s.grade][0]+'藏品')+'</span>').join('<br>')+'</div>'+warnHTML+'</div>'+
-    '<div class="ops"><button class="btn" data-expand="back">返回</button><button class="btn primary" data-expand="commit" '+(reason?'disabled':'')+'>'+(reason||'确认扩充')+'</button></div></div>'+
-  '</div>'+
-  '<div class="statusLine"><span id="feedback">'+(note||'所有槽位藏品必须互不重复，交出后永久扩展容量。')+'</span><span class="quiet">Esc 返回</span></div>';
- fillArt(pane);hud()
+function payGoldExpansion(kind){
+ const cost=goldExpansionCost(kind);
+ if(!home||!cost||!spend(cost))return false;
+ if(kind==='vault')vault.level++;else BH++;
+ sound('trade');saveSoon();return true
+}
+function openExpandContract(kind,backModal){
+ U2Expand.open(kind,backModal)
 }
 function executeExpandContract(){
  if(!expandModal||!home)return false;
@@ -20936,35 +20873,14 @@ function executeExpandContract(){
  for(const m of chosen)removeItem(m.where==='vault'?vault.items:p.bag,m.o);
  if(isVault){vault.level++;vault.req=null}
  else{BH++;bagReq=null}
- expandModal=null;sound('rank');sound('trade');saveGame();
+ sound('rank');sound('trade');saveGame();
  panel(back||(isVault?'vault':'merchant'));
  status(isVault?'✦ 仓库已藏品扩充至 '+VW*vaultRows()+' 格（Lv.'+vault.level+'）':'✦ 随身行囊已藏品扩充至 '+BW*BH+' 格（'+BW+'×'+BH+'）');
  return true
 }
 el('panel').addEventListener('click',e=>{
- let b=e.target.closest('[data-expand]');if(!b||b.disabled||modal!=='expand'||!home||!expandModal)return;
- let parts=b.dataset.expand.split('-'),act=parts[0];
- if(act==='back'){const bk=expandModal.back||'vault';expandModal=null;panel(bk);return}
- if(act==='commit'){executeExpandContract();return}
- if(act==='autofill'){
-  const req=ensureExpandReq(expandModal.kind),allPool=curioPoolAll();
-  if(!req)return;
-  const usedIds=new Set(),usedKeys=new Set();
-  const fixedKeys=new Set(req.slots.filter(s=>s.fixed).map(s=>s.key));
-  expandModal.picks=req.slots.map(s=>{
-   const cand=allPool.filter(({o})=>o.grade===s.grade&&!usedIds.has(o.id)&&!usedKeys.has(o.key)&&(s.fixed?o.key===s.key:!fixedKeys.has(o.key)))
-    .sort((a,b)=>Number(discoveredRelics.includes(b.o.key))-Number(discoveredRelics.includes(a.o.key)))[0];
-   if(cand){usedIds.add(cand.o.id);usedKeys.add(cand.o.key);return cand.o.id}
-   return 0
-  });
-  sound('pack');renderExpandContract('已自动匹配库存中可用的藏品（优先选择已陈列藏品）');return
- }
- if(act==='pick'){
-  let idx=Number(parts[1]),id=Number(parts[2]);
-  expandModal.picks[idx]=expandModal.picks[idx]===id?0:id;
-  let offsets=[...document.querySelectorAll('.workList')].map(v=>v.scrollTop);
-  renderExpandContract();document.querySelectorAll('.workList').forEach((v,i)=>v.scrollTop=offsets[i]||0)
- }
+ const b=e.target.closest('[data-expand]');
+ if(b&&!b.disabled&&modal==='expand')U2Expand.command(b.dataset.expand)
 });
 function curioRefreshCost(){
  const idx=curioRefreshes-(relicMilestones().curator?1:0);
@@ -22022,6 +21938,7 @@ function panel(k,entry){
  if(exSearchState)exScanHide();
  window.U2Camp?.beforePanel(k);
  U2Study.before(k);U2Bag.beforePanel(k);U2Forge.before(k);U2Trade.before(k);
+ if(modal==='expand'&&k!=='expand')expandModal=null;
  modal=k;resetInput();el('tip').hidden=true;el('veil').hidden=false;syncMusicState();
  let html='',close=true;
  cancelDrag();batch=null;selected=null;selectedDrop=null;confirmDropId=0;message='';errorMsg=false;lastPick=0;
@@ -22041,7 +21958,7 @@ function panel(k,entry){
  if(k==='archive'||k==='gallery'){U2Codex.render(entry);return}
  if(k==='bestiary'){U2Bestiary.render();return}
  if(k==='antiquary'){renderAntiquary();return}
- if(k==='expand'){renderExpandContract();return}
+ if(k==='expand'){U2Expand.show();return}
  if(k==='gm'){renderGM();return}
  if(k==='exDock'){close=false;html=U2Dock.html()}
  else if(k==='summary'&&lastRunSummary?.ex){close=false;html=U2Report.report(lastRunSummary)}
@@ -22529,7 +22446,7 @@ document.addEventListener('keydown',e=>{
   e.preventDefault();panel('gm');return
  }
  if(e.ctrlKey||e.metaKey||e.altKey)return;
- if(U2Strongbox.key(e)||U2Omens.key(e)||U2Haven.key(e)||U2Pause.key(e)||U2Challenge.key(e)||U2Report.key(e)||U2Dock.key(e)||U2Gate.key(e)||U2Field.key(e)||U2Codex.key(e)||U2Trade.key(e)||U2Forge.key(e)||U2Study.key(e)){e.preventDefault();return}
+ if(U2Expand.key(e)||U2Strongbox.key(e)||U2Omens.key(e)||U2Haven.key(e)||U2Pause.key(e)||U2Challenge.key(e)||U2Report.key(e)||U2Dock.key(e)||U2Gate.key(e)||U2Field.key(e)||U2Codex.key(e)||U2Trade.key(e)||U2Forge.key(e)||U2Study.key(e)){e.preventDefault();return}
  if(['tree','master','arsenal','bless','respec'].includes(modal)){
   if(e.code==='Escape')closeGrowthPanel();
   return
@@ -24738,7 +24655,7 @@ function pollGamepad(now){
    if(dKey!==gpState.dirKey){gpState.dirKey=dKey;gpState.dirNextAt=now+260;fireDir=true}
    else if(now>=gpState.dirNextAt){gpState.dirNextAt=now+(isBag()?110:145);fireDir=true}
   }else gpState.dirKey='';
-  if(U2Strongbox.pad(just,fireDir,dx,dy)||U2Bestiary.pad(just,fireDir,dx,dy)||U2Omens.pad(just,fireDir,dx,dy)||U2Haven.pad(just,fireDir,dx,dy)||U2System.pad(just,fireDir,dx,dy)||U2Layout.pad(just,fireDir,dx,dy)||U2Pause.pad(just,fireDir,dx,dy)||U2Challenge.pad(just,fireDir,dx,dy)||U2Report.pad(just,fireDir,dx,dy)||U2Dock.pad(just,fireDir,dx,dy)||U2Gate.pad(just,fireDir,dx,dy)||U2Field.pad(just,fireDir,dx,dy)||U2Trade.pad(just,fireDir,dx,dy)||U2Forge.pad(just,fireDir,dx,dy)||U2Study.pad(just,fireDir,dx,dy)||U2Bag.active()&&U2Bag.pad(g,just,fireDir,dx,dy,now)){
+  if(U2Expand.pad(just,fireDir,dx,dy)||U2Strongbox.pad(just,fireDir,dx,dy)||U2Bestiary.pad(just,fireDir,dx,dy)||U2Omens.pad(just,fireDir,dx,dy)||U2Haven.pad(just,fireDir,dx,dy)||U2System.pad(just,fireDir,dx,dy)||U2Layout.pad(just,fireDir,dx,dy)||U2Pause.pad(just,fireDir,dx,dy)||U2Challenge.pad(just,fireDir,dx,dy)||U2Report.pad(just,fireDir,dx,dy)||U2Dock.pad(just,fireDir,dx,dy)||U2Gate.pad(just,fireDir,dx,dy)||U2Field.pad(just,fireDir,dx,dy)||U2Trade.pad(just,fireDir,dx,dy)||U2Forge.pad(just,fireDir,dx,dy)||U2Study.pad(just,fireDir,dx,dy)||U2Bag.active()&&U2Bag.pad(g,just,fireDir,dx,dy,now)){
    gpState.prev=cur;return
   }else if(modal==='inventory'&&just(4)&&!bagCursor.carry&&!drag&&!batch){
    openAttributes()

@@ -54,7 +54,11 @@ const U2Trade=(()=>{
    (short?'<div class="ue-short">还差 '+fmt(fee-gold)+' 金</div>':fromVault?'<small>背包 '+fmt(fromBag)+'　仓库 '+fmt(fromVault)+'</small>':'')+'</div>'
  }
  function before(k){
-  if(k===modal)return;
+  if(k===modal||k==='merchant'&&modal==='expand'&&expandModal?.back===k)return;
+  if(k==='expand'&&modal==='merchant'){
+   for(const el of document.querySelectorAll('#panel [data-ue-scroll]'))offsets[el.dataset.ueScroll]=el.scrollTop;
+   return
+  }
   if(modal==='merchant'&&Econ.active)Econ.cancelSale();
   if(!active()&&!['merchant','antiquary','alchemy','raven'].includes(k))return;
   pending=null;offsets={};previous='';toolsMode=false;
@@ -66,6 +70,7 @@ const U2Trade=(()=>{
  function render(v){
   const pane=el('panel'),group=modal+'-'+(v.page||''),prior=document.activeElement;
   const was=pane.contains(prior),last=identify(prior);
+  const restoreTools=toolsMode&&normalBag()&&!!pane.querySelector('[data-expand]');
   if(previous===group)for(const el of pane.querySelectorAll('[data-ue-scroll]'))offsets[el.dataset.ueScroll]=el.scrollTop;
   else offsets={};
   previous=group;
@@ -96,6 +101,7 @@ const U2Trade=(()=>{
   for(const el of pane.querySelectorAll('[data-ue-scroll]'))el.scrollTop=offsets[el.dataset.ueScroll]||0;
   v.mount?.(pane);
   gpClearModalFocus();
+  if(restoreTools){enterTools(pane);return}
   const buttons=U2UI.actions(pane),target=v.focus&&pane.querySelector(v.focus);
   if(target||was||gpState.connected&&(!normalBag()||toolsMode)){
    const b=target||buttons.find(b=>identify(b)===last)||pane.querySelector('.ue-tabs .on')||buttons[0];
