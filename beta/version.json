@@ -1,20 +1,20 @@
 {
   "channel": "beta",
-  "version": "0.35.0-beta.23",
-  "build": 3523,
-  "time": "2026-12-30T03:05:08.930Z",
-  "notes": "重构天赋重置与当局祝福。分开核对天赋点、巅峰点和扣款，逐项查看祝福当前及下阶效果，区分深渊加成。测试版仅本地存档。",
+  "version": "0.35.0-beta.24",
+  "build": 3524,
+  "time": "2026-12-30T04:04:27.240Z",
+  "notes": "重构神话收藏揭晓与进阶武器解锁提示。分开显示本次获得和同名持有，标明武器与图纸去向。保留烬月之心独立演出，测试版仅本地存档。",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "bde952debc97ec478144991d830f378971594fe11783dd5764f64b1b3fee47da",
-      "size": 1340172
+      "sha256": "49ca9235c778c3535694cfaae23cb179a27441fddbf917404e86ecbeffe47e73",
+      "size": 1337242
     },
     {
       "path": "platform.js",
-      "sha256": "3639cdf0be6618f81561533977d28dc243b7192ab988f66b720f8fe8e88f196d",
-      "size": 15482
+      "sha256": "5c541aa0ed7d1cff3739146f25c72997a953d4854d7b342e0a2aadcef012a8b1",
+      "size": 15521
     },
     {
       "path": "cloud.js",
@@ -410,6 +410,21 @@
       "path": "u2-growth.css",
       "sha256": "698f8ff85b416dfe358854aa2cdcc42d7138d4b138151c75868c61311aea34a4",
       "size": 4400
+    },
+    {
+      "path": "u2-finds.js",
+      "sha256": "a1825fa71f47e0a0d92bd64f584ae1347c5c0559f8ef64b8f7c6e0edcdce166f",
+      "size": 5547
+    },
+    {
+      "path": "u2-finds.css",
+      "sha256": "c65b8f1adb0fcf3c3ff12faf0489418fc08d50cda5c68cf60bb82b53c5c12deb",
+      "size": 7044
+    },
+    {
+      "path": "assets/codex/relic-niche.webp",
+      "sha256": "f058aa052f0e3fce18e81de308626d8114ff5c74f09a0dffbad0f04adb77a3cf",
+      "size": 1830
     },
     {
       "path": "assets/gate/expedition.webp",
