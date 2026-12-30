@@ -107,17 +107,18 @@ try{
   moonGain(trip.flags,10,false);check(fx.some(q=>q.moonHeal),'master orb');
   equipForTest('spear');const near=foe(29),mid=foe(54),tip=foe(95);
   labels=[];attack();const curve=[near,mid,tip].map(x=>x.max-x.hp);
-  check(curve.join()==='92,123,166'&&labels.some(l=>l.color==='#bfc4ca')&&tip.vx>mid.vx,'spear curve '+curve);
+  check(curve.join()==='92,123,185'&&labels.some(l=>l.color==='#bfc4ca')&&tip.vx===mid.vx,'spear light curve and even push '+curve);
   tip.baseR=.2;const hp=tip.hp;attack();
-  eq(hp-tip.hp,round(112*1.35*(1-.1*.7)),'30% pierce');
+  eq(hp-tip.hp,round(112*1.5*(1-.1*.7)),'30% pierce');
   equipForTest('spear');let row=[100,89,79,65,58,46].map(d=>foe(d));attack(0,true);
   check(row[1].max-row[1].hp===row[0].max-row[0].hp&&row[2].hp>row[1].hp,'chain sorted and capped');
   equipForTest('spear',120,'B');e=foe(30,PI);
-  setAttack('heavy',0);spin=p.act;playAction(spin,spin.total*.2);
-  check(spin.spin&&e.hp<e.max&&e.vx<0,'spear spin');
+  setAttack('heavy',0);spin=p.act;playAction(spin,spin.hitAt);
+  check(spin.spearPhase==='finish'&&spin.spearH===1&&e.hp<e.max&&!e.vx,'tap, first contact holds target');
   const remaining=e.hp;
   orbs=[{owner:e,x:p.x+10,y:p.y,v:10,a:PI,age:0,r:2}];hitstop=0;step(.01);
   check(orbs.length===0&&e.hp<remaining,'spear projectile reflect');
+  playAction(spin,spin.total);check(e.vx<0,'finisher pushes');
   equipForTest('axe',120,'B');e=foe(34);p.st=100;
   action('heavy',false,idle);const twin=p.act;
   check(twin.twin&&!twin.charging&&p.hp<100&&p.st<100,'axe health/stamina');playAction(twin,twin.total*.4);
@@ -131,7 +132,7 @@ try{
    e=foe(22);const follow=attack();check(follow.follow,'roll follow '+k);
    if(k==='knife')eq(e.knifeMarks,2,'shadow stab');
    if(k==='sabre')eq(moveFor(follow).arc,PI/2,'step cut');
-   if(k==='spear')eq(e.max-e.hp,166,'guaranteed tip')
+   if(k==='spear')eq(e.max-e.hp,round(112*1.5*1.5*1.1),'perfect roll tip')
   }
   Math.random=rand;
   return {marks,refund:12,curve,branchCount:5}
@@ -167,7 +168,8 @@ try{
      series.push([dummy.dummyStats.weapon,speed])
     }else if(k==='spear'){
      click('light');const tip=dummy.dummyStats.weapon;
-     click('distance');click('light');check(dummy.popups.at(-1).col==='#bfc4ca','grey weak text');
+     click('distance');click('light');check(dummy.popups.at(-1).col!=='#bfc4ca','sweep has no inner penalty');
+     click('light');check(dummy.popups.at(-1).col==='#bfc4ca','grey weak uppercut');
      series.push([tip,dummy.dummyStats.weapon-tip])
     }else{
      click('heavy');eq(dummy.target.shred,5,'full dummy smash');
@@ -179,7 +181,7 @@ try{
    if(k==='sword'){eq(hi[0]-lo[0],56,'10 stamina parry');check(hi[1]>lo[1],'sword heavy')}
    if(k==='knife')eq(hi[1]-lo[1],.3,'95% capped crit converts 15% overflow');
    if(k==='sabre'){eq(hi[1]-lo[1],.1,'move to speed');eq(hi[0],round(100*.88*1.02*1.35),'dance damage')}
-   if(k==='spear'){eq(hi[1],lo[1],'no tip bonus inside');eq(hi[0],round(100*1.12*1.35*1.1*(stat('critDmg')+.25)),'tip crit')}
+   if(k==='spear'){eq(hi[1],lo[1],'no tip bonus inside');eq(hi[0],round(100*1.12*1.5*1.1*(stat('critDmg')+.25)),'tip crit')}
    if(k==='axe')eq(hi[0],round(100*1.48*2.66*1.35*1.22),'HP to heavy');
    report[k]=series
   }

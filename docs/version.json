@@ -1,20 +1,20 @@
 {
   "channel": "beta",
-  "version": "0.35.0-beta.33",
-  "build": 3533,
-  "time": "2026-12-30T14:36:29.827Z",
-  "notes": "长剑与太刀重构试玩。长剑新增两层剑势，A 可接决胜直刺，B 以剑气持续压制。太刀重击命中增加 4 点刀意，补满可长按接居合，地形阻挡时保留刀意并退还居合耐力。同步更新动作、音效、资源提示和试武台，修复远征清场后部分存档无法读取的问题。数值为试玩版，测试服仅本地存档。",
+  "version": "0.35.0-beta.34",
+  "build": 3534,
+  "time": "2026-12-30T15:18:38.820Z",
+  "notes": "长枪与弯刀重构。长枪新增快刺、横扫、上挑，贯穿可接横扫，旋枪可长按维持、松手或耐尽终结。弯刀换向激活高层月舞，新增折返斩和血月追斩。同步动作、音效、战斗提示和试武台，修复换图与定身翻滚时的存档问题。",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "f000d3ddf620ca28fe739f7202879d115c90b10c27ba37a6f3c7a3325125c4ea",
-      "size": 1413409
+      "sha256": "f0ced963e1e255879afd8ae0f98aa7c37ee157b85a0abd653ddb61ed340ef4c9",
+      "size": 1476864
     },
     {
       "path": "platform.js",
-      "sha256": "0947577ee1c02e15a1ecce711c95df331bc017c3a8b1e899d439debec94effd7",
-      "size": 16559
+      "sha256": "d97cad1408d34a3a44cc4607e3923e04ffa2911794fddfd4600a9aa0fc2f00ea",
+      "size": 16739
     },
     {
       "path": "cloud.js",
@@ -48,8 +48,8 @@
     },
     {
       "path": "u2-gear.js",
-      "sha256": "aa0a18d1866a471bb4646a1ce4122610c2fa949d3a7d7aeb964ef301dcd5b8d6",
-      "size": 22052
+      "sha256": "2dd58227ca35e8550b1b32cd98cd8c803a8d955199bfb980c57c7dfc5539ca1b",
+      "size": 22326
     },
     {
       "path": "u2-gear.css",
@@ -78,13 +78,13 @@
     },
     {
       "path": "u2-study.js",
-      "sha256": "4f78db62094ca9066de4779436a902b3de1136b59fff2b06b24ca645c502f988",
-      "size": 13535
+      "sha256": "d7a46219b6b273dcca79503ab61b72e4295bac70b9f5112586144c409144c4e7",
+      "size": 16788
     },
     {
       "path": "u2-study.css",
-      "sha256": "f304131f425daef8863f49042dd601ce13d46a2c156fb8cebb8a73b55018d5c3",
-      "size": 8879
+      "sha256": "e77cb14565463fdcf11aea7ea02923615eb33f0bac693e9e03a77c11360a58eb",
+      "size": 9438
     },
     {
       "path": "u2-stars.js",
@@ -228,13 +228,13 @@
     },
     {
       "path": "u2-hud.js",
-      "sha256": "98f582d3205ad209da3010650d46c645969efeced2417450d1cd51f4ae8bd5a0",
-      "size": 16044
+      "sha256": "409290c550dfd56a06a2bd895e64c4a651fd34453b97f5772c19ae2fe62b9939",
+      "size": 19638
     },
     {
       "path": "u2-hud.css",
-      "sha256": "d1862523c4a076590a45024a6a400e22f8c2132627d0589fcde31b2fbed3412c",
-      "size": 19508
+      "sha256": "356eb9dbb5de2a67b4341227ef44a04a8da38308d50e306bbd08e9353007dcb7",
+      "size": 20802
     },
     {
       "path": "u2-search.js",
@@ -493,8 +493,8 @@
     },
     {
       "path": "data/bundle.js",
-      "sha256": "13cf4a452883ec809915efafba6edd3625515b023d21c97ec8d3011d485bc0d0",
-      "size": 245077
+      "sha256": "37c36e4f858273d4e355d8f3d6ce42d647608ea253f3d44a995c3475cc099781",
+      "size": 246197
     },
     {
       "path": "data/camp.json",
@@ -513,8 +513,8 @@
     },
     {
       "path": "data/item.json",
-      "sha256": "132c57dea482ddc9292370f23b0b3fb167863d90fd5e9267735f4b477bd8bcf9",
-      "size": 99463
+      "sha256": "0239cb1aad5a6f8186f4d9afc9c511d2cfb1b413037d1477a0fd0b762ebf4018",
+      "size": 100583
     },
     {
       "path": "data/locale.json",

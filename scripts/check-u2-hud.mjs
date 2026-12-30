@@ -77,6 +77,31 @@ for(const touch of [false,true])await isolated(async page=>{
    ensure(slots.heavy.querySelector('.cool').textContent===msg,w+' resource');
    ensure(!buttonText('heavy'),'misleading ready hint')
   }
+  equipTest('spear');career.weaponXp.spear=120;
+  f.returnThrust=stanceDuration('spear')/2;f.spearPerfect=true;f.empowerSpear=2.5;hud();
+  const badge=slots.light.querySelector('.uh-next');
+  ensure(badge.style.getPropertyValue('--remain')==='50%'&&badge.dataset.tone==='gold','perfect return window');
+  ensure(slots.light.querySelector('.uh-prime').textContent==='瞬充 2.5s','independent spear prime');
+  p.act={k:'heavy',weapon:'spear',branch:'A',spearLanded:true,hit:true,total:1,age:.7};
+  U2Hud.frame();ensure(buttonText('light')==='横扫','early sweep takes priority over return');p.act=null;
+  delete f.returnThrust;delete f.spearPerfect;delete f.empowerSpear;
+  f.spearMark={id:0,layers:2,left:.35};U2Hud.frame();
+  ensure(buttonText('heavy')==='贯穿','thrust mark');delete f.spearMark;
+  career.weaponBranches.spear='B';hud();ensure(buttonText('heavy')==='按住旋枪','spear hold');
+  p.act={k:'heavy',weapon:'spear',spearPhase:'hold',spearH:2};U2Hud.frame();
+  const ticks=slots.heavy.querySelector('.uh-spin'),reserve=el('energy').querySelector('.uh-reserve');
+  ensure(buttonText('heavy')==='松开横扫'&&ticks.querySelectorAll('.lit').length===2&&!reserve.hidden,'spear count and reserve');
+  p.act.spearH=WR.spear.hCap;p.act.spearDeflect=true;p.st=dodgeCost();U2Hud.frame();
+  ensure(ticks.classList.contains('full')&&ticks.classList.contains('deflected')&&buttonText('heavy').includes('低耐'),'spear full and low');
+  p.act.spearPhase='finish';U2Hud.frame();ensure(buttonText('heavy')==='横扫'&&reserve.hidden,'spear release');
+  p.act=null;p.st=stamina();career.weaponBranches.spear='A';hud();
+  ensure(ticks.hidden&&slots.light.querySelector('.uh-prime').hidden,'spear cleanup');
+  equipTest('sabre');Object.assign(f,{moonDance:WR.sabre.cap,moonDirection:1,moonLinks:2});hud();
+  ensure(buttonText('heavy')==='满月','sabre direct heavy');f.moonLinks=1;p.link=.2;p.combo=0;hud();
+  ensure(!buttonText('heavy')&&buttonText('light')==='错步','sabre light spent heavy opportunity');
+  p.link=0;sabreRoute(f).exit={kind:'step',left:.1};hud();
+  ensure(buttonText('light')==='错步','sabre step exit');ageSabreRoute(f,.11);hud();
+  ensure(!buttonText('light'),'sabre exit expired');
   equipTest('katana');f.katanaIntent=KR.cap;hud();
   ensure(buttonText('heavy')==='长按·居合','hold cue');
   f.katanaPending=true;hud();ensure(buttonText('light')==='待追','locked follow cue');

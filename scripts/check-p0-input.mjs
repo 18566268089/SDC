@@ -80,6 +80,28 @@ await isolated(async page=>{
   tick(90);test(!p.act,'no restart from consumed input');
   key('KeyK',false);
 
+  equip('spear','B');key('KeyK',true);button('heavy','pointerdown',24);pad(3);tick(42);
+  const wind=p.act;
+  test(wind?.spearPhase==='hold'&&input.sources.size===3,'spear combines keyboard, touch, pad');
+  button('heavy','pointercancel',24);key('KeyK',false);tick(24);
+  test(wind===p.act&&wind.spearPhase==='hold'&&heavyHeld(),'spear still held by gamepad');
+  pad();tick();test(wind.spearPhase==='finish'&&!wind.hit,'spear sweeps on last release');
+  tick(60);test(!p.act&&wind.hit,'spear completes once');
+  equip('spear','B');pad(3);tick(35);pad(null);tick(80);
+  test(!p.act&&!heavyHeld()&&!buffer,'spear disconnected during hold');
+  equip('spear','B');p.st=10;pad(3);tick(60);pad(3);tick(120);
+  test(!p.act&&!heavyHeld()&&!buffer,'exhaustion blocks held gamepad even after regen');
+  pad();p.st=65;pad(3);tick(36);test(p.act?.spearPhase==='hold','new pad edge after exhaustion');
+  equip('spear','B');button('heavy','pointerdown',25);tick(37);
+  const cancelled=p.act;
+  button('heavy','lostpointercapture',25);tick(100);
+  test(!p.act&&cancelled.spearPhase==='hold'&&!heavyHeld(),'touch loss cannot sweep');
+  equip('spear','B');key('KeyK',true);key('KeyK',false);tick(56);
+  const tapped=p.act;
+  key('KeyK',true);tick(50);
+  test(tapped?.hit&&p.act!==tapped&&p.act?.spearPhase==='hold','new press during recovery survives');
+  key('KeyK',false);
+
   equip('sabre','B');pad(3);tick(3);
   test(p.act?.spin&&!p.act.hit,'spin pending before disconnect');
   pad(null);tick();

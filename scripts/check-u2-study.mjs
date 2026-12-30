@@ -104,7 +104,12 @@ for(const touch of [false,true]){
    })
   }else await esc();
   const weapons=await page.evaluate(()=>playableWeapons());
-  const dummyAction=id=>act('[data-dummy="'+id+'"]');
+  const dummyAction=async id=>{
+   await act('[data-dummy="'+id+'"]');
+   if(id==='light'||id==='heavy')await page.waitForFunction(()=>dummy.details?
+    el('dmDetails').report===(currentWeapon()==='spear'?dummy.spearReport:dummy.sabreReport):
+    el('dmWeapon').textContent===dummyWeaponInfo())
+  };
   for(const k of weapons){
    await page.evaluate(key=>{p.gear[0]=loot(key,2);openGrowthPanel('tree','skills');el('panel').querySelector('[data-do="skDummy"]').click()},k);
    if(k==='sword'){
@@ -127,6 +132,50 @@ for(const touch of [false,true]){
      check(el('actionLabel').textContent==='御风重击','sword B preview')
     });
     await fit('sword B rehearsal');await act('[data-choice="dummy"]')
+   }
+   if(k==='sabre'||k==='spear'){
+    await page.evaluate(key=>{
+     career.weaponXp[key]=120;career.weaponBranches[key]='A';resetDummy();demoPanel()
+    },k);
+    if(k==='sabre'){
+     await dummyAction('sabreSide');await dummyAction('light');await dummyAction('light');
+     assert.match(await page.locator('#dmWeapon').innerText(),/逆时针.*外部移速.*月舞移速.*转伤/);
+     await dummyAction('details');assert.match(await page.locator('#dmDetails').innerText(),/有效换位.*净侧移/);
+     await dummyAction('heavy');assert.match(await page.locator('#dmDetails').innerText(),/满月回旋/)
+    }else{
+     await dummyAction('spearMulti');await dummyAction('light');await dummyAction('heavy');await dummyAction('details');
+     assert.match(await page.locator('#dmDetails').innerText(),/目标 2[\s\S]*串敌/);
+     await dummyAction('spearPerfectInput');await dummyAction('evade');await dummyAction('light');
+     assert.match(await page.locator('#dmDetails').innerText(),/极闪回马枪/)
+    }
+    await fit(k+' A detail');
+    await page.evaluate(key=>{career.weaponBranches[key]='B';resetDummy();demoPanel()},k);
+    const before=await state();
+    if(k==='spear'){
+     await dummyAction('spearDeflect');await dummyAction('spearMulti');await dummyAction('heavy');await dummyAction('details');
+     const report=await page.locator('#dmDetails').innerText();
+     assert.match(report,/静止全中.*旋击 5 段/);assert.match(report,/目标 2 命中 5\/5/);assert.match(report,/弹返[\s\S]*终结.*拦弹/);
+     await dummyAction('spearMotion');await dummyAction('spearHold');await dummyAction('heavy');
+     assert.match(await page.locator('#dmDetails').innerText(),/距离模拟[\s\S]*未命中/)
+    }else{
+     await dummyAction('heavy');await dummyAction('details');
+     assert.match(await page.locator('#dmDetails').innerText(),/理论四拍[\s\S]*第 4 拍.*吸血/);
+     await dummyAction('sabreBeats');await dummyAction('heavy');
+     assert.match(await page.locator('#dmDetails').innerText(),/已出 1 拍/)
+    }
+    await fit(k+' B detail');await shot(k+'-hits');
+    await dummyAction('details');await fit(k+' B summary');
+    assert.equal(await state(),before,k+' dummy changes player');
+    await act('[data-choice="rehearse"]');await act('[data-choice="'+k+'"]');await act('[data-choice="heavy"]');
+    await page.evaluate(key=>{
+     demo.speed='full';
+     const seek=q=>{showDemo(demo.start+(q+.36)*1000);return el('actionLabel').textContent};
+     if(key==='spear'){
+      check(seek(WR.spear.first+.05)==='旋枪','held spear');
+      check(seek(WR.spear.first+3*WR.spear.interval+.05)==='强力横扫','released spear')
+     }else for(const [i,q] of WR.spin.beats.entries())check(seek(q*WR.spin.duration+.01).startsWith(i+1+''),'sabre beat '+i)
+    },k);
+    await fit(k+' B rehearsal');await shot(k+'-rehearsal');await act('[data-choice="dummy"]')
    }
    if(k==='katana'){
     const before=await state();

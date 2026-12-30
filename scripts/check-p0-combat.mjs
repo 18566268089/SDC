@@ -59,8 +59,9 @@ try{
    try{fight.heavy()}catch(e){error=e.message}
    return {...fight.result(),error}
   },[w,b]);
-  assert.equal(direct.k,'heavy');assert(Math.abs(direct.st-84.96)<1e-7);
-  assert.equal(direct.paid,baseline?null:15.04);
+  const fee=!baseline&&w==='spear'&&b==='B'?10*.94:15.04;
+  assert.equal(direct.k,'heavy');assert(Math.abs(direct.st-(100-fee))<1e-7);
+  assert.equal(direct.paid,baseline?null:fee);
   assert.equal(direct.error,baseline?'hStam is not defined':undefined);
   matrix.push([w,b,direct.paid,direct.st,direct.error]);
   if(baseline)continue;
@@ -75,12 +76,12 @@ try{
    setup(w,b);trip.flags.drum=true;bonus.drum=4;
    heavy();check(p.act?.paid===0&&p.st===100&&!trip.flags.drum,'free');
    setup(w,b);trip.flags.qHeavyDisc=1;
-   const expected=15.04*(1-nodeRule(7).cost);
-   heavy();check(expected<15.04&&Math.abs(p.act.paid-expected)<1e-8&&Math.abs(100-p.st-expected)<1e-8&&!trip.flags.qHeavyDisc,'discount');
+   const regular=(w==='spear'&&b==='B'?10:16)*.94,expected=regular*(1-nodeRule(7).cost);
+   heavy();check(expected<regular&&Math.abs(p.act.paid-expected)<1e-8&&Math.abs(100-p.st-expected)<1e-8&&!trip.flags.qHeavyDisc,'discount');
    setup(w,b);p.st=0;trip.flags.qHeavyDisc=1;trip.flags.shadowStrike=true;
    heavy();check(!p.act&&!p.st&&trip.flags.qHeavyDisc===1&&trip.flags.shadowStrike&&!gmCombat.events.length,'insufficient');
    setup(w,b);gmFlags.god=true;heavy();check(p.st===100&&p.act.paid===0,'god');
-   setup(w,b);p.st=15.035;heavy();check(p.act.paid===15.035&&p.st===0,'epsilon');
+   setup(w,b);p.st=regular-.005;heavy();check(p.act.paid===regular-.005&&p.st===0,'epsilon');
    setup(w,b);heavy();const prev=p.act;p.st=0;
    action('roll',false,{len:0});check(p.act===prev&&gmCombat.events.length===1,'failed cancel');
    p.st=80;action('roll',false,{len:0});
@@ -99,7 +100,9 @@ try{
   tick(p.act.total);
   const hits=events('命中'),refund=events('返耐');
   check(hits.length===8&&hits.every(v=>v.id===1&&v.type==='weapon'&&v.hpLoss>0),'four beats, two targets');
-  check(hits.at(-1).resourceBefore===0&&hits.at(-1).resource===1,'first target moon gain');
+  const dance=events('月舞结算');
+  check(dance.length===4&&hits.filter(v=>v.beat===1).every(v=>v.resourceBefore===0&&v.resource===0)&&
+   dance.at(-1).resource===4&&dance[0].resource===10,'settle moon stacks after all targets in beat');
   for(let i=1;i<=4;i++)check(new Set(hits.filter(v=>v.beat===i).map(v=>v.target)).size===2,'per enemy '+i);
   check(refund.length===1&&abs(refund[0].refund-7.52)<1e-7&&abs(p.st-92.48)<1e-7,'refund once');
   check(gmCombatHTML().includes('已返 7.52'),'journal UI');
@@ -150,8 +153,9 @@ try{
   check(blooms.length>0&&blooms.every(t=>t.actionId===1&&t.type==='extra'&&t.targetId===target.id)&&gmCombat.serial===2,'delayed credit');
   report.late=blooms.length;
   setup('spear','B');resetDummy();dummyHit('heavy');
-  check(events('命中').length===4&&events('命中').every(v=>v.training&&v.st===null&&v.hpLoss===null),'training vs real');
-  gmCombat.frozen=true;dummyHit('heavy');check(events('命中').length===4,'frozen');
+  const practiceHits=2+Math.floor(1/spearTiming(dummy).interval);
+  check(events('命中').length===practiceHits&&events('命中').every(v=>v.training&&v.st===null&&v.hpLoss===null),'training vs real');
+  gmCombat.frozen=true;dummyHit('heavy');check(events('命中').length===practiceHits,'frozen');
   gmCombat.frozen=false;for(let i=0;i<50;i++)dummyHit('heavy');
   check(gmCombat.events.length===96&&gmCombat.hits.length===36,'bounded');
   setup('sword','A');gmMode=false;foe(45);heavy();tick(p.act.total);

@@ -72,7 +72,30 @@ await isolated(async page=>{
    setup(w,branch);
    const label=w+branch;
    if(label==='swordA')trip.flags.swordPower=2;
-   if(label==='sabreB'){
+   if(label==='spearB'){
+    for(const stage of ['start','hold','finish']){
+     setup(w,branch);arena.foe(38);keys.add('KeyK');
+     const a=heavy();
+     if(stage!=='start')tick(a.hitAt+.26);
+     if(stage==='finish'){keys.delete('KeyK');tick(.02)}
+     equal(a.spearPhase,stage,'checkpoint');
+     reject('invalid count',s=>s.hero.act.spearH=WR.spear.hCap+1,'旋枪状态');
+     reject('invalid id',s=>s.hero.act.spearCounts[1025]=1,'旋枪状态');
+     reject('duplicate beat counter',s=>s.hero.act.beatIndex=4,'旋枪状态');
+     reject('excess refund',s=>s.hero.act.spearRefund=100,'旋枪状态');
+     const before=state(),raw=JSON.stringify(snapshot());
+     restore(raw);equal(state(),{...before,action:null},'hold cancelled by restore');
+     restore(JSON.stringify(snapshot()));tick(.15);
+     equal(state().hp,before.hp,'no deferred sweep');
+     if(stage==='hold'){
+      const legacy=JSON.parse(raw),old=legacy.hero.act;
+      for(const k of Object.keys(old))if(k.startsWith('spear'))delete old[k];
+      Object.assign(old,{spin:true,beatIndex:2,hit:true,total:1.04,hitAt:.1872,age:.5});
+      restore(JSON.stringify(legacy));equal(state(),{...before,action:null},'old spin ends');
+      report.field[label]={damage:before.hp.map(h=>100000-h),interrupted:true}
+     }
+    }
+   }else if(label==='sabreB'){
     // A held spin must stop immediately on restore. Already resolved hits,
     // moon stacks and the two-target refund survive, unplayed beats do not.
     for(const beats of [0,1,2]){
@@ -95,10 +118,6 @@ await isolated(async page=>{
     arena.foe(38);if(w==='sabre')arena.foe(55);
     const a=heavy(),raw=JSON.stringify(snapshot()),seconds=a.total+.15;
     if(label==='swordA')ensure(a.follow&&a.swordTier===2&&!trip.flags.swordPower,'unspent stance');
-    if(label==='spearB'){
-     reject('old beat limit',s=>s.hero.act.beatIndex=5);
-     reject('old duration limit',s=>s.hero.act.total=6.1)
-    }
     if(label==='sabreA'){
      for(const invalid of [-1,A.heavy[7]+1,'0',null])
       reject('bad payment '+invalid,s=>s.hero.act.paid=invalid,'重击实付耐力');
@@ -110,7 +129,6 @@ await isolated(async page=>{
     if(w==='sabre')ensure(p.act.dancePaid&&trip.flags.moonDance===2+WR.sabre.extra,'missing first refund');
     const after=compare(label+' after hit',JSON.stringify(snapshot()),seconds-(a.hitAt+.005));
     equal(after.hp,end.hp,label+' same damage before/after first hit');
-    if(label==='spearB')equal(beatsPlayed(),[2,3,4],'restore cannot repeat first beat');
     report.field[label]={damage:end.hp.map(h=>100000-h),intent:end.intent,moon:end.moon};
     if(label==='sabreA'){
      // Distinguish legacy snapshots with no payment data from a free strike.
@@ -129,7 +147,8 @@ await isolated(async page=>{
    ensure(dummyHit('heavy')&&dummy.anim.weapon===w&&dummy.anim.branch===branch,label+' dummy action');
    if(label==='swordA')ensure(dummy.anim.follow,'dummy stance');
    if(w==='katana')ensure(dummy.anim.iaiDash&&dummy.katanaIntent===0,'dummy iai');
-   if(label==='sabreB'||label==='spearB')equal(dummy.hits,4,label+' dummy four beats');
+   if(label==='sabreB')equal(dummy.hits,4,label+' dummy four beats');
+   if(label==='spearB')equal(dummy.hits,2+Math.floor(1/spearTiming(dummy).interval),'one second then finish');
    if(label==='spearA'){
     const tip=dummy.dmg;resetDummy();dummy.distance=.2;dummyHit('heavy');
     ensure(tip>dummy.dmg,'dummy near/far condition ignored')
@@ -169,22 +188,17 @@ await isolated(async page=>{
   ensure(nextId&&lateIds.length===1&&lateIds[0]!==nextId,'late flowers credited to new attack');
   report.blooms={resumed:stab.actionId,following:nextId,separateBatch:lateIds[0]};
 
-  // Run the legacy scheduler with a deliberately longer timeline in this
-  // isolated page only. The production four-beat and save limits stay intact.
+  // The live hold outlasts the old action cap. Check real snapshots at >5 s.
   setup('spear','B');
-  const oldSpin=WR.spin;
-  equal(oldSpin.beats.length,4,'old spin beats');
-  try{
-   WR.spin={...oldSpin,duration:6.4*stat('speed'),beats:[.1,.25,.4,.55,.72,.92]};
-   arena.foe(42);const long=heavy();
-   ensure(long.total>5,'long spin fixture');
-   tick(5.1);equal(long.beatIndex,5,'fifth beat past five seconds');
-   render();tick(1.4);equal(long.beatIndex,6,'sixth beat');
-   ensure(!p.act,'long spin did not finish');
-   equal(beatsPlayed(),[1,2,3,4,5,6],'extended contact sequence');
-   resetDummy();dummyHit('heavy');equal(dummy.hits,6,'dummy extended spin');
-   report.spin={duration:round6(long.total),field:long.beatIndex,dummy:dummy.hits}
-  }finally{WR.spin=oldSpin}
+  keys.add('KeyK');arena.foe(42);const long=heavy(),{start,interval}=spearTiming();
+  tick(5.1);equal(long.spearBeat,1+Math.floor((5.1-start)/interval),'five-second hold');
+  equal(long.spearH,WR.spear.hCap,'capped hits');render();
+  const checkpoint=JSON.stringify(snapshot());tick(3);
+  ensure(!p.act&&!heavyHeld(),'exhausted spin failed to finish');
+  resetDummy();dummy.spearHold=-1;dummyHit('heavy');
+  equal(dummy.hits,long.spearBeat+1,'practice depletion agrees with field');
+  report.spin={duration:round6(dummy.anim.total),field:long.spearBeat,dummy:dummy.hits};
+  restore(checkpoint);ensure(!p.act,'restored old input');
   setup('sabre','B');resetDummy();dummyHit('heavy');equal(dummy.hits,4,'spin override leaked to sabre');
   return report
  });

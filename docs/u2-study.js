@@ -166,20 +166,66 @@ const U2Study=(()=>{
    practice==='master'&&masterWeapon!==k&&masterTab==='weapons'?'<div class="uc-wait">浏览中的'+weaponFamilies[masterWeapon].name+'未穿戴</div>':'';
   const sets=activeSets(),names=Object.values(gearSets).filter(s=>sets[s.id]>=2).map(s=>s.name+' ('+sets[s.id]+'/4)').join(' · ');
   const stats=['<b id="dmDps">0</b>每秒伤害','<b id="dmTotal">0</b>累计伤害','<b id="dmMax">0</b>最高单击','<b id="dmCrit">0%</b>暴击率'];
-  return '<div class="uc-reading"><h3>实测　'+w.name+'<small>Lv.'+weaponLevel()+'　'+branch+' · '+w['branch'+branch+'Name']+'</small></h3>'+
+  const report=k==='spear'||k==='sabre',inspect=report&&dummy.details;
+  const flip=report?'<button data-dummy="details" class="uc-inspect" aria-pressed="'+!!inspect+'">'+(inspect?'统计总览':'逐段明细')+'</button>':'';
+  const title='<h3>实测　'+w.name+'<small>Lv.'+weaponLevel()+'　'+branch+' · '+w['branch'+branch+'Name']+'</small>'+flip+'</h3>';
+  if(inspect)return '<div class="uc-reading uc-inspecting">'+title+'<div id="dmDetails" tabindex="0"></div></div>';
+  return '<div class="uc-reading">'+title+
    '<div class="uc-kit">当前技能　'+skills.map(id=>'<strong class="'+(candidate?.slot===id?'uc-lit':'')+'">'+equippedSkill(id).name+'</strong>').join('')+'</div>'+compare+
    '<div class="uc-metrics">'+stats.map(s=>'<div>'+s+'</div>').join('')+'</div>'+
    '<div class="uc-bars">'+Object.keys(dummy.dummyStats).map((key,i)=>'<div style="--bar:'+damagePalette[key]+'"><strong id="dmShare-'+key+'">0%</strong>'+['武器','奥术','持续','追加'][i]+'<i><b id="dmBar-'+key+'"></b></i></div>').join('')+'</div>'+
    '<div class="uc-values">评分 '+totalGearScore()+'　吸血 <span id="dmHeal">0</span>　'+(names||'未激活套装')+'</div><div id="dmWeapon">'+dummyWeaponInfo()+'</div></div>'
  }
+ // The practice room resolves a whole attack on press. Render the frozen hit
+ // log once per attack without resetting scroll while timers keep advancing.
+ function readHits(){
+  const node=el('dmDetails');
+  if(!node)return;
+  const spear=currentWeapon()==='spear',r=spear?dummy.spearReport:dummy.sabreReport;
+  if(!r){
+   if(!node.textContent)node.textContent=spear?'轻击或重击后查看逐段命中与耐力。':'轻击或重击后查看换位、伤害和吸血。';
+   return
+  }
+  if(node.report===r)return;
+  node.report=r;
+  const lines=[],num=n=>Number(n.toFixed(2));
+  if(spear){
+   const spin=r.rows.some(hit=>hit.beat==='终结'),counts={};
+   for(const hit of r.rows)if(typeof hit.beat==='number')counts[hit.target]=(counts[hit.target]||0)+(hit.damage>0?1:0);
+   lines.push((r.moving?'距离模拟':'静止全中')+' · '+(spin?'维持 '+num(r.seconds)+' 秒 · 旋击 '+r.beats+' 段 · 积累 '+r.h+'/'+WR.spear.hCap:r.rows[0].source),
+    '耗耐 '+num(r.paid)+' · 回耐 '+num(r.refund)+' · 净耗 '+num(r.paid-r.refund));
+   lines.push(Object.entries(counts).map(([id,n])=>'目标 '+id+' 命中 '+n+'/'+r.beats+' 段').join(' · '));
+   for(const hit of r.rows){
+    const prefix=hit.beat+' · 目标 '+hit.target+' · '+num(hit.distance)+' px'+
+     (hit.projected?'（击退后约 '+num(hit.projected)+' px）':'')+' · ';
+    lines.push(prefix+(hit.damage?gmHitTypes[hit.type]+' '+hit.damage:'未命中')+
+     (hit.damage&&hit.type==='weapon'?' · '+(hit.tip?'枪尖（'+hit.tip+'）':'普通')+(spin?' · 积累 '+hit.h:'')+
+      (hit.chain?' · 串敌 '+hit.chain+' 层':'')+' · 暴伤 +'+gmPercent(hit.critBonus)+' · 剩余减伤 '+gmPercent(hit.rFinal):''))
+   }
+  }else{
+   const a=r.act;
+   lines.push('静止全中 · '+(a.spin?'理论四拍 · 已出 '+r.rows.length+' 拍':moveFor(a).name)+' · 命中 '+r.rows.length+' 次',
+    a.moonReason+' · 移动 '+num(a.sabreTravel)+' px · 净侧移 '+num(a.sabreLateral)+' px',
+    '木桩不扣耐。远征与训练场按击退后实际接触结算。');
+   for(const hit of r.rows)lines.push((hit.beat?'第 '+hit.beat+' 拍 · ':'')+gmHitTypes[hit.type]+' '+hit.damage+' · '+(hit.active?'高层激活':'常驻')+
+    ' +'+gmPercent(hit.bonus)+' · 吸血 '+num(hit.leeched))
+  }
+  node.textContent=lines.join('\n')
+ }
  function lesson(){
   const k=demo.weapon,w=weaponSpec(k),heavy=weaponMove(k,3),branch=weaponBranch(k);
-  const detail=k==='sword'||k==='katana'?branch+' · '+weaponFamilies[k]['branch'+branch+'Desc']:w.style;
+  const detail=['sword','katana','spear','sabre'].includes(k)?branch+' · '+weaponFamilies[k]['branch'+branch+'Desc']:w.style;
   const row=(key,value)=>'<div class="uc-value">'+key+'<b>'+value+'</b></div>';
+  const spin=branch==='B',s=WR.spear;
+  const timing=k==='spear'&&spin?row('每段 / 横扫倍率','× '+(s.spinBase*s.spinMul).toFixed(2)+' / × '+(s.spinBase*s.finishMul).toFixed(2)):
+   k==='sabre'&&spin?row('四拍倍率',WR.sabre.spinWeights.map(v=>'×'+(heavy.mul*v).toFixed(2)).join(' / ')):
+   row('出手 / 全程',heavy.contact.toFixed(2)+' / '+heavy.duration.toFixed(2)+' 秒')+
+   row(k==='sword'||k==='katana'?'基础直击倍率':'伤害倍率','× '+heavy.mul.toFixed(2));
+  const plan=k==='spear'?spearLesson(branch):k==='sabre'?'侧移够远并命中，换向激活高层。接两轻或直接重击。':'';
   return '<div class="uc-reading"><h3>'+w.title+'</h3><div class="uc-kit">'+detail+'</div>'+
-   '<h4>轻击　'+w.tech.slice(0,3).join(' · ')+'</h4>'+row('连击攻速',weaponRate(w,1)+' 次 / 秒')+row('首击范围',reachLabel(weaponMove(demo.weapon,0)))+
-   '<h4>重击　'+weaponHeavyLabel(k)+'</h4>'+row('出手 / 全程',heavy.contact.toFixed(2)+' / '+heavy.duration.toFixed(2)+' 秒')+
-   row('重击范围',reachLabel(heavy))+row(k==='sword'||k==='katana'?'基础直击倍率':'伤害倍率','× '+heavy.mul.toFixed(2))+'<small>基础数值，不含移步与攻速加成</small></div>'
+   '<h4>轻击　'+w.tech.slice(0,3).join(' · ')+'</h4>'+row('连击攻速',weaponRate(w,1)+' 次 / 秒')+
+   (k==='spear'?row('三段形状','直刺 / '+s.sweepArc+'° 横扫 / '+s.liftArc+'° 上挑'):row('首击范围',reachLabel(weaponMove(k,0))))+
+   '<h4>重击　'+weaponHeavyLabel(k)+'</h4>'+timing+row('重击范围',reachLabel(heavy))+'<small>'+plan+'基础数值，不含移步与攻速加成</small></div>'
  }
  function training(){
   const live=demo.tab==='dummy';
@@ -199,5 +245,5 @@ const U2Study=(()=>{
    '<span>饰品</span>'+options('accessory',['base','ring','pendant','brace'],['无','指环','日蚀坠','臂环']);
   return head+'<div class="uc-training-body">'+nav+stage+moves+'</div><div class="uc-toggles">'+controls+'</div>'
  }
- return {before,render,back,command,key,pad,training,leavePractice,from:()=>practice,parentBless:()=>blessFromTree}
+ return {before,render,back,command,key,pad,training,readHits,leavePractice,from:()=>practice,parentBless:()=>blessFromTree}
 })();
