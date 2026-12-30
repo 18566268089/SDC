@@ -82,12 +82,16 @@ try{
     await gm('cmd:branch '+k+' '+b);
     const result=await page.evaluate(()=>{
      gmCombatAction('clear');gmCombatSample(true);render();hud();
-     const rail=el('weaponRes'),bar=rail.getBoundingClientRect(),portrait=el('talentPortrait').getBoundingClientRect();
-     const validBar=bar.height===6&&bar.width>=60&&bar.left>=portrait.right-1&&bar.top>=el('energy').getBoundingClientRect().bottom-.5;
      const validLayout=[...document.querySelectorAll('.gmWList,.gmWItem,.gmBranch')].every(e=>e.scrollWidth<=e.clientWidth+3);
      const snapshotOK=decodeProgress(JSON.stringify(snapshot())).career.unlockedWeapons.includes(currentWeapon());
-     return [currentWeapon(),weaponBranch(),validBar,validLayout,snapshotOK,dummy.dmg===gmCombat.total&&dummy.dmg>0,
-      gmCombat.hits.some(t=>!!t.effect),playerMinions.length,playerProjectiles.length,rail.title]
+     const sample=[dummy.dmg===gmCombat.total&&dummy.dmg>0,gmCombat.hits.some(t=>!!t.effect),playerMinions.length,playerProjectiles.length];
+     // Camp intentionally hides the combat meter. Check the same loadout in training.
+     startGMTraining(false);
+     const rail=el('weaponRes'),bar=rail.getBoundingClientRect(),portrait=el('talentPortrait').getBoundingClientRect();
+     const validBar=bar.height===6&&bar.width>=60&&bar.left>=portrait.right-1&&bar.top>=el('energy').getBoundingClientRect().bottom-.5;
+     const title=rail.title;
+     exitGMTraining();
+     return [currentWeapon(),weaponBranch(),validBar,validLayout,snapshotOK,...sample,title]
     });
     assert.deepEqual(result.slice(0,9),[k,b,true,true,true,true,true,0,0],JSON.stringify(result))
    }
@@ -100,9 +104,9 @@ try{
    }
    return values
   });
-  assert.deepEqual(extra,['元素印','旋刃 4 / 4','hidden']);
+  assert.deepEqual(extra,['元素印','旋刃 4 / 4','剑势 0 / 2 · 坠剑']);
   assert.deepEqual(errors,[]);
-  console.log(touch?'844x390 touch':'1280x720 mouse','14 GM families, 8 branches, 6 HUD types, isolated dummy and save checks OK');
+  console.log(touch?'844x390 touch':'1280x720 mouse','14 GM families, 8 branches, 7 HUD types, isolated dummy and save checks OK');
   await page.close()
  }
 }finally{await browser.close()}

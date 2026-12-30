@@ -34,7 +34,7 @@ const U2Master=(()=>{
    const desc=k==='knife'&&b==='A'&&lv>=3?'穿背 '+WR.knife.capUp+' 层直伤满爆':w['branch'+b+'Desc'];
    return '<section class="um-branch'+(on?' current':'')+'"><header><b>'+(on?'当前':available?'候选':'预览')+' · '+b+'</b><strong>'+w['branch'+b+'Name']+'</strong></header><p>'+desc+'</p><small>'+(b==='A'?typeA:typeB)+'</small></section>'
   }).join('');
-  const perks=['攻击 +'+pct(mastery.power[2])+' · 派生窗口 +'+mastery.window+' 秒','耐耗 −'+pct(1-mastery.cost)+' · '+atThree,'攻击升至 +'+pct(mastery.power[4])+' · 重击倍率 +'+pct(mastery.heavy-1),atFive];
+  const perks=['攻击 +'+pct(mastery.power[2])+(k==='sword'?'':' · 派生窗口 +'+mastery.window+' 秒'),'耐耗 −'+pct(1-mastery.cost)+' · '+atThree,'攻击升至 +'+pct(mastery.power[4])+' · 重击倍率 +'+pct(mastery.heavy-1),atFive];
   const rewards='<div class="um-rewards">'+perks.map((value,i)=>'<div class="'+(lv>=i+2&&available?'um-on':'')+'"><b>Lv.'+(i+2)+' · '+mastery.kills[i+1]+' 杀</b><span>'+value+'</span></div>').join('')+'</div>';
   const req=available?null:weaponUnlockProgress(k);
   const control=!available?'<span class="um-warning">解锁条件　'+req.building+'　'+req.detail+'</span>':!open?advancedHint:

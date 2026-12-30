@@ -56,6 +56,15 @@
 .uh-field #energy.exhausted::before{content:"疲劳";color:#ffd7c6;text-align:right;font:bold var(--hud-fine)/.8 var(--u-face)}
 .uh-field #weaponMeter{margin:calc(.4 * var(--hu)) 0 0;box-shadow:none}
 .uh-field #weaponRes{width:max(65px,14 * var(--hu))}
+#weaponCount{
+ position:absolute;left:calc(100% + max(7px,.55cqw));top:50%;translate:0 -50%;white-space:nowrap;
+ font:700 max(10px,.96cqw)/1 var(--u-face);font-variant-numeric:tabular-nums;color:#ffedcd;text-shadow:var(--hud-shadow,1px 1px #090712)
+}
+#weaponCount::before{content:attr(data-count)}
+.iaiReady #weaponCount{left:calc(100% + clamp(18px,1.65cqw,33px));color:#fff8b8}
+@media(prefers-reduced-motion:no-preference){
+ #weaponMeter.swordEmpty #weaponRes{opacity:.8;transition:opacity .16s ease-out}
+}
 .uh-field #xpTrack{width:95%;height:max(1px,.12 * var(--hu));margin:3px 0 0;border:0;background:#1b1522}
 .uh-field #xpLine{background:#b59264;box-shadow:none}
 .uh-field #blessingLine{
@@ -132,8 +141,8 @@
  height:auto;bottom:calc(-1.75 * var(--hu));right:50%;translate:50% 0;background:none;color:#ffebc0;
  border:0;outline:none;font:700 max(11px,1.32 * var(--hu))/1.14 var(--u-title);text-shadow:var(--hud-shadow)
 }
-.uh-field.uh-pad:not(.touchPlay) #hud .slot .frame .key,.uh-field.uh-pad #radar span{font-size:0}
-.uh-field.uh-pad:not(.touchPlay) #hud .slot .frame .key::before,.uh-field.uh-pad #radar span::before{content:attr(data-pad-key);font:700 max(10px,1.2 * var(--hu)) var(--u-face)}
+:is(.uh-field,.gmTraining).uh-pad:not(.touchPlay) #hud .slot .frame .key,.uh-field.uh-pad #radar span{font-size:0}
+:is(.uh-field,.gmTraining).uh-pad:not(.touchPlay) #hud .slot .frame .key::before,.uh-field.uh-pad #radar span::before{content:attr(data-pad-key);font:700 max(10px,1.2 * var(--hu,1cqw)) var(--u-face)}
 .uh-field.uh-pad #radar span::before{content:"Back"}
 .uh-field.exScanning.uh-pad:not(.touchPlay) #hud #bag.slot .frame .key::before{content:"↓"}
 .uh-field:not(.touchPlay) #potion,.uh-field:not(.touchPlay) #bag{bottom:2.9cqh;left:3cqw;right:auto}
@@ -145,9 +154,16 @@
 .uh-next{
  position:absolute;bottom:100%;left:50%;translate:-50% 0;pointer-events:none;white-space:nowrap;
  background:#0c1b29ed;color:#98fff5;padding:.15em .37em;
- font:700 max(11px,1.17 * var(--hu))/1.25 var(--u-face);box-shadow:inset 0 -2px #72ddce
+ font:700 max(11px,1.17 * var(--hu,1cqw))/1.25 var(--u-face);box-shadow:inset 0 -2px currentColor
 }
-.uh-field:not(.touchPlay) .frame:has(.uh-next:not([hidden])) canvas{filter:drop-shadow(0 0 3px #5be4de)}
+.uh-next[data-tone=gold]{background:#251409ed;color:#ffdf85}
+.uh-next[data-tone=red]{background:#300e1aed;color:#ffa5bc;box-shadow:none}
+.uh-next[data-tone=red]::after{content:"";position:absolute;inset:auto auto 0 0;width:var(--remain,100%);height:2px;background:currentColor}
+.uh-next[data-tone=low]{background:#211711ed;color:#ffab75}
+.uh-next[data-tone=wait]{background:#201d27ed;color:#ccc1d2}
+.uh-field:not(.touchPlay) .frame:has(.uh-next:not([hidden],[data-tone=low],[data-tone=wait])) canvas{filter:drop-shadow(0 0 3px #5be4de)}
+.uh-field:not(.touchPlay) .frame:has(.uh-next[data-tone=gold]:not([hidden])) canvas{filter:drop-shadow(0 0 3px #ffd255)}
+.uh-field:not(.touchPlay) .frame:has(.uh-next[data-tone=red]:not([hidden])) canvas{filter:drop-shadow(0 0 3px #f56993)}
 .uh-field #interact,.uh-field #groundBtn{animation:none;border:1px solid var(--u-line);border-radius:0;box-shadow:none;background:#100d1df0;color:var(--u-ink)}
 .uh-field:not(.touchPlay) #interact,.uh-field:not(.touchPlay) #groundBtn{bottom:17.3cqh}
 .uh-field:not(.touchPlay) #toast,.uh-field:not(.touchPlay) #hint{bottom:17.7cqh}
@@ -172,9 +188,10 @@ html[data-channel=beta] #game.uh-field.touchPlay.padMirror:has(#veil[hidden])::b
 .uh-field.touchPlay #hud .slot .frame canvas{width:78%;height:78%;object-fit:contain}
 .uh-field.touchPlay #hud .slot .cool{font-size:max(12px,.34 * var(--pw))}
 .uh-field.touchPlay #hud .slot .cool.resourceHint,.uh-field.touchPlay #hud .slot.buffOn .cool{font-size:max(10px,.22 * var(--pw))}
-.uh-field.touchPlay #hud .slot .uh-next{font-size:max(10px,1.29cqw);bottom:1px;z-index:2}
-.uh-field.touchPlay #hud .slot:has(.uh-next:not([hidden]))>span:last-child{visibility:hidden}
-.uh-field.touchPlay #hud .slot:has(.uh-next:not([hidden])){opacity:1}
+.gmTraining.touchPlay #hud .slot .frame:has(.uh-next:not([hidden])){overflow:visible}
+:is(.uh-field,.gmTraining).touchPlay #hud .slot .uh-next{font-size:max(10px,1.29cqw);bottom:1px;z-index:2}
+:is(.uh-field,.gmTraining).touchPlay #hud .slot:has(.uh-next:not([hidden]))>span:last-child{visibility:hidden}
+:is(.uh-field,.gmTraining).touchPlay #hud .slot:has(.uh-next:not([hidden])){opacity:1}
 .uh-field.touchPlay #hud [data-pad]{z-index:3}
 .uh-field.touchPlay #hud #interact{background:#191524dc}
 .uh-field.touchPlay #heroPanel{--hu:min(1cqw,1.69cqh)}

@@ -90,7 +90,7 @@ try{
    if(w==='arcaneChakram'){setAttack('light',0);strike(p.act);check(playerProjectiles.some(q=>q.kind==='chakram'),'throw')}
    action('dash',false,{len:0,angle:0});tick(.21);
    check(labels.some(l=>l.str.includes('瞬充'))&&p.x>e.x-15,'Q feedback '+w+' '+labels.map(l=>l.str));
-   check(({sword:f.empowerRiposte>3,knife:f.empowerKnifeHits===2,sabre:f.moonDance===WR.sabre.cap,
+   check(({sword:f.swordPower===1,knife:f.empowerKnifeHits===2,sabre:f.moonDance===WR.sabre.cap,
     axe:f.instantCharge===1,spear:f.empowerSpear>3,arcaneBlade:playerMinions.length===2,
     abyssGrimoire:playerMinions.some(m=>m.kind==='tentacle'&&m.rampTier>=2),katana:f.katanaIntent===4,
     dualRevolvers:f.revAmmo===revolverCap()&&f.empowerShots===3,moonBow:f.instantCharge===1,
@@ -98,7 +98,7 @@ try{
     arcaneChakram:!playerProjectiles.some(q=>q.kind==='chakram')&&playerProjectiles.some(q=>q.kind==='chakramBomb')&&f.chakramCount===chakramCap()})[w],'Q response '+w+' '+JSON.stringify({f,playerMinions}));
    if(['sword','moonBow','axe','tollHammer','moonScythe'].includes(w)){
     const st=p.st;action('heavy',false,{len:0,angle:0});
-    check(w==='sword'?p.act.sureCrit&&p.act.hitAt===0:w==='moonScythe'?p.st===st&&p.act.reap:p.act.chargeFull&&!p.act.charging,'consume '+w)
+    check(w==='sword'?p.act.sureCrit&&p.act.swordTier===1&&p.act.hitAt>0&&!f.swordPower:w==='moonScythe'?p.st===st&&p.act.reap:p.act.chargeFull&&!p.act.charging,'consume '+w)
    }
   }
   console.log('WP2 Q through target + empower 14/14');

@@ -28,6 +28,7 @@ try{
   assert.equal(await intent(),'刀意 0 / 10');
   await page.evaluate(()=>{triggerWeaponEmpower();hud()});
   assert.equal(await intent(),'刀意 4 / 10');
+  assert.equal(await page.locator('#weaponCount').getAttribute('data-count'),'4/10');
   const box=await page.locator('#weaponRes').boundingBox();
   assert.equal(box.height,6);assert.ok(box.width>=60);
   const clip={x:Math.floor(box.x),y:Math.floor(box.y),width:Math.ceil(box.width)+1,height:8};
@@ -56,19 +57,24 @@ try{
   assert.deepEqual(effect,[false,true,true,'iaiGlow','',false]);
   assert.equal(await intent(),'刀意 10 / 10 · 可居合');
   const rect=id=>page.locator('#'+id).boundingBox();
-  const meter=await rect('weaponMeter'),bar=await rect('trainingBar'),energy=await rect('energy'),portrait=await rect('talentPortrait');
-  assert.ok(meter.x+meter.width+20<=bar.x&&meter.y>=energy.y+energy.height&&box.x>portrait.x+portrait.width-1,'meter overlap '+width);
+  const meter=await rect('weaponMeter'),bar=await rect('trainingBar'),energy=await rect('energy'),portrait=await rect('talentPortrait'),count=await rect('weaponCount');
+  assert.ok(count.width>0&&count.x>meter.x+meter.width&&count.x+count.width<=bar.x&&meter.y>=energy.y+energy.height&&box.x>portrait.x+portrait.width-1,'meter overlap '+JSON.stringify({width,meter,count,bar}));
   const flow=await page.evaluate(()=>{
    const state=()=>{hud();return el('weaponMeter').classList.contains('iaiReady')};
    const hold=()=>{keys.add('KeyK');setAttack('heavy',0);for(let n=0;n<30;n++)heroStep(1/120)};
-   hold();press('roll');heroStep(1/120);
+   hold();hud();
+   const cue=()=>slots.heavy.querySelector('.uh-next').textContent;
+   const progress=cue()===floor(p.act.charge*100)+'%';
+   const obstacle={...ahead(p,p.act.a,25),kind:'column',r:10};
+   walls.push(obstacle);hud();const blocked=cue()==='受阻';walls.pop();
+   press('roll');heroStep(1/120);
    const cancelled=p.act?.k==='roll'&&state();
    resetGMTraining();gainKatana(trip.flags,KR.cap);hold();keys.delete('KeyK');heroStep(1/120);
    const spent=p.act?.iaiDash&&!state()&&trip.flags.katanaIntent===0;
    resetGMTraining();gainKatana(trip.flags,KR.cap);hud();stepKatana(KR.idle+KR.decay,trip.flags);
-   return [cancelled,spent,!state()&&trip.flags.katanaIntent===KR.cap-1]
+   return [progress,blocked,cancelled,spent,!state()&&trip.flags.katanaIntent===KR.cap-1]
   });
-  assert.deepEqual(flow,[true,true,true]);
+  assert.deepEqual(flow,[true,true,true,true,true]);
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.evaluate(()=>{gainKatana(trip.flags,1);hud()});
   assert.equal(await ready(),true);
@@ -85,7 +91,25 @@ try{
    }
    return list
   });
-  assert.deepEqual(resources.map(t=>t.split(' ')[0]),['双轮弹巢','悬浮剑印','元素印','触手','旋刃','']);
+  assert.deepEqual(resources.map(t=>t.split(' ')[0]),['双轮弹巢','悬浮剑印','元素印','触手','旋刃','剑势']);
+  const marks=await page.evaluate(()=>{
+   const f=trip.flags,c=el('weaponRes'),g=c.getContext('2d');
+   const read=()=>{
+    hud();
+    const lit=[.25,.75].map(u=>g.getImageData(Math.floor(c.width*u),6,1,1).data[0]>200);
+    return [el('weaponCount').dataset.count,...lit,slots.heavy.querySelector('.uh-next').textContent]
+   };
+   const empty=read();gainSwordPower(f,1);
+   const one=read();gainSwordPower(f,1);
+   return [empty,one,read()]
+  });
+  assert.deepEqual(marks,[['0/2',false,false,''],['1/2',true,false,'直刺'],['2/2',true,true,'决']]);
+  const badge=page.locator('#hud .uh-next:not([hidden])');
+  assert.equal(await badge.innerText(),'决');
+  assert.equal(await badge.evaluate(n=>{
+   const r=n.getBoundingClientRect(),s=n.closest('.slot').getBoundingClientRect();
+   return !!r.width&&!!r.height&&(!stage.classList.contains('touchPlay')||r.top>=s.top-1&&r.bottom<=s.bottom+1)
+  }),true,'visible badge '+width);
   assert.deepEqual(errors,[]);
   console.log(width+'x'+height,'4/10 pixels, full cue, roll, release, decay, reduced motion, swap OK');
   await page.close()

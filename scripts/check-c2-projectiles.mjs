@@ -2,6 +2,7 @@
 import {strict as assert} from 'node:assert';
 import {createRequire} from 'node:module';
 import {resolve,sep} from 'node:path';
+import {installWeaponFixture} from './p0-weapon-fixture.mjs';
 const {chromium}=createRequire(import.meta.url)('playwright-core');
 const browser=await chromium.launch({channel:process.env.SDC_BROWSER||'chrome',headless:true});
 try{
@@ -15,28 +16,28 @@ try{
   return route.fulfill({path})
  };
  await page.route('**/*',local);
+ await page.addInitScript(installWeaponFixture);
  await page.goto(origin+'/index.html');
  const result=await page.evaluate(()=>{
   const check=(pass,msg)=>{if(!pass)throw Error(msg)};
   const eq=(a,b,msg)=>check(abs(a-b)<1e-6,msg+' '+a+' != '+b);
   const save=()=>decodeProgress(JSON.stringify(snapshot()));
   const invalid=s=>{try{decodeProgress(JSON.stringify(s));return false}catch{return true}};
-  const report={};
-  init();pendingStoryQueue=[];dialogueState=null;startExpedition();gmMode=true;
+  init();pendingStoryQueue=[];dialogueState=null;
+  const arena=startWeaponTrial(),report={seed:arena.seed,start:arena.start};
+  gmMode=true;
   if(!career.unlockedWeapons.includes('dualRevolvers'))career.unlockedWeapons.push('dualRevolvers');
   function prepare(branch='A'){
-   phase='play';modal=null;enemies=[];walls=[];relief.fill(LAND);fx=[];labels=[];particles=[];orbs=[];drops=[];stains=[];dummy=null;
-   trip.flags={};career.skills=newSkillState();p.gear.fill(null);gmCombatReset();gmCombat.crit='off';mouse.aim=false;
+   phase='play';modal=null;drops=[];stains=[];
+   career.skills=newSkillState();p.gear.fill(null);
    career.weaponXp.dualRevolvers=0;career.weaponBranches.dualRevolvers=branch;
-   p.gear[0]=loot('dualRevolvers',0);resetHero(W/2,341);resetInput();clearPlayerProjectiles();
-   Object.assign(p,{hp:110,st:100,face:1,combo:0,wait:30,inv:0,cd:{},vx:0,vy:0});
-   updateZone();stepRevolver(0,trip.flags);
+   p.gear[0]=arena.rollWeapon('dualRevolvers');arena.reset();clearPlayerProjectiles();
+   Object.assign(p,{hp:110,st:100});stepRevolver(0,trip.flags);
    check(weaponBranch()===branch,'wrong branch');
    return trip.flags
   }
   function foe(x,y=0){
-   const e=spawn('bone',p.x+x,p.y+y);
-   return Object.assign(e,{hp:1e5,max:1e5,baseR:0,face:-1,delay:0,r:6,alive:true,stun:45,speed:0})
+   return Object.assign(arena.foe(x,y),{r:6,stun:45})
   }
   function tick(seconds){
    while(seconds>1e-7){hitstop=0;const dt=min(.01,seconds);step(dt);seconds-=dt}
@@ -67,7 +68,8 @@ try{
   check(near.hp===near.max,'early circle damage');stepPlayerProjectiles(.03);
   check(near.hp<near.max&&far.hp===far.max,'delayed radius');
   prepare();near=foe(110);const block=landCols*floor(p.y/bankSize)+floor((p.x+52)/bankSize);
-  relief[block]=ABYSS;fire();stepPlayerProjectiles(.2);
+  const surface=relief[block];
+  relief[block]=ABYSS;fire();stepPlayerProjectiles(.2);relief[block]=surface;
   check(near.hp===near.max&&!playerProjectiles.length,'terrain barrier');
   prepare();near=foe(115);let event='';
   projectileEnds.test=(_,why)=>{event=why};
@@ -110,8 +112,10 @@ try{
   const snap=save();check(snap.hero.act.airborne&&snap.playerProjectiles.length,'mid-barrage save');
   const bad=structuredClone(snap);bad.hero.act.airAmmo=-2;check(invalid(bad),'reject invalid barrage');
   const originalAmmo=f.revAmmo,originalShots=playerProjectiles.length;
-  restoreProgress(snap);modal=null;phase='play';walls=[];relief.fill(LAND);
-  f=trip.flags;near=enemies[0];
+  const nearId=near.id;
+  restoreProgress(snap);modal=null;phase='play';
+  f=trip.flags;near=enemies.find(e=>e.id===nearId);
+  check(near?.type==='bone','original target after reload');
   check(p.act.airborne&&f.revAmmo===originalAmmo&&playerProjectiles.length===originalShots,'mid-barrage resume');
   const hpBefore=p.hp;hurt(20,0,near);eq(hpBefore-p.hp,12,'B mitigation');
   tick(1.22);
@@ -120,7 +124,7 @@ try{
   check(trace('绯红火爆').length===2&&near.burn>0,'B final blasts and burn');
   check(trace('腾空弹雨').length===14&&f.revAmmo===0&&f.revReload>0,'B 16 rounds then reload');
   const reloading=save(),left=f.revReload;
-  restoreProgress(reloading);modal=null;phase='play';walls=[];relief.fill(LAND);f=trip.flags;
+  restoreProgress(reloading);modal=null;phase='play';f=trip.flags;
   eq(f.revReload,left,'resume reload');
   tick(.81);check(f.revAmmo===16&&!f.revReload,'B reload');
   report.barrage={finalCrit:last.length,rounds:16,interruptedRemaining:remain};
@@ -145,13 +149,14 @@ try{
   const input=await browser.newPage({viewport:touch?{width:844,height:390}:{width:1280,height:720},hasTouch:touch,isMobile:touch});
   input.on('pageerror',e=>errors.push(e.message));
   await input.route('**/*',local);
+  await input.addInitScript(installWeaponFixture);
   await input.clock.install({time:Date.UTC(2026,0,1)});
   await input.clock.pauseAt(Date.UTC(2026,0,1,0,0,1));
   await input.goto(origin+'/index.html');
   await input.evaluate(()=>{
    init();pendingStoryQueue=[];dialogueState=null;modal=null;
    career.unlockedWeapons.push('dualRevolvers');p.gear.fill(null);p.gear[0]=loot('dualRevolvers',0);
-   startExpedition();enemies=[];walls=[];relief.fill(LAND);phase='play';modal=null;el('veil').hidden=true;
+   startWeaponTrial().reset();phase='play';modal=null;el('veil').hidden=true;
    p.hp=stat('hp');p.st=stamina();render();hud()
   });
   const cdp=await input.context().newCDPSession(input);

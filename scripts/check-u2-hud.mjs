@@ -33,7 +33,8 @@ for(const touch of [false,true])await isolated(async page=>{
   enemies=[];events=[];orbs=[];chests=[];labels=[];resetInput();
   window.base=route.exMap.sites.find(q=>q.x>580&&q.x<W-540&&q.z===2)||route.exMap.sites.find(q=>q.x>580&&q.x<W-540);
   visit(base);p.foot={x:p.x,y:p.y};uncover();
-  equipTest('sword');showFrame();
+  // Compare identical equipment before/after entering combat. Sword has its own meter now.
+  equipTest('spear');showFrame();
   return locations()
  });
  assert.ok(await page.locator('#uhHelm').isVisible());
@@ -41,16 +42,16 @@ for(const touch of [false,true])await isolated(async page=>{
  await snap('explore');
  const count=await page.evaluate(()=>{
   const checks=[
-   ['sword','swordStance','heavy','直刺'],['knife','shadowStab','light','双刺'],
+   ['sword','swordPower','heavy','直刺'],['knife','shadowStab','light','双刺'],
    ['spear','returnThrust','light','回马'],['sabre','stepCut','light','回旋'],['axe','axeCounter','heavy','反震'],
    ['tollHammer','tollWindow','heavy','敲钟'],['moonScythe','scytheWindow','light','勾割'],
    ['arcaneBlade','minionFollow','light','回闪'],['abyssGrimoire','minionFollow','light','汲步'],
-   ['eclipseStaff','staffWarp','light','星弹'],['moonBow','bowStep','heavy','瞬矢'],['katana','katanaWindow','light','见切']
+   ['eclipseStaff','staffWarp','light','星弹'],['moonBow','bowStep','heavy','瞬矢'],['katana','katanaWindow','light','疾刺']
   ];
   const f=trip.flags;
   for(const [w,key,k,text] of checks){
    equipTest(w);
-   f[key]=.55;
+   f[key]=w==='sword'?1:.55;
    const unchanged=JSON.stringify(f);
    hud();
    ensure(buttonText(k)===text&&buttonText(k==='heavy'?'light':'heavy')==='',w+' '+buttonText(k));
@@ -60,8 +61,15 @@ for(const touch of [false,true])await isolated(async page=>{
    delete f[key];hud();ensure(!buttonText(k),w+' stale');
    if(w==='sword'||w==='axe'){
     career.weaponXp[w]=120;career.weaponBranches[w]='B';f[key]=1;hud();
-    ensure(!buttonText(k)&&weaponBranch()==='B','inactive stance '+w);
-    career.weaponBranches[w]='A';p.st=0;hud();ensure(!buttonText(k),'low stamina');p.st=stamina();delete f[key]
+    ensure(weaponBranch()==='B','branch switch '+w);
+    if(w==='sword'){
+     ensure(buttonText('light')==='小剑气'&&buttonText('heavy')==='御风','B powered light');
+     f.swordPower=0;p.link=.25;p.combo=1;hud();
+     ensure(buttonText('light')==='完整剑气','B third light even when empty');
+     p.combo=p.link=0;f.swordPower=2;hud()
+    }else ensure(!buttonText(k),'inactive stance '+w);
+    career.weaponBranches[w]='A';p.st=0;hud();
+    ensure(buttonText(k)===(w==='sword'?'缺耐':''),'low stamina');p.st=stamina();delete f[key]
    }
   }
   for(const [w,key,val,msg] of [['dualRevolvers','revReload',.4,'装填'],['arcaneChakram','chakramCount',0,'需三刃'],['eclipseStaff','element2',0,'需双印']]){
@@ -71,12 +79,40 @@ for(const touch of [false,true])await isolated(async page=>{
   }
   equipTest('katana');f.katanaIntent=KR.cap;hud();
   ensure(buttonText('heavy')==='长按·居合','hold cue');
+  f.katanaPending=true;hud();ensure(buttonText('light')==='待追','locked follow cue');
+  delete f.katanaPending;f.katanaWindow=stanceDuration('katana')/2;hud();
+  ensure(buttonText('light')==='疾刺'&&slots.light.querySelector('.uh-next').style.getPropertyValue('--remain')==='50%','actionable window');
+  delete f.katanaWindow;p.st=0;hud();ensure(buttonText('heavy')==='缺耐','full intent but low stamina');
+  p.st=stamina();p.act={k:'heavy',katanaChain:true};keys.add('KeyK');hud();
+  ensure(buttonText('heavy').endsWith('按住蓄力'),'chain hold');
+  keys.delete('KeyK');hud();ensure(!buttonText('heavy'),'released');p.act=null;
   f.katanaIntent--;hud();ensure(!buttonText('heavy'),'full intent only');
-  equipTest('sword');guardStance(f,true);hud();ensure(buttonText('heavy')==='直刺','perfect parry');
-  ageWeaponState(f,20);hud();ensure(!buttonText('heavy'),'expiry');
+  equipTest('sword');guardStance(f,true);hud();ensure(buttonText('heavy')==='决','perfect parry');
+  if(!mobile){
+   const old=layout.KeyK;layout.KeyK='KeyO';updateKeys();hud();
+   ensure(slots.heavy.getAttribute('aria-label').endsWith('O 决'),'custom key');
+   layout.KeyK=old;updateKeys();const wasMouse=mouse.field;mouse.field=false;gpState.connected=true;hud();
+   ensure(slots.heavy.getAttribute('aria-label').endsWith('Y 决')&&stage.classList.contains('uh-pad'),'pad prompt');
+   mouse.field=wasMouse;gpState.connected=false;hud()
+  }
+  const guardTarget=spawn('bone',p.x+42,p.y);
+  Object.assign(guardTarget,{x:p.x+42,y:p.y,delay:0,aggro:true});
+  ageWeaponState(f,20);stepSword(f,20);hud();
+  ensure(buttonText('heavy')==='决'&&f.swordPower===2,'no in-combat sword expiry');
+  enemies=[];
+  stepSword(f,WR.sword.quiet);hud();ensure(!buttonText('heavy')&&!f.swordPower,'leave combat clears sword');
+  p.gear[0]=null;resetWeaponState();hud();
+  ensure(!buttonText('heavy')&&el('weaponRes').title==='剑势 0 / 2 · 坠剑','empty slot backup sword');
   return new Set(checks.map(r=>r[0]).concat('arcaneChakram','dualRevolvers')).size
  });
  assert.equal(count,14);
+ if(capture){
+  await page.evaluate(()=>{equipTest('sword');trip.flags.swordPower=2;showFrame()});
+  await snap('sword-decisive');
+  await page.evaluate(()=>{career.weaponBranches.sword='B';p.combo=1;p.link=.3;showFrame()});
+  await snap('sword-wind');
+  await page.evaluate(()=>{career.weaponBranches.sword='A';p.combo=p.link=0})
+ }
  const fight=await page.evaluate(()=>{
   equipTest('spear');trip.flags.returnThrust=.75;
   window.foe=spawn('matron',p.x+82,p.y);

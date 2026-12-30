@@ -31,12 +31,16 @@ try{
   Math.random=()=>.55;
   p.gear[0]=loot('knife',3);const raw=JSON.stringify(snapshot());
   decodeProgress(raw);localStorage.setItem(SAVE_KEY,raw);
-  return [SAVE_VERSION,p.gear[0].name,p.gear[0].val,totalGearScore()]
+  return [SAVE_VERSION,p.gear[0].name,p.gear[0].val,totalGearScore(),raw]
  });
  previous=false;await page.reload();
- const next=await page.evaluate(()=>[SAVE_VERSION,p.gear[0].name,p.gear[0].val,totalGearScore(),weaponBranch(),weaponLevel()]);
+ // Legacy stable and beta are separate slots. Exercise explicit import, never auto-load.
+ const next=await page.evaluate(raw=>{
+  restoreProgress(decodeProgress(raw));
+  return [SAVE_VERSION,p.gear[0].name,p.gear[0].val,totalGearScore(),weaponBranch(),weaponLevel()]
+ },old.pop());
  console.log('legacy dagger',old,next);
- assert.equal(old[0],25);assert.ok(next[3]>=old[3]);assert.equal(next[0],27);assert.ok(next[1].includes('双匕')&&old[2]===next[2]);assert.deepEqual(next.slice(4),['A',1]);
+ assert.equal(old[0],25);assert.ok(next[3]>=old[3]);assert.ok(next[0]>=27);assert.ok(next[1].includes('双匕')&&old[2]===next[2]);assert.deepEqual(next.slice(4),['A',1]);
  const field=await page.evaluate(()=>{
   const check=(ok,msg)=>{if(!ok)throw Error(msg)},eq=(v,t,msg)=>check(Math.abs(v-t)<1e-6,msg+' got '+v+' expected '+t);
   init();pendingStoryQueue=[];dialogueState=null;modal=null;home=true;
@@ -59,7 +63,7 @@ try{
    const a=p.act;a.charging=false;strike(a);return a
   }
   const testShape=(w,i,x,y)=>hitTestShape({x:0,y:0},{x,y:y*depth,r:0},0,weaponMove(w,i));
-  check(testShape('sword',0,66,15)&&!testShape('sword',0,40,21)&&!testShape('sword',0,-1,0),'sword rectangle');
+  check(testShape('sword',0,66,21)&&!testShape('sword',0,40,24)&&!testShape('sword',0,-1,0),'sword rectangle');
   check(testShape('sabre',0,10,31)&&!testShape('sabre',0,-5,22)&&testShape('sabre',3,-44,0),'sabre shapes');
   check(!testShape('spear',0,15,12)&&testShape('spear',0,100,4),'spear width');
   check(testShape('axe',0,30,42)&&!testShape('axe',0,20,45),'axe arc');
@@ -85,10 +89,10 @@ try{
   attack(2);eq(p.st,67,'sword interruption stamina');check(!e.cast&&e.interruptLock===4,'interrupt lock');
   e.cast={age:.1,d:.5,k:'slash'};attack(2);eq(p.st,67,'same target cooldown');
   eq(guardCost(),H.blockCost*.85,'block cost');
-  p.guard=true;p.parryTime=1;hurt(10,0,e);eq(trip.flags.swordStance,3,'parry stance');
+  p.guard=true;p.parryTime=1;hurt(10,0,e);eq(trip.flags.swordPower,2,'parry layers');
   const normal=weaponMove('sword',3);
   p.st=50;const thrust=attack(0,true);
-  check(thrust.follow&&thrust.sureCrit&&moveFor(thrust).advance>normal.advance,'sword thrust');
+  check(thrust.follow&&thrust.sureCrit&&moveFor(thrust).advance===0,'sword close thrust');
   eq(thrust.hitAt,normal.contact*.55,'sword start');eq(p.st,60,'sword refund');
   equipForTest('sword',120,'B');e=foe(96);attack(2);check(e.hp<e.max,'sword ranged wave');
   equipForTest('sabre');e=foe(20);const behind=foe(20,PI);
@@ -153,7 +157,7 @@ try{
    for(const v of [0,value]){
     configure(k,mod,v,['knife','spear'].includes(k));
     if(k==='sword'){
-     click('parry');check(dummy.swordStance>0,'dummy sword stance');
+     click('parry');check(dummy.swordPower===2,'dummy sword layers');
      click('heavy');series.push([dummy.dummyStats.extra,dummy.dummyStats.weapon])
     }else if(k==='knife'){
      click('light');eq(dummy.target.knifeMarks,2,'critical marks');
@@ -185,7 +189,7 @@ try{
   configure('knife');for(let i=0;i<3;i++)click('light');
   eq(dummy.target.knifeMarks,4,'wooden dummy 1 1 2');click('heavy');
   eq(dummy.lastBurst,5,'dummy 5 marks');
-  configure('spear');career.weaponXp.spear=500;demoPanel();check(el('panel').textContent.includes('大师'),'master title');
+  configure('spear');career.weaponXp.spear=500;demoPanel();check(el('panel').textContent.includes('Lv.5'),'master level');
   Math.random=rand;return report
  });
  console.log('dummy hooks [baseline, equipped]',hooks);

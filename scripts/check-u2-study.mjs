@@ -104,8 +104,42 @@ for(const touch of [false,true]){
    })
   }else await esc();
   const weapons=await page.evaluate(()=>playableWeapons());
+  const dummyAction=id=>act('[data-dummy="'+id+'"]');
   for(const k of weapons){
    await page.evaluate(key=>{p.gear[0]=loot(key,2);openGrowthPanel('tree','skills');el('panel').querySelector('[data-do="skDummy"]').click()},k);
+   if(k==='sword'){
+    const before=await state();
+    await dummyAction('swordPower');assert.match(await page.locator('#dmWeapon').innerText(),/剑势 1 \/ 2 · 破绽直刺/);
+    await dummyAction('swordPower');assert.match(await page.locator('#dmWeapon').innerText(),/直刺·决/);
+    await dummyAction('heavy');assert.equal(await page.evaluate(()=>dummy.swordPower),0);
+    await dummyAction('parry');assert.equal(await page.evaluate(()=>dummy.swordPower),2);
+    assert.equal(await state(),before,'sword dummy changes player');
+    await page.evaluate(()=>{career.weaponXp.sword=120;career.weaponBranches.sword='B';resetDummy();demoPanel()});
+    await dummyAction('swordFar');
+    for(let i=0;i<3;i++)await dummyAction('light');
+    assert.deepEqual(await page.evaluate(()=>[dummy.swordPower,dummy.dummyStats.weapon,dummy.dummyStats.extra>0]),[2,0,true]);
+    await dummyAction('heavy');assert.equal(await page.evaluate(()=>dummy.swordPower),2);
+    await fit('sword B');await shot('sword-wind');
+    await act('[data-choice="rehearse"]');await act('[data-choice="heavy"]');
+    await page.evaluate(()=>{
+     const m=weaponMove('sword',3);
+     showDemo(demo.start+(m.contact+.4)*1000);
+     check(el('actionLabel').textContent==='御风重击','sword B preview')
+    });
+    await fit('sword B rehearsal');await act('[data-choice="dummy"]')
+   }
+   if(k==='katana'){
+    const before=await state();
+    await dummyAction('katanaCounter');await dummyAction('katanaIntent');
+    assert.match(await page.locator('#dmWeapon').innerText(),/刀意 10 \/ 10 · 居合见切/);
+    await dummyAction('heavy');
+    assert.equal(await page.evaluate(()=>dummy.katanaIntent),5);
+    await page.waitForFunction(()=>dummy.dummyStats.dot>0);
+    await shot('katana-bleed');
+    await dummyAction('reset');
+    assert.equal(await page.evaluate(()=>!!(dummy.katanaCounter||dummy.katanaIntent)),false);
+    assert.equal(await state(),before,'katana dummy changes player')
+   }
    await fit(k);await esc();await esc()
   }
   await page.evaluate(()=>{home=false;openGrowthPanel('tree','skills')});

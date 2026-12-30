@@ -47,6 +47,7 @@ try{
    }
   }
   check(reports.swordB.includes('剑气')&&reports.swordA.includes('招架')&&reports.knifeA.includes('引爆'),'extra sources');
+  check(reports.swordB.split('/').filter(t=>t==='小型剑气').length===2&&reports.swordB.includes('御风剑气')&&reports.swordA.includes('破绽直刺·决'),'full sword samples');
   gmCombatAction('clear');p.gear.fill(null);resetWeaponState();resetDummy();
   gmCombatAction('crit-on');
   dummyHit('light');dummyHit('dash');dummyHit('parry');dummyStrike(.4,{dmgType:'dot',status:'bleed'});
