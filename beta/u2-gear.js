@@ -103,9 +103,9 @@ const U2Gear=(()=>{
   const k=family(o.key),w=weaponFamilies[k],b=weaponBranch(k),spec=weaponSpec(o.key);
   const rate=stat('speed')-itemAffixVal(p.gear[0],'speed')+itemAffixVal(o,'speed');
   return '<div class="ug-group">'+(!weaponAvailable(k)?'<b class="ug-amber">'+weaponLockHint+'</b>':w?
-   '<b>'+w.name+' Lv.'+weaponLevel(k)+' · '+b+' '+w['branch'+b+'Name']+(!home?' · 已锁定':'')+'</b><p>'+w.hookDesc+'</p>':'')+
+   '<b>'+w.name+' Lv.'+weaponLevel(k)+' · '+b+' '+w['branch'+b+'Name']+(!home?' · 已锁定':'')+'</b><p>'+weaponBranchSummary(k,b)+'</p>':'')+
    line('轻击 · 每秒 '+weaponRate(spec,rate)+' 次','首击 '+(spec.moves[0][2]/10).toFixed(1)+' 米')+
-   line(spec.tech[3],reachLabel(weaponMove(o.key,3)))+'</div>'
+   line(weaponHeavyLabel(k),reachLabel(weaponMove(o.key,3)))+'</div>'
  }
  function traits(o){
   const rank=gearTiers[o.tier||0],imp=gearImplicits[o.key],word=gearRuneword(o);

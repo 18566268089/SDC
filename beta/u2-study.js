@@ -173,12 +173,13 @@ const U2Study=(()=>{
    '<div class="uc-values">评分 '+totalGearScore()+'　吸血 <span id="dmHeal">0</span>　'+(names||'未激活套装')+'</div><div id="dmWeapon">'+dummyWeaponInfo()+'</div></div>'
  }
  function lesson(){
-  const w=weaponSpec(demo.weapon),heavy=weaponMove(demo.weapon,3);
+  const k=demo.weapon,w=weaponSpec(k),heavy=weaponMove(k,3),branch=weaponBranch(k);
+  const detail=k==='sword'||k==='katana'?branch+' · '+weaponFamilies[k]['branch'+branch+'Desc']:w.style;
   const row=(key,value)=>'<div class="uc-value">'+key+'<b>'+value+'</b></div>';
-  return '<div class="uc-reading"><h3>'+w.title+'</h3><div class="uc-kit">'+w.style+'</div>'+
+  return '<div class="uc-reading"><h3>'+w.title+'</h3><div class="uc-kit">'+detail+'</div>'+
    '<h4>轻击　'+w.tech.slice(0,3).join(' · ')+'</h4>'+row('连击攻速',weaponRate(w,1)+' 次 / 秒')+row('首击范围',reachLabel(weaponMove(demo.weapon,0)))+
-   '<h4>重击　'+heavy.name+'</h4>'+row('出手 / 全程',heavy.contact.toFixed(2)+' / '+heavy.duration.toFixed(2)+' 秒')+
-   row('重击范围',reachLabel(heavy))+row('伤害倍率','× '+heavy.mul.toFixed(2))+'<small>基础数值，不含移步与攻速加成</small></div>'
+   '<h4>重击　'+weaponHeavyLabel(k)+'</h4>'+row('出手 / 全程',heavy.contact.toFixed(2)+' / '+heavy.duration.toFixed(2)+' 秒')+
+   row('重击范围',reachLabel(heavy))+row(k==='sword'||k==='katana'?'基础直击倍率':'伤害倍率','× '+heavy.mul.toFixed(2))+'<small>基础数值，不含移步与攻速加成</small></div>'
  }
  function training(){
   const live=demo.tab==='dummy';
