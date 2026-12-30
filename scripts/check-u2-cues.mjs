@@ -62,6 +62,12 @@ for(const touch of [true,false])await economyTest(async page=>{
   await page.setViewportSize({width,height});
   await page.evaluate(()=>{resize();mouse.field=false;gpState.connected=false;layout=defaultLayout();padPrefs=defaultPads();redrawPads()});
   await page.evaluate(setup);await shot('camp',width);
+  await page.evaluate(()=>{
+   gpState.connected=true;stage.classList.remove('gpUsing');updateRadar();
+   check(el('interact').querySelector('kbd')?.textContent==='A','camp pad before first press');
+   gpState.connected=false;updateRadar();
+   check(mobile?!el('interact').querySelector('kbd'):el('interact').querySelector('kbd')?.textContent==='G','disconnect')
+  });
   await page.evaluate(field);
   await shot('search',width);
   assert.match(await label('interact'),/搜索/);

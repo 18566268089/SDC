@@ -37,7 +37,8 @@ const U2Hud=(()=>{
  const esc=U2UI.escape;
  function input(){
   if(!home&&mouse.field)return 'keyboard';
-  if(gpState.connected&&(!mobile||stage.classList.contains('gpUsing')))return 'pad';
+  // Camp already accepts A as soon as a pad connects, before the first press.
+  if(gpState.connected&&(home||!mobile||stage.classList.contains('gpUsing')))return 'pad';
   return mobile?'touch':'keyboard'
  }
  function nearbyHint(){
