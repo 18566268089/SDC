@@ -200,7 +200,7 @@ const U2Report=(()=>{
   // The original victory panel paints one icon per worn item. Keep those
   // canvases mounted so that tab changes never draw or roll another icon.
   return field(win?'当前配装评分':'结算配装评分',legacyNumber(r.gearScore),'aqua')+
-   group('当局祝福',r.boons.length,'项')+
+   group('当局祝福',r.boons.length,'种')+
    (r.boons.length?'<ul class="ur-boons">'+r.boons.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>':msg('未获得祝福'))+
    (win?group('穿戴装备',gear.length,'件')+gear.map(g=>'<article class="ur-worn">'+gearInfo(g)+'</article>').join(''):'')
  }
@@ -354,6 +354,8 @@ const U2Report=(()=>{
  }
  function pad(just,fire,dx,dy){
   if(!active())return false;
+  // A newly connected pad must not silently select the irreversible exit.
+  if(modal==='retreat'&&(just(0)||fire)&&!pane().contains(gpState.focusEl))U2UI.focus(pane().querySelector('[data-do=back]'));
   if(just(1)||just(9))back();
   else if(just(4)||just(5))cycleTab(just(4)?-1:1);
   else if(just(6)||just(7))scroll(just(6)?-1:1);

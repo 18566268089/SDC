@@ -108,6 +108,13 @@ for(const touch of [true,false])await economyTest(async page=>{
  }
  if(!touch){
   await setup('entry');
+  await page.evaluate(()=>{
+   const i=bonusIds.find(i=>trip.stacks[i]<PERKS[i].maxTier);
+   check(grantPerk(i),'stack a second rank');
+   trip.retired=2;trip.pending=1;trip.triggered=totals(trip.stacks)+trip.retired+trip.pending;
+   panel('retreat')
+  });
+  assert.match(await root.innerText(),/已获 2 种祝福、待选 1 次/);
   await page.keyboard.press('Enter');assert.equal(await page.evaluate(()=>modal),'retreat');
   await page.keyboard.press('Escape');assert.equal(await page.evaluate(()=>!modal&&!home),true);
   await setup('win');
@@ -128,6 +135,13 @@ for(const touch of [true,false])await economyTest(async page=>{
    hit(4);check(!document.querySelector('[data-page=battle]').hidden,'LB');
    hit(1);check(modal==='win','win requires a choice');
    hit(13);hit(0);check(modal!=='win','choose using A')
+  });
+  await setup('entry');
+  await page.evaluate(()=>{
+   gpClearModalFocus();
+   const a=navigator.getGamepads()[0].buttons[0];
+   a.pressed=true;pollGamepad(performance.now());a.pressed=false;pollGamepad(performance.now());
+   check(!home&&!modal&&!recall,'pad connected after opening must keep exploring')
   })
  }
 },{touch});

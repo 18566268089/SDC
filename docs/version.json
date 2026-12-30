@@ -1,20 +1,20 @@
 {
   "channel": "beta",
-  "version": "0.35.0-beta.25",
-  "build": 3525,
-  "time": "2026-12-30T04:08:46.398Z",
-  "notes": "调整营地进阶武器解锁提示，避开任务标题和远征之门。测试版仅本地存档。",
+  "version": "0.35.0-beta.26",
+  "build": 3526,
+  "time": "2026-12-30T06:37:44.848Z",
+  "notes": "旧版远征统一四王胜利、撤离和战报。分清随身估值、实际遗失与投保打捞，修复旧档首次胜利回营时的剧情衔接。",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "301d5ffedc0c8e4a47459908e1118669e0a6413198d6b61170def9a1fa352bc6",
-      "size": 1337242
+      "sha256": "f0af24b24a9c43f61672b5d14521713d5290209a6ac56eabf771b3b857532767",
+      "size": 1333230
     },
     {
       "path": "platform.js",
-      "sha256": "af0c37fcfcddc92ba6961868cc2ead5811ee87723fc04f6c52021808cae7b2b5",
-      "size": 15479
+      "sha256": "44760081c7d3766adbaaf033d1e85f6d5bfed140c0f832a400976c96e405ab37",
+      "size": 15491
     },
     {
       "path": "cloud.js",
@@ -268,13 +268,13 @@
     },
     {
       "path": "u2-report.js",
-      "sha256": "a4e6ffdc448cb7100e74872cafa1190aa17c68b7079d9a0eafd194bc8b954902",
-      "size": 16865
+      "sha256": "9269a8a2c305a68fa2e8fd170dff3b9a1b201e3534cb4c2f46ad27deb64542a1",
+      "size": 23820
     },
     {
       "path": "u2-report.css",
-      "sha256": "090dee97f0e25aa2eebda0f0b5a32b000d07b784f93cebf00758258e4ea41da1",
-      "size": 7332
+      "sha256": "7923307c861e19a17e773f7b264f98deaa88c380358f2fd027c344de1127219a",
+      "size": 10389
     },
     {
       "path": "u2-challenge.js",
