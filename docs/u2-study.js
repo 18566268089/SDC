@@ -19,8 +19,8 @@ const U2Study=(()=>{
    }
    if(k==='master'&&original!=='master'&&original!=='arsenal'&&original!=='tree')masterWeapon=currentWeapon();
    if(k==='tree'&&original!=='tree')skillNote='';
-   if(k==='tree'&&original==='bless')blessFromTree=false
-  }else if(k==='bless')blessFromTree=original==='tree';
+   if(k==='tree'&&(original==='bless'||original==='respec')){restoreMark=original;blessFromTree=false}
+  }else if(k==='bless'){if(original!=='bless')blessFromTree=original==='tree'}
   else if(k!=='respec'&&!(k==='arsenal'&&practice)){
    root=source=practice=lastView=restoreMark=focusMark='';blessFromTree=false
   }

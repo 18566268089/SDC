@@ -817,7 +817,7 @@ html,body{overscroll-behavior:none}
 .growth header{color:#ffdaa2;display:flex;align-items:center;justify-content:center;gap:1.5cqw;font:bold 1.55cqw/1.7 SimSun,serif}
 .growth header em{font:normal 1.16cqw Georgia;color:#c4b5ba}
 .growth nav{display:none}
-.growTrees,.blessGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1cqw;margin:.8cqw 0}
+.growTrees{display:grid;grid-template-columns:repeat(3,1fr);gap:1cqw;margin:.8cqw 0}
 .growTrees section{border:1px solid color-mix(in srgb,var(--hue) 38%,#231928);background:linear-gradient(180deg,color-mix(in srgb,var(--hue) 10%,#17131d),#110f1ace);padding:.36cqw .8cqw 1cqw}
 .growTrees section header{color:var(--hue);letter-spacing:.36cqw}
 .nodes{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:1.28cqw 1.1cqw;margin-top:.4cqw}
@@ -910,14 +910,8 @@ html,body{overscroll-behavior:none}
 .growDetail{display:flex;align-items:center;gap:1.4cqw;padding:.67cqw 1cqw;background:#110e1a99;border-block:1px solid #574153;text-align:left}
 .growDetail>div{flex:1;line-height:1.62;color:#eadbd4}
 .growDetail .btn{margin:0}
-.growDetail strong,.blessGrid b{font-size:1.35cqw;color:#ffd593}
-.growDetail small,.blessGrid small{display:block;color:#c4bacb;font-size:1.1cqw}
-.blessingBook{display:flex;flex-direction:column}
-.blessingBook>:not(.blessGrid){flex-shrink:0}
-.blessingBook>.btn{align-self:center}
-.blessGrid{min-height:0;overflow-y:auto;grid-auto-rows:max-content;scrollbar-width:thin;scrollbar-color:#956442 #100c18}
-.blessGrid article{padding:.8cqw;display:flex;gap:.75cqw;text-align:left;background:#16121e;border:1px solid #514054;line-height:1.6}
-.blessGrid canvas{width:3cqw;height:3cqw}
+.growDetail strong{font-size:1.35cqw;color:#ffd593}
+.growDetail small{display:block;color:#c4bacb;font-size:1.1cqw}
 #panel.restMenu .growthEntry{display:flex;gap:.52cqw;margin:.65cqw 0}
 .growthEntry .btn{margin:0;flex:1;padding:.57cqw .42cqw;background:#282233;border-color:#83708e;color:#d1c6ef}
 .growthEntry .primary{border-color:#caa066;color:#ffdc93}
@@ -928,11 +922,10 @@ html,body{overscroll-behavior:none}
 .compact .growTrees{display:block}
 .compact .growTrees section:not(.chosen){display:none}
 .compact .nodes button{height:4.2cqw}
-.compact .nodes small,.compact .growDetail small,.compact .blessGrid small{font-size:1.42cqw}
+.compact .nodes small,.compact .growDetail small{font-size:1.42cqw}
 .compact .growDetail{margin:.8cqw 0;flex-direction:column;justify-content:center;align-items:stretch;gap:.55cqw}
 .compact .growDetail>div{flex:none}
-.compact .growDetail strong,.compact .blessGrid b{font-size:1.7cqw}
-.compact .blessGrid{grid-template-columns:repeat(2,1fr)}
+.compact .growDetail strong{font-size:1.7cqw}
 .compact .btn{min-height:3.6cqw}
 .touchPlay #blessingLine{font-size:max(11px,1.3cqw)}
 .touchPlay #blessingMeter{min-height:clamp(30px,3.8cqw,44px);min-width:12cqw;padding-inline:.8cqw 1cqw}
@@ -960,8 +953,7 @@ html,body{overscroll-behavior:none}
 .rewards .option b{font-size:1.6cqw;color:#ffe7bd}
 .rewards .option kbd{margin-top:auto}
 .rewards .option canvas{margin:.25cqw 0}
-.rewards .option small,.rewards .option strong,.blessGrid strong{font-size:1.18cqw;line-height:1.55}
-.blessGrid strong{display:block;color:#abdfeb;margin-top:.35cqw;font-size:1.05cqw}
+.rewards .option small,.rewards .option strong{font-size:1.18cqw;line-height:1.55}
 @container (max-width:1030px){
  #panel.rewards{width:84cqw;padding:1.6cqw 2.25cqw 1.85cqw}
  .rewards h2{margin:.42cqw 0}
@@ -973,7 +965,7 @@ html,body{overscroll-behavior:none}
  .rewards .btn{font-size:1.49cqw;min-height:3.9cqw}
  .rewards .sub,.rewards>small{font-size:1.28cqw}
  .rewards .option canvas{width:4.45cqw}
- .rewards .option em,.rewards .option small,.rewards .option strong,.blessGrid strong,.coreBar b{font-size:1.5cqw}
+ .rewards .option em,.rewards .option small,.rewards .option strong,.coreBar b{font-size:1.5cqw}
  .rewards .option b{font-size:1.9cqw}
  .compact .coreBar{margin:.2cqw 0}
  .compact.growth .note{margin:.35cqw 0}
@@ -987,7 +979,6 @@ html,body{overscroll-behavior:none}
  .rewards .option small,.rewards .option strong{line-height:1.38}
  #panel.growth{padding-block:1.06cqw}
  .growth .growTrees{margin:.5cqw 0}
- .compact .blessGrid{grid-template-columns:repeat(3,1fr)}
  .growth .growTrees section{padding-block:.2cqw .6cqw}
  .growth .nodes{row-gap:1.18cqw}
  .growth .note{margin:.3cqw 0}
@@ -1073,9 +1064,9 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
 .panel{border-radius:.38cqw;background:linear-gradient(155deg,#271d32f5,#13101ef7 36%,#0e0c17fa 74%,#221728f5);border-color:#c99c61;box-shadow:inset 0 1px 0 #ffe5a844,inset 0 0 0 .35cqw #120f1a,inset 0 0 0 .44cqw #7c583b,0 1.2cqw 4.5cqw #000c;animation:panelGlide .18s cubic-bezier(.18,.84,.36,1)}
 #game.gfxLow .panel{animation:none}
 .panel h2{text-shadow:0 .14cqw .32cqw #06030d,0 0 .85cqw #e59c4438}
-.panel::-webkit-scrollbar,.workList::-webkit-scrollbar,.vaultScroll::-webkit-scrollbar,.bagScroll::-webkit-scrollbar,.growTrees::-webkit-scrollbar,.gmLog::-webkit-scrollbar,.skillRows::-webkit-scrollbar,.blessGrid::-webkit-scrollbar,.groundList::-webkit-scrollbar,.inspector::-webkit-scrollbar,.gearRack::-webkit-scrollbar,.saleList::-webkit-scrollbar{width:6px;height:6px}
-.panel::-webkit-scrollbar-track,.workList::-webkit-scrollbar-track,.vaultScroll::-webkit-scrollbar-track,.bagScroll::-webkit-scrollbar-track,.growTrees::-webkit-scrollbar-track,.gmLog::-webkit-scrollbar-track,.skillRows::-webkit-scrollbar-track,.blessGrid::-webkit-scrollbar-track,.groundList::-webkit-scrollbar-track,.inspector::-webkit-scrollbar-track,.gearRack::-webkit-scrollbar-track,.saleList::-webkit-scrollbar-track{background:#0b0913;border-radius:3px}
-.panel::-webkit-scrollbar-thumb,.workList::-webkit-scrollbar-thumb,.vaultScroll::-webkit-scrollbar-thumb,.bagScroll::-webkit-scrollbar-thumb,.growTrees::-webkit-scrollbar-thumb,.gmLog::-webkit-scrollbar-thumb,.skillRows::-webkit-scrollbar-thumb,.blessGrid::-webkit-scrollbar-thumb,.groundList::-webkit-scrollbar-thumb,.inspector::-webkit-scrollbar-thumb,.gearRack::-webkit-scrollbar-thumb,.saleList::-webkit-scrollbar-thumb{background:linear-gradient(#9f734b,#694732);border-radius:3px}
+.panel::-webkit-scrollbar,.workList::-webkit-scrollbar,.vaultScroll::-webkit-scrollbar,.bagScroll::-webkit-scrollbar,.growTrees::-webkit-scrollbar,.gmLog::-webkit-scrollbar,.skillRows::-webkit-scrollbar,.groundList::-webkit-scrollbar,.inspector::-webkit-scrollbar,.gearRack::-webkit-scrollbar,.saleList::-webkit-scrollbar{width:6px;height:6px}
+.panel::-webkit-scrollbar-track,.workList::-webkit-scrollbar-track,.vaultScroll::-webkit-scrollbar-track,.bagScroll::-webkit-scrollbar-track,.growTrees::-webkit-scrollbar-track,.gmLog::-webkit-scrollbar-track,.skillRows::-webkit-scrollbar-track,.groundList::-webkit-scrollbar-track,.inspector::-webkit-scrollbar-track,.gearRack::-webkit-scrollbar-track,.saleList::-webkit-scrollbar-track{background:#0b0913;border-radius:3px}
+.panel::-webkit-scrollbar-thumb,.workList::-webkit-scrollbar-thumb,.vaultScroll::-webkit-scrollbar-thumb,.bagScroll::-webkit-scrollbar-thumb,.growTrees::-webkit-scrollbar-thumb,.gmLog::-webkit-scrollbar-thumb,.skillRows::-webkit-scrollbar-thumb,.groundList::-webkit-scrollbar-thumb,.inspector::-webkit-scrollbar-thumb,.gearRack::-webkit-scrollbar-thumb,.saleList::-webkit-scrollbar-thumb{background:linear-gradient(#9f734b,#694732);border-radius:3px}
 .btn{border-radius:.26cqw;background:linear-gradient(180deg,#4f3344,#2c1c2c);border-color:#b98b5b;box-shadow:inset 0 1px 0 #ffe4b038,inset 0 0 0 .2cqw #1e1320,0 .2cqw .55cqw #06030b88;transition:filter .14s ease,border-color .14s ease,transform .08s ease,box-shadow .14s ease}
 .btn.primary{background:linear-gradient(180deg,#a64b3b,#662332);border-color:#ffd082;box-shadow:inset 0 1px 0 #fff0bd55,inset 0 0 0 .2cqw #2f121d,0 .24cqw .75cqw #3d0f1888}
 .btn:enabled:hover{box-shadow:inset 0 1px 0 #fff2c466,0 0 .85cqw #f2b45455}
@@ -1395,6 +1386,7 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
 <link rel="stylesheet" href="./u2-omens.css?v=3522">
 <link rel="stylesheet" href="./u2-strongbox.css?v=3522">
 <link rel="stylesheet" href="./u2-expand.css?v=3522">
+<link rel="stylesheet" href="./u2-growth.css?v=3522">
 </head>
 <body>
 <main id="game" aria-label="烬月城 守夜人">
@@ -1831,6 +1823,7 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
 <script src="./u2-omens.js?v=3522"></script>
 <script src="./u2-strongbox.js?v=3522"></script>
 <script src="./u2-expand.js?v=3522"></script>
+<script src="./u2-growth.js?v=3522"></script>
 <script>
 'use strict';
 if(!window.sdcPlatform||window.sdcPlatform.channel!==document.documentElement.dataset.channel){
@@ -1845,7 +1838,7 @@ const missingUI=typeof U2UI==='undefined'||typeof U2Bag==='undefined'||typeof U2
  typeof U2Gate==='undefined'||typeof U2Orders==='undefined'||typeof U2Hud==='undefined'||typeof U2Search==='undefined'||typeof U2Field==='undefined'||
  typeof U2Dock==='undefined'||typeof U2Report==='undefined'||typeof U2Challenge==='undefined'||
  typeof U2Pause==='undefined'||typeof U2Layout==='undefined'||typeof U2System==='undefined'||typeof U2Failures==='undefined'||typeof U2Haven==='undefined'||
- typeof U2Expand==='undefined'||typeof U2Strongbox==='undefined'||typeof U2Omens==='undefined'||typeof U2Bestiary==='undefined'||typeof U2Specimens==='undefined';
+ typeof U2Growth==='undefined'||typeof U2Expand==='undefined'||typeof U2Strongbox==='undefined'||typeof U2Omens==='undefined'||typeof U2Bestiary==='undefined'||typeof U2Specimens==='undefined';
 if(missingUI||typeof Econ==='undefined'||typeof Econ.mercy!=='function'||Econ.enabled!==(window.sdcPlatform.channel==='beta')||
  window.sdcPlatform.economyVersion!==Number(Econ.enabled)||!window.__SDC_DATA__?.expedition?.expedition_rules||
  (Econ.enabled&&(!Econ.validate(window.__SDC_DATA__)||typeof ecoModeFor!=='function'||typeof economyTrade!=='function'))||
@@ -11639,7 +11632,7 @@ function updateZone(){
  }
  el('xpLine').style.width=pct(min(1,xp/experienceGoal));
  el('blessingMeter').hidden=home;
- el('blessingMeter').textContent=trip.pending?'✦ 祝福待选 ×'+trip.pending:'✦ 祝福  '+boonMeter();
+ el('blessingMeter').textContent=abyss?'✦ 深渊祝福':trip.pending?'✦ 祝福待选 ×'+trip.pending:'✦ 祝福  '+boonMeter();
  const status=trip.flags, active=[
   status.combo&&(status.combo>=B.combo?'赤锋 '+Math.ceil(status.chainTime)+'s':'连击 '+status.combo+'/'+B.combo),
   status.wind&&'疾风 '+Math.ceil(status.wind)+'s',status.shield&&'盾 '+status.shield,status.extraRoll&&'再闪',
@@ -11647,7 +11640,7 @@ function updateZone(){
  ].filter(Boolean).join(' · ');
  U2Hud.zone(boss,active);
  U2Challenge.progress();
- el('blessingMeter').style.setProperty('--portion',pct(trip.progress/blessingNeed(trip.triggered+1)));
+ el('blessingMeter').style.setProperty('--portion',abyss?'0%':pct(trip.progress/blessingNeed(trip.triggered+1)));
 }
 function gainXP(e){
  const raw=J.xp[rankOf(e)]*xpCurve.tierMulJson[worldTier]*xpCurve.modeMulJson[mode]*
@@ -21664,7 +21657,6 @@ function openGrowthPanel(k,tab='tree'){
  if(growthFromHUD)el(k==='tree'?'talentPortrait':'blessingMeter').blur();
  panel(k)
 }
-const growthBackButton=()=>button(growthFromMaster?'返回宗师':growthFromHUD?'返回游戏':'返回暂停','pause');
 function closeGrowthPanel(){
  if(modal==='tree'||modal==='bless'&&U2Study.parentBless())U2Study.back();
  else if(modal==='respec')panel('tree');
@@ -21746,28 +21738,6 @@ function boonCard(i,slot){
  const seal=button('🚫 封印','banish-'+slot,false,!trip.banishesLeft||eligiblePerks().length<=offers.length);
  return '<div class="boonSlot"><button class="option '+(n?'evolve':attribute(i)?'attribute':'')+'" data-do="pick-'+slot+'"><em>'+tag+'</em>'+
   art(row.icon)+'<b>'+row.name+trackBadge(row.track)+'</b><small>'+row.t1_desc+'</small>'+(n?'<strong>'+row['t'+(n+1)+'_desc']+'</strong>':'')+'<kbd>'+(slot+1)+'</kbd></button>'+seal+'</div>'
-}
-function boonEntry(i){
- const row=PERKS[i],n=trip.stacks[i],summary=n===row.maxTier?'◆ 已满阶':'下阶 '+B.tiers[n+1]+' · '+row['t'+(n+1)+'_desc'];
- const effects=Array.from({length:n},(_,j)=>B.tiers[j+1]+' '+row['t'+(j+1)+'_desc']).join('<br>');
- return '<article>'+art(row.icon)+'<div><b>'+boonLabel(i)+'</b><small>'+effects+'</small><strong>'+summary+'</strong></div></article>'
-}
-function blessBook(){
- const f=trip.flags;
- const empty=trip.pending?'已有待选祝福，返回游戏后脱战即可选择。':'击杀 '+blessingNeed(1)+' 名敌人后，脱战选择首次祝福。';
- return '<div class="sub">第 '+cycle+' 夜　/　连续远征</div><h2>当局祝福</h2><header>'+(home?'出发后开始计数':'第 '+(trip.triggered+1)+' 次　·　击杀 '+boonMeter()+'　<em>待选 '+trip.pending+' 次</em>')+'</header>'+
-  '<div class="note">直接迎战下一夜会保留祝福与进度。主动退出、回城或死亡后清空。</div>'+
-  (bonusIds.length?'<div class="blessGrid">'+bonusIds.map(boonEntry).join('')+'</div><div class="note">祝福满 Ⅳ 阶后退出本局候选池。</div>':'<p>'+empty+'</p>')+
-  (f.rescued?'<div class="note">送魂披甲 · 本次远征已触发</div>':'')+growthBackButton()
-}
-function growthPanel(k){
- if(k==='bless'){
-  el('panel').className='panel growth blessingBook'+(stage.clientWidth<1030||mobile&&stage.clientWidth<1170?' compact':'');
-  return blessBook()
- }
- return '<div class="sub">天赋重置　/　第 '+(career.resets+1)+' 次</div><h2>返还全部 '+(totals(career.ranks)+totals(career.paragon||[0,0,0,0]))+' 点？</h2>'+
-  '<p>花费 '+Econ.format(resetFee())+' 金　·　可用金币 '+Econ.format(campGold())+' 金（行囊 '+Econ.format(p.gold)+' + 仓库 '+Econ.format(vaultGold())+'）　·　下次重置 '+Econ.format((resetFee()+Econ.gold(J.reset[1])))+' 金</p>'+
-  button('取消','tree')+button(campGold()<resetFee()?'金币不足':'确认重置','refund',true,campGold()<resetFee())
 }
 let alchemyTab='brew',masterTab='oath',masterWeapon='';
 function countMatsMinGrade(minG){
@@ -21959,6 +21929,7 @@ function panel(k,entry){
  if(k==='bestiary'){U2Bestiary.render();return}
  if(k==='antiquary'){renderAntiquary();return}
  if(k==='expand'){U2Expand.show();return}
+ if(k==='respec'||k==='bless'){U2Growth.show();return}
  if(k==='gm'){renderGM();return}
  if(k==='exDock'){close=false;html=U2Dock.html()}
  else if(k==='summary'&&lastRunSummary?.ex){close=false;html=U2Report.report(lastRunSummary)}
@@ -21967,7 +21938,7 @@ function panel(k,entry){
   const free=atEntrance();
   html='<div class="sub">第 '+cycle+' 夜　/　远征</div><h2>撤离并结束远征？</h2><div class="note">'+lossNote()+'<br>回营等同于退出本次远征，当前地图与未拾取战利品不再保留（行囊、装备与天赋安全带回）。'+(free?'已抵达入口，可直接撤离回营。':'离开入口后需使用回城卷轴，移动或受击将打断读条。')+'</div>'+
    button('继续探索','back')+button(free?'从入口撤离回营':p.bag.some(o=>o.kind==='return')?'使用回城卷轴':'缺少卷轴 · 可从入口回营','retire',true,!free&&!p.bag.some(o=>o.kind==='return'))
- }else if(['bless','respec'].includes(k))html=growthPanel(k);
+ }
  else if(k==='gate'||k==='abyssMenu'){
   close=false;el('panel').className='panel ug-gate';html=U2Gate.html()
  }else if(k==='map'||k==='reward'||k==='event'){
@@ -22140,7 +22111,7 @@ el('panel').onclick=e=>{
   return
  }
  let b=e.target.closest('[data-do]');if(!b||b.disabled)return;
- if(U2Strongbox.command(b.dataset.do)||U2Omens.command(b.dataset.do)||U2Haven.command(b.dataset.do)||U2System.command(b.dataset.do)||U2Pause.command(b.dataset.do))return;
+ if(U2Growth.command(b.dataset.do)||U2Strongbox.command(b.dataset.do)||U2Omens.command(b.dataset.do)||U2Haven.command(b.dataset.do)||U2System.command(b.dataset.do)||U2Pause.command(b.dataset.do))return;
  if(U2Study.command(b.dataset.do))return;
  if(exPriestAction(b.dataset.do))return;
  if(U2Codex.command(b.dataset.do))return;
@@ -22262,23 +22233,21 @@ el('panel').onclick=e=>{
  }
  if(modal==='pause'&&cmd==='nextnight'&&finished&&!home){phase='win';panel('win');return}
  if(modal==='pause'&&['tree','bless'].includes(cmd)){openGrowthPanel(cmd);return}
- if(['tree','bless','respec'].includes(modal)){
+ if(modal==='tree'){
   if(cmd==='back'||cmd==='pause')closeGrowthPanel();
-  else if(modal==='tree'&&cmd==='gtab'){growthTab=val;skillNote='';panel('tree')}
-  else if(modal==='tree'&&cmd==='bless'){panel('bless')}
-  else if(modal==='tree'&&cmd==='skPick'){focusedSkill=val;skillNote='';panel('tree')}
-  else if(modal==='tree'&&cmd==='skGlyph'&&switchSkillGlyph(focusedSkill,val)){
+  else if(cmd==='gtab'){growthTab=val;skillNote='';panel('tree')}
+  else if(cmd==='bless'){panel('bless')}
+  else if(cmd==='skPick'){focusedSkill=val;skillNote='';panel('tree')}
+  else if(cmd==='skGlyph'&&switchSkillGlyph(focusedSkill,val)){
    skillNote='已启用 '+skillDefs[focusedSkill].name+' · '+skillGlyphs[focusedSkill][val].name;
    panel('tree')
   }
-  else if(modal==='tree'&&cmd==='skEquip'){if(equipSkill(val))skillNote='已装配 '+skillDefs[val].name+' 至 '+U2Skills.key(skillDefs[val].slot)+' 槽';panel('tree')}
-  else if(modal==='tree'&&cmd==='skUp'){const res=upgradeSkill(val);skillNote=res.msg;panel('tree')}
-  else if(modal==='tree'&&cmd==='node'){focusedTalent=i;panel('tree')}
-  else if(modal==='tree'&&cmd==='invest')invest(i);
-  else if(modal==='tree'&&(cmd==='slot'||cmd==='toggle'))switchCore(cmd==='slot'?i:null);
-  else if(modal==='tree'&&cmd==='respec'&&home)panel('respec');
-  else if(modal==='respec'&&cmd==='tree')panel('tree');
-  else if(cmd==='refund')respec();
+  else if(cmd==='skEquip'){if(equipSkill(val))skillNote='已装配 '+skillDefs[val].name+' 至 '+U2Skills.key(skillDefs[val].slot)+' 槽';panel('tree')}
+  else if(cmd==='skUp'){const res=upgradeSkill(val);skillNote=res.msg;panel('tree')}
+  else if(cmd==='node'){focusedTalent=i;panel('tree')}
+  else if(cmd==='invest')invest(i);
+  else if(cmd==='slot'||cmd==='toggle')switchCore(cmd==='slot'?i:null);
+  else if(cmd==='respec'&&home)panel('respec');
   return
  }
  if(cmd==='gfxq'&&modal==='pause'&&['high','medium','low'].includes(val)){gfxSettings.quality=val;applyGfx();panel('pause');sound('pack');return}
@@ -22446,7 +22415,7 @@ document.addEventListener('keydown',e=>{
   e.preventDefault();panel('gm');return
  }
  if(e.ctrlKey||e.metaKey||e.altKey)return;
- if(U2Expand.key(e)||U2Strongbox.key(e)||U2Omens.key(e)||U2Haven.key(e)||U2Pause.key(e)||U2Challenge.key(e)||U2Report.key(e)||U2Dock.key(e)||U2Gate.key(e)||U2Field.key(e)||U2Codex.key(e)||U2Trade.key(e)||U2Forge.key(e)||U2Study.key(e)){e.preventDefault();return}
+ if(U2Growth.key(e)||U2Expand.key(e)||U2Strongbox.key(e)||U2Omens.key(e)||U2Haven.key(e)||U2Pause.key(e)||U2Challenge.key(e)||U2Report.key(e)||U2Dock.key(e)||U2Gate.key(e)||U2Field.key(e)||U2Codex.key(e)||U2Trade.key(e)||U2Forge.key(e)||U2Study.key(e)){e.preventDefault();return}
  if(['tree','master','arsenal','bless','respec'].includes(modal)){
   if(e.code==='Escape')closeGrowthPanel();
   return
@@ -24497,7 +24466,7 @@ touchQuery.addEventListener?.('change',()=>{
  stage.classList.toggle('touchPlay',mobile||!!draftPads);resetInput();updateKeys();resize()
 });
 window.addEventListener('resize',resize);
-window.addEventListener('resize',()=>{if(modal==='tree'||modal==='bless')panel(modal)});
+window.addEventListener('resize',()=>{if(modal==='tree')panel(modal)});
 const gpState={connected:false,index:-1,x:0,y:0,prev:Array(18).fill(false),hold:{light:false,heavy:false,guard:false,run:false},dirKey:'',dirNextAt:0,focusEl:null,lastRumble:0,nextProbe:0};
 function getActiveGamepad(now=performance.now()){
  if(!navigator.getGamepads)return null;
@@ -24655,7 +24624,7 @@ function pollGamepad(now){
    if(dKey!==gpState.dirKey){gpState.dirKey=dKey;gpState.dirNextAt=now+260;fireDir=true}
    else if(now>=gpState.dirNextAt){gpState.dirNextAt=now+(isBag()?110:145);fireDir=true}
   }else gpState.dirKey='';
-  if(U2Expand.pad(just,fireDir,dx,dy)||U2Strongbox.pad(just,fireDir,dx,dy)||U2Bestiary.pad(just,fireDir,dx,dy)||U2Omens.pad(just,fireDir,dx,dy)||U2Haven.pad(just,fireDir,dx,dy)||U2System.pad(just,fireDir,dx,dy)||U2Layout.pad(just,fireDir,dx,dy)||U2Pause.pad(just,fireDir,dx,dy)||U2Challenge.pad(just,fireDir,dx,dy)||U2Report.pad(just,fireDir,dx,dy)||U2Dock.pad(just,fireDir,dx,dy)||U2Gate.pad(just,fireDir,dx,dy)||U2Field.pad(just,fireDir,dx,dy)||U2Trade.pad(just,fireDir,dx,dy)||U2Forge.pad(just,fireDir,dx,dy)||U2Study.pad(just,fireDir,dx,dy)||U2Bag.active()&&U2Bag.pad(g,just,fireDir,dx,dy,now)){
+  if(U2Growth.pad(just,fireDir,dx,dy)||U2Expand.pad(just,fireDir,dx,dy)||U2Strongbox.pad(just,fireDir,dx,dy)||U2Bestiary.pad(just,fireDir,dx,dy)||U2Omens.pad(just,fireDir,dx,dy)||U2Haven.pad(just,fireDir,dx,dy)||U2System.pad(just,fireDir,dx,dy)||U2Layout.pad(just,fireDir,dx,dy)||U2Pause.pad(just,fireDir,dx,dy)||U2Challenge.pad(just,fireDir,dx,dy)||U2Report.pad(just,fireDir,dx,dy)||U2Dock.pad(just,fireDir,dx,dy)||U2Gate.pad(just,fireDir,dx,dy)||U2Field.pad(just,fireDir,dx,dy)||U2Trade.pad(just,fireDir,dx,dy)||U2Forge.pad(just,fireDir,dx,dy)||U2Study.pad(just,fireDir,dx,dy)||U2Bag.active()&&U2Bag.pad(g,just,fireDir,dx,dy,now)){
    gpState.prev=cur;return
   }else if(modal==='inventory'&&just(4)&&!bagCursor.carry&&!drag&&!batch){
    openAttributes()

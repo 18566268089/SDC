@@ -16,6 +16,7 @@ const rootTracked = [
   'u2-bestiary.js','u2-bestiary.css','u2-specimens.js',
   'u2-strongbox.js','u2-strongbox.css','assets/camp/strongbox.webp',
   'u2-expand.js','u2-expand.css','assets/camp/expand-bag.webp','assets/camp/expand-vault.webp',
+  'u2-growth.js','u2-growth.css',
   ...['expedition','abyss','rush'].map(name => 'assets/gate/'+name+'.webp'),
   'assets/codex/reading-room.webp',
   ...['stars','board','medals'].map(name => 'assets/omens/'+name+'.webp'),
