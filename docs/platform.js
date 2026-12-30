@@ -12,6 +12,12 @@
   const economyEnabled = CHANNEL === 'beta';
   const isAndroid = !!(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform() && cap.getPlatform?.() === 'android');
   const isNative = isDesktop || isAndroid;
+  // The economy fixture never starts a cloud client. A separate intercepted
+  // origin exercises both sync providers and mock native file bridges.
+  const m6Enabled = economyEnabled && (
+    (!isNative && location.origin === 'https://sdc-economy.invalid' && window.SDC_M6_TEST === true) ||
+    (location.origin === 'https://sdc-cloud.invalid' && window.SDC_M6_SYNC_TEST === true)
+  );
   const canUpdate = isDesktop || (isAndroid && !!andUpd);
   // A stale script or misplaced Pages tree must never open a different profile.
   if (document.documentElement.dataset.channel !== CHANNEL ||
@@ -96,7 +102,8 @@
         if (economyEnabled) {
           // Timestamp alone cannot establish which currency a disk file uses.
           // A valid existing slot wins cross-version conflicts, even when older.
-          const compatible = data => data.version === 31 ? data.economyVersion === 1
+          const compatible = data => data.version === 32 ? m6Enabled && data.economyVersion === 1
+            : (data.version === 31 || !m6Enabled && data.version === 33) ? data.economyVersion === 1
             : data.version === 30
             ? data.economyVersion === 0 || data.economyVersion === 1
             : Number.isInteger(data.version) && data.version <= 29 && data.economyVersion === undefined;
@@ -342,7 +349,9 @@
     isAndroid,
     isNative,
     canUpdate,
-    saveVersion: economyEnabled ? 31 : 29,
+    m6Enabled,
+    saveVersion: m6Enabled ? 32 : economyEnabled ? 31 : 29,
+    heartSaveVersion: economyEnabled ? 33 : null,
     prepareSaves,
     hydrateSave,
     saveFile,

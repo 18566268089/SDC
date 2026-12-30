@@ -15,7 +15,17 @@ try{
   return route.fulfill({path})
  });
  await page.goto(origin+'/index.html');
- const report=await page.evaluate(()=>{
+ // Prepare the v28 container with legacy inventory. A current save with only
+ // the version changed still has modern item metadata and cannot be imported.
+ const oldArena=await page.evaluate(()=>{
+  readyToSave=false;if(Econ.enabled)Econ.switchMode(false);
+  exLegacy=true;init();exLegacy=true;pendingStoryQueue=[];dialogueState=null;startExpedition();
+  const raw=snapshot();raw.version=28;
+  delete raw.economyVersion;delete raw.exProfile;delete raw.exSearchLuck;
+  return raw
+ });
+ await page.reload();
+ const report=await page.evaluate(legacy=>{
   let checks=0;
   const check=(condition,msg)=>{checks++;if(!condition)throw Error(msg)};
   const save=()=>decodeProgress(JSON.stringify(snapshot()));
@@ -61,7 +71,8 @@ try{
   const oldKills=kills,oldXp=xp,oldDrops=drops.length;
   render();defeat(flag);
   check(kills===oldKills&&xp===oldXp&&drops.length===oldDrops&&!bestiary.warBanner,'no construct rewards');
-  check(!bone.cast&&supportTravel(bone)===1,'destroy banner cancels order');
+  check(!bone.cast&&supportTravel(bone)===1&&bone.stun>0,'destroy banner cancels order with counter-bounty');
+  bone.stun=0;bone.counterVuln=0;
   const previousId=flag.id;
   Object.assign(playerTrail,{vx:-70,vy:38,time:.5});
   complete(leader);flag=live('warBanner')[0];
@@ -115,7 +126,7 @@ try{
   const reduced=hit();check(reduced===round(raw*.7)&&bone.vx===30,'damage and knockback');
   const overlap=unit('oathStatue',132);complete(overlap);
   check(hit()===reduced&&bone.vx===30,'no stacking');
-  defeat(overlap);bone.x+=210;check(hit()===raw&&bone.vx===100,'exit area');
+  defeat(overlap);bone.counterVuln=0;bone.stun=0;bone.x+=210;check(hit()===raw&&bone.vx===100,'exit area');
   bone.x-=210;const x=statue.x;enemyStep(statue,.2);check(statue.x===x,'anchored statue');
   enemyStep(statue,SUPPORT.statue.duration);check(!statueProtects(bone)&&statue.wait>0,'ward expires with downtime');
 
@@ -123,7 +134,7 @@ try{
   bone=unit('bone',99);bone.hp=500;const stitch=unit('stitch',145);
   outsider=unit('bone',102,2);outsider.hp=1;
   specialCast(stitch);check(stitch.cast?.allyId===0&&stitch.thread==null,'prefer wounded squadmate, delayed link');
-  const legacy=save();legacy.version=28;
+  legacy.level.enemies=save().level.enemies;
   for(const foe of legacy.level.enemies)delete foe.squadId;
   legacy.level.enemies[1].thread=0;delete legacy.level.enemies[1].cast.allyId;
   check(decodeProgress(JSON.stringify(legacy)).level.enemies[1].thread===0,'legacy active thread, no squad');
@@ -153,6 +164,6 @@ try{
   const last=unit('bone',99,1);last.alive=false;specialCast(priest);grave=enemies[priest.cast.grave];
   defeat(priest);check(!grave.alive&&!live('shadeGuard').length,'priest death cancels grave');
   return {checks,raw,reduced,share}
- });
+ },oldArena);
  assert.deepEqual(errors,[]);console.log('ecology support OK',report)
 }finally{await browser.close()}

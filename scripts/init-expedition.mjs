@@ -5,7 +5,8 @@ import {writeStyledWorkbook} from './init-table.mjs';
 const file=resolve('design/tables/expedition.xlsx');
 if(existsSync(file)&&!process.argv.includes('--replace-seed'))throw Error('已有远征源表，请直接维护 Excel');
 const rows=[];
-for(const [i,section] of ['core','cargo','map','search'].entries()){
+for(const [i,section] of ['core','cargo','map','search',null,'gold'].entries()){
+ if(!section)continue; // 844xxx is reserved for treasure tables.
  const path=resolve('scripts/expedition-'+section+'.json');
  if(!existsSync(path)&&process.argv.includes('--partial'))continue;
  const settings=JSON.parse(readFileSync(path,'utf8'));

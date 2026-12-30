@@ -25,11 +25,11 @@
   "pools": {
     "medical":["bottle","bottle","bottle","flash","material","furyPot","relic"],
     "military":["gear","gear","gear","material","dust","bottle","relic","rune"],
-    "living":["bottle","material","material","home","coin","bottle","relic","flash"],
-    "production":["material","material","material","material","dust","relic","rune","coin"],
+    "living":["bottle","material","material","home","filler","bottle","relic","flash"],
+    "production":["material","material","material","material","dust","relic","rune","filler"],
     "magic":["rune","rune","flash","rune","material","relic","compassScroll","furyPot"],
-    "treasure":["relic","relic","relic","relic","material","material","coin","rune","dust"],
-    "loose":["bottle","material","flash","coin","relic"],
+    "treasure":["relic","relic","relic","relic","material","material","filler","rune","dust"],
+    "loose":["bottle","material","flash","filler","relic"],
     "locked":["relic","relic","material","material","rune","gear","dust"],
     "key":["exKey"]
   }

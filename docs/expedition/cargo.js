@@ -171,6 +171,7 @@ function exCargoCoinDrop(g){
 }
 function exCargoCollectCoin(o,own=false){
  // Player drops already participated in a pickup. Never re-roll a merged wallet.
+ if(m6Active()&&!home&&(!own||!trip?.ex?.cashFlow||o.count>trip.ex.cashFlow.discarded))return false;
  if(!canFitInBag(o))return false;
  const world=!home&&!own&&!o.looted;
  if(world){
@@ -178,6 +179,7 @@ function exCargoCollectCoin(o,own=false){
   if(exCargoField())exCargoMark(o,'coin')
  }
  if(!insert(o))return false;
+ if(own&&trip?.ex?.cashFlow)trip.ex.cashFlow.discarded-=o.count;
  if(world)runStats().gold+=o.count;
  o.looted=true;
  return true
@@ -256,23 +258,44 @@ function exCargoRavenChoices(off){
 function exCargoRavenSold(off){
  return (exProfile.cargo.raven?.[off.id]||0)>=exCfg('cargo').raven.limit
 }
+function exCargoRavenDraw(off,choices){
+ let r=random(0,choices.reduce((s,c)=>s+c.weight,0));
+ const choice=choices.find(c=>(r-=c.weight)<0)||choices.at(-1);
+ const key=off.code==='box_weapon'?pickEquipment(choice.keys):pick(choice.keys);
+ return loot(key,choice.grade,1,unlockedWorldTier)
+}
 function exCargoRavenBuy(off,cost){
+ if(m6Active()&&(!home||!story.ravenPresent||modal!=='raven'||m6RavenPending))return;
  if(exCargoRavenSold(off))return;
  const choices=exCargoRavenChoices(off);
  if(!choices.length){toast('当前世界阶暂无可售商品',1.6);return}
  if(Econ.active&&cost!==Econ.gold(story.ravenHalfUsed?off.gold:max(1,round(off.gold*.5))))return;
  if(campGold()<cost){toast('金币不足（需 '+Econ.format(cost)+' 金）',1.4);return}
  if(Econ.active&&!economyCanOpenRaven(choices)){toast('请先腾出能放下任意候选物的空位，未扣费',1.8);return}
- let r=random(0,choices.reduce((s,c)=>s+c.weight,0));
- const choice=choices.find(c=>(r-=c.weight)<0)||choices.at(-1);
- const key=off.code==='box_weapon'?pickEquipment(choice.keys):pick(choice.keys);
+ if(m6Active()){
+  // A paid refill depends on a durable original sale. Record the regular
+  // opening, first-time discount and sold flag at the same commit point.
+  let delivery;
+  const result=m6ServiceCommit(()=>{
+   delivery=economyTrade({fee:cost,make:()=>[exCargoRavenDraw(off,choices)]});
+   if(!delivery)throw Error('交易未完成，未扣费');
+   const stock=exProfile.cargo.raven??={};
+   stock[off.id]=(stock[off.id]||0)+1;
+   story.ravenHalfUsed=true
+  });
+  if(!result.ok){toast(result.error,2.5);return}
+  const item=delivery.goods[0];
+  sound('uncover'+item.grade);panel('raven');
+  toast('盲盒开启 · '+itemName(item)+' → '+delivery.dest[0],3);
+  return
+ }
  let item,dest;
  if(Econ.active){
-  const tr=economyTrade({fee:cost,make:()=>[loot(key,choice.grade,1,unlockedWorldTier)]});
+  const tr=economyTrade({fee:cost,make:()=>[exCargoRavenDraw(off,choices)]});
   if(!tr){toast('交易未完成，未扣费',1.8);return}
   item=tr.goods[0];dest=tr.dest[0]
  }else{
-  item=loot(key,choice.grade,1,unlockedWorldTier);
+  item=exCargoRavenDraw(off,choices);
   dest=giveCampItem(item);
   if(!dest){toast('行囊与仓库均已满，未扣费',1.8);return}
   spend(cost)
@@ -377,11 +400,15 @@ function exCargoOutcome(win){
   if(win&&status.done&&!profile.pending){
    const [,name,,oldGold,key,n]=row,gold=Econ.gold(oldGold);
    profile.pending={code:c.code,gold,key,n};
+   if(m6Active())profile.pending.goldRules=1;
    reward=gold+basePrice({kind:catalog[key][4],grade:0,key,count:n});
-   parts.push(name+'委托达成 · 回悬赏板领取 '+Econ.format(gold)+' 金及'+catalog[key][1]+' ×'+n)
+   parts.push(name+'委托达成 · 回悬赏板领取 '+(gold?Econ.format(gold)+' 金及':'')+catalog[key][1]+' ×'+n)
   }else parts.push(win?'未带回目标或未完成调查':'委托因阵亡失效')
  }
- if(win&&(trip.ex.earned||trip.kills||runStats().chests||status.done))profile.raven={};
+ if(win&&(trip.ex.earned||trip.kills||runStats().chests||status.done)){
+  profile.raven={};
+  delete profile.ravenExtra
+ }
  if(profile.linerId&&!vault.items.some(o=>o.id===profile.linerId)&&!(win&&p.bag.some(o=>o.id===profile.linerId))){
   delete profile.linerId;
   parts.push('押运内胆已丢失 · 可重试')
@@ -404,15 +431,20 @@ function exCargoClaim(){
  if(!home||!pending)return false;
  const originalBag=p.bag,originalVault=vault.items,oldSerial=serial;
  p.bag=originalBag.map(o=>({...o}));vault.items=originalVault.map(o=>({...o}));
- const reward=loot(pending.key,0,pending.n),coins=loot('coin',0,pending.gold);
- if(!giveCampItem(reward)||!giveCampItem(coins)){
+ const reward=loot(pending.key,0,pending.n),coins=pending.gold?loot('coin',0,pending.gold):null;
+ if(!giveCampItem(reward)||coins&&!giveCampItem(coins)){
   p.bag=originalBag;vault.items=originalVault;serial=oldSerial;
   toast('行囊和仓库空间不足，奖励仍在悬赏板',2);
   return false
  }
  delete exProfile.cargo.pending;
- sound('trade');saveGame();
- toast('已领委托报酬 · '+Econ.format(pending.gold)+' 金与'+reward.name+' ×'+pending.n,2);
+ if(m6Active()&&!saveGame({forceDisk:true,exCommit:true})){
+  p.bag=originalBag;vault.items=originalVault;serial=oldSerial;
+  exProfile.cargo.pending=pending;
+  toast('委托未能保存，报酬仍在悬赏板',2);return false
+ }
+ sound('trade');if(!m6Active())saveGame();
+ toast('已领委托报酬 · '+(pending.gold?Econ.format(pending.gold)+' 金与':'')+reward.name+' ×'+pending.n,2);
  return true
 }
 function exCargoUpgradePlan(){
@@ -446,15 +478,32 @@ function exCargoValidate(o){
   ['start','search','drop','boss','buy','coin','reward'].includes(l.from)&&Number.isInteger(l.zone)&&l.zone>=-1&&l.zone<9)&&
   o.exLots.reduce((s,l)=>s+l.n,0)===o.count
 }
-function exCargoValidateProfile(profile,current){
+function exCargoValidateProfile(profile,current,version){
  const num=v=>Number.isSafeInteger(v)&&v>=0;
  if(!profile||typeof profile!=='object'||Array.isArray(profile))return false;
  if(profile.pick&&!exCargoOrder(profile.pick))return false;
  if(profile.linerId!=null&&(!num(profile.linerId)||!profile.linerId))return false;
  if(profile.liner!=null&&typeof profile.liner!=='boolean')return false;
  const pending=profile.pending;
- if(pending&&(!exCargoOrder(pending.code)||!num(pending.gold)||!pending.gold||!num(pending.n)||!pending.n||!Object.hasOwn(catalog,pending.key)))return false;
+ if(pending){
+  const row=exCargoOrder(pending.code);
+  if(!row||!num(pending.gold)||!num(pending.n)||!pending.n||!Object.hasOwn(catalog,pending.key)||pending.key==='coin')return false;
+  if(version===32){
+   if(pending.goldRules===1){
+    if(pending.gold!==0||pending.key!==row[4]||pending.n!==row[5])return false
+   }else if(pending.goldRules!==0||!pending.gold||pending.key!==row[4])return false
+  }else if(!pending.gold||pending.goldRules!==undefined)return false
+ }
  if(profile.raven&&!Object.values(profile.raven).every(num))return false;
+ if(version===32&&profile.raven!==undefined){
+  if(!profile.raven||typeof profile.raven!=='object'||Array.isArray(profile.raven))return false;
+  const limit=exCfg('cargo').raven.limit;
+  if(Object.entries(profile.raven).some(([id,n])=>!DB.all('raven_offer').some(o=>o.kind!==3&&String(o.id)===id)||n>limit))return false
+ }
+ if(profile.ravenExtra!==undefined){
+  const id=profile.ravenExtra;
+  if(version!==32||!m6ServiceConfig().ravenIds.includes(id)||profile.raven?.[id]!==exCfg('cargo').raven.limit)return false
+ }
  if(!current)return true;
  return (!current.code||!!exCargoOrder(current.code))&&Number.isInteger(current.zone)&&current.zone>=-1&&current.zone<9&&
   typeof current.survey==='boolean'&&typeof current.liner==='boolean'&&[current.sales,current.purchases,current.used].every(num)
@@ -477,7 +526,7 @@ function exCargoBoard(){
   const title=waiting?'本趟已核验，可领取报酬':exCargoTarget(code,z);
   const label=waiting?'领取报酬':active?'取消接取':'接取';
   const reward=waiting?profile.pending:{gold:Econ.gold(gold),key,n};
-  return '<div class="npcCard'+(active||waiting?' active':'')+'"><div><h4>'+name+'</h4><p>'+title+'<br><span style="color:#ffd174">'+Econ.format(reward.gold)+' 金 · '+catalog[reward.key][1]+' ×'+reward.n+'</span></p></div>'+
+  return '<div class="npcCard'+(active||waiting?' active':'')+'"><div><h4>'+name+'</h4><p>'+title+'<br><span style="color:#ffd174">'+(reward.gold?Econ.format(reward.gold)+' 金 · ':'')+catalog[reward.key][1]+' ×'+reward.n+'</span></p></div>'+
    button(label,waiting?'exCargo-claim':'exCargo-order-'+code,active||waiting,!waiting&&!!profile.pending)+'</div>'
  }).join('');
  return '<div class="sub">守夜悬赏板　/　自选一项</div><h2>出征委托</h2><div class="note">'+cfg.orderPolicy+' 目标地点随出征预览变化，离营后锁定。</div><div class="npcGrid4">'+cards+'</div>'+
@@ -520,6 +569,7 @@ function exCargoInfo(o){
  if(o.kind==='escort')return '押运内胆 · 不可出售、寄送或存入保险匣。成功带回后交给巴顿。';
  if(Econ.active&&Econ.meta(o.key)?.relic){
   const d=Econ.meta(o.key).relic;
+  if(o.key===EX_EMBER_HEART_KEY)return exHeartText('story')+'<br>'+exHeartText('protect');
   const actions=exCustodyDisplay(o.key)?'可出售或永久陈列':'可出售，不可陈列';
   const special=Econ.special(o.key)?' · 批量出售跳过，单卖需确认':'';
   if(d.large||special)return actions+special+'<br>'+(d.large?'不可寄送或现场折现':'可寄送，不可现场折现')+
@@ -708,9 +758,7 @@ function exTreasureIcon(key){
    poly(rust,4,30,13,25,15,15,9,8,17,15,24,10,18,17,19,25,28,30,17,28);path(white,16,27,16,17,11,13);
    path(rust,3,15,12,21,16,22,24,20,27,16);glint(21,7,3,white);break;
   case 'exUltimateCurio':
-   // Temporary identification mark only. Final packaging and art are deferred.
-   poly(gold,16,2,29,16,16,30,3,16);poly(dark,16,5,26,16,16,27,6,16);
-   gem(16,16,9,red);glint(16,16,3,white);break
+   exHeartDrawIcon(c);break
  }
 }
 function exCargoIcon(key){

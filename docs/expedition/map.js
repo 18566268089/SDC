@@ -314,16 +314,27 @@ function exMapDeploy(m){
    const lateral=(j-(count-1)/2)*33,start=offset(a,-45,lateral),end=offset(a,-205,lateral);
    const member=spawn(pack?.[j]||choose(start,elite&&j===0?'elite':'regular'),start.x,start.y);
    member.exRole='patrol';
-   if(pack)member.squadId=id;
+   member.squadId=id;
    member.exPatrol={from:{...member.home},to:end,out:true,wait:0};
   }
   // One local wanderer, plus guards at the defended settlements.
   const post=offset(a,88,0),wander=spawn(choose(post,'regular'),post.x,post.y);
   wander.exRole='wander';wander.exPatrol={from:{...wander.home},to:offset(a,104,83),out:true,wait:config.patrol.turn};
-  const watch=(a.danger>0?1:0)+Math.ceil(modes[mode].extra*count);
+  const watch=(a.danger>0?1:0)+Math.ceil(modes[mode].extra*count),gId=enemies.length;
   for(let j=0;j<watch;j++){
    const q=offset(a,j%2?-30:34,j<2?90:-92),guard=spawn(choose(q,'regular'),q.x,q.y);
-   guard.exRole='guard';guard.exHeading=a.theta
+   guard.exRole='guard';guard.exHeading=a.theta;
+   if(watch>=2)guard.squadId=gId
+  }
+ }
+ const mCfg=config.mimicSpawn;
+ if(mCfg){
+  const want=m.size==='large'?(mCfg.largeCount??2):m.size==='medium'?(mCfg.mediumCount??1):(Math.random()<(mCfg.smallChance??.5)?1:0);
+  const pool=m.areas.filter(a=>m.deposits.includes(a.z));
+  const src=pool.length?pool:m.areas;
+  for(let k=0;k<want&&src.length;k++){
+   const cand=shorePoint(src[k%src.length].x+72,src[k%src.length].y-42,12);
+   if(m.entries.every(en=>range(en,cand)>=expedition.entryClearance)&&safeFoot(cand.x,cand.y,12))spawn('mimic',cand.x,cand.y)
   }
  }
 }
@@ -346,6 +357,7 @@ function exMapStart(){
  }
  exLootCheckOrder(m);
  for(const ev of m.special)if(ev.kind!=='moon')exMapEvent(ev);
+ m6GroundStart(m);
  // Consume only the preview. The active, fully materialised map is saved on
  // route; subsequent departures should not replay it unintentionally.
  exProfile.map={size:m.size,prefer:m.prefer};exMapCache=null
@@ -365,13 +377,47 @@ function exMapTick(dt){
    const q=m.special.find(a=>a.kind==='moon');
    const event=exMapEvent({...q,kind:'cursed'});event.exMapMoon=true;
    const choose=nightRoster();
+   const moonSquadId=enemies.length;
    for(let i=0;i<cfg.moon.elite+cfg.moon.escorts;i++){
     const site=shorePoint(q.x+(i-1)*34,q.y+25,11);
     const enemy=spawn(choose(site,i<cfg.moon.elite?'elite':'regular'),site.x,site.y,.65);
-    enemy.exMapMoon=true;enemy.exRole='guard'
+    enemy.exMapMoon=true;enemy.exRole='guard';enemy.squadId=moonSquadId
    }
-   toast('血月 · '+expedition.zones[q.z][0]+' 出现诅咒宝匣与精英守卫',3)
-  }else toast(m.stage===1?'暮色逼近 · 巡逻加快，留意出口':'永夜 · 敌人警戒提高，撤离仍然开放',3)
+   // M4: Blood Moon Hunting Squad in an adjacent zone
+   const huntCfg=cfg.bloodHunt;
+   if(huntCfg?.enabled){
+    const pz=zoneAt(p.x,p.y);
+    const adj=m.areas.filter(a=>a.z!==pz&&range(a,p)>250).sort((a,b)=>range(a,p)-range(b,p))[0]||m.areas.find(a=>range(a,p)>240);
+    if(adj){
+     const huntSquadId=enemies.length,hCount=max(2,huntCfg.count||3);
+     for(let i=0;i<hCount;i++){
+      const site=shorePoint(adj.x+(i-1)*28,adj.y+20,11);
+      if(m.entries.some(en=>range(en,site)<expedition.entryClearance))continue;
+      const u=spawn(choose(site,i===0?'elite':'regular'),site.x,site.y,.65);
+      u.exRole='guard';u.exBloodHunt=true;u.squadId=huntSquadId;
+      if(i===0&&huntCfg.eliteAffix>0&&!u.affix&&typeof MonsterDefense==='object'){
+       MonsterDefense.rollEliteAffixes(u,{mode:max(1,mode),worldTier:max(1,worldTier),cycle,abyss:null,eliteSwarm:true,pickFn:pick});
+       MonsterDefense.initEnemyDefense(u,worldTiers[worldTier]||worldTiers[0],false)
+      }
+     }
+    }
+   }
+   toast('血月 · '+expedition.zones[q.z][0]+' 出现诅咒宝匣与血月猎杀小队',3.2)
+  }else toast(m.stage===1?'暮色逼近 · 巡逻与守卫警戒加快':'永夜 · 出口外围高压戒备，请尽快撤离',3)
+ }
+ // Advance non-aggro Blood Moon Hunting Squad slowly toward player
+ const huntCfg=cfg.bloodHunt;
+ if(huntCfg?.enabled&&m.stage>=2){
+  for(const e of enemies){
+   if(!e.alive||!e.exBloodHunt||e.aggro||e.returning||e.delay>0)continue;
+   const d=range(e,p);
+   if(d>90){
+    const ang=steer(e,p)??dir(e,p);
+    const spd=e.speed*(huntCfg.speedMul||.88)*.42*terrainRate(e);
+    move(e,ang,spd*dt);
+    e.home={x:e.x,y:e.y};e.exHeading=ang;e.face=cos(ang)>0?1:-1;e.walk+=dt*8;e.step=sin(e.walk)
+   }
+  }
  }
 }
 function exMapMoonSpoils(e){
@@ -383,9 +429,62 @@ function exMapWatch(e,target,d,normal){
  if(!route?.exMap||!e.exRole)return d<normal;
  const cfg=exCfg('map').patrol;
  if(d>=normal*cfg.radius[route.exMap.stage])return false;
- // A nearby intruder always alerts the unit. Farther away guards and patrols
- // watch their current direction, giving the player a useful turn-around window.
  return e.boss||d<=normal*cfg.proximity||e.exHeading==null||cos(dir(e,target)-e.exHeading)>=cfg.viewCos
+}
+// Stealth alert gauge (0.55s yellow '?' before '!' aggro; instant at proximity or boss).
+function exMapAlertStep(e,target,d,normal,dt){
+ if(!route?.exMap||!e.exRole||e.boss)return exMapWatch(e,target,d,normal)&&combatSight(e,target);
+ const cfg=exCfg('map'),patrol=cfg.patrol,stealth=cfg.stealth||{alertFill:.55,alertDecay:.7,noiseRadius:140,duskAlertMul:.75};
+ const seen=exMapWatch(e,target,d,normal)&&combatSight(e,target);
+ if(seen&&d<=normal*patrol.proximity){e.alertMeter=1;return true}
+ if(seen){
+  const nearExit=route.exMap.stage>=3&&route.exMap.exits?.some(ex=>range(e,ex)<220);
+  const fillTime=max(.15,stealth.alertFill*(route.exMap.stage>=1?stealth.duskAlertMul:1)*(nearExit?.7:1));
+  e.alertMeter=min(1,(e.alertMeter||0)+dt/fillTime);
+  if(e.alertMeter>=1)return true;
+  e.exHeading=dir(e,target);
+  return false
+ }
+ if((e.alertMeter||0)>0)e.alertMeter=max(0,e.alertMeter-dt*(stealth.alertDecay||.7));
+ return false
+}
+function exAlertCombatNoise(origin){
+ if(!route?.exMap||home||!origin)return;
+ const stealth=exCfg('map').stealth||{noiseRadius:140};
+ const r=stealth.noiseRadius||140;
+ for(const e of enemies){
+  if(!e.alive||e.aggro||e.returning||e.boss||e.propUnit||!e.exRole||e.delay>0)continue;
+  if(range(e,origin)<=r&&combatSight(origin,e)){
+   e.exHeading=dir(e,origin);e.face=cos(e.exHeading)>0?1:-1;
+   e.alertMeter=max(e.alertMeter||0,.45);
+   label(e.x,e.y-e.h-12,'?','#ffe278',10)
+  }
+ }
+}
+function exCheckDistrictClear(z){
+ if(!route?.exMap||home||z==null)return false;
+ const cleared=trip.flags.clearedZones||(trip.flags.clearedZones=[]);
+ if(cleared.includes(z))return false;
+ const left=enemies.some(o=>o.alive&&!o.boss&&!o.summon&&!o.propUnit&&o.type!=='mimic'&&o.zone===z&&o.exRole!=='wander');
+ if(left)return false;
+ cleared.push(z);
+ const cfg=exCfg('map').clearReward||{revealSecrets:true,supplyBonus:.18};
+ let revealed=0;
+ if(cfg.revealSecrets){
+  for(const b of chests){
+   if(zoneAt(b.x,b.y)===z&&(b.exPlace==='secret-7'||b.exKind==='locked'||b.exKind==='key'||!b.exSeen)){
+    b.exSeen=true;b.exRevealed=true;revealed++
+   }
+  }
+  const m=route.exMap;
+  if(m.plots?.secret&&zoneAt(m.plots.secret.x,m.plots.secret.y)===z){
+   const rev=trip.flags.revealedSecrets||(trip.flags.revealedSecrets=[]);
+   if(!rev.includes(z))rev.push(z);
+   revealed++
+  }
+ }
+ toast('✦ '+expedition.zones[z][0]+' 据点已清剿'+(revealed?' · 已揭晓 '+revealed+' 处隐藏暗格/宝匣':''),3);
+ return true
 }
 function exMapWalk(e,dt){
  const patrol=e.exPatrol;
@@ -425,12 +524,13 @@ function exMapGateBody(m,wt,d,seals,diff,cov){
  return '<div class="mBody"><div class="waxRow">'+seals+'</div><div class="mHint" style="color:'+wt.color+'">'+wt.name+' · 掉率 ×'+wt.luck+'</div>'+
   '<div class="diffRow">'+diff+'</div>'+cov+
   '<div class="mHint" style="color:'+(modeChoice?'#ffbe8c':'#98ebd0')+'">'+exMapRetreatHint()+'</div>'+
+  (m6Active()&&!exProfile.goldIntroSeen?'<div class="mHint">'+m6Config().intro+'</div>':'')+
   button(scale+' · '+entry+'　'+picker,'exmap-open')+(hint?'<div class="mHint">◇ '+hint+'</div>':'')+exCargoGate(m)+
   (M5_ENABLED&&Econ.active?exPriestEstimate():'')+'</div>'+
   button('⚔ 出征 '+wt.short+' · '+d.name,'depart',true)
 }
-function exMapSketch(m){
- if(m.version===3)return exLandSketch(m);
+function exMapSketch(m,interactive=false){
+ if(m.version===3)return exLandSketch(m,interactive);
  if(m.version===2)return exTrialSketch(m);
  const dot=a=>round(a.x)+','+round(a.y),line=(q,b,col)=>'<line x1="'+q.x+'" y1="'+q.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke="'+col+'" stroke-width="15"/>';
  const zone=z=>m.areas.find(a=>a.z===z);
@@ -456,7 +556,43 @@ function exMapSketch(m){
  const x=min(...xs)-190,y=min(...ys)-110;
  return '<svg role="img" aria-label="远征地区、资源与威胁情报" style="display:block;width:100%;height:24cqw" text-anchor="middle" font-family="Microsoft YaHei,sans-serif" viewBox="'+[x,y,max(...xs)-x+190,max(...ys)-y+110].join(' ')+'">'+drawing+'</svg>'
 }
+// Bind each review to a single live button. Leaving the panel, opening a
+// different slot or rebuilding the map invalidates the old confirmation.
+const exMapOffers=new WeakMap();
+let exMapReview='',exMapReviewId=0;
+function exMapAsk(m,op,value){
+ const buy=op==='intel',z=Number(value),price=buy?m6ServiceConfig().intelGold:0;
+ if(buy){
+  const error=exIntelCheck(m,z,price);
+  if(error){toast(error,2.5);return true}
+ }
+ const id=++exMapReviewId;
+ const offer={m,op,value,price,slot:activeSaveKey(),plan:JSON.stringify(exProfile.map),gold:campGold()};
+ const summary=buy?'查看'+exMapSector(z)+'的物资与守备':'已购买 '+m.paid.length+' 区情报';
+ const bill=buy?'支付 '+Econ.format(price)+' 金 · 付款后剩余 '+Econ.format(offer.gold-price)+' 金':'更改出征计划后，本图已购情报失效。';
+ exMapReview='<div class="m5Confirm"><div class="sub">九境远征 · 出征计划</div><h2>'+(buy?'购买情报':'确认换图')+'</h2>'+
+  '<div class="gOrnament"></div><strong>'+summary+'</strong><div class="m5Bill">'+bill+'</div>'+
+  (buy?'<small>仅对本图有效 · 切换入口或难度保留，换图或深入后失效。</small>':'')+
+  '<div>'+button('取消','exmap-cancel')+button(buy?'确认支付 '+Econ.format(price)+' 金':'确认换图','exmap-confirm-'+id,true)+'</div></div>';
+ try{panel('gate')}finally{exMapReview=''}
+ const buttonNode=el('panel').querySelector('[data-do="exmap-confirm-'+id+'"]');
+ if(buttonNode)exMapOffers.set(buttonNode,offer);
+ gpSetFocus(el('panel').querySelector('[data-do="exmap-cancel"]'));
+ return true
+}
+function exMapChange(opts,offer){
+ if(!offer){exMapPrepare(opts);return}
+ // An acknowledged change retires the paid intel in the same local write.
+ const prev=exProfile.map,cache=exMapCache;
+ const result=m6ServiceCommit(()=>{exMapPrepare(opts)});
+ if(!result.ok){
+  if(!result.committed){exProfile.map=prev;exMapCache=cache}
+  toast(result.error,2.5)
+ }
+}
 function exMapBriefing(m){
+ if(exMapReview)return exMapReview;
+ const interactive=home&&exMapPanel&&modal==='gate'&&m6ServiceEnabled('intel')&&campGold()>=m6ServiceConfig().intelGold;
  const cfg=exCfg('map'),tracking=exMapTrack();
  const item=(action,title,on)=>'<button type="button" data-do="exmap-'+action+'" aria-pressed="'+on+'">'+title+'</button>';
  const river=m.version===2;
@@ -468,16 +604,16 @@ function exMapBriefing(m){
  }).join('');
  const play=m.version===3?cfg.world.names[m.form]+' · ':river?'河流分岸 · ':m.sample?'样图 · ':cfg.sizes[m.size].name+' · ';
  return campNav()+'<div class="sub">九境远征　 / 　'+modes[modeChoice].name+' · '+worldTiers[worldTierChoice].short+'</div><h2>规划远征</h2>'+
-  '<div class="expeditionPlan" style="display:grid;grid-template-columns:2fr 1fr;gap:1cqw">'+
+  '<div class="expeditionPlan'+(m6Active()&&m.version===3?' m6MapPlan':'')+'" style="display:grid;grid-template-columns:2fr 1fr;gap:1cqw">'+
    '<div class="mBody" style="background:#100e19;border:1px solid #59444a">'+
     '<div class="mHint">'+play+m.zones.length+' 区 · '+m.bosses.length+' 位首领　<span style="color:#ffd782">● 候选入口</span>　◆ 固定出口</div>'+
-    exMapSketch(m)+'<div class="diffRow">'+entry+'</div>'+
+    exMapSketch(m,interactive)+'<div class="diffRow">'+entry+'</div>'+(m6Active()?exIntelControls(m):'')+
    '</div>'+
    '<div class="mBody"><div class="diffRow">'+chips+'</div>'+
     (cfg.layout?.enabled?'<div class="diffRow trialToggle">'+item('river','固定样图 · '+cfg.layout.label+(river?'　✓':'　›'),river)+'</div>':'')+
     (river?'<div class="mHint">'+cfg.layout.trialDescription+'</div><div class="mHint">已选独立样图 · 点上方规模切回随机地图</div>':
     '<div class="mHint" style="color:#ffd782">指定一个地区 · 仅保证入图</div><div class="mCovGrid">'+item('prefer-any','自由探索',m.prefer===-1&&!m.sample)+targets+'</div>')+
-    (m.version===1&&cfg.world?.enabled?'<div class="mHint">保留旧简报 · 点击上方规模启用随机地形</div>':exIntelControls(m))+
+    (m.version===1&&cfg.world?.enabled?'<div class="mHint">保留旧简报 · 点击上方规模启用随机地形</div>':m6Active()&&m.version===3?exIntelTip(m):exIntelControls(m))+
    (tracking?'<div class="mHint">◇ '+exMapTrackHint(m)+'</div>':m.version===3?'':'<div class="mHint">富集提高资源潜力，危险由守备单独表示。</div>')+
     '<div class="mHint" style="color:#f1c995">'+exMapCrowns()+'</div>'+
     '<div class="mHint" style="color:#ffbe8c">'+exMapRetreatHint()+'</div>'+
@@ -487,20 +623,41 @@ function exMapBriefing(m){
 }
 function exMapCommand(raw){
  if(!home||!exEnabled()||modal!=='gate')return false;
+ const confirmNode=el('panel').querySelector('[data-do^="exmap-confirm-"]');
+ if(raw==='exmap-cancel'||raw==='back'&&confirmNode){panel('gate');return true}
  if(!raw?.startsWith('exmap-')){
   if(raw==='back'||raw==='depart'||raw?.startsWith('monolith-'))exMapPanel=false;
   return false
  }
- const [,op,value]=raw.split('-'),m=exMapPreview(),cfg=exCfg('map');
- if(op==='intel'){if(exMapPanel)exIntelBuy(m,Number(value));panel('gate');return true}
+ let [,op,value]=raw.split('-'),offer;
+ const m=exMapPreview(),cfg=exCfg('map');
+ if((op==='peek'||op==='intel')&&!m.zones.some(z=>raw==='exmap-'+op+'-'+z)){toast('请选择本图地区');return true}
+ if(op==='peek'){if(!m6Active())return true;op='intel'}
+ if(op==='confirm'){
+  if(confirmNode?.dataset.do!==raw){toast('报价已失效，请重新选择');return true}
+  offer=exMapOffers.get(confirmNode);exMapOffers.delete(confirmNode);
+  if(!offer||!m6Active()||!exMapPanel||offer.m!==m||offer.slot!==activeSaveKey()||
+     offer.plan!==JSON.stringify(exProfile.map)||offer.gold!==campGold()){
+   panel('gate');toast('出征计划或余额已变化，请重新确认');return true
+  }
+  op=offer.op;value=offer.value
+ }
+ if(op==='intel'){
+  if(exMapPanel){
+   if(m6Active()&&!offer)return exMapAsk(m,op,value);
+   exIntelBuy(m,Number(value),offer)
+  }
+  panel('gate');return true
+ }
  if(m.paid?.length&&['river','size','prefer'].includes(op)){
   if(op==='size'&&m.size===value||op==='prefer'&&m.prefer===(value==='any'?-1:Number(value)))return true;
-  if(!window.confirm('更改出征计划后，本图已购情报失效。确认换图？'))return true
+  if(m6Active()){if(!offer)return exMapAsk(m,op,value)}
+  else if(!window.confirm('更改出征计划后，本图已购情报失效。确认换图？'))return true
  }
  if(op==='open')exMapPanel=true;
  else if(op==='close')exMapPanel=false;
  else if(op==='river'&&exCfg('map').layout?.enabled){
-  try{exMapPrepare({river:true,entryIndex:m.entryIndex,prefer:-1})}
+  try{exMapChange({river:true,entryIndex:m.entryIndex,prefer:-1},offer)}
   catch(err){console.error('河流样图预检失败',err);toast('地图暂不可用，已保留原计划');return true}
   exMapPanel=true
  }
@@ -509,7 +666,7 @@ function exMapCommand(raw){
  }else if(op==='prefer'||op==='size'){
   const size=op==='size'&&Object.hasOwn(cfg.sizes,value)?value:m.size;
   const prefer=op==='prefer'?(value==='any'?-1:Number(value)):m.prefer;
-  try{exMapPrepare({size,prefer,seed:m.version===2?exProfile.map.returnSeed:m.seed,entryIndex:m.entryIndex})}
+  try{exMapChange({size,prefer,seed:m.version===2?exProfile.map.returnSeed:m.seed,entryIndex:m.entryIndex},offer)}
   catch(err){console.warn('出征计划未更改',err);toast('当前地形不可用，已保留原计划');return true}
  }else return true;
  panel('gate');sound('arrange');saveSoon();return true
@@ -527,7 +684,9 @@ function exMapTargets(){
  else if(discovered(m.mural)&&pending(m.mural)&&(m.version!==3||chests.some(b=>b.exPlace==='mural'&&b.exSeen)))markers.push({...m.mural,title:'大件'});
  if(m.moon){
   const moon=events.find(ev=>ev.exMapMoon&&!ev.used);
-  if(moon)markers.push({...moon,title:'血月'})
+  if(moon)markers.push({...moon,title:'血月'});
+  const hunter=enemies.find(e=>e.alive&&e.exBloodHunt);
+  if(hunter)markers.push({x:hunter.x,y:hunter.y,z:hunter.zone,title:'猎杀'})
  }
  return markers
 }
@@ -540,8 +699,8 @@ function exMapPaint(full,X,Y){
   dot(x,y,ink)
  }
  for(const a of exMapTargets()){
-  const x=X(a),y=Y(a),color=a.title==='血月'?'#ff706d':'#ffc176';
-  if(!full){ring(x,y,3,3,color);continue}
+  const x=X(a),y=Y(a),color=(a.title==='血月'||a.title==='猎杀')?'#ff4d5a':'#ffc176';
+  if(!full){ring(x,y,a.title==='猎杀'?4+sin(t*6):3,a.title==='猎杀'?4+sin(t*6):3,color);continue}
   c.save();c.font='bold 9px Microsoft YaHei';c.textAlign='center';
   const w=c.measureText(a.title).width+8;rect(x-w/2,y-18,w,12,'#0c0917e0');c.fillStyle=color;c.fillText(a.title,x,y-9);c.restore();
   ring(x,y,7,7,color,0,TAU,2)

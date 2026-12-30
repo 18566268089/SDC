@@ -1,0 +1,23 @@
+{
+  "goldSizes": {"small":[8,1],"medium":[10,2],"large":[12,3]},
+  "smallOffsets": [-2,-1,0,1,2],
+  "smallGold": [2000,3000,4000],
+  "largeGold": [6000,7000,8000,9000,10000],
+  "nextSmall": [2,3],
+  "smallWeights": [45,30,25],
+  "largeWeights": [60,30,10],
+  "entryGap": 184,
+  "minGap": 92,
+  "capBp": 5000,
+  "greedBp": [1000,1700],
+  "guardBp": 1500,
+  "bladeSearch": 0.1,
+  "tabooSearch": 0.2,
+  "raiderSt": 4,
+  "replacement": {"living":"bottle","production":"material","treasure":"dust","loose":"material","legacy":"material","corpse":"bottle","cursed":"dust"},
+  "legacySeal": 18,
+  "legacyOrderGold": {"ore":45,"relic":55,"forge":90,"survey":40},
+  "legacyFields": [["mythic_mod",7105,"desc","击杀额外掉落 20% 金币，且寻宝率 +12%"],["set_def",7206,"b4","闪避后 2.5 秒内暴击 +25%，暴击击杀额外掉落金币并有概率追加材料"],["rune_def",7307,"weaponJson",{"proc":"killGold","txt":"击杀额外掉金币 · 双嵌 +70%"}],["blessing_def",20038,"t4_desc","上限 +30%，拾取金币 25% 概率双倍"],["blessing_def",20038,"t4_params",{"step":50,"armor":1.5,"cap":30,"flat":2,"shield":15,"chance":25}],["talent_def",21035,"desc","寻宝率 每阶 +8%，宝箱与精英额外掉金币/淬火石每阶 +12%"],["divination_pool",32205,"desc","本次远征/深渊怪物掉金 +18%。"],["raven_offer",32305,"desc","下局远征攻击 +18% 且掉金 +20%，但生命上限临时 −12%（双刃剑）。"]],
+  "intro": "靠近露天金币即可拾取。战利品可卖给行商，带回营地通常能卖得更多。阵亡保留剩余金币。",
+  "service": {"intel":true,"reforge":true,"raven":true,"advancedReforgeBp":20000,"ravenExtraGold":40000,"ravenExtraLimit":1,"ravenIds":[32301,32302,32303]}
+}

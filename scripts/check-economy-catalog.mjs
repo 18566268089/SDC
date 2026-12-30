@@ -35,9 +35,24 @@ assert(Math.abs(calibration.lambda-.01153862657845)<1e-12&&Math.abs(calibration.
 for(const [book,sheets] of Object.entries(books)){
   const prior=JSON.parse(execFileSync('git',['show',old.commit+':docs/data/'+book+'.json']));
   for(const [name,rows] of Object.entries(prior)){
-    const current=name==='expedition_rules'?sheets[name].filter(x=>x.section!=='treasure'):sheets[name];
+    const current=name==='expedition_rules'?sheets[name].filter(x=>!['treasure','gold'].includes(x.section)):sheets[name];
+    // The migrated fields are the only changes allowed to the old loot tables.
+    const rules=books.expedition.expedition_rules;
+    for(const [sheet,id,key,priorValue] of rules.find(r=>r.code==='legacyFields').settings){
+      if(sheet===name)assert.deepEqual(rows.find(r=>r.id===id)[key],priorValue,'v31 '+name+' '+key)
+    }
+    if(name==='expedition_rules'){
+      const cfg=key=>rows.find(r=>r.code===key);
+      cfg('sealGold').settings=0;
+      for(const order of cfg('orders').settings)order[3]=0;
+      for(const pool of Object.values(cfg('pools').settings)){
+        const i=pool.indexOf('coin');if(i>=0)pool[i]='filler'
+      }
+      Object.assign(cfg('discoveries').settings,{paid:true,price:12})
+    }
+    if(name==='blessing_def')rows.find(r=>r.code==='goldGuard').t4_params.chance=0;
     if(name==='ui_text'){
-      // All pre-C3 strings still have to match. Only the M5 suffix may be new.
+      // All pre-C3 strings still have to match. Only the M5 and M7 suffixes may be new.
       const recovery=["m5_held","m5_saved","m5_lost","m5_forfeit","m5_sell","m5_covered","m5_mercy"].concat(
         ["m5_warning","m5_estimate","m5_past","m5_safe_exit","m5_capacity","m5_mercy_lost","m5_next"],
         ["m5_redeem","m5_relief","m5_visit","m5_empty","m5_keep","m5_loan","m5_coin",
@@ -45,14 +60,26 @@ for(const [book,sheets] of Object.entries(books)){
          "m5_mail","m5_cancel_gear","m5_coverage","m5_loan_offer",
          "m5_past_gear","m5_declined","m5_unsaved","m5_rebuild",
          "m5_saved_fee","m5_equipped","m5_cash_hint","m5_recover_all","m5_return_one",
-         "m5_review_all","m5_save_failure","m5_paused"]);
+         "m5_review_all","m5_save_failure","m5_paused"],
+        ["m7_discover","m7_story","m7_caption","m7_skip","m7_protect","m7_sale","m7_first","m7_again","m7_safe","m7_sent"],
+        ["m7_title","m7_title_unlocked","m7_altar","m7_exhibit","m7_replay","m7_zone","m7_trips"],
+        ["m7_unknown","m7_legacy","m7_since","m7_times","m7_locked","m7_origin","m7_memorial"],
+        ["m7_copies","m7_pending","m7_art_error","m7_sold","m7_preview","m7_book","m7_sets"],
+        ["m7_milestones","m7_track","m7_untrack","m7_ready","m7_large","m7_back","m7_mythic"]);
       const added=current.slice(rows.length);
       assert.deepEqual(added.map(o=>o.code),recovery);
       assert(added.every((o,i)=>o.id===rows.at(-1).id+i+1&&o.zh?.trim()));
       assert.deepEqual(current.slice(0,rows.length),rows,'旧子表变化 '+name);
     }else {
-      // Only these story / rebuild strings change. Prices, IDs and conditions stay frozen.
+      // Explicit new text. No blanket exemption for other rows, IDs or prices.
       const textChanges={
+        7105:['mythic_mod','desc','搜箱速度 +10%，寻宝率 +12%'],
+        7206:['set_def','b4','闪避后 2.5 秒内暴击 +25%，远征暴击击杀恢复 4 耐力并有 22% 概率追加材料'],
+        7307:['rune_def','weaponJson',{proc:'killGold',txt:'露天拾金 +10% · 双嵌共 +17%'}],
+        20038:['blessing_def','t4_desc','减伤上限 +30%，露天拾金 +15%'],
+        21035:['talent_def','desc','寻宝率每阶 +8%，宝箱与精英额外掉淬火石的概率每阶 +12%'],
+        32205:['divination_pool','desc','下次九境远征露天拾金 +18%，只在九境消耗。'],
+        32305:['raven_offer','desc','下局攻击 +18%、搜索速度 +20%，生命上限临时 −12%。'],
         600322:['story_dialogue','text','随身剩下的[[gold:金币]]还在。你带出去的装备若落在战场，我会替你收着，按[[gold:营地卖价]]就能赎回。'],
         600323:['story_dialogue','text','手边没武器，就来我这里[[gold:免费挑一把]]。新找到的好东西记得放进保险匣，或趁早寄回。'],
         600712:['story_dialogue','text','贵重物品可以放进[[gold:守夜库房]]。出发前也别忘了整理保险匣，给路上的好东西留点位置。'],

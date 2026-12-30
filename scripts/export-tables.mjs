@@ -261,10 +261,52 @@ export async function exportAllTables({tablesDir=TABLES_DIR,dataDir=DATA_DIR}={}
     }
   }
 
+  if (allSheets.has('enemy_def')) {
+    const validArch = new Set(['agile', 'armored', 'warded', 'ethereal', 'flesh']);
+    const validProto = new Set(['melee_slash', 'melee_thrust', 'melee_heavy', 'melee_pounce', 'ranged_shot', 'support_post', 'boss_custom', 'legacy']);
+    const validRoles = new Set(['强攻', '火力', '突袭', '防御', '控场', '辅助', '寻宝', '造物']);
+    const rows = allSheets.get('enemy_def').rows;
+    let rosterCount = 0;
+    for (const r of rows) {
+      const ctx = `[enemy_def / ${r.id} / ${r.code}]`;
+      if (!validArch.has(r.defArchetype)) errors.push(`${ctx} 非法防御原型 "${r.defArchetype}"`);
+      if (!validProto.has(r.normalProto)) errors.push(`${ctx} 非法普攻原型 "${r.normalProto}"`);
+      if (!validRoles.has(r.role)) errors.push(`${ctx} 非法战术定位 "${r.role}"`);
+      if (!(r.hp > 0) || !(r.wind > 0) || !(r.cd > 0) || !(r.radius > 0) || !(r.height > 0)) {
+        errors.push(`${ctx} 基础五维 hp/wind/cd/radius/height 须 > 0`);
+      }
+      if (r.code !== 'mimic' && !(r.dmg > 0)) errors.push(`${ctx} 非宝箱怪 dmg 须 > 0`);
+      if (r.baseRes < 0 || r.baseRes > 0.35) errors.push(`${ctx} baseRes 须在 0~0.35`);
+      if (r.wardRate < 0 || r.wardRate > 0.45) errors.push(`${ctx} wardRate 须在 0~0.45`);
+      if (r.rank !== 4) {
+        rosterCount++;
+        if (!r.tip || !r.tip.trim()) errors.push(`${ctx} 非造物图鉴对策 tip 必填`);
+      }
+      if (Array.isArray(r.zones) && r.zones.some(z => z < 0 || z > 8)) {
+        errors.push(`${ctx} zones 元素须在 0~8`);
+      }
+    }
+    if (rosterCount !== 41) errors.push(`[enemy_def] 非造物图鉴目标须恰好 41 种，当前为 ${rosterCount}`);
+  }
+
+  if (allSheets.has('enemy_affix')) {
+    const expectedCodes = ['fortified', 'frenzied', 'swift', 'commanding', 'scorching', 'chilling', 'thorns'];
+    const rows = allSheets.get('enemy_affix').rows;
+    const seen = new Set(rows.map(r => r.code));
+    for (const c of expectedCodes) {
+      if (!seen.has(c)) errors.push(`[enemy_affix] 缺少必需精英词缀 "${c}"`);
+    }
+  }
+
   if (allSheets.has('enemy_spawn')) {
+    const defMap = allSheets.has('enemy_def')
+      ? new Map(allSheets.get('enemy_def').rows.map(r => [r.code, r]))
+      : null;
+    const frontRoles = new Set(['防御', '强攻', '突袭']);
+    const flagMelee = new Set(['bone', 'ashSpear', 'knight', 'hound', 'miner', 'duelist', 'stag', 'shell', 'stalker', 'emberLizard']);
     const zones = new Set();
     for (const { id, zone, chances, packsJson } of allSheets.get('enemy_spawn').rows) {
-      const ctx = `[enemy_spawn / ${id}]`;
+      const ctx = `[enemy_spawn / ${id} / zone ${zone}]`;
       if (!Number.isInteger(zone) || zone < 0 || zone > 8 || zones.has(zone)) errors.push(ctx + ' 区域索引须为不重复的 0~8');
       zones.add(zone);
       if (chances?.length !== 3 || chances.some((p, i) => p < 0 || p > 1 || i > 0 && p < chances[i - 1])) {
@@ -273,7 +315,60 @@ export async function exportAllTables({tablesDir=TABLES_DIR,dataDir=DATA_DIR}={}
       if (!Array.isArray(packsJson) || !packsJson.length || !packsJson.every(pack =>
         Array.isArray(pack) && pack.length >= 2 && pack.length <= 3 &&
         new Set(pack).size === pack.length && pack.every(k => typeof k === 'string' && k.trim())
-      )) errors.push(ctx + ' 队形应为二维数组，每组 2~3 个不同的敌人键');
+      )) {
+        errors.push(ctx + ' 队形应为二维数组，每组 2~3 个不同的敌人键');
+        continue;
+      }
+      if (defMap) {
+        for (const pack of packsJson) {
+          let supportCount = 0, eliteCount = 0;
+          for (const k of pack) {
+            const d = defMap.get(k);
+            if (!d) { errors.push(`${ctx} 引用未定义敌人 "${k}"`); continue; }
+            if (d.rank === 2 || d.rank === 3 || d.rank === 4) errors.push(`${ctx} 队形禁止出现首领/宝箱怪/造物 "${k}"`);
+            if (!Array.isArray(d.zones) || !d.zones.includes(zone)) errors.push(`${ctx} 敌人 "${k}" 不归属区域 ${zone}`);
+            if (d.escortOnly || k === 'stitch') supportCount++;
+            if (d.rank === 1) eliteCount++;
+          }
+          if (supportCount > 1) errors.push(`${ctx} 队形辅助重叠: ${JSON.stringify(pack)}`);
+          if (eliteCount > 1) errors.push(`${ctx} 队形精英超额: ${JSON.stringify(pack)}`);
+          const first = defMap.get(pack[0]);
+          const allRangedException = zone === 4 && pack.every(k => defMap.get(k)?.role === '火力');
+          if (first && !frontRoles.has(first.role) && !allRangedException) {
+            errors.push(`${ctx} 首槽位 "${pack[0]}"(${first.role}) 不得为纯辅助或脆皮后排: ${JSON.stringify(pack)}`);
+          }
+        }
+        // Exhaustive rollSquad simulation across all 3 difficulties x 2-unit & 3-unit squads
+        for (const md of [0, 1, 2]) {
+          for (const [count, elites] of [[2, 0], [3, 0], [3, 1]]) {
+            let validPlans = 0;
+            for (const pack of packsJson) {
+              let common = count - elites, rare = elites, hasAid = false;
+              const keys = [];
+              for (const k of pack) {
+                const d = defMap.get(k);
+                if (!d || d.minMode > md || d.rank >= 2) continue;
+                if (d.rank === 1) {
+                  if (!rare) continue;
+                  rare--;
+                } else {
+                  const aid = d.escortOnly || k === 'stitch';
+                  if (!common || (aid && hasAid)) continue;
+                  common--;
+                  hasAid = hasAid || aid;
+                }
+                keys.push(k);
+              }
+              if (keys.length < 2) continue;
+              if (keys.includes('standardBearer') && !keys.some(k => flagMelee.has(k))) continue;
+              validPlans++;
+            }
+            if (validPlans < 2) {
+              errors.push(`${ctx} 难度 ${md} (${count}人/${elites}精英) 合法编队仅 ${validPlans} 套，须至少 2 套`);
+            }
+          }
+        }
+      }
     }
     if (zones.size !== 9) errors.push('[enemy_spawn] 九境均须定义遭遇配置');
   }

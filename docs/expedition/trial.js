@@ -12,6 +12,7 @@ function exTrialPlan(choice){
  return m
 }
 function exTrialDepart(){
+ if(m6ForgeResume())return false;
  if(exBusy)return false;
  let restore;
  try{
@@ -187,23 +188,32 @@ function exTrialDeploy(m){
    const dy=(j-(count-1)/2)*22;
    const start=point(a.x+sign*142,a.y+dy),end=point(a.x+sign*(a.z===2?282:343),a.y+dy);
    const u=put(types?.[j]||choose(start,elite&&j===0?'elite':'regular'),start,'patrol',0);
-   if(types)u.squadId=id;
+   u.squadId=id;
    walk(u,end)
   }
+  const gUnits=[];
   if(a.z===2){
-   sentry(m.mine.guard,PI);
+   gUnits.push(sentry(m.mine.guard,PI));
    const post=point(a.x+64,a.y+58);
    walk(put(choose(post,'regular'),post,'wander',0),point(a.x+128,a.y+84))
   }else{
    const post=point(a.x-100*sign,a.y+58);
    walk(put(choose(post,'regular'),post,'wander',0),point(a.x-140*sign,a.y+113));
-   if(a.danger>0)sentry(point(a.x-54*sign,a.y-75),a.theta)
+   if(a.danger>0)gUnits.push(sentry(point(a.x-54*sign,a.y-75),a.theta))
   }
-  for(let i=0;i<Math.ceil(modes[mode].extra*count);i++)sentry(point(a.x+(i%2?1:-1)*84,a.y-38-24*floor(i/2)),a.theta)
+  for(let i=0;i<Math.ceil(modes[mode].extra*count);i++)gUnits.push(sentry(point(a.x+(i%2?1:-1)*84,a.y-38-24*floor(i/2)),a.theta));
+  if(gUnits.length>=2){const gid=gUnits[0].id;for(const g of gUnits)g.squadId=gid}
  }
  const stone=m.passes[1];
- sentry(point(stone.left-26,stone.y),PI);
- sentry(point(stone.right+26,stone.y),0)
+ const b1=sentry(point(stone.left-26,stone.y),PI);
+ const b2=sentry(point(stone.right+26,stone.y),0);
+ b1.squadId=b2.squadId=b1.id;
+ const mCfg=exCfg('map').mimicSpawn;
+ if(mCfg){
+  const rich=m.areas.find(a=>m.deposits.includes(a.z))||m.areas[0];
+  const cand=shorePoint(rich.x+78,rich.y-46,12);
+  if(m.entries.every(en=>range(en,cand)>=expedition.entryClearance)&&safeFoot(cand.x,cand.y,12))spawn('mimic',cand.x,cand.y)
+ }
 }
 
 function exTrialPaint(m){

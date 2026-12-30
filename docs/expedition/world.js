@@ -201,23 +201,47 @@ function exWorldDeploy(m){
   const elite=a.danger===2||hasCovenant('eliteSwarm')&&Math.random()<.35;
   const count=elite?3:2,id=enemies.length;
   const pack=rollSquad(rows.find(row=>row.zone===a.z),count,+elite,!i||a.danger>0);
+  const leadSign=a.x<1320?1:-1;
   for(let j=0;j<count;j++){
-   const dy=16+(j-(count-1)/2)*22,start=pos(a,117,dy),end=pos(a,287,dy);
-   const e=walk(start,end,pack?.[j]||choose(start,elite&&!j?'elite':'regular'),'patrol');
-   if(pack)e.squadId=id
+   const dy=16+(j-(count-1)/2)*18,depthShift=-j*14;
+   const start=shorePoint(a.x+(117+depthShift)*leadSign,a.y+dy,11);
+   const end=shorePoint(a.x+(287+depthShift)*leadSign,a.y+dy,11);
+   const okLine=zoneAt(end.x,end.y)===a.z&&safeFoot(end.x,end.y,11)&&lineClear(start,end);
+   const st=okLine?start:pos(a,117,16+(j-(count-1)/2)*22),en=okLine?end:pos(a,287,16+(j-(count-1)/2)*22);
+   const e=walk(st,en,pack?.[j]||choose(st,elite&&!j?'elite':'regular'),'patrol');
+   e.squadId=id
   }
   const q=pos(a,-114,15);
   walk(q,pos(a,-234,0),choose(q,'regular'),'wander');
-  const guards=(a.danger?1:0)+Math.ceil(modes[mode].extra*count);
+  const guards=(a.danger?1:0)+Math.ceil(modes[mode].extra*count),guardId=enemies.length;
   for(let j=0;j<guards;j++){
    const at=pos(a,(j%2?1:-1)*(59+42*floor(j/2)),35);
-   put(at,choose(at,'regular'),'guard',PI/2)
+   const g=put(at,choose(at,'regular'),'guard',PI/2);
+   if(guards>=2)g.squadId=guardId
   }
  }
  const bridge=m.passes.find(q=>['stone','gate','bay'].includes(q.kind));
- if(bridge)for(const side of [-1,1]){
-  const q=shorePoint((side<0?bridge.left:bridge.right)+side*23,bridge.y,12);
-  put(q,choose(q,'regular'),'guard',side<0?PI:0)
+ if(bridge){
+  const bridgeId=enemies.length;
+  for(const side of [-1,1]){
+   const q=shorePoint((side<0?bridge.left:bridge.right)+side*23,bridge.y,12);
+   const bGuard=put(q,choose(q,'regular'),'guard',side<0?PI:0);
+   bGuard.squadId=bridgeId
+  }
+ }
+ // M4: Mimic returns to Nine Realms expeditions near rich districts
+ const mCfg=cfg.mimicSpawn;
+ if(mCfg){
+  const want=m.size==='large'?(mCfg.largeCount??2):m.size==='medium'?(mCfg.mediumCount??1):(Math.random()<(mCfg.smallChance??.5)?1:0);
+  const richAreas=m.areas.filter(a=>m.deposits.includes(a.z));
+  const pool=richAreas.length?richAreas:m.areas;
+  for(let k=0;k<want&&pool.length;k++){
+   const a=pool[k%pool.length];
+   const cand=shorePoint(a.x+(k%2?1:-1)*82,a.y-46,12);
+   if(m.entries.every(en=>range(en,cand)>=expedition.entryClearance)&&safeFoot(cand.x,cand.y,12)){
+    spawn('mimic',cand.x,cand.y)
+   }
+  }
  }
 }
 function exWorldSame(a,b){

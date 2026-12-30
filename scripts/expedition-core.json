@@ -6,7 +6,7 @@
  "shipHeight": 2,
  "shipRate": 0.16,
  "shipMin": 8,
- "sealGold": 18,
+ "sealGold": 0,
  "steps": [[2,"dust",2],[4,"dust",4],[6,"erodeCore",1],[8,"dust",10],[12,"nightCore",1]],
  "maxNightLoot": 1.65,
  "nightLootStep": 0.12,

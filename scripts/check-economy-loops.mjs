@@ -12,7 +12,9 @@ const oldArmor=await guard(true),newArmor=await guard(false);
 assert.deepEqual(newArmor,oldArmor);
 assert(oldArmor[0]<oldArmor[1]);
 
-const results=await economyTest(page=>page.evaluate(()=>{
+for(const m6 of [false,true]){
+const results=await economyTest(page=>page.evaluate(enabled=>{
+ ensure(M6_ENABLED===enabled,'unexpected rules');
  const pay=n=>ensure(insert(loot('coin',0,n)),'cash');
  const give=(k,g=0,n=1,t=0)=>{const o=loot(k,g,n,t);ensure(insert(o),'give '+k);return o};
  empty();pay(120000);panel('merchant');
@@ -151,5 +153,6 @@ const results=await economyTest(page=>page.evaluate(()=>{
  ensure(joinGear(mythic,donor)&&!p.bag.includes(donor)&&!joinGear(mythic,donor),'donor repeat');
  ensure(price(mythic)===before&&campGold()===714000&&p.bag.filter(o=>o.kind==='rune').length===1,'inherit repriced or duplicated');
  return {curio,shopRows:checked,offerCases:cases,peakRatio:peak,guard:true,expected,coreExpected}
-}));
-console.log('T06',JSON.stringify(results));
+},m6),{m6});
+console.log(m6?'G23':'T06',JSON.stringify(results));
+}

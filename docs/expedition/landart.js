@@ -184,7 +184,7 @@ function exCaravanDraw(b){
 
 // A camp brief always contains only the public connections. An island,
 // tunnel or caravan must not change either the roads or the rendered SVG.
-function exLandSketch(m){
+function exLandSketch(m,interactive=false){
  const r=exLandRoute(m),xy=a=>a.x+','+a.y,esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
  const names=m.input.landforms.passNames,land=m.land,cliff=m.form==='canyon',field=m.form==='wild';
  const label=(a,txt,dy,col,size)=>'<text x="'+a.x+'" y="'+(a.y+dy)+'" font-size="'+size+'" fill="'+col+'" stroke="#14111d" stroke-width="13" paint-order="stroke">'+esc(txt)+'</text>';
@@ -217,8 +217,10 @@ function exLandSketch(m){
  }
  for(const a of m.areas){
   const known=exMapIntelligence(m,a.z),col=known.known&&a.rich?'#ffd480':'#e4d6c0';
+  if(interactive&&!known.known)d+='<g data-do="exmap-peek-'+a.z+'" style="cursor:pointer">';
   d+='<rect x="'+(a.x-224)+'" y="'+(a.y-96)+'" width="448" height="188" rx="16" fill="#17121d" stroke="'+col+'" stroke-width="6"/>';
-  d+=label(a,exMapSector(a.z),-10,col,75)+label(a,known.known?known.loot+' · '+known.risk:'情报未知',63,'#ded7cd',56)
+  d+=label(a,exMapSector(a.z),-10,col,75)+label(a,known.known?known.loot+' · '+known.risk:'情报未知',63,'#ded7cd',56);
+  if(interactive&&!known.known)d+='</g>'
  }
  for(const [i,q] of m.entries.entries()){
   const col=i===m.entryIndex?'#ffd282':'#b7aa9b';

@@ -51,10 +51,10 @@ const economy={
   columns:{
     oldGold:['gear_tier.craftGold','camp_level.gold','alchemy_recipe.gold','potion_mod.gold','raven_offer.gold',
       'npc_rebuild.gold','skill_base.goldUnlock','achievement.gold','core.shipMin','core.sealGold',
-      'cargo.upgrade.gold','cargo.orders[*][3]','search.stocks.*[1]'],
-    newGold:['item_base.fixedGold','relic_rule.unitGold','economy_rule.base','economy_rule.matPrices','economy_rule.planPrices'],
-    ratio:['core.shipRate','cargo.raven.relicMargin','economy_rule.shopRatio','economy_rule.salv'],
-    quantity:['cargo.upgrade.count','cargo.orders[*][2]','cargo.orders[*][5]','search.stocks.*[2]'],
+      'cargo.upgrade.gold','cargo.orders[*][3]','search.stocks.*[1]','map.discoveries.price'],
+    newGold:['item_base.fixedGold','relic_rule.unitGold','economy_rule.base','economy_rule.matPrices','economy_rule.planPrices','gold.smallGold','gold.largeGold','gold.service.ravenExtraGold'],
+    ratio:['core.shipRate','cargo.raven.relicMargin','economy_rule.shopRatio','economy_rule.salv','gold.service.advancedReforgeBp'],
+    quantity:['cargo.upgrade.count','cargo.orders[*][2]','cargo.orders[*][5]','search.stocks.*[2]','gold.service.ravenExtraLimit'],
     progress:['cargo.upgrade.grade','map.intel']
   }
 };

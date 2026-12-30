@@ -71,11 +71,49 @@ export function validateEconomyTables(books,sourceRows=new Map()){
     treasureVault:v=>v?.side===4&&['title','proof','other','locked','hint','found','opened','blocked'].every(k=>
       typeof v[k]==='string'&&v[k].length>0&&v[k].length<=40&&!/[<>]/.test(v[k]))
   },dropError);
+  const weights=a=>vector(a,3,v=>Number.isSafeInteger(v)&&v>=0)&&a.reduce((s,n)=>s+n,0)===100;
+  const amounts=a=>Array.isArray(a)&&a.length>0&&a.every((n,i)=>gold(n)&&n%1000===0&&(!i||n>a[i-1]));
+  const sources=['living','production','treasure','loose'];
+  const g=params(expedition.filter(x=>x.section==='gold'),{
+    goldSizes:v=>['small','medium','large'].every(k=>vector(v?.[k],2,n=>inRange(n,1,100))),
+    smallOffsets:v=>same(v,[-2,-1,0,1,2]),nextSmall:v=>same(v,[2,3]),
+    smallGold:amounts,largeGold:amounts,smallWeights:weights,largeWeights:weights,
+    minGap:gold,entryGap:gold,capBp:v=>inRange(v,1,10000),
+    greedBp:v=>vector(v,2,x=>inRange(x,0,10000))&&v[1]>=v[0],
+    guardBp:v=>inRange(v,0,10000),bladeSearch:probability,tabooSearch:probability,raiderSt:gold,
+    replacement:v=>[...sources,'corpse','legacy','cursed'].every(k=>['bottle','dust','material'].includes(v?.[k])),
+    legacySeal:gold,legacyOrderGold:v=>['ore','relic','forge','survey'].every(k=>gold(v?.[k])),
+    legacyFields:v=>vector(v,8,a=>Array.isArray(a)&&a.length===4&&Object.values(books).some(w=>
+      w[a[0]]?.some?.(r=>r.id===a[1]&&Object.hasOwn(r,a[2])))),
+    intro:v=>typeof v==='string'&&v.length>0,
+    service:v=>['intel','reforge','raven'].every(k=>typeof v?.[k]==='boolean')&&
+      [15000,20000].includes(v.advancedReforgeBp)&&[25000,40000].includes(v.ravenExtraGold)&&
+      v.ravenExtraLimit===1&&same(v.ravenIds,[32301,32302,32303])&&
+      v.ravenIds.every(id=>books.camp?.raven_offer?.some(row=>row.id===id))
+  },dropError);
   if(errors.length)return errors;
+  // Report invalid refill prices at the editable source, not on the service switch.
+  for(const row of books.camp.raven_offer){
+    if(g.service.ravenIds.includes(row.id)&&!gold(row.gold))
+      errors.push('[camp.xlsx / raven_offer / '+row.id+' / gold] 旧金币金额超限或缺失，补购原价须为正整数')
+  }
+  if(g.smallGold.at(-1)>=g.largeGold[0]||Object.values(g.goldSizes).some(row=>row[0]+g.smallOffsets[0]<1)||
+     ['gold.smallGold','gold.largeGold'].some(key=>!r.columns.newGold.includes(key)))
+    errors.push('[expedition.xlsx / gold] 堆额、数量或金币单位分类错误');
   if(r.salv<r.salvRange[0]||r.salv>r.salvRange[1])econError(catalog.find(x=>x.code==='salv'),'settings','拆解比例超出返还上下限');
   if(r.rollFloors.some(x=>x>=r.rollMax))econError(catalog.find(x=>x.code==='rollFloors'),'settings','词条下限不得达到上限');
   const seen=new Set();
   const ex=Object.fromEntries(expedition.map(x=>[x.section+'.'+x.code,x.settings]));
+  const intel=ex['map.discoveries'];
+  if(typeof intel?.paid!=='boolean'||![8,12].includes(intel.price)||
+     !r.columns.oldGold.includes('map.discoveries.price')||!r.columns.newGold.includes('gold.service.ravenExtraGold')||
+     !r.columns.ratio?.includes('gold.service.advancedReforgeBp')||!r.columns.quantity?.includes('gold.service.ravenExtraLimit'))
+    errors.push('[expedition.xlsx / gold.service] 情报价、服务开关或计量单位错误');
+  if(ex['core.sealGold']!==0||!vector(ex['cargo.orders'],4,row=>row[3]===0&&row[4]==='dust'&&gold(row[5])))
+    errors.push('[expedition.xlsx] 王印与出征委托只能发放实物');
+  if(Object.entries(ex['search.pools']||{}).some(([k,a])=>!Array.isArray(a)||a.includes('coin')||
+      a.filter(x=>x==='filler').length!==Number(sources.includes(k)))||sources.some(k=>!ex['search.pools']?.[k]))
+    errors.push('[expedition.xlsx / search.pools] 搜索禁止金币，原金币位需替换为一件实物');
   for(const key of t.treasureSources){
     if(!ex['search.pools']?.[key]?.length)errors.push('[expedition.xlsx / search.pools] 缺失来源 '+key);
   }
@@ -91,7 +129,8 @@ export function validateEconomyTables(books,sourceRows=new Map()){
       const table=Object.values(books).find(w=>w[sheet])?.[sheet];
       if(table){
         for(const row of table)checkOldGold(key+' / '+row.id,row[col]);
-      }else if(key==='cargo.upgrade.gold')checkOldGold(key,ex['cargo.upgrade']?.gold);
+      }else if(key==='map.discoveries.price')checkOldGold(key,intel?.price);
+      else if(key==='cargo.upgrade.gold')checkOldGold(key,ex['cargo.upgrade']?.gold);
       else if(key==='cargo.orders[*][3]'||key==='search.stocks.*[1]'){
         const orders=key.startsWith('cargo'),rows=Object.values(ex[orders?'cargo.orders':'search.stocks']||{});
         if(!rows.length)errors.push('['+key+'] 缺少旧制货品');

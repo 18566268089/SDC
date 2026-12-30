@@ -8,10 +8,10 @@
     ["exKey", "普通钥匙", 1, 1, "key", 8]
   ],
   "orders": [
-    ["ore", "商人", 2, 45, "dust", 1],
-    ["relic", "古物商", 1, 55, "dust", 1],
-    ["forge", "铁匠", 1, 90, "dust", 2],
-    ["survey", "史官", 1, 40, "dust", 1]
+    ["ore", "商人", 2, 0, "dust", 1],
+    ["relic", "古物商", 1, 0, "dust", 1],
+    ["forge", "铁匠", 1, 0, "dust", 2],
+    ["survey", "史官", 1, 0, "dust", 1]
   ],
   "upgrade": {
     "gold": 320, "material": "ore", "grade": 2, "count": 3,

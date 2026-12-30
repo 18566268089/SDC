@@ -60,7 +60,7 @@ function exMercyCommit(quote,key){
 function exValidMercy(s,o){
  if(o.mercy!==true||o.grade!==0||o.plus||o.runes?.length)return false;
  if(s.version===30)return o.key==='knife';
- if(s.version!==31||!exMercyKeys(s.career).includes(o.key)||
+ if(s.version<31||!exMercyKeys(s.career).includes(o.key)||
     s.services.salvageMail.includes(o)||s.exProfile?.pending?.includes(o)||
     s.vault.abyssPending?.includes(o)||s.stock.some(row=>row.o===o)||s.curios.some(row=>row.o===o)||
     !Number.isInteger(o.tier)||o.tier<0||o.tier>s.unlockedWorldTier||

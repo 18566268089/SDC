@@ -326,7 +326,7 @@ await writeStyledWorkbook(resolve(TABLES, 'camp.xlsx'), [
       { id: 32202, code: 'star_bastion', name: '玄盾镇夜 · 固守吉兆', statKey: 'armor', val: 0.07, desc: '本次远征/深渊减伤 +7%。' },
       { id: 32203, code: 'star_eye', name: '银月窥隙 · 会心吉兆', statKey: 'crit', val: 0.07, desc: '本次远征/深渊暴击率 +7%。' },
       { id: 32204, code: 'star_treasure', name: '彗尾落宝 · 寻秘吉兆', statKey: 'luck', val: 0.14, desc: '本次远征/深渊寻宝率与高品质掉落权重 +14%。' },
-      { id: 32205, code: 'star_coin', name: '金秤照途 · 丰饶吉兆', statKey: 'gold', val: 0.18, desc: '本次远征/深渊怪物掉金 +18%。' },
+      { id: 32205, code: 'star_coin', name: '金秤照途 · 丰饶吉兆', statKey: 'gold', val: 0.18, desc: '下次九境远征露天拾金 +18%，只在九境消耗。' },
       { id: 32206, code: 'star_flow', name: '星河流转 · 灵动吉兆', statKey: 'cd', val: 0.08, desc: '本次远征/深渊技能冷却缩减 −8%。' }
     ]
   },
@@ -346,7 +346,7 @@ await writeStyledWorkbook(resolve(TABLES, 'camp.xlsx'), [
       { id: 32302, code: 'box_armor', name: '旧日甲囊（随机防具/饰品）', kind: 1, gold: 120, minGrade: 2, desc: '至少开出史诗（紫）上衣/头盔/战靴/护手/饰品，可出暗金与套装。' },
       { id: 32303, code: 'box_rune', name: '封蜡符筒（高阶符文）', kind: 2, gold: 110, minGrade: 2, desc: '随机开出 1 枚史诗至神话阶符文，有机会直接开出「蚀月符文」。' },
       { id: 32304, code: 'box_relic', name: '黑市秘匣（古物藏品）', kind: 1, gold: 150, minGrade: 2, desc: '随机开出 1 件史诗至神话阶收藏品，助你冲击珍藏馆与高阶扩仓！' },
-      { id: 32305, code: 'taboo_blood', name: '猩红禁忌药瓶', kind: 3, gold: 85, minGrade: 3, desc: '下局远征攻击 +18% 且掉金 +20%，但生命上限临时 −12%（双刃剑）。' }
+      { id: 32305, code: 'taboo_blood', name: '猩红禁忌药瓶', kind: 3, gold: 85, minGrade: 3, desc: '下局攻击 +18%、搜索速度 +20%，生命上限临时 −12%。' }
     ]
   }
 ]);
@@ -519,7 +519,7 @@ await writeStyledWorkbook(resolve(TABLES, 'growth.xlsx'), [
     {"id":20035,"key":"leech","code":"leech","name":"血之契约","cat":"survive","track":"dot","icon":"potion","weaponFilter":"all","tags":"dot","maxTier":4,"noRecurse":true,"t1_desc":"敌人死亡掉血珠，拾取回 5% 最大生命（拾取半径 36）","t1_params":{"heal":5,"r":36,"move":0,"time":2},"t2_desc":"回 8%（半径 52）","t2_params":{"heal":8,"r":52,"move":0,"time":2},"t3_desc":"回 11%（半径 68，拾后 2s 移速 +15%）","t3_params":{"heal":11,"r":68,"move":15,"time":2},"t4_desc":"回 14%，溢出治疗 100% 转 5s 护盾","t4_params":{"heal":14,"r":68,"move":15,"time":2}},
     {"id":20036,"key":"wayfarer","code":"wayfarer","name":"逆旅","cat":"survive","track":"dot","icon":"potion","weaponFilter":"all","tags":"dot","maxTier":4,"noRecurse":true,"t1_desc":"生命 < 35% 喝药不耗瓶（每局 1 次）","t1_params":{"hp":35,"uses":1,"heal":0,"shield":0},"t2_desc":"阈值放宽至 < 50%","t2_params":{"hp":50,"uses":1,"heal":0,"shield":0},"t3_desc":"触发额外回 20% 血并获 4s 护盾（25% 生命）","t3_params":{"hp":50,"uses":1,"heal":20,"shield":25},"t4_desc":"每局可触发 2 次，触发清负面并震退周围敌人","t4_params":{"hp":50,"uses":2,"heal":20,"shield":25}},
     {"id":20037,"key":"armor","code":"armor","name":"钢铁壁垒","cat":"survive","track":"weapon","icon":"guard","weaponFilter":"all","tags":"weapon","maxTier":4,"noRecurse":true,"t1_desc":"完美招架 或 极限闪避获 15% 最大生命 护盾（4s）","t1_params":{"shield":15,"armor":0,"mul":0,"time":4},"t2_desc":"22% 生命","t2_params":{"shield":22,"armor":0,"mul":0,"time":4},"t3_desc":"30% 生命（护盾期减伤 +10%）","t3_params":{"shield":30,"armor":10,"mul":0,"time":4},"t4_desc":"38% 生命，破盾震退并反伤（0.90× 追加伤害）","t4_params":{"shield":38,"armor":10,"mul":0.9,"time":4}},
-    {"id":20038,"key":"goldGuard","code":"goldGuard","name":"黄金护佑","cat":"survive","track":"arcane","icon":"guard","weaponFilter":"all","tags":"arcane","maxTier":4,"noRecurse":true,"t1_desc":"本局每持 50 金提供 +1.5% 减伤（上限 +12%），拾金回 2 护盾","t1_params":{"step":50,"armor":1.5,"cap":12,"flat":2,"shield":0,"chance":0},"t2_desc":"上限 +18%","t2_params":{"step":50,"armor":1.5,"cap":18,"flat":2,"shield":0,"chance":0},"t3_desc":"上限 +24%，进新区域自动获 15% 生命金盾","t3_params":{"step":50,"armor":1.5,"cap":24,"flat":2,"shield":15,"chance":0},"t4_desc":"上限 +30%，拾取金币 25% 概率双倍","t4_params":{"step":50,"armor":1.5,"cap":30,"flat":2,"shield":15,"chance":25}},
+    {"id":20038,"key":"goldGuard","code":"goldGuard","name":"黄金护佑","cat":"survive","track":"arcane","icon":"guard","weaponFilter":"all","tags":"arcane","maxTier":4,"noRecurse":true,"t1_desc":"本局每持 50 金提供 +1.5% 减伤（上限 +12%），拾金回 2 护盾","t1_params":{"step":50,"armor":1.5,"cap":12,"flat":2,"shield":0,"chance":0},"t2_desc":"上限 +18%","t2_params":{"step":50,"armor":1.5,"cap":18,"flat":2,"shield":0,"chance":0},"t3_desc":"上限 +24%，进新区域自动获 15% 生命金盾","t3_params":{"step":50,"armor":1.5,"cap":24,"flat":2,"shield":15,"chance":0},"t4_desc":"减伤上限 +30%，露天拾金 +15%","t4_params":{"step":50,"armor":1.5,"cap":30,"flat":2,"shield":15,"chance":0}},
     {"id":20039,"key":"march","code":"march","name":"急行军","cat":"survive","track":"extra","icon":"run","weaponFilter":"all","tags":"extra","maxTier":4,"noRecurse":true,"t1_desc":"疾跑耐耗 -20%，疾跑首击命中返 50% 疾跑耐力","t1_params":{"cost":20,"refund":50,"move":0,"mul":0},"t2_desc":"返 75%，移速 +6%","t2_params":{"cost":20,"refund":75,"move":6,"mul":0},"t3_desc":"返 100%，移速 +11%","t3_params":{"cost":20,"refund":100,"move":11,"mul":0},"t4_desc":"移速 +16%，疾跑首击附破阵冲击波（0.90× 追加伤害）","t4_params":{"cost":20,"refund":100,"move":16,"mul":0.9}},
     {"id":20040,"key":"scavenger","code":"scavenger","name":"拾荒嗅觉","cat":"survive","track":"extra","icon":"dash","weaponFilter":"all","tags":"extra","maxTier":4,"noRecurse":true,"t1_desc":"宝箱/采集/撤离交互提速 +25%，宝箱多掉材料 +20%","t1_params":{"speed":25,"chance":20,"luck":0,"heal":0,"upgrade":0},"t2_desc":"交互 +40%，材料 +35%，寻宝 +10%","t2_params":{"speed":40,"chance":35,"luck":10,"heal":0,"upgrade":0},"t3_desc":"交互 +55%，开箱回 15% 血与满耐","t3_params":{"speed":55,"chance":35,"luck":10,"heal":15,"upgrade":0},"t4_desc":"宝箱 20% 概率高一阶品质或掉随机符文碎片，寻宝 +25%","t4_params":{"speed":55,"chance":35,"luck":25,"heal":15,"upgrade":20}}
   ]),
@@ -573,7 +573,7 @@ await writeStyledWorkbook(resolve(TABLES, 'growth.xlsx'), [
     {"id":21032,"idx":31,"branch":3,"branchName":"灾影","code":"echo","name":"追影","icon":"dash","maxRank":3,"parentIdx":0,"isCore":false,"trackColor":"dot","tags":"dot","desc":"全部 追加伤害（extra） 每阶 +6%","paramsJson":{"value":0.06}},
     {"id":21033,"idx":32,"branch":3,"branchName":"灾影","code":"sharp","name":"锐眼","icon":"wheel","maxRank":3,"parentIdx":0,"isCore":false,"trackColor":"dot","tags":"dot","desc":"暴击率 每阶 +3%，暴击伤害 每阶 +6%","paramsJson":{"value":0.03,"crit":0.06}},
     {"id":21034,"idx":33,"branch":3,"branchName":"灾影","code":"raid","name":"疾掠","icon":"wheel","maxRank":2,"parentIdx":1,"isCore":false,"trackColor":"dot","tags":"dot","desc":"常驻 移速 每阶 +4%；闪避或击杀后 3s 内追加伤害每阶 +10%","paramsJson":{"value":0.04,"time":3,"amp":0.1}},
-    {"id":21035,"idx":34,"branch":3,"branchName":"灾影","code":"secret","name":"寻秘直觉","icon":"potion","maxRank":2,"parentIdx":2,"isCore":false,"trackColor":"dot","tags":"dot","desc":"寻宝率 每阶 +8%，宝箱与精英额外掉金币/淬火石每阶 +12%","paramsJson":{"value":0.08,"chance":0.12}},
+    {"id":21035,"idx":34,"branch":3,"branchName":"灾影","code":"secret","name":"寻秘直觉","icon":"potion","maxRank":2,"parentIdx":2,"isCore":false,"trackColor":"dot","tags":"dot","desc":"寻宝率每阶 +8%，宝箱与精英额外掉淬火石的概率每阶 +12%","paramsJson":{"value":0.08,"chance":0.12}},
     {"id":21036,"idx":35,"branch":3,"branchName":"灾影","code":"plague","name":"裂血瘟疫","icon":"potion","maxRank":1,"parentIdx":3,"isCore":true,"trackColor":"dot","tags":"dot","desc":"任意暴击附加 3s 剧毒或流血（每秒 0.22× 攻击力 持续伤害，叠 3 层）；对携带任意异常的目标 暴击伤害 +25%","paramsJson":{"value":0.22,"time":3,"cap":3,"crit":0.25}},
     {"id":21037,"idx":36,"branch":3,"branchName":"灾影","code":"overload","name":"过载追猎","icon":"guard","maxRank":1,"parentIdx":4,"isCore":true,"trackColor":"dot","tags":"dot","desc":"目标同时携带 ≥2 种异常状态（燃烧/流血/剧毒/感电/冰冻）时，全承伤 +15% 且每秒自动爆发 0.45× 攻击力电火 追加伤害","paramsJson":{"value":0.45,"amp":0.15,"tick":1}},
     {"id":21038,"idx":37,"branch":3,"branchName":"灾影","code":"spread","name":"毒蚀蔓延","icon":"guard","maxRank":2,"parentIdx":5,"isCore":false,"trackColor":"dot","tags":"dot","desc":"全部持续伤害（DOT）叠层上限每阶 +1，且对首领的 DOT 跳伤伤害每阶 +10%","paramsJson":{"value":1,"boss":0.1}},
@@ -749,7 +749,45 @@ await writeStyledWorkbook(resolve(TABLES, 'locale.xlsx'), [
       { id: 1000043, code: 'm5_return_one', zh: '赎回此件' },
       { id: 1000044, code: 'm5_review_all', zh: '确认赎回历次全部装备' },
       { id: 1000045, code: 'm5_save_failure', zh: '存档状态已改变。请重新载入，核对后再操作。' },
-      { id: 1000046, code: 'm5_paused', zh: '新远征维护中。已出发的远征仍可结清，牧师可办理赎回与救济。' }
+      { id: 1000046, code: 'm5_paused', zh: '新远征维护中。已出发的远征仍可结清，牧师可办理赎回与救济。' },
+      { id: 1000047, code: 'm7_discover', zh: '发现' },
+      { id: 1000048, code: 'm7_story', zh: '长夜吞噬了王城，却将整轮血月，凝结在了这一寸晶石之中。' },
+      { id: 1000049, code: 'm7_caption', zh: '长夜之中，唯一不灭的光。' },
+      { id: 1000050, code: 'm7_skip', zh: '跳过' },
+      { id: 1000051, code: 'm7_protect', zh: '首次带回后永久留念。可寄送、可存入保险匣，行商不收购。' },
+      { id: 1000052, code: 'm7_sale', zh: '原件将移除，已解锁的纪念永久保留。再次点击确认出售' },
+      { id: 1000053, code: 'm7_first', zh: '首次带回' },
+      { id: 1000054, code: 'm7_again', zh: '再次带回' },
+      { id: 1000055, code: 'm7_safe', zh: '保险匣保住' },
+      { id: 1000056, code: 'm7_sent', zh: '已寄回' },
+      { id: 1000057, code: 'm7_title', zh: '执月者' },
+      { id: 1000058, code: 'm7_title_unlocked', zh: '已解锁称号 · 执月者' },
+      { id: 1000059, code: 'm7_altar', zh: '血月圣坛' },
+      { id: 1000060, code: 'm7_exhibit', zh: '终极珍藏' },
+      { id: 1000061, code: 'm7_replay', zh: '重播演出' },
+      { id: 1000062, code: 'm7_zone', zh: '发现地区' },
+      { id: 1000063, code: 'm7_trips', zh: '累计带回' },
+      { id: 1000064, code: 'm7_unknown', zh: '未记录' },
+      { id: 1000065, code: 'm7_legacy', zh: '旧档已带回' },
+      { id: 1000066, code: 'm7_since', zh: '更新后 {n} 次' },
+      { id: 1000067, code: 'm7_times', zh: '{n} 次' },
+      { id: 1000068, code: 'm7_locked', zh: '首次带回后永久点亮' },
+      { id: 1000069, code: 'm7_origin', zh: '世界Ⅱ阶起，探索各地搜点。' },
+      { id: 1000070, code: 'm7_memorial', zh: '纪念影像 · 不消耗原件' },
+      { id: 1000071, code: 'm7_copies', zh: '持有 ×{n}' },
+      { id: 1000072, code: 'm7_pending', zh: '待领 ×{n}' },
+      { id: 1000073, code: 'm7_art_error', zh: '展台暂未载入，仍可查看档案。' },
+      { id: 1000074, code: 'm7_sold', zh: '原件已不在手中，纪念永久保留。' },
+      { id: 1000075, code: 'm7_preview', zh: '原件可出售，不可陈列。' },
+      { id: 1000076, code: 'm7_book', zh: '珍藏馆' },
+      { id: 1000077, code: 'm7_sets', zh: '主题套组' },
+      { id: 1000078, code: 'm7_milestones', zh: '陈列里程碑' },
+      { id: 1000079, code: 'm7_track', zh: '追踪' },
+      { id: 1000080, code: 'm7_untrack', zh: '取消追踪' },
+      { id: 1000081, code: 'm7_ready', zh: '可陈列列表' },
+      { id: 1000082, code: 'm7_large', zh: '大型珍宝' },
+      { id: 1000083, code: 'm7_back', zh: '关闭' },
+      { id: 1000084, code: 'm7_mythic', zh: '神话' }
     ]
   }
 ]);
@@ -786,7 +824,7 @@ const runes=[
     ['runeVamp','血契','#ff637d',stat('吸血 +2.2%',{leech:.022}),stat('最大生命 +8%',{maxHpPct:.08}),proc('killHeal','击杀回复 4% 生命 · 双嵌 7%'),'runeGreed'],
     ['runeArcane','秘法','#c796ff',stat('奥术伤害 +20%',{magic:.20}),stat('冷却 −8%',{haste:.08}),stat('奥术伤害 +14% · 冷却 −4%',{magic:.14,haste:.04}),'runeThunder'],
     ['runeTitan','泰坦','#f7c46c',stat('首领增伤 +16%',{bossDmg:.16}),proc('parryShield','招架回耐 +10 · 完美招架获 8% 护盾',{parrySt:10}),stat('破防 +6%',{breakDef:.06}),'runeAegis'],
-    ['runeGreed','贪婪','#ffd55a',proc('killGold','击杀额外掉金币 · 双嵌 +70%'),proc('fastSearch','搜箱速度 +25% · 双嵌 +45%'),stat('寻宝率 +14%',{luck:.14}),'runePlague'],
+    ['runeGreed','贪婪','#ffd55a',proc('killGold','露天拾金 +10% · 双嵌共 +17%'),proc('fastSearch','搜箱速度 +25% · 双嵌 +45%'),stat('寻宝率 +14%',{luck:.14}),'runePlague'],
     ['runeEdge','锋刃','#fff4a8',stat('武器伤害 +16%',{weaponDmg:.16}),stat('攻击力 +9%',{atkPct:.09}),stat('武器伤害 +12% · 攻速 +5%',{weaponDmg:.12,speed:.05}),'runeEclipse'],
     ['runeEclipse','蚀月','#ff5868',stat('暴击伤害 +26%',{critDmg:.26}),stat('减伤 +5% · 最大生命 +8%',{armor:.05,maxHpPct:.08}),stat('暴击率 +7% · 暴伤 +18%',{crit:.07,critDmg:.18})],
     ['runeThunder','惊蛰','#8ef6ff',proc('thunder','追加伤害 +24% · 暴击 20% 落雷',{extraDmg:.24}),proc('dodgeArc','极限闪避释放电弧追加波'),stat('追加伤害 +18% · 闪避减耗 −8%',{extraDmg:.18,dodgeSave:.08})],
@@ -835,7 +873,7 @@ await writeStyledWorkbook(resolve(TABLES,'item.xlsx'),[
     [7102,"echoCast","法术回响","释放 Q/E/R 技能有 22% 概率立即返还 40% 冷却"],
     [7103,"critCd","暴击急流","暴击命中使全部技能冷却 −0.3 秒（0.5s 触发间隔）"],
     [7104,"bloodShield","血盾庇护","每累计造成 180 伤害自动获得 4% 最大生命护盾"],
-    [7105,"greedBlade","横财之锋","击杀额外掉落 20% 金币，且寻宝率 +12%"],
+    [7105,"greedBlade","横财之锋","搜箱速度 +10%，寻宝率 +12%"],
     [7106,"unstoppableHeavy","势不可挡","重击伤害 +20% 并强化破防与打断效果"],
     [7107,"extraEcho","追魂回响","追加伤害 +25%，每触发 3 次追加伤害回复 8 耐力"],
     [7108,"dotSpread","蚀骨蔓延","持续伤害 +22%，击杀时向附近传染 50% 剩余层数"],
@@ -847,7 +885,7 @@ await writeStyledWorkbook(resolve(TABLES,'item.xlsx'),[
     [7203,"blood","血契狂战","#ff7a84","plate|ashVisor|emberTreads|bloodGrips|ring","重击伤害 +18%，装备吸血效率 +30%","生命低于 55% 时攻击 +22%，重击命中获得 8% 生命护盾"],
     [7204,"astral","星界秘法","#c796ff","robe|orbitRing|hood|striders|runicGloves","奥术伤害 +18%，冷却缩减 +8%（总上限 64%）","释放技能后向最近敌人发射追踪星矢（135% 奥术伤害）"],
     [7205,"ember","烬焰审判","#ff8e47","cinderMail|pendant|cinderHelm|ashBoots|cinderGrips","重击与技能命中附带 3 秒灼烧，灼烧持续伤害 +35%","命中燃烧目标每累计 3 次触发「烬焰审判」范围焰爆（210% 追加伤害并引燃周围）"],
-    [7206,"raider","夜行掠夺者","#5cf0b8","mossGreaves|brace|raiderMask|boots|raiderGloves","移速 +10%、搜箱速度 +30%、寻宝率 +15%","闪避后 2.5 秒内暴击 +25%，暴击击杀额外掉落金币并有概率追加材料"]
+    [7206,"raider","夜行掠夺者","#5cf0b8","mossGreaves|brace|raiderMask|boots|raiderGloves","移速 +10%、搜箱速度 +30%、寻宝率 +15%","闪避后 2.5 秒内暴击 +25%，远征暴击击杀恢复 4 耐力并有 22% 概率追加材料"]
   ]),
   itemSheet('rune_def','code:句柄 name:符文 grade:品质:enum* color:颜色 weaponJson:武器效果:json* armorJson:防具效果:json* accJson:饰品效果:json* fuseTarget:合成目标:string',runes),
   itemSheet('runeword_def','code:句柄 name:共鸣 slotKind:槽位:enum* runeA:符文甲 runeB:符文乙 desc:效果',[

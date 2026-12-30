@@ -80,6 +80,11 @@ kbd{color:#fff0ca;border:1px solid #987b5c;background:#1c1821;display:inline-blo
 #tip strong{color:#ffda91;font-size:1.17cqw;display:block}
 #boss{width:33cqw;margin:.1cqw auto}
 #boss .meter{height:.71cqw;transform:none}
+#bossWard{background:linear-gradient(#9ef8ff,#35b8e8)!important;opacity:.88;pointer-events:none}
+#bossPosture{height:.34cqw;margin-top:.22cqw;background:#171019;border:.08cqw solid #3a2b1c;position:relative;overflow:hidden}
+#bossPosture i{position:absolute;inset:0;display:block;background:linear-gradient(#fff2b2,#e5a63a);transition:width .1s}
+#playerAilments{display:flex;flex-wrap:wrap;gap:.3cqw;margin-top:.32cqw;min-height:1.1cqw}
+.ailBadge{display:inline-flex;align-items:center;gap:.2cqw;padding:.05cqw .34cqw;border-radius:.2cqw;font:bold .8cqw/1.15 Georgia,"Microsoft YaHei";background:#120d1acc;border:.08cqw solid currentColor;box-shadow:0 0 .25cqw #000}
 [hidden]{display:none!important}
 #veil{z-index:5;display:grid;place-items:center;background:radial-gradient(#140e2196,#06050ede);font-size:1.12cqw;pointer-events:auto}
 .panel{position:relative;max-height:96cqh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#956442 #100c18;touch-action:pan-y;width:55cqw;text-align:center;background:linear-gradient(135deg,#2d2232,#151320 38%,#100f19 77%,#281d28);border:.13cqw solid #bf9259;outline:.24cqw solid #0d0b15;box-shadow:inset 0 0 0 .37cqw #14111c,inset 0 0 0 .45cqw #785438,0 1cqw 4cqw #0009;padding:2.1cqw 3cqw}
@@ -673,6 +678,58 @@ html[data-channel=beta] #game::before{content:'测试版';position:absolute;bott
 .restMenu>.btn{min-width:13cqw}
 #panel.gallery{width:77cqw;padding:1.55cqw 2.1cqw}
 #panel.relicBook{width:86cqw;padding:1.45cqw 2.2cqw;font-size:1.12cqw}
+/* C3-M7. The exhibit uses the gallery's normal modal, actions and save slot. */
+#veil #panel.heartBook{width:92cqw;height:min(49.5cqw,93cqh);padding:0;border:.2cqw solid #efa845;border-radius:0;box-shadow:0 0 0 .37cqw #2a0f20,0 0 0 .51cqw #b57238,0 1cqw 4cqw #050208bf;overflow:hidden;background:#140915}
+#panel.heartBook:before,#panel.heartBook:after{display:none}
+#heartExhibit{height:100%;color:#ffdb83;display:grid;grid-template-rows:12% minmax(0,1fr);text-align:left;font-family:"Microsoft YaHei",sans-serif}
+#heartExhibit header{display:flex;align-items:center;gap:1.4cqw;padding:0 1.8cqw;background:linear-gradient(100deg,#38142a,#210b1c);border-bottom:.19cqw solid #f5ad4f}
+#panel #heartExhibit :is(h2,h3){color:#ffdd72;font-family:inherit;font-weight:900;line-height:1.15;letter-spacing:.1em;margin:0;text-shadow:.13cqw .15cqw #7a2021}
+#heartExhibit h2{font-size:min(2.55cqw,5.2cqh)}
+#heartExhibit button{border:.15cqw solid #6c4c58;padding:0;display:flex;align-items:center;justify-content:center;gap:1.1cqw;color:#ffe4a3;font-size:1.64cqw;font-weight:700;background:linear-gradient(#35202e,#221420);box-shadow:inset 0 0 0 .17cqw #1a0916;border-radius:.22cqw;text-shadow:.1cqw .15cqw #340f1c}
+#heartExhibit button:hover,#heartExhibit button:focus-visible{border-color:#fff098;filter:brightness(1.18)}
+#panel #heartExhibit .close{position:static;margin-left:auto;width:min(3.65cqw,8.2cqh);aspect-ratio:1;border-color:#e9a344;color:#ffdc76;font:bold min(3cqw,6.4cqh)/1 monospace}
+#heartExhibit .heartRoom{display:grid;grid-template-columns:22% 46% minmax(0,1fr);height:100%;min-height:0;background:radial-gradient(ellipse at 49% 48%,#330c20 0,#1c091b 48%,#100714 95%)}
+.heartMenu{display:flex;flex-direction:column;gap:min(1cqw,1.7cqh);border-right:.12cqw solid #4d3041;padding:min(2.6cqw,4.7cqh) 1cqw min(1.45cqw,2.7cqh);background:linear-gradient(160deg,#220e20,#130919);min-height:0}
+#heartExhibit .heartMenu>button{height:15.1%;justify-content:flex-start;padding-left:1.2cqw;letter-spacing:.04em}
+#heartExhibit button[aria-pressed=true],#heartExhibit .primary{color:#ffed98;border-color:#ffc352;background:linear-gradient(#b52134,#821129);box-shadow:inset 0 0 0 .15cqw #661025,inset 0 .28cqw #e74c42,0 .22cqw #08010b}
+#heartExhibit .specimen{display:flex;min-height:0;border:0;padding:0;margin:0;background:none}
+#heartExhibit canvas{margin:0;box-shadow:none;image-rendering:pixelated;max-width:none;filter:none}
+#heartExhibit .specimen canvas,#heartExhibit .heartGlyph{width:min(3.4cqw,7cqh);height:auto}
+#heartExhibit header .heartGlyph{width:min(4.3cqw,8.7cqh)}
+.heartLinks{margin-top:auto;display:flex;gap:.45cqw;height:11.8%}
+#heartExhibit .heartLinks button{flex:1;font-size:1.28cqw;white-space:nowrap}
+#heartExhibit .heartArch{min-height:0;min-width:0;position:relative}
+#heartExhibit #heartStage{display:block;height:100%;width:100%}
+#heartExhibit #heartStage[hidden]{display:none}
+#heartExhibit .heartArch small{position:absolute;left:10%;width:80%;top:45%;text-align:center;color:#e2c5aa}
+#heartExhibit section{display:flex;flex-direction:column;justify-content:center;justify-self:stretch;min-height:0;padding:0 2cqw 0 1.3cqw;font-size:min(1.64cqw,3.28cqh);font-weight:bold;line-height:1.35}
+#heartExhibit h3{font-size:min(3.05cqw,6.25cqh);text-align:center}
+#heartExhibit h3:before{content:'✦';margin-right:.5cqw;font-size:75%;vertical-align:.12em}
+.heartPrice{display:flex;align-items:center;justify-content:center;color:#ffdb65;gap:.75cqw;font:900 min(2.02cqw,4cqh)/1.24 Consolas,monospace;margin:1.95cqh 0 2.25cqh}
+.heartPrice b{padding:.18cqw .65cqw;color:#ffeb9e;border:.15cqw solid #fc8047;background:#971223;font-size:min(1.52cqw,3.1cqh)}
+.heartPrice i{width:.87em;height:.87em;box-shadow:inset .12em .13em #fff3a3,inset -.17em -.14em #ce5b17;background:#ffb524;clip-path:polygon(20% 0,80% 0,80% 12%,100% 12%,100% 80%,80% 80%,80% 100%,20% 100%,20% 86%,0 86%,0 15%,20% 15%)}
+.heartRoom dl,.heartLock{position:relative;margin:0 0 1.8cqh;border-block:.16cqw solid #dfa251;padding:.7cqh 0}
+.heartRoom dl:before,.heartLock:before{content:"";position:absolute;top:-.54cqw;left:48%;width:.72cqw;height:.72cqw;background:#862137;border:.18cqw solid #ffda6a;transform:rotate(45deg)}
+.heartRoom dl div{display:flex;align-items:center;justify-content:space-between;padding:1.12cqh .65cqw}
+.heartRoom dl div+div{border-top:1px solid #704136}
+.heartRoom dd{margin:0;text-align:right;color:#ffe69d;font-variant-numeric:tabular-nums}
+.heartRoom .heartLock{font-size:.9em;padding:3cqh 0;line-height:1.85;text-align:center;color:#e2b7a0}
+.heartLock strong{display:block;font-size:1.27em;color:#ffdc8a;margin-bottom:1cqh}
+.heartStock,.heartHint{text-align:center;color:#f5c68d;font-size:.89em}
+.heartHint{font-size:.81em;font-weight:500;color:#d2a590;margin-top:.6cqh}
+#heartExhibit .primary{margin:2.35cqh 1cqw 0;min-height:min(5.24cqw,10.2cqh);font-size:min(1.99cqw,4cqh);letter-spacing:.1em}
+#heartExhibit .primary i{width:.82em;height:.96em;background:#ffdb77;clip-path:polygon(0 0,25% 0,25% 13%,50% 13%,50% 25%,75% 25%,75% 37%,100% 37%,100% 63%,75% 63%,75% 75%,50% 75%,50% 87%,25% 87%,25% 100%,0 100%)}
+#panel.relicBook .relicHead button[data-do=heartView]{color:#ffe3a3;border-color:#cf7444;background-color:#57122a}
+@container (min-aspect-ratio: 19/10){
+ #veil #panel.heartBook{width:93cqw}
+ #heartExhibit .heartRoom{grid-template-columns:23% 43% 34%}
+ #heartExhibit .heartMenu>button{font-size:1.75cqw}
+ #heartExhibit .heartLinks button{font-size:1.42cqw}
+ #heartExhibit section{font-size:min(1.72cqw,3.8cqh)}
+ #heartExhibit .primary{min-height:10.45cqh}
+ #panel #heartExhibit .close{width:9.8cqh}
+ #heartExhibit .heartHint{font-size:.87em}
+}
 .relicHead,.relicFilters,.relicTitle,.relicFoot{display:flex;align-items:center;gap:1.35cqw}
 .relicHead{padding:.35cqw 1cqw .55cqw;color:#c7b498}
 .relicHead h2{margin:0;font-size:2.12cqw}
@@ -1317,6 +1374,8 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
 .diffRow{display:flex;justify-content:center;gap:.35cqw}
 @media(max-height:480px){
  .expeditionPlan .mBody{gap:.28cqw}
+ #panel.monolithAltar:has(.m6MapPlan)>h2{display:none}
+ .m6MapPlan .mBody{gap:.2cqw}
  .expeditionPlan svg{height:21cqw!important}
  .expeditionPlan .mCovGrid{gap:.15cqw}
 }
@@ -1330,6 +1389,11 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
 .mCovGrid button[aria-pressed="true"]{background:#441824;border-color:#ff7e6c;color:#ffe6de}
 .gMonolith .exRiskQuote{font-size:max(10px,.9cqw);line-height:1.25}
 @media(max-height:480px){.gMonolith:has(.exRiskQuote) .mBody{gap:.18cqw}}
+@media(max-height:480px){
+ #panel.monolithAltar:has(.m6Gate) > :is(.sub,h2,.gOrnament){display:none}
+ .m6Gate .mCrest{display:none}
+ .m6Gate .gMonolith{padding-block:.6cqw;gap:.35cqw}
+}
 .gMonolith .btn{width:100%;margin:.25cqw 0 0;min-width:0;padding:.58cqw .6cqw;font-size:.98cqw}
 /* Landscape Paper-Doll Inventory & Fixed-Size Paginated Grid */
 #panel.cargo{--cell:min(4.15cqw,7.6cqh);width:90cqw;padding:1.15cqw 1.45cqw 1.2cqw}
@@ -1380,6 +1444,43 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
 .dollFooter{display:flex;align-items:center;justify-content:space-between;gap:.3cqw;font-size:.76cqw;color:#bca99a;border-top:1px solid #49384a;padding-top:.18cqw}
 /* Illuminated Anvil Forge Altar */
 #panel.workshop{width:86cqw;padding:1.15cqw 1.45cqw 1.2cqw}
+.m6ForgeButtons{display:grid;grid-template-columns:1fr 1fr;gap:.4em;flex:1}
+.workshop .m6ForgeButtons .btn{min-width:0;width:auto;font-size:max(11px,1cqw);padding:.6em .25em;margin:0}
+.m6ForgeButtons span{grid-column:1/-1;font-size:max(10px,.9cqw);color:#edce9e;text-align:center}
+.m6Workshop .anvilBody>:is(.anvilHalo,.colTitle){display:none}
+.m6Workshop .modLockRow,.m6Workshop .modLockRow button{font-size:max(11px,1cqw)}
+.m6Workshop .modLockRow button{min-height:2.1em;min-width:6.5em}
+.m6Workshop .modLockRow button:disabled{opacity:.68}
+.m6Workshop .modLockRow{padding:.16cqw .45cqw}
+.m6Workshop .anvilBody>b{font-size:max(12px,1.12cqw)!important}
+.m6Workshop .anvilPedestal,.m6Workshop .anvilTray{height:min(32cqw,62cqh)}
+.m6Workshop .anvilBody details{font-size:max(11px,1cqw)}
+#panel.m6Forge{width:min(91cqw,1050px);font-size:clamp(12px,1.18cqw,17px);padding:1.25em 1.6em;line-height:1.5;text-align:left}
+.m6Forge header,.m6Forge footer{display:flex;align-items:center;gap:.8em}
+.m6Forge header strong{margin-right:auto;font:bold 1.42em Georgia,"SimSun",serif;color:#ffe0a4}
+.m6Forge header canvas{width:2.2em;height:2.2em}
+.m6Compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75em;margin:1em 0}
+.m6Compare.review{grid-template-columns:1fr 1.36fr}
+.m6Compare section{padding:.8em 1em;background:#171221;border:1px solid #67504f;display:flex;flex-direction:column;gap:.35em}
+.m6Compare section.chosen{background:linear-gradient(#392936,#251b2b);border-color:#edc17b}
+.m6Compare h3,.m6Compare p{margin:0 0 .3em}
+.m6Compare h3{font-size:1.08em;color:#ffe1b0;padding-bottom:.38em;border-bottom:1px solid #5b4446}
+.m6Compare p,.m6Forge footer{color:#d9c5bd}
+.m6Compare b{color:#ffdb88}
+.m6Affix{display:flex;align-items:center;gap:.55em;padding:.34em 0}
+#panel.m6Forge .m6Affix small{font:inherit;font-size:.86em;white-space:nowrap;color:#c6b9d7;background:#302637;border:1px solid #56425a;padding:.12em .34em}
+.m6Forge .btn{min-width:0;margin:0;padding:.62em 1.25em;letter-spacing:0;font-size:1em;min-height:2.6em}
+.m6Compare .btn{margin-top:auto}
+.m6Forge footer{border-top:1px solid #67504f;padding-top:.8em}
+.m6Forge footer div{margin-right:auto;color:#a8e1c7}
+.m6Forge footer div.m6Problem{color:#ffac91}
+@media(max-height:480px){
+ #panel.m6Forge{width:95cqw;padding:.72em 1em}
+ .m6Compare{gap:.48em;margin:.55em 0}
+ .m6Compare section{padding:.55em .74em;gap:.23em}
+ .m6Affix{padding:.15em 0}
+ .m6Forge footer{padding-top:.5em}
+}
 .anvilGrid{display:grid;grid-template-columns:6.6cqw 1.18fr 1fr;gap:1cqw;align-items:stretch}
 .craftRail{display:flex;flex-direction:column;gap:.35cqw;justify-content:center}
 .craftRail button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.12cqw;padding:.52cqw .25cqw;background:linear-gradient(#261d30,#14101d);border:1px solid #5e494a;color:#cbb8a8;font-size:.84cqw;cursor:pointer;transition:border-color .14s,filter .14s}
@@ -1617,6 +1718,24 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
 }
 /* Expedition search stays inside the combat HUD. Keep the two grids aligned
    above the skill bar, including when the bag has extra pages. */
+/* M7. The search overlay is purely decorative and never owns an input. */
+#emberHeartReveal,#emberHeartShow{position:absolute;inset:0;pointer-events:none;font-family:"Microsoft YaHei",sans-serif;line-height:1.24;text-align:center}
+#emberHeartReveal{z-index:3;color:#ffde7a;text-shadow:0 .16cqw #310718,.12cqw 0 #370819,-.12cqw 0 #370819,0 0 .72cqw #2e0a1e}
+#emberHeartReveal div{position:absolute;top:19%;left:7%;width:34%;font-size:clamp(14px,2.05cqw,42px);background:linear-gradient(90deg,transparent,#1a081aac 25% 75%,transparent);padding:.44cqw}
+#emberHeartReveal strong{font-size:1.17em;color:#ffdb66;text-shadow:0 .2cqw #92112b,0 0 .55cqw #ff3b19}
+#emberHeartReveal small{display:block;font:bold .92em/1.35 monospace;color:#ffe986;font-variant-numeric:tabular-nums}
+#emberHeartReveal canvas{position:absolute;image-rendering:pixelated}
+#emberHeartShow{z-index:2210;pointer-events:auto;color:#ffda73;background:#1f0718;display:grid;place-items:center;isolation:isolate}
+#emberHeartShow canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:-1}
+#emberHeartShow.emberStill canvas{height:57%;width:auto;inset:11% 0 auto;margin:auto}
+#emberHeartShow .emberInscription{position:absolute;top:72%;width:100%;display:grid;justify-items:center;line-height:1.28;font-weight:800;font-size:1.65cqw;text-shadow:0 .2cqw #510c24,.14cqw 0 #420e21}
+#emberHeartShow strong{letter-spacing:.15em;text-indent:.15em;font-size:3.42cqw;opacity:var(--title,0);color:#ffe685}
+#emberHeartShow strong::before,#emberHeartShow strong::after{content:"─ ◇ ─";display:inline-block;font-size:.48em;vertical-align:middle;margin:0 1.25em;color:#ffc055}
+#emberHeartShow span{color:#ffedb9;letter-spacing:.17em;opacity:var(--inscription,0);margin:.29cqw 0 .54cqw}
+#emberHeartShow b{font:bold 2.15cqw/1.1 monospace;opacity:var(--inscription,0);color:#ffda64}
+#emberHeartShow b::before,#emberHeartReveal small::before{content:"";display:inline-block;width:.67em;height:.67em;vertical-align:baseline;background:#ffe07a;box-shadow:inset -.15em -.13em #f79527,inset .12em .1em #fff29b;outline:.07em solid #ec6b22;margin-right:.5em;clip-path:polygon(22% 0,78% 0,78% 12%,100% 12%,100% 84%,78% 84%,78% 100%,22% 100%,22% 86%,0 86%,0 14%,22% 14%)}
+#emberHeartShow button{position:absolute;top:calc(4% + var(--st,0px));right:calc(3% + var(--sr,0px));min-height:max(40px,3.2cqw);min-width:68px;padding:.58cqw 1.3cqw;border:1px solid #d2974f;background:#280e20cf;color:#ffdf94;font:700 max(14px,1.19cqw) "Microsoft YaHei",sans-serif;cursor:pointer;touch-action:manipulation}
+#game #emberHeartShow button:focus{outline:1px solid #ffd172;outline-offset:2px}
 #exScan{
  --u:min(1cqw,1.78cqh);--side:calc(16.8 * var(--u));--pack:calc(28.6 * var(--u));
  --head:calc(3.45 * var(--u));--body:calc(27.9 * var(--u));--foot:calc(3.2 * var(--u));--gap:calc(.8 * var(--u));
@@ -1723,7 +1842,8 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
  <div class="meter" id="energy" title="耐力"><i id="st"></i></div>
  <div id="weaponMeter" hidden><canvas id="weaponRes" width="288" height="12" role="img" hidden></canvas></div>
  <div id="xpTrack"><div id="xpLine"></div></div>
- <div id="blessingLine"><button type="button" id="blessingMeter" title="查看当局祝福与下阶效果" aria-haspopup="dialog" hidden></button><span id="blessingStatus"></span></div></div></div>
+ <div id="blessingLine"><button type="button" id="blessingMeter" title="查看当局祝福与下阶效果" aria-haspopup="dialog" hidden></button><span id="blessingStatus"></span></div>
+ <div id="playerAilments" aria-live="off"></div></div></div>
  <div id="trainingBar" aria-label="GM 训练模式">
   <button type="button" data-practice="still" aria-pressed="true">静止木桩</button>
   <button type="button" data-practice="auto" aria-pressed="false">自动攻击</button>
@@ -1733,7 +1853,7 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
  </div>
  <div id="location"><h1><i class="wing"></i><span id="place">烬月城垣</span><i class="wing"></i></h1>
  <div id="wave"><span id="waveNum"></span><span id="pips"></span></div>
- <div id="boss" hidden><div class="meter bossMeter"><i id="bhpGhost"></i><i id="bhp"></i><b id="bossHpText"></b></div><div id="bossMeta"></div></div></div>
+ <div id="boss" hidden><div class="meter bossMeter"><i id="bhpGhost"></i><i id="bhp"></i><i id="bhpWard"></i><b id="bossHpText"></b></div><div id="bossPosture"><i id="bossPostureFill"></i></div><div id="bossMeta"></div></div></div>
  <div id="utility">
  <span id="coins"><canvas width="24" height="24"></canvas><span id="gold"></span></span>
  <button class="util" id="sound"><svg viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2z"/><g fill="none" stroke="#efd7a7" stroke-width="2.1" stroke-linecap="square"><path class="on" d="M15 9q3 3 0 6m3-9q6 6 0 12"/><path class="off" d="M16 9l5 6m0-6l-5 6"/></g></svg></button>
@@ -2078,6 +2198,12 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
 <script src="./expedition/economy.js?v=3502"></script>
 <script src="./expedition/economy-save.js?v=3502"></script>
 <script src="./expedition/economy-trade.js?v=3502"></script>
+<script src="./expedition/ember-heart.js?v=3502"></script>
+<script src="./expedition/ember-art.js?v=3502"></script>
+<script src="./expedition/ember-presentation.js?v=3502"></script>
+<script src="./expedition/ember-exhibit.js?v=3502"></script>
+<script src="./expedition/ember-honor-art.js?v=3502"></script>
+<script src="./expedition/ember-altar.js?v=3502"></script>
 <script src="./expedition/custody.js?v=3502"></script>
 <script src="./expedition/treasure.js?v=3502"></script>
 <script src="./expedition/treasure-sites.js?v=3502"></script>
@@ -2088,6 +2214,11 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
 <script src="./expedition/recovery-mercy.js?v=3502"></script>
 <script src="./expedition/recovery-ui.js?v=3502"></script>
 <script src="./expedition/core.js?v=3502"></script>
+<script src="./expedition/ground-gold.js?v=3502"></script>
+<script src="./expedition/camp-services.js?v=3502"></script>
+<script src="./expedition/advanced-reforge.js?v=3502"></script>
+<script src="./expedition/reforge-ui.js?v=3502"></script>
+<script src="./expedition/raven-service.js?v=3502"></script>
 <script src="./expedition/mine.js?v=3502"></script>
 <script src="./expedition/river.js?v=3502"></script>
 <script src="./expedition/trial.js?v=3502"></script>
@@ -2100,6 +2231,10 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
 <script src="./expedition/map.js?v=3502"></script>
 <script src="./expedition/cargo.js?v=3502"></script>
 <script src="./expedition/search.js?v=3502"></script>
+<script src="./combat/monster-data.js?v=3502"></script>
+<script src="./combat/monster-status.js?v=3502"></script>
+<script src="./combat/monster-defense.js?v=3502"></script>
+<script src="./combat/monster-skills.js?v=3502"></script>
  <script src="./assets/b35/frames.js?v=3502"></script>
 <script>
 'use strict';
@@ -2112,14 +2247,26 @@ if(typeof Econ==='undefined'||typeof Econ.mercy!=='function'||Econ.enabled!==(wi
  window.sdcPlatform.economyVersion!==Number(Econ.enabled)||!window.__SDC_DATA__?.expedition?.expedition_rules||
  (Econ.enabled&&(!Econ.validate(window.__SDC_DATA__)||typeof ecoModeFor!=='function'||typeof economyTrade!=='function'))||
  typeof M5_ENABLED!=='boolean'||M5_ENABLED!==Econ.enabled||typeof exValidateRisk!=='function'||
- (M5_ENABLED&&(window.sdcPlatform.saveVersion!==31||typeof M5_NEW_RUNS!=='boolean'))||
+ typeof M6_ENABLED!=='boolean'||
+ (M5_ENABLED&&(window.sdcPlatform.saveVersion!==(M6_ENABLED?32:31)||typeof M5_NEW_RUNS!=='boolean'))||
+ typeof m6SyncTables!=='function'||typeof m6Active!=='function'||typeof m6Config!=='function'||
+ typeof m6GroundStart!=='function'||typeof m6GroundValidate!=='function'||(M6_ENABLED&&!m6Config())||
+ typeof m6ServiceCommit!=='function'||typeof m6ForgeRender!=='function'||typeof m6ReforgeValidate!=='function'||
+ typeof m6RavenAction!=='function'||(M6_ENABLED&&!m6Config().service)||
  typeof exPriestLines!=='function'||!window.__SDC_DATA__?.locale?.ui_text?.some(row=>row.code==='m5_classic')||
  (M5_ENABLED&&(typeof exRedeemCommit!=='function'||typeof exMercyCommit!=='function'||typeof exPriestHTML!=='function'))||
+ typeof exHeartRecord!=='function'||typeof exHeartPlay!=='function'||
+ typeof exHeartScene!=='function'||typeof exHeartBurst!=='function'||typeof exHeartIcon!=='function'||
+ typeof exHeartHonored!=='function'||typeof exHeartAltarAvailable!=='function'||typeof exHeartWearsTitle!=='function'||
+ typeof exHeartTitleChoice!=='function'||typeof exHeartGalleryFrame!=='function'||
+ (M5_ENABLED&&(window.sdcPlatform.heartSaveVersion!==33||
+  !['m7_caption','m7_title','m7_mythic'].every(code=>window.__SDC_DATA__.locale.ui_text.some(row=>row.code===code))))||
  typeof exCustodyRecord!=='function'||typeof exTreasureRoll!=='function'||typeof exLootBegin!=='function'||
  typeof exVaultPages!=='function'||typeof exLootValidate!=='function'||
  !['exReset','exMinePlan','exRiverPlan','exTrialDepart','exLandLane','exLandPaint','exCaravanDraw',
    'exPlotsInit','exWorldPosition','exTravelAudit','exWorldScout','exMapPrepare',
-   'exCargoRegister','exSearchRestore'].every(name=>typeof window[name]==='function')){
+   'exCargoRegister','exSearchRestore'].every(name=>typeof window[name]==='function')||
+ !['MonsterData','MonsterStatus','MonsterDefense','MonsterSkills'].every(name=>window[name]&&typeof window[name]==='object')){
  document.documentElement.dataset.incomplete='true';
  const notice=document.createElement('section'),retry=document.createElement('button');
  notice.id='resourceError';notice.setAttribute('role','alert');
@@ -7666,8 +7813,8 @@ const SUPPORT={
  stitch:{radius:126,breakAt:135,share:.35,blast:29},
  priest:{radius:198,cap:1,duration:6,blast:38,fallback:36}
 };
-const constructs={phantomTree:['幻树',28],graveMark:['墓标',26],lens:['棱镜',52],shadeGuard:['幽影',58],warBanner:['灰烬战旗',39]};
-for(const [k,[title,hp]] of Object.entries(constructs))F[k]=[title,hp,10,k==='shadeGuard'?45:0,35,.68,1.5,9,k==='warBanner'?48:34];
+const constructs={phantomTree:['幻树',28],graveMark:['墓标',26],lens:['棱镜',52],shadeGuard:['幽影',58],warBanner:['灰烬战旗',39],icePillar:['冰棱柱',65],thornRoot:['供能主根',55],obsidianPillar:['黑曜岩柱',120],spiritLamp:['幽魂灯',40],wolfShadow:['月影分身',1]};
+for(const [k,[title,hp]] of Object.entries(constructs))F[k]=[title,hp,10,k==='shadeGuard'||k==='wolfShadow'?45:0,35,.68,1.5,9,k==='warBanner'||k==='icePillar'||k==='obsidianPillar'?48:34];
 for(const [key,[zones,,rank,row,name,wind,steps,reach]] of Object.entries(frontier)){
  F[key]=row;
  expedition.techniques[key]=[key,name,expedition.zones[zones[0]][3],wind,steps,reach]
@@ -7741,6 +7888,7 @@ const text=n=>String(Math.round(n)),pct=n=>text(100*n)+'%';
 const J=cfg.journey, combat=J.combat, skills=['dash','wheel','star'], BRANCH_SIZE=10;
 const B=J.blessings,isCore=i=>J.cores.includes(i);
 DB.loadSync();
+MonsterData.sync({F,frontier,expedition});
 const TALENTS=[...DB.all('talent_def')].sort((a,b)=>a.idx-b.idx);
 J.talents=TALENTS.map(t=>[t.name,t.desc,t.icon,t.paramsJson.value]);
 J.branches=TALENTS.filter(t=>t.parentIdx===-1).map(t=>t.branchName);
@@ -8192,11 +8340,24 @@ function greedRingStacks(){
  const used=(p?.bag||[]).reduce((s,o)=>s+o.w*o.h,0);
  return min(8,floor(used/8))
 }
-function searchSpeedMul({campBonus,perkRate,setCount,wearing,hasRuneProc,runeProcCount}=liveStatInputs){
+// Weapon rune, divination and blessing share one ceiling. The natural pile
+// collector is the only place that turns these basis points into currency.
+function m6BonusBp(){
+ if(!m6Active())return 0;
+ const cfg=m6Config(),n=runeProcCount('killGold'),sign=services?.divination;
+ const greed=n?cfg.greedBp[min(n,cfg.greedBp.length)-1]:0;
+ const star=sign?.statKey==='gold'?round(sign.val*10000):0;
+ return min(cfg.capBp,greed+star+(bonus.goldGuard>=4?cfg.guardBp:0))
+}
+function searchSpeedMul({campBonus,perkRate,setCount,wearing,hasRuneProc,runeProcCount,hasMythicMod,services}=liveStatInputs){
  let m=1+campBonus().search+perkRate('scavenger','speed');
  if(setCount('raider')>=2)m+=.3;
  if(wearing('uPhantomBoots'))m+=.45;
  if(hasRuneProc('fastSearch'))m+=runeProcCount('fastSearch')>=2?.45:.25;
+ if(m6Active()){
+  if(hasMythicMod('greedBlade'))m+=m6Config().bladeSearch;
+  if(!home&&services?.tabooRun)m+=m6Config().tabooSearch
+ }
  return m
 }
 function gearLuckBonus({affix,campBonus,setCount,hasMythicMod,greedRingStacks}=liveStatInputs){
@@ -8270,8 +8431,7 @@ function campRankTitle(){
  if(lv>=1)return '炊烟初起';
  return '荒芜前哨'
 }
-function campBonus(){
- const c=camp||newCamp();
+function campBonus(c=camp||newCamp()){
  const bf=c.bonfire||0,fg=c.forge||0,al=c.alchemy||0,wt=c.watchtower||0,ab=c.abyssAltar||0;
  return {
   hp:[0,10,22,36,52,72][bf],
@@ -8415,7 +8575,7 @@ function achievementsPanel(){
   const acts=done?((!claimed?button('领赏 +'+Econ.format(Econ.gold(a.gold))+' 金','achClaim-'+a.id,true,!home):'<small style="color:#8fe2c4">✓ 已领赏</small>')+(a.title?button(equipped?'卸下头衔':'佩戴「'+a.title+'」','achTitle-'+a.id):'')):'<small style="color:#8f8089">未达成 · 赏金 '+Econ.format(Econ.gold(a.gold))+' 金</small>';
   return '<div class="bestiaryCard '+(done?'seen':'')+'"><header><span>'+(done?'🏆 ':'◇ ')+a.name+'</span><em>'+(a.title?'头衔 · '+a.title:'赏金 '+Econ.format(Econ.gold(a.gold))+' 金')+'</em></header>'+(Econ.active&&a.id==='richRun'?a.desc.replace('1000','1,000,000'):a.desc)+'<div style="margin-top:.35cqw;display:flex;gap:.35cqw;align-items:center;flex-wrap:wrap">'+acts+'</div></div>'
  }).join('');
- return campNav()+'<div class="sub">守夜勋章　 / 　永久荣耀</div><h2>守夜成就（'+achievements.unlocked.length+' / '+achievementDefs.length+'）</h2><div class="note" style="margin:.2cqw 0 .5cqw">每达成 3 项成就永久提供 +5 最大生命与 +1% 奥术伤害（当前：生命 +'+ab.hp+' · 奥术伤害 +'+pct(ab.magic)+'）'+(achievements.title?'　·　当前头衔：「'+achievements.title+'」':'')+'</div><div class="bestiaryGrid">'+cards+'</div>'+button(pausedFromMenu?'返回暂停':'返回','back')
+ return campNav()+'<div class="sub">守夜勋章　 / 　永久荣耀</div><h2>守夜成就（'+achievements.unlocked.length+' / '+achievementDefs.length+'）</h2><div class="note" style="margin:.2cqw 0 .5cqw">每达成 3 项成就永久提供 +5 最大生命与 +1% 奥术伤害（当前：生命 +'+ab.hp+' · 奥术伤害 +'+pct(ab.magic)+'）'+(achievements.title?'　·　当前头衔：「'+achievements.title+'」':'')+'</div>'+exHeartTitleChoice()+'<div class="bestiaryGrid">'+cards+'</div>'+button(pausedFromMenu?'返回暂停':'返回','back')
 }
 const safeRows=()=>safe.level?2:1;
 function relicMilestones(){
@@ -8729,7 +8889,14 @@ function stopPlayerFlight(q,reason,target){
 // part of the navigation grid and only stops incoming, non-piercing fire.
 function guardSegment(e,g){
  const nx=cos(g.a),ny=sin(g.a),d=e.r+GUARD_RULES.shieldOffset;
- return {nx,ny,x:e.x+nx*d,y:e.y+ny*d*depth,width:GUARD_RULES[e.type].width}
+ let width=GUARD_RULES[e.type].width;
+ // Narrow doorway guard: shrink warden barrier to 32px if side wall clearance < 52px
+ if(e.type==='warden'&&walls.length){
+  const cx=e.x+nx*d,cy=e.y+ny*d*depth;
+  const nearWall=walls.some(w=>abs((w.x-cx)*(-ny)+(w.y-cy)/depth*nx)<52+(w.r||10)&&abs((w.x-cx)*nx+(w.y-cy)/depth*ny)<36+(w.r||10));
+  if(nearWall)width=min(width,32)
+ }
+ return {nx,ny,x:e.x+nx*d,y:e.y+ny*d*depth,width}
 }
 function guardCrossing(e,q,dx,dy,limit){
  const g=enemyGuardState(e);
@@ -10508,6 +10675,8 @@ function validateChakram(f,act,valid,pt,branch,rows){
 }
 // C3 MODULES END
 function init(){
+ m6LegacyVersion=0;
+ exHeartReset();
  exReset();
  relicTrack=null;resetRelicGallery();
  el('weaponUnlock').hidden=true;
@@ -10518,6 +10687,7 @@ function init(){
  el('toast').hidden=true;pausedFromMenu=false;
  p={x:320,y:217,face:1,hp:H.hp,st:H.st,pots:H.potion,gold:0,gear:Array(GEAR_SLOTS).fill(null),bag:[],new:0,cd:{},act:null,guard:false,parryTime:0,running:false,step:0,walk:0,inv:0,flash:0,combo:0,link:0,wait:0,vx:0,vy:0,exhaust:false};
  career=newCareer();trip=newTrip();bonus=makeBonus(trip.stacks);bonusIds=[];
+ if(M6_ENABLED)m6SyncTables();
  cycle=1;wave=1;elapsed=kills=found=shake=hitstop=0;
  enemies=[];orbs=[];drops=[];particles=[];labels=[];fx=[];stains=[];
  tracked=null;phase='ready';modal='';notice=0;
@@ -10527,8 +10697,8 @@ function init(){
 // Trial balance is kept in one data table. Mode is locked to a generated expedition.
 const modes=[
  {name:'普通',life:1,attack:1,extra:0,luck:1,color:'#94edd1'},
- {name:'困难',life:1.35,attack:1.22,extra:.32,luck:1.32,color:'#ffcc73'},
- {name:'地狱',life:1.72,attack:1.46,extra:.62,luck:1.68,color:'#ff795b'}
+ {name:'困难',life:1.45,attack:1.25,extra:.32,luck:1.32,color:'#ffcc73'},
+ {name:'地狱',life:2.1,attack:1.55,extra:.62,luck:1.68,color:'#ff795b'}
 ];
 const worldTiers=[
  {id:0,roman:'Ⅰ',name:'Ⅰ 阶 · 初临',short:'Ⅰ 初临',life:1,dmg:1,luck:1,minGradeBoost:0,color:'#8ce8ca',unlockTip:'默认开放'},
@@ -10557,18 +10727,52 @@ function nightScale(base,n){
  if(n<=3)return base**(n-1);
  return base**2*(1+(base-1)*.72*(n-3)+.09*(n-3)**1.35)
 }
+function playerStatusCtx(movedDist=0){
+ return {
+  p,flags:trip.flags,phase,winDelay,gmMode,gmFlags,maxHp:stat('hp'),
+  inShallow:!home&&!gmTraining&&tileAt(p.x,p.y)===SHALLOW,movedDist,
+  runStats:!home?runStats():null,
+  clearPlayerShield:()=>{delete trip.flags.armorWard;delete trip.flags.shield;delete trip.flags.wardTime;sound('shieldBreak',p.x);effect('shockwave',p,.35,{r:52,col:'#8ce6ff',w:2.5});releaseHolyShield();triggerOathWave()},
+  label,sound,effect,burst,
+  onFatal:src=>{if(gmTraining){p.hp=stat('hp');p.st=stamina();p.exhaust=false;label(p.x,p.y-68,'训练复原','#9efddb',11);return}D5Live.defend('down',0);lastHit=src;endRun(false)}
+ }
+}
+function monsterDefenseCbs(){
+ return {
+  onWardBreak:(e)=>{
+   sound('shieldBreak',e.x,1.08);hitstop=max(hitstop,.055);jolt(2.2);
+   effect('shockwave',e,.42,{r:max(48,e.r*2.8),col:'#63e6ff',w:3});
+   burst(e.x,e.y-e.h*.5,'#8ef6ff',16);
+   label(e.x,e.y-e.h-18,'✦ 秘法破盾 · 易伤','#63e6ff',11);
+   if(e.abyssArcaneExplode){
+    for(const q of enemiesUp())if(q!==e&&range(e,q)<95+q.r)damage(q,1.2,dir(e,q),0,true,true,'pulse',null,null,gmExtra('秘法过载爆裂'))
+   }
+  },
+  onPostureBreak:(e)=>{
+   sound('shatter',e.x,.92);hitstop=max(hitstop,.075);jolt(e.boss?4.2:2.6);
+   effect('shockwave',e,.5,{r:max(64,e.r*3.2),col:'#ffd866',w:3.5});
+   burst(e.x,e.y-e.h*.5,'#ffe084',20);
+   label(e.x,e.y-e.h-22,'✦ 破韧失衡 · 易伤','#ffdf78',12)
+  }
+ }
+}
 function tuneEnemy(e,legacy=false){
  let [,hp,dmg,speed,reach,wind,cd]=F[e.type],rank=rankOf(e),setting=modes[mode],wt=worldTiers[worldTier]||worldTiers[0];
  let af=e.affix&&eliteAffixes[e.affix]?eliteAffixes[e.affix]:null;
  let extra=e.boss?0:[.65,0,1.25,.45,.64,.8,1.25,155/100,.1][zoneAt(e.home.x,e.home.y)]||0;
  let factor=legacy?max(0,e.hp/e.max):1;
+ const def=MonsterData.defOf(e.type);
+ const arch=def?.defArchetype||'agile';
+ const fleshMul=arch==='flesh'&&!e.propUnit&&!e.trainingPost?1.18:1;
+ const rankExtra=(e.elite||e.boss)&&e.type!=='mimic'?(wt.eliteBossExtraHp||1):1;
  e.level=1+floor(extra*3)+rank*2+(cycle-1)*5+mode*2+worldTier*4;
- e.max=min(1e13,round(hp*tuning.life[rank]*setting.life*wt.life*(1+extra*cfg.growth.hpWave)*nightScale(cfg.growth.hpNight,cycle)));
+ e.max=min(1e13,round(hp*fleshMul*tuning.life[rank]*setting.life*wt.life*rankExtra*(1+extra*cfg.growth.hpWave)*nightScale(cfg.growth.hpNight,cycle)));
  e.hp=e.alive?max(1,round(e.max*factor)):0;
  e.dmg=min(1e13,round(dmg*tuning.attack[rank]*setting.attack*wt.dmg*(1+extra*cfg.growth.damageWave)*nightScale(cfg.growth.damageNight,cycle)));
- e.speed=speed*(e.type==='mimic'?1:tuning.speed)*(e.angry?1.32:1)*(af?af.speed:1);
+ e.speed=speed*(e.type==='mimic'?1:tuning.speed)*(e.angry?1.2:1)*(af?af.speed:1);
  e.cd=cd*tuning.interval*(af?af.cd:1);
- e.baseR=enemyResistance(e);
+ MonsterDefense.initEnemyDefense(e,wt,legacy);
+ e.baseR=e._autoBaseR=enemyResistance(e);
  return e
 }
 // Keep the live rolls and the GM sampler on one set of probability rules.
@@ -10691,7 +10895,7 @@ function gmLuckReport(q){
  }else if(q.source==='mob')note='普通怪有 '+pct(tuning.chance)+' 概率掉材料。表中按已触发材料掉落统计。';
  else if(q.source==='elite')note='常规精英必掉一份材料，另有独立的符文和核心判定。';
  else if(q.source==='corpse'||q.source==='rich')note='仅看尸骸装备。补给独立判定，品质另计。';
- else note='每箱抽 '+expedition.boxes[q.source].slice(1,3).join('~')+' 次品质，金币、'+catalog.dust[1]+'和符文的成品品质单独确定。额外奖励每箱判定一次，受剩余空间限制。';
+ else note='每箱抽 '+expedition.boxes[q.source].slice(1,3).join('~')+' 次品质，'+(m6Active()?'补给、':'金币、')+catalog.dust[1]+'和符文的成品品质单独确定。额外奖励每箱判定一次，受剩余空间限制。';
  return '<h3>品质判定 · '+(test?q.n+' 次抽样':'实时预测')+'</h3>'+
   '<div>环境 '+fixed(p.envLuck)+' × (1 + '+pct(q.player)+') = '+fixed(p.rawLuck)+' → <b class="gmStrong">'+fixed(p.effectiveLuck)+'</b></div>'+
   '<table><thead><tr><th>品质</th><th>加权值</th><th>当前</th><th>预测</th><th>样本 · 占比</th></tr></thead><tbody>'+rows+'</tbody></table>'+
@@ -10754,8 +10958,9 @@ function drawGrade(row,n=Math.random()){
  return row[4]?4:3
 }
 function tierForEnemy(e){
- const rank=rankOf(e);
- const g=drawGrade(lootWeights(enemyWeights[rank],enemyRedCaps[rank]));
+ const rank=rankOf(e),ecoDrop=MonsterDefense.ecologyDropBonus(e?.type,ecologyBonus);
+ const effLuck=calcLuckState().effectiveLuck*(1+ecoDrop);
+ const g=drawGrade(lootWeights(enemyWeights[rank],enemyRedCaps[rank],effLuck));
  return max(g,enemyGradeFloor(e.elite,worldTier))
 }
 function bossRelicGrade(e){return max(3,tierForEnemy(e))}
@@ -10776,10 +10981,14 @@ function spoils(e){
  if(abyss)return;
  if(e.exMapMoon&&exActive())exMapMoonSpoils(e);
  const rank=rankOf(e),z=e.zone??zoneAt(e.home.x,e.home.y);
- const gMul=(services?.divination?.statKey==='gold'?1+services.divination.val:1)*(services?.tabooRun?1.2:1);
- const money=round(rndInt(...[[4,9],[18,32],[62,100]][rank])*gMul*(exActive()?exNightLoot():1));
+ const ecoDrop=MonsterDefense.ecologyDropBonus(e.type,ecologyBonus);
+ let money=0;
+ if(!m6Active()){
+  const gMul=(services?.divination?.statKey==='gold'?1+services.divination.val:1)*(services?.tabooRun?1.2:1);
+  money=round(rndInt(...[[4,9],[18,32],[62,100]][rank])*gMul*(exActive()?exNightLoot():1))
+ }
  if((e.elite||e.boss)&&!bossRush){const prize=luckPrize(z);if(prize)drop(e,'gear',prize)}
- for(let j=0;j<3;j++)drop(e,'coin',j?floor(money/3):money-2*floor(money/3));
+ if(money)for(let j=0;j<3;j++)drop(e,'coin',j?floor(money/3):money-2*floor(money/3));
  if(e.type==='mimic'){
   drop(e,'gear',enemyPrize(e));
   drop(e,'gear',loot(localPick(materials,z),max(1,tierForEnemy(e)),rndInt(1,2)));
@@ -10793,8 +11002,9 @@ function spoils(e){
   const covCores=floor(activeCovenants.length/2);
   if(worldTier>=2)drop(e,'gear',loot('nightCore',3,rndInt(1,2)+covCores));
   else if(worldTier===1)drop(e,'gear',loot('erodeCore',2,rndInt(1,2)));
-  const relicChance=bossRelicChances[mode];
+  const relicChance=MonsterDefense.scaledDropChance(bossRelicChances[mode],ecoDrop);
   if(Math.random()<relicChance)drop(e,'gear',enemyPrize(e));
+  if(ecoDrop>0&&Math.random()<ecoDrop)drop(e,'gear',loot(localPick(materials,z),matGrade,1));
   const rPool=runePool();
   drop(e,'gear',loot(pick(rPool)));
   const pool=zoneUniques(z);
@@ -10808,18 +11018,19 @@ function spoils(e){
  }
  if(e.elite){
   drop(e,'gear',enemyPrize(e));
-  if(worldTier>=2&&Math.random()<.5)drop(e,'gear',loot('nightCore',3,1));
-  else if(worldTier===1&&Math.random()<.45)drop(e,'gear',loot('erodeCore',2,1));
-  if(Math.random()<.22){
+  if(ecoDrop>0&&Math.random()<ecoDrop*.5)drop(e,'gear',enemyPrize(e));
+  if(worldTier>=2&&Math.random()<MonsterDefense.scaledDropChance(.5,ecoDrop))drop(e,'gear',loot('nightCore',3,1));
+  else if(worldTier===1&&Math.random()<MonsterDefense.scaledDropChance(.45,ecoDrop))drop(e,'gear',loot('erodeCore',2,1));
+  if(Math.random()<MonsterDefense.scaledDropChance(.22,ecoDrop)){
    const rPool=runePool();
    drop(e,'gear',loot(pick(rPool)))
   }
   let bonusRoll=Math.random();
-  if(bonusRoll<.25)drop(e,'gear',loot('dust',0,1));
-  else if(bonusRoll<.40)drop(e,'gear',loot(localPick(unlockedPlans(),z),tierForEnemy(e)));
+  if(bonusRoll<MonsterDefense.scaledDropChance(.25,ecoDrop))drop(e,'gear',loot('dust',0,1));
+  else if(bonusRoll<MonsterDefense.scaledDropChance(.40,ecoDrop))drop(e,'gear',loot(localPick(unlockedPlans(),z),tierForEnemy(e)));
   return
  }
- if(Math.random()<tuning.chance)drop(e,'gear',enemyPrize(e))
+ if(Math.random()<MonsterDefense.scaledDropChance(tuning.chance,ecoDrop))drop(e,'gear',enemyPrize(e))
 }
 function updateEnemyStatuses(e,dt){
  statusStep(e,dt,(target,mul,opt)=>{
@@ -10893,9 +11104,11 @@ function spawn(type,x,y,delay=0){
  let boss=bossType(type),elite=eliteType(type);
  let e={type,id,name,x,y,home:{x,y},r,h,max:hp,dmg,speed,reach,wind,cd,
   zone:zoneAt(x,y),face:x>p.x?-1:1,step:0,walk:0,flash:0,stun:0,freeze:0,burn:0,tick:0,wait:delay+.42,cast:null,vx:0,vy:0,delay,
-  swing:0,angry:false,seq:0,boss,elite,aggro:false,alive:true};
+  swing:0,angry:false,seq:0,boss,elite,aggro:false,alive:true,phase:boss?1:undefined,phaseLock:0};
  confine(e);e.home={x:e.x,y:e.y};e.zone=zoneAt(e.x,e.y);
- if(!home&&isPoiseElite(e)&&(worldTier>=2||cycle>=3))e.affix=pick(['frenzied','fortified','swift']);
+ if(!home&&isPoiseElite(e)){
+  MonsterDefense.rollEliteAffixes(e,{mode,worldTier,cycle,abyss,eliteSwarm:hasCovenant('eliteSwarm'),pickFn:pick});
+ }
  if(type==='lampHealer')e.lampCharges=SUPPORT.lamp.charges;
  tuneEnemy(e);enemies.push(e);return e
 }
@@ -10934,6 +11147,7 @@ function rollContracts(keepReady=false){
   if(res.length>=3)break;
   const c=fn();
   if(usedKinds.has(c.kind))continue;
+  if(m6Active()){c.goldRules=1;c.rewardGold=0}
   usedKinds.add(c.kind);res.push(c)
  }
  return res
@@ -10955,19 +11169,28 @@ function claimContract(i){
  const c=contracts[i];
  if(!home||!c||c.claimed||c.progress<c.target)return;
  const grant=()=>loot(c.rewardKey,c.rewardGrade,c.rewardCount);
- const tx=Econ.active?economyTrade({make:()=>[grant(),loot('coin',0,c.rewardGold)]}):null;
+ // New contracts are item-only. Old quotes remain payable once.
+ if(m6Active()&&(!readyToSave||exBusy||exRetry||c.rewardKey==='coin'||c.goldRules!==(c.rewardGold?0:1)))return;
+ const backup=m6Active()?{bag:p.bag.map(o=>({...o})),vault:vault.items.map(o=>({...o})),serial}:null;
+ const tx=Econ.active?economyTrade({make:()=>c.rewardGold?[grant(),loot('coin',0,c.rewardGold)]:[grant()]}):null;
  const reward=Econ.active?tx?.goods[0]:grant(),dest=Econ.active?tx?.dest[0]:giveCampItem(reward);
  if(!dest){toast('行囊与仓库空间均不足，请先整理',2);return}
- if(!Econ.active)giveCampItem(loot('coin',0,c.rewardGold));
- c.claimed=true;sound('trade');sound('uncover'+reward.grade);saveSoon();
- panel('board');toast('已领取契约奖励 · 金币 +'+Econ.format(c.rewardGold)+'，'+itemName(reward)+'放入'+dest,2.4)
+ if(!Econ.active&&c.rewardGold)giveCampItem(loot('coin',0,c.rewardGold));
+ c.claimed=true;
+ if(backup&&!saveGame({forceDisk:true})){
+  p.bag=backup.bag;vault.items=backup.vault;serial=backup.serial;c.claimed=false;
+  toast('领取未保存，请检查存档后重试',2);return
+ }
+ if(!backup)saveSoon();
+ sound('trade');sound('uncover'+reward.grade);panel('board');
+ toast('已领取契约奖励 · '+(c.rewardGold?'金币 +'+Econ.format(c.rewardGold)+'，':'')+itemName(reward)+'放入'+dest,2.4)
 }
 function boardPanel(){
  if(!contracts.length)contracts=rollContracts(false);
  const cards=contracts.map((c,i)=>{
   const done=c.progress>=c.target,pctVal=pct(unit(c.progress/c.target));
   const rewardItem=catalog[c.rewardKey][1]+(c.rewardCount>1?' ×'+c.rewardCount:'');
-  return '<div class="contractCard'+(done&&!c.claimed?' done':'')+'"><div><h3>'+c.title+'</h3><div class="note" style="margin:.35cqw 0;font-size:.98cqw">'+c.desc+'</div><div class="contractBar"><i style="width:'+pctVal+'"></i></div><small style="color:#d6c4b6">进度：'+c.progress+' / '+c.target+'</small></div><div><div class="curioNeed"><b>赏金：</b>金币 +'+Econ.format(c.rewardGold)+'<br><b>物品：</b>'+tiers[c.rewardGrade][0]+' · '+rewardItem+'</div>'+(c.claimed?button('已领取','noop',false,true):done?button('领取赏金','claim-'+i,true):button('进行中','noop',false,true))+'</div></div>'
+  return '<div class="contractCard'+(done&&!c.claimed?' done':'')+'"><div><h3>'+c.title+'</h3><div class="note" style="margin:.35cqw 0;font-size:.98cqw">'+c.desc+'</div><div class="contractBar"><i style="width:'+pctVal+'"></i></div><small style="color:#d6c4b6">进度：'+c.progress+' / '+c.target+'</small></div><div><div class="curioNeed">'+(c.rewardGold?'<b>赏金：</b>金币 +'+Econ.format(c.rewardGold)+'<br>':'')+'<b>物品：</b>'+tiers[c.rewardGrade][0]+' · '+rewardItem+'</div>'+(c.claimed?button('已领取','noop',false,true):done?button('领取赏金','claim-'+i,true):button('进行中','noop',false,true))+'</div></div>'
  }).join('');
  return campNav()+'<div class="sub">余烬营地　 / 　远征契约</div><h2>守夜悬赏板</h2>'+(exEnabled()?button(exProfile.cargo.pending?'出征委托 · 可领奖':'自选出征委托','exCargo-open',true):'')+'<div class="contractList">'+cards+'</div><div class="note">远征中自动追踪契约进度，达成后回营领取。</div>'+button('返回营地','back')
 }
@@ -11056,7 +11279,8 @@ function eventCommand(act){
   const box={x:ev.x,y:ev.y,chest:true,kind:'chest',prop:true,items:[],total:0,size:5,searched:false,revealed:0,id:chests.length};
   const gRelic=max(2,rollTier(5));
   const rPool=runePool();
-  const forced=[loot(pickLocalRelic(relicPools[gRelic],z),gRelic),loot(pick(rPool)),loot(localPick(materials,z),max(2,gRelic-1),2),loot('dust',0,2),loot('coin',0,Econ.gold(rndInt(35,65)))];
+  const forced=[loot(pickLocalRelic(relicPools[gRelic],z),gRelic),loot(pick(rPool)),loot(localPick(materials,z),max(2,gRelic-1),2),loot('dust',0,2),
+   m6Active()?m6Replacement('cursed',z):loot('coin',0,Econ.gold(rndInt(35,65)))];
   const prize=luckPrize(z);if(prize)forced.push(prize);
   for(const it of forced){let cell=chestSpace(box,it);if(cell)box.items.push(Object.assign(it,cell,{known:false}))}
   guaranteeChestReward(box,z);
@@ -11405,6 +11629,7 @@ function resetHero(x,y){
 }
 function toCamp(result='extract'){
  const fromField=!home&&result!=='init',risk=trip?.ex?.riskVersion,wasHurt=p.hp<stat('hp')*.98,wasBossSlain=slain>0;
+ const legacyBoard=m6LegacyVersion&&fromField?contracts:null;
  if(fromField&&result!=='death'&&!trip.ex){
   if([...p.bag,...safe.items].some(o=>exCustodyOrder(o.key)))advanceContract('extractRelic',1);
   if(result==='extract'&&!finished)recordRun('extract')
@@ -11413,6 +11638,9 @@ function toCamp(result='extract'){
  if(fromField){services.divination=null;services.tabooRun=false}
  parked=null;route=null;slain=winDelay=0;finished=false;cycle=1;wave=1;flashLeft=0;
  home=true;phase='ready';stock=shopRoll();if(fromField)curioRefreshes=0;curios=curioRoll();contracts=rollContracts(fromField||contracts.length>0);shopIndex=0;curioIndex=0;curioPicks=[];curioResult=null;expandModal=null;
+ // Only the replacements created by this return are new offers. Unclaimed
+ // contracts brought back by the old run still carry their original quote.
+ if(legacyBoard)for(const c of contracts)if(!legacyBoard.includes(c))c.rewardGold=0;
  enemies=[];chests=[];events=[];walls=[];sceneryProps=[];drops=[];stains=[];visited=new Set();glimmers=[];activeEvent=visibleEvent=activeRift=null;
  p.hp=stat('hp');p.pots=max(p.pots,startPots());p.cd={};resetHero(W/2,241);p.face=1;
  camera.x=320-W/2;camera.y=0;notice=0;el('toast').hidden=true;
@@ -11483,12 +11711,14 @@ function moveLegacyEntryChests(boxes){
  }
 }
 function startExpedition(){
+ if(m6ForgeResume())return false;
  if(home&&exEnabled()&&M5_ENABLED&&Econ.active&&!M5_NEW_RUNS){toast(exRiskText('paused'),3);return false}
  if(home&&exEnabled()&&(M5_ENABLED&&Econ.active||exProfile.map?.river&&exCfg('map').layout?.enabled||exCfg('map').world?.enabled&&
     (exProfile.map?.generation===3||!Number.isInteger(exProfile.map?.seed))))return exTrialDepart();
  return startExpeditionNow()
 }
 function startExpeditionNow(){
+ if(m6ForgeResume())return false;
  const fromCamp=home;
  if(fromCamp)clearBlessings(Date.now());
  if(fromCamp&&exEnabled()){elapsed=kills=found=0;exBegin()}
@@ -11657,6 +11887,7 @@ function startExpeditionNow(){
  updateZone();updateRadar();hudState='';hud();saveSoon();sound('portal');toast((exActive()?'第 '+cycle+' 夜 · 绿色菱形为撤离点':'第 '+route.number+' 次远征 · 沿金色主路探索')+(cb.bossReveal?'（哨塔已标出首领方位）':''),1.8)
 }
 function startBossRush(){
+ if(m6ForgeResume())return false;
  if(!home)return;
  const wt=clamp(worldTierChoice,0,unlockedWorldTier),md=modeChoice;
  const pool=md>=1?shuffle(['matron','alpha','colossus','lord','thornTree','magmaWyrm','lanternQueen','bellKeeper']).slice(0,4):['matron','alpha','colossus','lord'];
@@ -11684,7 +11915,7 @@ function exitBossRush(won=false){
   chronicle.rushClears=(chronicle.rushClears||0)+1;
   if(!chronicle.bestRushTime||br.elapsed<chronicle.bestRushTime)chronicle.bestRushTime=br.elapsed;
   checkAchievements();
-  const gAmt=Econ.gold(120+br.wt*90),dAmt=3+br.wt*2,coreKey=br.wt>=2?'nightCore':br.wt===1?'erodeCore':null;
+  const gAmt=m6Active()?0:Econ.gold(120+br.wt*90),dAmt=3+br.wt*2,coreKey=br.wt>=2?'nightCore':br.wt===1?'erodeCore':null;
   const gearReward=loot(pickEquipment(unlockedGearKeys()),br.wt>=1?4:3,1,br.wt);
   let pending=0;
   function grant(item){
@@ -11692,7 +11923,8 @@ function exitBossRush(won=false){
    if(Econ.active&&!dest){(vault.abyssPending??=[]).push(item);pending++}
    return dest
   }
-  grant(loot('coin',0,gAmt));grant(loot('dust',0,dAmt));
+  if(gAmt)grant(loot('coin',0,gAmt));
+  grant(loot('dust',0,dAmt));
   if(coreKey)grant(loot(coreKey,coreKey==='nightCore'?3:2,2));
   const dest=grant(gearReward);
   rushResult={elapsed:br.elapsed,wt:br.wt,mode:br.mode,gold:gAmt,dust:dAmt,coreKey,gear:gearReward,dest,pending};
@@ -11704,7 +11936,12 @@ const abyssMutators=[
  {id:'ironclad',name:'深渊铁幕',desc:'敌人生命 +25%，本层奖池 +15%',bonus:.15},
  {id:'vampiric',name:'血月噬魂',desc:'敌人伤害 +20%，但击杀回血 +8%，本层奖池 +20%',bonus:.2},
  {id:'rich',name:'宝藏裂隙',desc:'额外刷新 1 只深渊宝箱怪，本层奖池 +25%',bonus:.25},
- {id:'eliteWave',name:'精锐涌动',desc:'额外增援 1 名精英强敌，本层奖池 +20%',bonus:.2}
+ {id:'eliteWave',name:'精锐涌动',desc:'额外增援 1 名精英强敌，本层奖池 +20%',bonus:.2},
+ {id:'frostTide',name:'寒潮侵蚀',desc:'每 6 秒全场落下寒霜阵叠加寒霜，本层奖池 +20%',bonus:.2},
+ {id:'arcaneOverload',name:'秘法过载',desc:'本层非首领自带 20% 秘法护盾，破盾爆炸伤及友军，本层奖池 +25%',bonus:.25},
+ {id:'doubleAffix',name:'双印精锐',desc:'本层精英必定携带 2 条精英词缀，本层奖池 +30%',bonus:.3},
+ {id:'blightMoon',name:'腐血暗月',desc:'怪物攻击附带腐毒减疗，击杀回复 15 耐力并清 1 层异常，本层奖池 +25%',bonus:.25},
+ {id:'bossFuryTrial',name:'狂怒试炼',desc:'首领 65% 血提前转入 P2，破韧易伤增至 +35%，本层奖池 +30%',bonus:.3,bossOnly:true}
 ];
 const abyssBoonPool=[
  {id:'pow',name:'深渊锐锋',desc:'本次爬塔攻击力 +12%',apply:b=>{b.power+=.12}},
@@ -11734,7 +11971,8 @@ function abyssLaunchHTML(){
   '<div class="note" style="margin:.35cqw 0;color:#9decd1">'+altarNote+'</div>'+
   '<div style="font-size:.9cqw;color:#e0d0ee;margin-top:.35cqw"><b>选择起始检查点</b>（每通关 5 层首领永久解锁下一处检查点）：</div>'+
   '<div class="abyssCheckpoints">'+cpBtns+'</div>'+
-  '<div class="note" style="margin:.35cqw 0 0;line-height:1.55">· 每层清剿全部敌群后进入抉择：<b>见好就收带走 100% 奖池</b>，或<b>继续下潜</b>叠加 +15%/层贪婪倍率。<br>· 每第 5 层为<b>深渊首领层</b>，必出高阶装备与晶核；第 3 层起随机附加深渊异变词条；每偶数层额外获选深渊赐福。<br>· <span style="color:#ff9c88">深渊阵亡不损失穿戴装备与原有行囊</span>，仅损失未兑现奖池的 70%（保底回收 30% 金币与淬火石）。</div></div>'+
+  (m6Active()?'<div class="note" style="margin:.35cqw 0 0;line-height:1.55">· 每层清剿后可结清全部实物，也可继续下潜。每 5 层挑战首领，必出高阶装备与晶核。<br>· 第 3 层起随机附加深渊异变，每偶数层可选深渊赐福。<br>· 阵亡保留原装备和行囊，奖池只返还 30% 淬火石。</div></div>':
+  '<div class="note" style="margin:.35cqw 0 0;line-height:1.55">· 每层清剿全部敌群后进入抉择：<b>见好就收带走 100% 奖池</b>，或<b>继续下潜</b>叠加 +15%/层贪婪倍率。<br>· 每第 5 层为<b>深渊首领层</b>，必出高阶装备与晶核；第 3 层起随机附加深渊异变词条；每偶数层额外获选深渊赐福。<br>· <span style="color:#ff9c88">深渊阵亡不损失穿戴装备与原有行囊</span>，仅损失未兑现奖池的 70%（保底回收 30% 金币与淬火石）。</div></div>')+
   button('踏入深渊 · 第 '+abyssStartFloor+' 层','abyssStart',true)+button('营地建设','camp')+button('返回远征之门','gate')
 }
 function abyssSpawnFloor(fl){
@@ -11743,7 +11981,10 @@ function abyssSpawnFloor(fl){
  const effTier=fl>=11?2:fl>=6?1:0;
  worldTier=effTier;mode=fl>=8?1:0;cycle=1;
  const isBoss=fl%5===0;
- abyss.mutator=fl>=3?pick(abyssMutators):null;
+ const mPool=abyssMutators.filter(m=>isBoss||!m.bossOnly);
+ const hiPool=fl>=12?mPool.filter(m=>['frostTide','arcaneOverload','doubleAffix','blightMoon','bossFuryTrial'].includes(m.id)):[];
+ abyss.mutator=fl>=3?pick(hiPool.length&&Math.random()<.65?hiPool:mPool):null;
+ abyss.frostClock=6;
  enemies=[];orbs=[];drops=[];fx=[];stains=[];chests=[];events=[];
  const cx=route.entry.x+80,cy=route.entry.y;
  resetHero(cx,cy);p.face=1;uncover(p,999);
@@ -11752,6 +11993,14 @@ function abyssSpawnFloor(fl){
  const tuneAbyss=u=>{
   u.level=max(1,fl*2+rankOf(u)*2);
   u.max=max(20,round(u.max*hpMul*.78));u.hp=u.max;
+  if(abyss.mutator?.id==='arcaneOverload'&&!u.boss&&u.type!=='mimic'){
+   const sh=max(10,round(u.max*.2));u.wardMax=max(u.wardMax||0,sh);u.wardHp=max(u.wardHp||0,sh);u.abyssArcaneExplode=true
+  }
+  if(abyss.mutator?.id==='bossFuryTrial'&&u.boss){u.abyssFuryPhase=.65;u.abyssFuryPostureVuln=.35}
+  if(abyss.mutator?.id==='doubleAffix'&&isPoiseElite(u)&&(!u.affixes||u.affixes.length<2)){
+   MonsterDefense.rollEliteAffixes(u,{mode:2,worldTier:2,cycle:3,abyss,eliteSwarm:true,pickFn:pick});
+   MonsterDefense.initEnemyDefense(u,worldTiers[worldTier]||worldTiers[0],false)
+  }
   u.dmg=max(4,round(u.dmg*dmgMul*.82));
   if(abyss.mutator?.id==='frenzy'){u.speed*=1.18;u.cd*=.88}
   u.aggro=true;return u
@@ -11797,6 +12046,7 @@ function abyssSpawnFloor(fl){
  toast('无尽深渊 · 第 '+fl+' 层'+(isBoss?'（首领层）':'')+mutTxt,2.4)
 }
 function startAbyss(floorNum=abyssStartFloor){
+ if(m6ForgeResume())return false;
  if(!home)return;
  const cps=abyssCheckpoints(),startFl=cps.includes(floorNum)?floorNum:1;
  abyss={
@@ -11819,10 +12069,11 @@ function settleAbyssFloor(){
  if(!abyss||abyss.floorDone)return;
  abyss.floorDone=true;abyss.cleared++;
  const fl=abyss.floor,isBoss=fl%5===0,effTier=fl>=11?2:fl>=6?1:0;
- const mul=abyssRiskMul(abyss)+(abyss.mutator?.bonus||0);
- const gAdd=round((24+fl*11+(isBoss?55:0))*mul);
+ if(!m6Active()){
+  const mul=abyssRiskMul(abyss)+(abyss.mutator?.bonus||0);
+  abyss.pot.gold+=Econ.gold(round((24+fl*11+(isBoss?55:0))*mul))
+ }
  const dAdd=max(1,round((fl>=4?1:0)+(isBoss?2+floor(fl/5):Math.random()<.45?1:0)*(1+campBonus().abyssReward)));
- abyss.pot.gold+=Econ.gold(gAdd);
  abyss.pot.dust+=dAdd;
  if(isBoss){
   chronicle.abyssBossKills=(chronicle.abyssBossKills||0)+1;
@@ -11854,10 +12105,10 @@ function abyssChoiceHTML(){
  const boonHTML=abyss.boonOffers.length?'<div style="margin:.45cqw 0 .2cqw;color:#ffe29b;font-size:.94cqw"><b>✦ 偶数层深渊赐福</b>（点击选择 1 项带入下一层）：</div><div class="abyssBoonRow">'+abyss.boonOffers.map((b,idx)=>'<button type="button" class="abyssBoonBtn" data-do="abyssPick-'+idx+'" aria-pressed="'+(abyss.pickedBoon===idx)+'"><strong>'+b.name+'</strong><small>'+b.desc+'</small></button>').join('')+'</div>':'';
  const needPick=abyss.boonOffers.length>0&&abyss.pickedBoon<0;
  return '<div class="sub">无尽深渊　 / 　第 '+fl+' 层已肃清</div><h2>✦ 第 '+fl+' 层通关 ✦</h2>'+
-  '<div class="abyssBox"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:.35cqw"><b>当前贪婪倍率：×'+abyssRiskMul(abyss).toFixed(2)+'（连胜 '+abyss.cleared+' 层）</b><span style="color:#9ef2d0">生命 '+Math.ceil(p.hp)+' / '+stat('hp')+' · 血瓶 ×'+p.pots+'</span></div>'+
-  '<div class="abyssPotGrid"><div><b>'+Econ.format(pot.gold)+'</b><small>累计金币</small></div><div><b>'+pot.dust+'</b><small>淬火石</small></div><div><b>'+(pot.erodeCore+pot.nightCore)+'</b><small>高阶晶核</small></div><div><b>'+pot.items.length+'</b><small>装备/珍品</small></div></div>'+
+  '<div class="abyssBox"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:.35cqw"><b>'+(m6Active()?'已连胜 '+abyss.cleared+' 层':'当前贪婪倍率：×'+abyssRiskMul(abyss).toFixed(2)+'（连胜 '+abyss.cleared+' 层）')+'</b><span style="color:#9ef2d0">生命 '+Math.ceil(p.hp)+' / '+stat('hp')+' · 血瓶 ×'+p.pots+'</span></div>'+
+  '<div class="abyssPotGrid">'+(m6Active()?'<div><b>'+fl+'</b><small>通关层数</small></div>':'<div><b>'+Econ.format(pot.gold)+'</b><small>累计金币</small></div>')+'<div><b>'+pot.dust+'</b><small>淬火石</small></div><div><b>'+(pot.erodeCore+pot.nightCore)+'</b><small>高阶晶核</small></div><div><b>'+pot.items.length+'</b><small>装备/珍品</small></div></div>'+
   '<div class="note" style="margin:.25cqw 0;font-size:.86cqw">奖池战利品：'+itemsTxt+'</div>'+boonHTML+
-  '<div class="note" style="margin:.3cqw 0 0;color:'+(nextBoss?'#ff9e7d':'#d6c4e8')+'">下一层预告：<b>第 '+nextFl+' 层</b>'+(nextBoss?' — ⚠ 深渊首领镇守，必掉高阶装备与晶核！':' — 敌群强度继续攀升，贪婪倍率升至 ×'+(abyssRiskMul(abyss)+.15).toFixed(2))+'</div></div>'+
+  '<div class="note" style="margin:.3cqw 0 0;color:'+(nextBoss?'#ff9e7d':'#d6c4e8')+'">下一层预告：<b>第 '+nextFl+' 层</b>'+(nextBoss?' — ⚠ 深渊首领镇守，必掉高阶装备与晶核！':m6Active()?' — 敌群强度继续攀升':' — 敌群强度继续攀升，贪婪倍率升至 ×'+(abyssRiskMul(abyss)+.15).toFixed(2))+'</div></div>'+
   button('见好就收 · 带走 100% 奖池','abyssCashout',true)+
   button(needPick?'请先选择深渊赐福':'继续下潜 · 第 '+nextFl+' 层','abyssNext',false,needPick)
 }
@@ -11869,7 +12120,7 @@ function exitAbyss(cashout=false){
  home=true;phase='ready';enemies=[];chests=[];events=[];walls=[];sceneryProps=[];drops=[];stains=[];orbs=[];fx=[];
  p.hp=stat('hp');p.pots=max(p.pots,startPots());p.cd={};resetHero(W/2,241);p.face=1;camera.x=320-W/2;camera.y=0;
  el('radar').hidden=true;el('guide').hidden=true;el('pips').innerHTML='';updateZone();updateRadar();
- const pot=ab.pot,goldDue=cashout?pot.gold:Econ.gold(floor(pot.gold/Econ.gold(1)*.3));
+ const pot=ab.pot,goldDue=m6Active()?0:cashout?pot.gold:Econ.gold(floor(pot.gold/Econ.gold(1)*.3));
  const pending=[],keptItems=[];
  function deliver(item){
   const dest=giveCampItem(item);
@@ -11907,6 +12158,10 @@ const atEntrance=()=>!home&&range(p,{x:route.entry.x-53,y:route.entry.y})<83;
 function callResident(actor){
  if(modal||!actor)return;
  if(!home){if(actor.job==='back'&&range(actor,p)<83&&winDelay<=0)panel('retreat');return}
+ if(actor.job==='emberAltar'){
+  if(exHeartAltarAvailable())exHeartOpenExhibit();
+  return
+ }
  if(story.stage==='S0'&&(actor.job==='priest'||actor.job==='gate')){
   startDialogue('S1',actor.job==='gate'?()=>panel('gate'):null);sound('pack');return
  }
@@ -11992,16 +12247,19 @@ function updateZone(){
  }
  el('place').textContent=home?'余烬营地':abyss?('无尽深渊 · 第 '+abyss.floor+' 层'+(boss?' · '+boss.name:'')):boss?boss.name+' Lv.'+boss.level:expedition.zones[region][0];
  el('boss').hidden=!boss;el('wave').hidden=!!boss;
- el('waveNum').textContent=home?(worldTiers[worldTierChoice].short+' · '+campRankTitle()):abyss?('第 '+abyss.floor+' 层 · 剩余 '+enemies.filter(e=>e.alive).length+' · 倍率 ×'+abyssRiskMul().toFixed(2)+(abyss.mutator?' · '+abyss.mutator.name:'')):bossRush?'首领连战 · '+worldTiers[bossRush.wt].short+' · '+slain+' / 4 · '+duration(bossRush.elapsed):finished?worldTiers[worldTier].short+' · 远征完成 · 自由探索':worldTiers[worldTier].short+' · '+modes[mode].name+(activeCovenants.length?' · '+activeCovenants.length+'契':'')+' · 第 '+cycle+' 夜　首领 '+slain+' / 4';
+ el('waveNum').textContent=home?(worldTiers[worldTierChoice].short+' · '+campRankTitle()):abyss?('第 '+abyss.floor+' 层 · 剩余 '+enemies.filter(e=>e.alive).length+(m6Active()?'':' · 倍率 ×'+abyssRiskMul().toFixed(2))+(abyss.mutator?' · '+abyss.mutator.name:'')):bossRush?'首领连战 · '+worldTiers[bossRush.wt].short+' · '+slain+' / 4 · '+duration(bossRush.elapsed):finished?worldTiers[worldTier].short+' · 远征完成 · 自由探索':worldTiers[worldTier].short+' · '+modes[mode].name+(activeCovenants.length?' · '+activeCovenants.length+'契':'')+' · 第 '+cycle+' 夜　首领 '+slain+' / 4';
  if(exActive())el('waveNum').textContent='第 '+cycle+' 夜 · '+exMapStageName()+' · 王印 '+trip.ex.seals;
  [...el('pips').children].forEach((v,i)=>v.classList.toggle('lit',i<slain));
  if(boss){
   const bp=max(0,boss.hp/boss.max);
   el('bhp').style.width=pct(bp);
   const bg=el('bhpGhost');if(bg)bg.style.width=pct(max(bp,(boss.ghostHp||boss.hp)/boss.max));
-  const bt=el('bossHpText');if(bt)bt.textContent=Math.ceil(max(0,boss.hp))+' / '+boss.max;
+  const bw=el('bhpWard');if(bw)bw.style.width=pct(min(1,(boss.wardHp||0)/boss.max));
+  const bpFill=el('bossPostureFill');
+  if(bpFill)bpFill.style.width=pct(boss.postureMax>0?unit((boss.posture??boss.postureMax)/boss.postureMax):0);
+  const bt=el('bossHpText');if(bt)bt.textContent=Math.ceil(max(0,boss.hp))+(boss.wardHp>0?' (+'+Math.ceil(boss.wardHp)+')':'')+' / '+boss.max;
   const bm=el('bossMeta');
-  if(bm)bm.innerHTML=(boss.angry?'<span class="bossEnrageTag">🔥 狂怒觉醒</span> ':'')+'Lv.'+boss.level+(abyss?' · 无尽深渊第 '+abyss.floor+' 层':'');
+  if(bm)bm.innerHTML=(boss.postureBroken>0?'<span class="bossEnrageTag" style="color:#ffe282">✦ 破韧失衡</span> ':'')+(boss.angry?'<span class="bossEnrageTag">🔥 狂怒觉醒</span> ':'')+'Lv.'+boss.level+(abyss?' · 无尽深渊第 '+abyss.floor+' 层':'');
   el('boss').classList.toggle('enraged',!!boss.angry)
  }
  el('xpLine').style.width=pct(min(1,xp/experienceGoal));
@@ -12261,19 +12519,21 @@ function potion(){
  if(!home)runStats().potions++;
  if(oathRule('alchemist',3)){
   trip.flags.alchemy=oathRule('alchemist',3).life;
+  MonsterStatus.clearPlayerAilments(trip.flags,4);
   for(const e of enemiesUp())if(range(p,e)<combat.fluxRadius){if(Math.random()<.5)igniteEnemy(e,4);else poisonFromPlague(e,false)}
   effect('crest',p,.4,{r:combat.fluxRadius,col:gold,inner:0})
  }
  if(talent(18))gainShield(stat('hp')*nodeRate(18,'shield'),5);
+ if(services?.potionMod==='cleanse'){MonsterStatus.clearPlayerAilments(trip.flags,potionTime(4));label(p.x,p.y-64,'圣灰净血 · 驱散','#d4e8ff',10)}
  saveSoon();sound('potion');heal((H.heal+campBonus().potHeal+(free?perkRate('wayfarer','heal'):0))*(hasCovenant('dryFlask')?.5:1)*stat('hp'));
  if(services?.potionMod==='ward'){gainShield(stat('hp')*.14,potionTime(6));label(p.x,p.y-64,'余烬护盾','#ffe298',10)}
  else if(services?.potionMod==='haste'){p.st=min(stamina(),p.st+45);trip.flags.potHaste=potionTime(6);label(p.x,p.y-64,'疾风回耐','#7fffe0',10)}
  else if(services?.potionMod==='fury'){trip.flags.potFury=potionTime(8);label(p.x,p.y-64,'血棘狂涌','#ff8478',10)}
- else if(services?.potionMod==='cleanse'){delete trip.flags.slow;trip.flags.potCleanse=potionTime(4);label(p.x,p.y-64,'圣灰净血','#d4e8ff',10)}
  burst(p.x,p.y-13,'#81ffc2',16);effect('heal',p,.46,{})
 }
-function heal(amount,show=true){
+function heal(amount,show=true,skipStatusMul=false){
  amount*=1+perkRate('hp','heal');
+ if(!skipStatusMul)amount*=MonsterStatus.healMultiplier(trip.flags);
  const v=min(max(0,stat('hp')-p.hp),amount);p.hp+=v;
  const pool=oathRule('berserker',3);
  if(pool&&amount>v&&!home&&!trip.flags.bloodBurst){
@@ -12573,12 +12833,15 @@ function action(k,pointer,m){
  return D5Live.within(null,()=>d5_action(k,pointer,m))
 }
 function d5_action(k,pointer,m){
+ if((trip.flags.pMicroCC||0)>0||(trip.flags.pGuardCrush||0)>0)return false;
  if((k==='light'||k==='heavy')&&!weaponAttackReady(currentWeapon(),k,trip.flags))return false;
  if(k==='star'&&detonateMirror())return true;
  if(p.cd[k]>0&&!canRepeat(k))return false;
  if(k==='roll'){
-  const extra=!!trip.flags.extraRoll, paid=trip.flags.freeDodge?0:dodgeCost()*(extra?perk('ghost','cost'):1);
+  const extra=!!trip.flags.extraRoll, rootExtra=(trip.flags.pRoot||0)>0?8:0;
+  const paid=(trip.flags.freeDodge?0:dodgeCost()*(extra?perk('ghost','cost'):1))+rootExtra;
   if(paid&&!cost(paid))return true;
+  MonsterStatus.onPlayerRoll(playerStatusCtx());
   if(p.act?.charging||p.act?.revHold)consumeHeavyHold();
   delete trip.flags.extraRoll;delete trip.flags.freeDodge;
   if(talent(33))trip.flags.raid=nodeRule(33).time;
@@ -12822,27 +13085,34 @@ const ahead=(o,a,d)=>({x:o.x+cos(a)*d,y:o.y+sin(a)*d*depth});
 let controlSerial=0;
 const isPoiseElite=e=>e&&e.alive&&e.elite&&e.type!=='mimic'&&!e.summon&&!Object.hasOwn(constructs,e.type);
 function applyControl(e,kind,duration,act=null,fromParry=false){
- if(!e||!e.alive||e.boss)return false;
+ if(!e||!e.alive)return false;
+ if(e.boss){
+  MonsterDefense.damagePosture(e,fromParry?45:28,poiseFactor(e),monsterDefenseCbs());
+  return false
+ }
  if(fromParry||!(e.unstoppable>0)){
+  const cbCtx={label,sound,effect,defCbs:monsterDefenseCbs()};
+  if(e.type==='lampHealer'&&e.cast?.allyId!=null)MonsterSkills.triggerCounterBounty('lampInterrupt',e,enemies[e.cast.allyId],cbCtx);
+  if(e.type==='stitch'&&e.thread!=null)MonsterSkills.triggerCounterBounty('stitchBreak',e,enemies[e.thread],cbCtx);
   cancelMonsterSupport(e);
   clearEnemyGuard(e);
   if(e.cast?.crystal){e.cast=null;e.wait=e.cd}
  }
  if(isPoiseElite(e)){
   if(fromParry){
-   e.unstoppable=0;e.poise=0;e.counterReady=false;e.cast=null;e.stun=max(e.stun||0,duration);return true
+   MonsterDefense.resetEliteCCResist(e);e.cast=null;e.stun=max(e.stun||0,duration);return true
   }
   if((e.unstoppable||0)>0){
-   if((e.poiseMsg||0)<=0){e.poiseMsg=.8;label(e.x,e.y-e.h-18,'✦ 抗控霸体','#ffd27d',9)}
+   MonsterDefense.damagePosture(e,28,poiseFactor(e),monsterDefenseCbs());
+   if((e.poiseMsg||0)<=0){e.poiseMsg=.8;label(e.x,e.y-e.h-18,'✦ 抗控霸体 · 削韧','#ffd27d',9)}
    return false
   }
-  const tag=act?act._cid||(act._cid=++controlSerial):0;
-  if(!tag||e.lastCtrlId!==tag){e.lastCtrlId=tag;e.poise=(e.poise||0)+poiseFactor(e);e.poiseDecay=6}
+  const resist=MonsterDefense.recordEliteCCResist(e,act,()=>++controlSerial);
   if(kind==='freeze')e.freeze=max(e.freeze||0,duration);
   else{e.cast=null;e.stun=max(e.stun||0,duration)}
-  if(e.poise>=2){
+  if(resist>=2){
    vanguardWave(e);
-   e.unstoppable=3.8;e.poise=0;e.stun=min(e.stun||0,.2);e.freeze=min(e.freeze||0,.2);
+   e.unstoppable=3.8;e.ccResist=0;e.poise=0;e.stun=min(e.stun||0,.2);e.freeze=min(e.freeze||0,.2);
    label(e.x,e.y-e.h-18,'✦ 韧性爆发 · 抗控','#ffcb66',10);
    effect('crest',e,.45,{r:42,col:'#ffcb66',inner:0});
    e.counterReady=true
@@ -12853,11 +13123,27 @@ function applyControl(e,kind,duration,act=null,fromParry=false){
  else{e.cast=null;e.stun=max(e.stun||0,duration)}
  return true
 }
-function settleActionLeech(eff,act,dmgType,scale=1){
+window.gmBossLeechLog=[];
+function hasBloodLeechBuild(){
+ return (trip.flags.bloodDomain||0)>0||(trip.flags.bloodPact||0)>0||currentOath()?.code==='berserker'||wearing('uBloodCleaver')
+}
+function triggerBossP2Now(e){
+ return MonsterSkills.triggerBossPhase2(e,{
+  p,conjure,effect,showBossBanner,sound,zoomPunch,flashScreen,jolt,burst,burstSparks,syncMusicState,
+  hasCovenant,move,dir,range,ahead,shorePoint,walls
+ })
+}
+function settleActionLeech(eff,act,dmgType,scale=1,targetIsBoss=false){
  const pact=trip.flags.bloodPact>0&&['weapon','extra'].includes(dmgType);
  const leech=(stat('leech')*leechScale(dmgType)+(pact?(trip.flags.frenzy?GR.bloodFrenzy.leech:GR.bloodCleave.leech):0))*scale;
  if(!leech||eff<=0)return;
- if(dmgType!=='arcane'||!act){heal(eff*leech,false);return}
+ const pay=raw=>{
+  const granted=MonsterStatus.clampBossLeech(trip.flags,raw,targetIsBoss,stat('hp'),hasBloodLeechBuild(),entry=>{
+   window.gmBossLeechLog.push(entry);if(window.gmBossLeechLog.length>20)window.gmBossLeechLog.shift()
+  });
+  if(granted>0)heal(granted,false,true)
+ };
+ if(dmgType!=='arcane'||!act){pay(eff*leech);return}
  if(!act.leechLedger)act.leechLedger={main:0,rest:0,paid:0};
  const L=act.leechLedger;
  if(eff>L.main){L.rest+=L.main;L.main=eff}
@@ -12865,7 +13151,7 @@ function settleActionLeech(eff,act,dmgType,scale=1){
  const pool=L.main+(L.rest>0?(L.main*.55)*(L.rest/(L.rest+max(35,L.main*1.2))):0);
  const owed=pool*leech,delta=max(0,owed-L.paid);
  L.paid+=delta;
- if(delta>0)heal(delta,false)
+ if(delta>0)pay(delta)
 }
 function pulse(o,r,mul,col,skill=true,shield=false,source=EXTRA_HIT){
  effect('crest',o,.44,{r,col,inner:0});burst(o.x,o.y-7,col,10);
@@ -13787,6 +14073,7 @@ function d5_playAction(act,dt){
 // A deliberate follow-up can use the recovery frames, while holding light
 // keeps the full three-stroke rhythm. A dodge still cancels a wind-up.
 function canStart(next){
+ if((trip.flags.pMicroCC||0)>0||(trip.flags.pGuardCrush||0)>0)return false;
  const current=p.act;
  if(!current)return true;
  if(current.airborne||current.iaiDash)return false;
@@ -13816,21 +14103,23 @@ function heroStep(dt){
   if(trip.flags.aegisCd<=0){trip.flags.aegisCd=8;gainShield(stat('hp')*.1,6)}
  }
  for(let k in p.cd)p.cd[k]=max(0,p.cd[k]-dt);
- let m=walkVector(),moving=m.len>.05;
- if(buffer){
+ const lockedCC=(trip.flags.pMicroCC||0)>0||(trip.flags.pGuardCrush||0)>0;
+ const rooted=(trip.flags.pRoot||0)>0;
+ let m=lockedCC?{x:0,y:0,len:0,angle:0}:walkVector(),moving=!lockedCC&&m.len>.05;
+ if(buffer&&!lockedCC){
   if(canStart(buffer.k)&&action(buffer.k,buffer.pointer,m))buffer=null;
   else if((buffer.time-=dt)<=0)buffer=null
  }
- let guard=held.has('guard')||keys.has('KeyC')||keys.has('KeyL')||gpState.hold.guard;
+ let guard=!lockedCC&&(held.has('guard')||keys.has('KeyC')||keys.has('KeyL')||gpState.hold.guard);
  if(p.act?.k==='star'&&p.act.age>=.36&&(guard||held.has('light')||keys.has('KeyJ')||gpState.hold.light||heavyHeld()))p.act=null;
- if(!p.act&&!buffer&&!guard){
+ if(!lockedCC&&!p.act&&!buffer&&!guard){
   if(held.has('light')||keys.has('KeyJ')||gpState.hold.light)action('light',held.has('mouse'),m);
   else if(heavyHeld())action('heavy',held.has('right'),m)
  }
  if(guard&&p.act?.k==='light'&&p.act.hit&&p.act.age>p.act.total*.58)p.act=null;
- p.guard=!p.act&&guard&&!p.exhaust&&p.st>0;
+ p.guard=!lockedCC&&!p.act&&guard&&!p.exhaust&&p.st>0;
  p.parryTime=max(0,p.parryTime-dt);
- let sprint=keys.has('ShiftLeft')||keys.has('ShiftRight')||held.has('run')||gpState.hold.run||m.len>1.58;
+ let sprint=!rooted&&!lockedCC&&(keys.has('ShiftLeft')||keys.has('ShiftRight')||held.has('run')||gpState.hold.run||m.len>1.58);
  p.running=moving&&sprint&&!p.act&&!p.guard&&!p.exhaust&&p.st>0;
  if(p.running){
   const spent=dt*H.sprintCost*staminaFactor()*(1-perkRate('march','cost'));
@@ -13839,18 +14128,19 @@ function heroStep(dt){
  }
  if(p.st<.1)p.exhaust=true;
  if(p.st>24)p.exhaust=false;
- if(p.wait<=0&&!p.running)p.st=min(stamina(),p.st+staminaRegen()*dt*(p.guard?guardRegenRatio:1));
+ if(p.wait<=0&&!p.running)p.st=min(stamina(),p.st+staminaRegen()*MonsterStatus.frostStaminaMul(trip.flags)*dt*(p.guard?guardRegenRatio:1));
  p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=Math.exp(-13*dt);p.vy*=Math.exp(-13*dt);confine(p);
  let act=p.act;
- if(act){
+ if(act&&!lockedCC){
   playAction(act,dt)
 
  D5Live.charge(act); }
  let moved=0;
- if(moving&&!act?.airborne&&!act?.iaiDash&&(!act||!['dash','roll'].includes(act.k))){
+ if(moving&&!rooted&&!act?.airborne&&!act?.iaiDash&&(!act||!['dash','roll'].includes(act.k))){
   let s=p.running?H.sprint:p.guard?.48:attackWalkFactor(act);
   let old={x:p.x,y:p.y};
    if(!(trip.flags.alchemy>0)&&(trip.flags.slow>0||fx.some(o=>o.k==='mud'&&range(p,o)<o.r)))s*=.56;
+  s*=MonsterStatus.frostSpeedMul(trip.flags);
   move(p,m.angle,H.speed*stat('move')*dt*s*terrainRate(p));moved=range(old,p);
   let prev=floor(p.walk/PI);
   p.walk+=TAU*moved/mixNum(knightB.walkCycle,knightB.runCycle,p.stride);
@@ -13893,7 +14183,7 @@ const STAR_HIT=Object.freeze({...ARCANE_PULSE,passive:true});
 const skillTags={dash:'skillQ',wheel:'skillE',star:'skillR'};
 const damagePalette={weapon:'#fffae5',arcane:'#c796ff',dot:'#ff944d',extra:'#8ef6ff'};
 const leechScale=type=>type==='dot'?(hasRuneword('scarlet')?.5:0):type==='extra'?.5:1;
-const enemyResistance=e=>e.boss?.20:e.affix==='fortified'?.18:e.elite||e.type==='knight'?.15:0;
+const enemyResistance=(e,dmgType)=>MonsterDefense.computeBaseResistance(e,worldTiers[worldTier]||worldTiers[0],dmgType);
 function damageStyle(type,crit,status){
  const dot=type==='dot',col=dot?({bleed:'#ff5f6d',poison:'#62f09c'}[status]||damagePalette.dot):
   type==='weapon'&&crit?'#ffce5c':damagePalette[type];
@@ -13912,6 +14202,7 @@ function gmTrainingEntry(){
   '<small>沿用装备与祝福 · 暂停无敌和秒杀</small></section>'
 }
 function startGMTraining(auto){
+ if(m6ForgeResume())return false;
  if(!gmMode||gmTraining)return;
  if(bossRush||abyss||winDelay>0||!['play','ready'].includes(phase))throw Error('请在营地或普通远征中进入训练');
  saveGame({forceDisk:true});
@@ -14204,7 +14495,8 @@ function resolveHit(e,mul,type,act,opts={}){
   e.breakDefVal=max(e.breakDefTime>0?e.breakDefVal||0:0,b);
   e.breakDefTime=hasMythicMod('deepBreak')?6:nodeRule(2).time
  }
- const baseR=test?.baseR??e.baseR??enemyResistance(e),broken=test?.broken??((e.breakDefTime>0?e.breakDefVal||0:0)+(e.counterBreak||0)+(e.fireBreak||0)+(e.glyphBreak||0)+(e.iceBreak||0)+(e.eclipseBreak||0)+(opts.breakBonus||0));
+ const autoBaseR=enemyResistance(e,type);
+ const baseR=test?.baseR??(e.baseR!==undefined&&e.baseR!==e._autoBaseR?e.baseR:autoBaseR),broken=test?.broken??((e.breakDefTime>0?e.breakDefVal||0:0)+(e.counterBreak||0)+(e.fireBreak||0)+(e.glyphBreak||0)+(e.iceBreak||0)+(e.eclipseBreak||0)+(opts.breakBonus||0));
  const r1=max(oathRule('vanguard',2)?.floor??-.10,baseR-broken-(broken>0&&!test?(oathRule('vanguard')?.shred||0):0));
  // Shield-only contacts may use the shot's stats, but never spend on-hit bonuses.
  const f=opts.training?dummy:opts.shieldOnly?{...trip.flags}:trip.flags;
@@ -14215,7 +14507,7 @@ function resolveHit(e,mul,type,act,opts={}){
  const simulate=test?.status;
  const inFire=opts.training?dummy.lava>0:fx.some(q=>q.k==='lavaRing'&&q.enchant&&q.skRank>=2&&range(q,e)<=q.r+e.r);
  const plague=oathRule('blight');
- const target=(1+(talent(36)&&ailmentCount(e)>=2?nodeRule(36).amp:0)+(e.critVuln>0?perkRate('critDmg','vuln'):0)+(plague?min(plague.cap,plague.amp*ailmentCount(e)):0)+(inFire?GR.wheel.vuln:0)+(f.bloodPact>0&&e.hp<e.max*GR.bloodCleave.low?GR.bloodCleave.amp:0)+(e.frostZone>0&&['weapon','extra'].includes(type)?GR.star.amp:0)+minionTargetAmp(e)+(e.boss||e.elite?affix('bossDmg'):0)+(e.vuln>0||simulate==='vuln'?.12:0)+(e.shred>0||simulate==='shred'?.20:0)+(e.shock>0||simulate==='shock'?.15:0)+(e.frostBite>0||simulate==='frostBite'?.10:0))*(1-rFinal);
+ const target=(1+(talent(36)&&ailmentCount(e)>=2?nodeRule(36).amp:0)+(e.critVuln>0?perkRate('critDmg','vuln'):0)+(plague?min(plague.cap,plague.amp*ailmentCount(e)):0)+(inFire?GR.wheel.vuln:0)+(f.bloodPact>0&&e.hp<e.max*GR.bloodCleave.low?GR.bloodCleave.amp:0)+(e.frostZone>0&&['weapon','extra'].includes(type)?GR.star.amp:0)+minionTargetAmp(e)+(e.boss||e.elite?affix('bossDmg'):0)+(e.vuln>0||simulate==='vuln'?.12:0)+(e.shred>0||simulate==='shred'?.20:0)+(e.shock>0||simulate==='shock'?.15:0)+(e.frostBite>0||simulate==='frostBite'?.10:0)+MonsterDefense.extraTargetVulnerability(e))*(1-rFinal)*MonsterDefense.archetypeDamageMultiplier(e,type,crit,direct);
  const base=(type==='extra'?sheet.basePower:(opts.baseOverride??sheet.basePower))*mul;
  let gen=sheet.genAmp+(act?.bloodHeavy?GR.bloodCleave.heavy:0)+(act?.crowAmp||0)+(opts.genBonus||0);
  if(solo)gen+=perkRate('solo');
@@ -14374,6 +14666,8 @@ function wearEnemyGuard(e,n,at){
  burstSparks(at.x,at.y-14,g.a,col,6);sound('guard',at.x);
  if(g.hp>0)return;
  clearEnemyGuard(e);e.stun=max(e.stun,GUARD_RULES[e.type].stagger);e.wait=e.cd;
+ if(e.type==='warden'&&e.postureMax>0)MonsterDefense.damagePosture(e,e.postureMax*.40,1,monsterDefenseCbs());
+ if(e.type==='knight'){e.counterVuln=3.5;e.counterVulnVal=.20}
  label(e.x,e.y-e.h-12,'破盾 · 失衡','#ffcf74',11);sound('shieldBreak',e.x);
  effect('crest',e,.28,{r:e.r*2,col,inner:0})
 }
@@ -14416,11 +14710,21 @@ function damage(e,mul,a,push,skill=false,dotHit=false,motion='parry',move=null,a
  skill=dmgType==='arcane';dotHit=!active||opts.silent;
  if(!opts.actionTag&&dmgType==='weapon')opts={...opts,actionTag:motion==='heavy'?'heavy':'light'};
  if(e.type==='lens'&&motion==='heavy')mul=max(mul,e.hp/stat('power'));
- if(e.type==='magmaWyrm'&&e.cast?.k==='magmaWyrm'&&!e.cast.stage&&!dotHit)return;
+ if(MonsterSkills.checkMagmaWyrmImmune(e,dotHit,t=>{sound('guard',t.x,.82);burst(t.x,t.y-20,'#ffaa66',6);label(t.x,t.y-t.h-14,'潜地免疫','#ffb37a',10)}))return;
+ if(e.boss&&!e.trainingPost&&(e.phaseLock||0)>0){
+  if(!((e.immuneMsg||0)>0)){e.immuneMsg=.35;label(e.x,e.y-e.h-16,'转阶段霸体','#ff9c7a',10)}
+  return
+ }
  alertEncounter(e,active||opts.summon);
  if(e.type==='mimic'&&!dotHit){
   e.flee=tuning.mimicRun;e.freeze=0;
-  drop(e,'coin',rndInt(3,8));sound('treasure',e.x,1.36);burst(e.x,e.y-19,gold,7)
+  if(!m6Active()){drop(e,'coin',rndInt(3,8));sound('treasure',e.x,1.36);burst(e.x,e.y-19,gold,7)}
+  else if(exActive()){
+   const mCfg=exCfg('map').mimicSpawn||{hitGoldMin:200,hitGoldMax:500};
+   if(Math.random()<.55){drop(e,'gear',loot(pick(['bottle','dust']),0,1))}
+   else{const gAmt=rndInt(mCfg.hitGoldMin||200,mCfg.hitGoldMax||500);p.gold+=gAmt;label(e.x,e.y-e.h-12,'+'+gAmt+' 金',gold,10)}
+   sound('treasure',e.x,1.36);burst(e.x,e.y-19,gold,7)
+  }
  }
  if(!dotHit&&act&&!act.chainCounted&&bonus.power){
   act.chainCounted=true;
@@ -14449,7 +14753,15 @@ function damage(e,mul,a,push,skill=false,dotHit=false,motion='parry',move=null,a
   }
  }
 
- if(active)n=guardHit(e,n,a,motion,act,opts);
+ if(active){
+  const isFront=cos((act?.kind||opts.summon?a+PI:dir(e,p))-(e.cast?.a??(e.face===-1?PI:0)))>=.4;
+  n=MonsterDefense.onEnemyDirectHit(e,n,opts.actionTag,skill,{
+   p,label,sound,effect,burst,statusCtx:playerStatusCtx(),defCbs:monsterDefenseCbs(),poiseMul:poiseFactor(e),
+   safeFoot,combatSight,walls,plots:route?.exMap?.plots,exPlotInside:typeof exPlotInside==='function'?exPlotInside:null,
+   dir,ahead,range,isFrontHit:isFront
+  });
+  n=guardHit(e,n,a,motion,act,opts);
+ }
  if(statueProtects(e)){
   if(n>0)n=max(1,round(n*SUPPORT.statue.damage));
   push*=SUPPORT.statue.push
@@ -14457,6 +14769,19 @@ function damage(e,mul,a,push,skill=false,dotHit=false,motion='parry',move=null,a
  if(!dotHit&&aidFighter(e)&&!e.elite&&e.type!=='stitch'){
   const g=SUPPORT.stitch,doll=enemies.find(o=>o.alive&&o.type==='stitch'&&o.thread===e.id&&range(o,e)<=g.breakAt);
   if(doll){const shared=floor(n*g.share);n-=shared;doll.hp-=shared;doll.flash=.12;if(doll.hp<=0)defeat(doll,!secondary)}
+ }
+ if(e.wardHp>0&&n>0&&!(gmMode&&gmFlags.oneHit)){
+  const wardRes=MonsterDefense.applyWardShield(e,n,dmgType,opts.actionTag,monsterDefenseCbs());
+  if(wardRes.absorbed>0){
+   label(e.x,e.y-e.h-10,'盾 −'+wardRes.absorbed,'#63e6ff',9);
+   if(e.type==='oathStatue'&&wardRes.broken&&e.squadId!=null){
+    for(const ally of enemiesUp())if(ally!==e&&sameSquad(e,ally)&&range(e,ally)<=SUPPORT.statue.radius){
+     applyControl(ally,'stun',1.2,null,false);ally.counterVuln=3.5;ally.counterVulnVal=.20;
+     label(ally.x,ally.y-ally.h-14,'律令反噬','#63e6ff',10)
+    }
+   }
+  }
+  n=wardRes.hpDmg
  }
  if(gmMode&&gmFlags.oneHit&&!dotHit)n=max(n,Math.ceil(e.hp));
  if(e.moonMark>0&&(skill||opts.summon))e.moonMarkHits=min(nodeRule(29).cap,(e.moonMarkHits||0)+1);
@@ -14479,7 +14804,7 @@ function damage(e,mul,a,push,skill=false,dotHit=false,motion='parry',move=null,a
   }
  }
  const hpBeforeLeech=trace&&p.hp;
- settleActionLeech(e.trainingPost?n:min(e.hp,n),act,dmgType,opts.proc);
+ settleActionLeech(e.trainingPost?n:min(e.hp,n),act,dmgType,opts.proc,!!e.boss);
  if(trace)gmRecordHit(trace,n,p.hp-hpBeforeLeech);
  if(!home&&!e.propUnit){
   const rs=runStats();rs.dmgDealt+=n;
@@ -14487,7 +14812,15 @@ function damage(e,mul,a,push,skill=false,dotHit=false,motion='parry',move=null,a
   if(n>rs.maxHit){rs.maxHit=n;rs.maxHitCrit=!!crit}
  }
  if(e.trainingPost)gmTraining.started??=elapsed;
- else e.hp-=n;
+ else{
+  if(e.boss&&(e.phase||1)===1){
+   const th=hasCovenant('bossFury')?.75:(e.abyssFuryPhase||.55);
+   const floorHp=Math.ceil(e.max*th);
+   if(e.hp-n<=floorHp){
+    n=max(0,e.hp-floorHp);e.hp=floorHp;triggerBossP2Now(e)
+   }else e.hp-=n
+  }else e.hp-=n
+ }
  e.flash=.105;
  if(n>0){
   const owner=D5Live.source();
@@ -14500,9 +14833,12 @@ function damage(e,mul,a,push,skill=false,dotHit=false,motion='parry',move=null,a
  label(e.x,e.y-e.h-3,style.prefix+n,style.col,style.size);
  burst(e.x,e.y-e.h*.47,dotHit?'#ff6f26':'#fc6654',dotHit?3:8);
  const prevCombo=comboStreak;
- if(!dotHit&&!home&&!e.propUnit)registerComboHit(crit);
+ if(!dotHit&&!home&&!e.propUnit){
+  registerComboHit(crit);
+  if(exActive()&&typeof exAlertCombatNoise==='function')exAlertCombatNoise(e)
+ }
  if(!dotHit){
-  let k=enemyGuardState(e)?0:push*(e.boss?.12:e.type==='knight'?.52:1);
+  let k=enemyGuardState(e)?0:push*(e.boss?.12:e.type==='knight'?.52:MonsterDefense.hasAffix(e,'fortified')&&e.wardHp>0?.15:1);
   e.vx=cos(a)*k;e.vy=sin(a)*k*depth;
   let spec=motionData[motion]||motionData.parry,force=(move?.kick||spec.kick)*(crit?1.16:1);
   const comboLift=1+min(10,prevCombo)*.018;
@@ -14516,7 +14852,15 @@ function damage(e,mul,a,push,skill=false,dotHit=false,motion='parry',move=null,a
   jolt(force,['heavy','star','wheel'].includes(motion)?PI/2:a);
   e.recoil={a,power:force,age:0};e.ghostHp=max(e.hp+n,e.ghostHp||0);
   effect('contact',{x:e.x,y:e.y-e.h*.47},.19+force*.018,{a,force,crit,col:move?.color||spec.color,motion,style:move?.key});
-  if(!e.boss&&!e.elite&&e.type!=='knight'&&!e.cast)e.stun=max(.12,e.stun)
+  let pDmg=MonsterDefense.weaponPostureDamage(opts.actionTag,act?.weapon||currentWeapon(),act);
+  if(e.type==='colossus'&&e.overheat>0&&cos(dir(e,p)-(e.face===-1?PI:0))<-.15)pDmg*=2;
+  if(e.type==='bellKeeper'&&(e.bellCoreExposed||0)>0){
+   pDmg*=2;
+   const cleared=fx.filter(f=>f.k==='echoLine').length;
+   if(cleared){fx=fx.filter(f=>f.k!=='echoLine');label(e.x,e.y-e.h-20,'✦ 震散回声线','#ffe282',10)}
+  }
+  if(pDmg>0)MonsterDefense.damagePosture(e,pDmg,poiseFactor(e),monsterDefenseCbs());
+  MonsterDefense.applyNormalFlinch(e,opts.actionTag,skill)
  }
  if(hasMythicMod('bloodShield')){
   trip.flags.bsDmg=(trip.flags.bsDmg||0)+n;
@@ -14564,6 +14908,7 @@ function damage(e,mul,a,push,skill=false,dotHit=false,motion='parry',move=null,a
 }
 function defeat(e,allowShards=true,allowMinionBurst=allowShards){
  if(!e.alive||e.trainingPost)return;
+ MonsterDefense.onAffixDefeat(e,{effect,label});
  supportOnDefeat(e);
  clearEnemyGuard(e);
  if(e.summon){e.alive=false;burst(e.x,e.y-18,'#c3ccff',12);return}
@@ -14580,9 +14925,12 @@ function defeat(e,allowShards=true,allowMinionBurst=allowShards){
  if(e.freeze>0&&wearing('snowCoat'))restoreSt(guardCost());
  if(hasRuneProc('killHeal'))heal(stat('hp')*(runeProcCount('killHeal')>=2?.07:.04));
  if(abyss&&abyss.mutator?.id==='vampiric')heal(stat('hp')*.08);
- if(!abyss&&(hasRuneProc('killGold')||hasMythicMod('greedBlade')))drop(e,'coin',max(2,round((e.boss?18:e.elite?8:3)*(runeProcCount('killGold')>=2?1.7:1)*(hasMythicMod('greedBlade')?1.2:1))));
+ if(!m6Active()&&!abyss&&(hasRuneProc('killGold')||hasMythicMod('greedBlade')))drop(e,'coin',max(2,round((e.boss?18:e.elite?8:3)*(runeProcCount('killGold')>=2?1.7:1)*(hasMythicMod('greedBlade')?1.2:1))));
  if(setCount('raider')>=4&&e.killedByCrit){
-  if(!abyss)drop(e,'coin',e.boss?15:e.elite?8:4);
+  if(!abyss){
+   if(m6Active())restoreSt(m6Config().raiderSt);
+   else drop(e,'coin',e.boss?15:e.elite?8:4)
+  }
   if(!bossRush&&!abyss&&Math.random()<.22)drop(e,'gear',loot(localPick(materials,e.zone??zoneAt(e.home.x,e.home.y)),tierForEnemy(e),1))
  }
  e.alive=false;kills++;bestiary[e.type]=(bestiary[e.type]||0)+1;
@@ -14607,6 +14955,17 @@ function defeat(e,allowShards=true,allowMinionBurst=allowShards){
  const stainLim=gfxSettings.quality==='low'?20:gfxSettings.quality==='medium'?45:90;
  if(stains.length>stainLim)stains.shift();
  spoils(e);
+ if(exActive()&&!e.boss&&!e.summon&&!e.propUnit&&e.type!=='mimic'){
+  if(typeof exCheckDistrictClear==='function')exCheckDistrictClear(e.zone);
+  const supplyBonus=exCfg('map').clearReward?.supplyBonus||0;
+  if(supplyBonus>0&&e.squadId!=null&&!enemies.some(o=>o.alive&&o!==e&&sameSquad(o,e))&&Math.random()<supplyBonus){
+   drop(e,'gear',loot(pick(['bottle','dust']),0,1))
+  }
+ }
+ if(abyss&&abyss.mutator?.id==='blightMoon'&&!e.summon){
+  restoreSt(15);
+  if((trip.flags.pBlightStacks||0)>0){trip.flags.pBlightStacks=max(0,trip.flags.pBlightStacks-1);if(!trip.flags.pBlightStacks)trip.flags.pBlight=0}
+ }
  if(bonus.leech)effect('essence',e,B.orbTime,{});
  if(allowShards&&(e.frosted||e.shardTime>0)&&bonus.shards)shardBurst(e);
  if(e.boss){
@@ -14619,11 +14978,12 @@ function defeat(e,allowShards=true,allowMinionBurst=allowShards){
   syncMusicState()
  }
 }
-function hurt(n,a,source,projectile=false,attackKind=source?.cast?.k){
- return D5Live.within(null,()=>d5_hurt(n,a,source,projectile,attackKind))
+function hurt(n,a,source,projectile=false,attackKind=source?.cast?.k,signal=null,hitOpts=null){
+ return D5Live.within(null,()=>d5_hurt(n,a,source,projectile,attackKind,signal,hitOpts))
 }
-function d5_hurt(n,a,source,projectile,attackKind){
+function d5_hurt(n,a,source,projectile,attackKind,signal=null,hitOpts=null){
  if(p.hp<=0||phase!=='play'||winDelay>0)return;
+ const hf=MonsterSkills.hitFlagsFor(source,attackKind,signal,hitOpts);
  const before=gmMode&&!gmCombat.frozen&&{raw:n,hp:p.hp,shield:trip.flags.shield||0,source:source?.name||source?.type||'环境',armor:stat('armor')};
  if(gmMode&&gmFlags.god){if(before)gmRecordHurt(before,'GM 无敌');return}
  const flags=trip.flags;
@@ -14662,7 +15022,7 @@ function d5_hurt(n,a,source,projectile,attackKind){
 
   }
  };
- if(p.guard&&p.parryTime>0&&!rangedWeapon()){
+ if(!hf.unparryable&&p.guard&&p.parryTime>0&&!rangedWeapon()){
   D5Live.defend('parry',a);
  perfectDefense(false,source);p.inv=.55;
  if(d3Active())b35Reaction(true,true);
@@ -14679,15 +15039,41 @@ function d5_hurt(n,a,source,projectile,attackKind){
   sound('parry');window.sdcPlatform?.haptic?.('heavy');gpRumble('heavy');
   effect('parry',p,.38,{r:75});effect('shockwave',p,.44,{r:128,col:'#ffe48f',w:3.5});
   jolt(4.8);hitstop=.095;zoomPunch(.075);flashScreen('#fff3cc',.24);
-  const parryAct={};
+  const parryAct={},parryPosture=hf.guardCrush?55:45;
   for(let e of enemiesUp())if(range(p,e)<82||e===source){
-   damage(e,1.85,dir(p,e),178,false,false,"parry",null,parryAct,parryHitOptions());if(!e.boss)applyControl(e,'stun',1,parryAct,true)
+   damage(e,1.85,dir(p,e),178,false,false,"parry",null,parryAct,parryHitOptions());
+   MonsterDefense.damagePosture(e,parryPosture,poiseFactor(e),monsterDefenseCbs());
+   if(!e.boss)applyControl(e,'stun',1,parryAct,true)
+  }
+  if(source?.boss&&source.alive){
+   if(source.type==='alpha'){
+    let dispelled=0;
+    for(const sh of enemies)if(sh.alive&&sh.type==='wolfShadow'&&sh.master===source.id){sh.alive=false;sh.life=0;dispelled++}
+    MonsterDefense.damagePosture(source,(source.postureMax||180)*.40,1,monsterDefenseCbs());
+    if(dispelled)label(source.x,source.y-source.h-18,'✦ 识破真身 · 散影','#69ffcf',11)
+   }else if(source.type==='lord'){
+    source.bellCount=max(0,(source.bellCount||0)-1);
+    MonsterDefense.damagePosture(source,(source.postureMax||180)*.35,1,monsterDefenseCbs());
+    label(source.x,source.y-source.h-18,'✦ 敲退丧钟','#ffdf8f',11)
+   }
   }
   if(before)gmRecordHurt(before,'完美招架');
   return
  }
- let drain=flags.freeBlock||flags.wall?0:guardCost(),block=p.guard&&p.st>=drain;
- if(p.guard){p.st=max(0,p.st-drain);p.wait=.7;if(!p.st)p.exhaust=true}
+ let baseDrain=flags.freeBlock||flags.wall?0:guardCost();
+ let drain=hf.guardCrush?round(baseDrain*2.5):baseDrain;
+ let guardCrushed=false;
+ let block=!hf.unparryable&&p.guard&&p.st>=drain;
+ if(p.guard&&!hf.unparryable){
+  if(hf.guardCrush&&p.st<drain){
+   p.st=0;p.exhaust=true;block=false;guardCrushed=true;flags.pGuardCrush=.85;
+   sound('shieldBreak',p.x);effect('shockwave',p,.38,{r:56,col:'#ff4d5a',w:3});
+   label(p.x,p.y-64,'✦ 崩防失衡','#ff4d5a',12)
+  }else{
+   p.st=max(0,p.st-drain);p.wait=.7;if(!p.st){p.exhaust=true;if(hf.guardCrush){guardCrushed=true;flags.pGuardCrush=.85;sound('shieldBreak',p.x);label(p.x,p.y-64,'✦ 崩防失衡','#ff4d5a',12)}}
+  }
+ }
+ flags._lastGuardCrushed=guardCrushed;
  const second=block&&flags.wall&&bonus.wall;
  if(block){
   guardStance(flags,false);
@@ -14732,7 +15118,16 @@ function d5_hurt(n,a,source,projectile,attackKind){
   for(const e of enemiesUp())if(range(e,p)<combat.shieldWave+e.r)e.poison=max(e.poison||0,dotDuration(3))
  }
  if(d>0&&enemies.some(e=>e.alive&&e.boss&&e.aggro))bossHitTaken=true;
- if(!braced&&!p.act?.airborne&&!superArmor){p.vx=cos(a)*(block?38:116);p.vy=sin(a)*(block?38:116)*depth}
+ if(!braced&&!p.act?.airborne&&!superArmor){const kb=guardCrushed?168:block?38:116;p.vx=cos(a)*kb;p.vy=sin(a)*kb*depth}
+ if(p.hp>0&&(!block||guardCrushed)){
+  if(source?.boss){
+   const tStacks=hitOpts?.traumaStacks??(hf.signal==='crimson'?2:1);
+   MonsterStatus.applyPlayerStatus(playerStatusCtx(),'trauma',tStacks)
+  }
+  if(abyss&&abyss.mutator?.id==='blightMoon')MonsterStatus.applyPlayerStatus(playerStatusCtx(),'blight',1);
+  if(hf.ailment)MonsterStatus.applyPlayerStatus(playerStatusCtx(),hf.ailment,hitOpts?.ailmentStacks||1);
+  if(hf.control==='root')MonsterStatus.applyRoot(playerStatusCtx(),hitOpts?.rootDur||1.6);
+ }
  if(d||block)label(p.x,p.y-47,(block?'格挡 ':'')+'−'+d,block?cream:'#ff7065',12);
  sound(block?'guard':'wound');window.sdcPlatform?.haptic?.(block?'light':'heavy');gpRumble(block?'light':'heavy');
  burst(p.x,p.y-20,block?gold:'#ff1c38',13);jolt(block?1.6:3.4);hitstop=.05;
@@ -14752,7 +15147,7 @@ const encounterRules={
  alertRadius:192,far:138,raid:2.5,rearm:4.8,returnRange:374,leash:370,bossLeash:420,
  replyReach:{eye:332,archer:294},bossRange:326,bossRearm:5.6,
  trailTime:.22,retreatSpeed:28,maxLead:86,huntRange:264,huntTime:1.55,huntRest:3.9,
- sprint:{hound:1.76,bat:1.58,stag:1.93},pounceRecovery:.42,
+ sprint:{hound:1.76,bat:1.58,stag:1.93,emberLizard:1.72},pounceRecovery:.42,
  intercept:{trapper:.89,digger:.78,slime:.7,overseer:.8,stalker:.56},
  cutoffRange:{trapper:220,overseer:204,digger:185,slime:154}
 };
@@ -14806,9 +15201,14 @@ function tickEncounter(e,dt){
  }
  if(e.aggro&&(e.returning||range(e,p)>encounterRules.returnRange||
    range(e,e.home)>(e.boss?encounterRules.bossLeash:encounterRules.leash))){
-  e.aggro=false;e.returning=true;e.poise=e.unstoppable=e.coordWait=0;e.counterReady=false;
+  e.aggro=false;e.returning=true;MonsterDefense.resetEliteCCResist(e);e.coordWait=0;
   e.pursuit=e.raidTime=e.raidHits=0;e.cast=null;e.lunge=null;
-  clearEnemyGuard(e);cancelMonsterSupport(e,true)
+  clearEnemyGuard(e);cancelMonsterSupport(e,true);
+  if(e.boss){
+   for(const c of enemies)if(c.alive&&c.summon&&c.master===e.id&&Object.hasOwn(MonsterSkills.BOSS_CONSTRUCT_SPECS,c.type)){
+    c.aggro=false;if(c.type!=='wolfShadow'){c.alive=false;c.life=0}
+   }
+  }
  }
  if(e.returning&&range(e,e.home)<10)e.returning=false
 }
@@ -14972,8 +15372,24 @@ function cancelMonsterSupport(e,leave=false){
  }
 }
 function supportOnDefeat(e){
+ const cbCtx={label,sound,effect,defCbs:monsterDefenseCbs()};
+ if(e.type==='warBanner'){
+  const ordered=enemies.filter(o=>o.alive&&o.cast?.orderFlag===e.id);
+  if(ordered.length)MonsterSkills.triggerCounterBounty('bannerBreak',e,ordered,cbCtx);
+ }
+ if(e.type==='stitch'&&e.thread!=null)MonsterSkills.triggerCounterBounty('stitchBreak',e,enemies[e.thread],cbCtx);
+ if(e.type==='oathStatue'&&e.squadId!=null){
+  const allies=enemies.filter(o=>o.alive&&o!==e&&sameSquad(e,o)&&range(e,o)<=SUPPORT.statue.radius);
+  if(allies.length)MonsterSkills.triggerCounterBounty('statueBreak',e,allies,cbCtx);
+ }
+ if(e.type==='phantomTree'&&e.master!=null)MonsterSkills.triggerCounterBounty('phantomTreeBreak',enemies[e.master],null,cbCtx);
+ if(e.type==='graveMark'&&e.master!=null&&enemies[e.master]?.cast?.grave===e.id)MonsterSkills.triggerCounterBounty('graveMarkBreak',enemies[e.master],null,cbCtx);
+ if(e.type==='lens'&&e.master!=null)MonsterSkills.triggerCounterBounty('lensBreak',enemies[e.master],null,cbCtx);
+ if(e.summon&&Object.hasOwn(MonsterSkills.BOSS_CONSTRUCT_SPECS,e.type)&&e.master!=null){
+  MonsterSkills.onBossConstructDefeat(e,enemies[e.master],enemies,cbCtx);
+ }
  cancelMonsterSupport(e,true);
- if(e.summon&&['warBanner','graveMark','shadeGuard'].includes(e.type))e.life=0;
+ if(e.summon&&(['warBanner','graveMark','shadeGuard'].includes(e.type)||Object.hasOwn(MonsterSkills.BOSS_CONSTRUCT_SPECS,e.type)))e.life=0;
  if(e.type==='warBanner')endFlagOrders(e);
  if(e.type==='graveMark'&&enemies[e.master]?.cast?.grave===e.id)cancelMonsterSupport(enemies[e.master]);
  if(!aidFighter(e))return;
@@ -15167,7 +15583,7 @@ function frontierCast(e,stage){
   e.wait=e.cd;windup(e,'slash',e.wind,a,{...ahead(e,a,34),r:28});return
  }
  e.face=cos(a)<0?-1:1;
- e.cast={k,title,col,d,a,z,age:0,stage,steps,...extra};sound(stage?'enemy':'wind',e.x,stage?1.21:.93,'cast')
+ e.cast={k,title,col,d,a,z,age:0,stage,steps,signal:MonsterSkills.resolveSignal(e,k),...extra};sound(stage?'enemy':'wind',e.x,stage?1.21:.93,'cast')
 }
 function frontierRelease(e,v){
  const {k,a,z,stage,col,steps}=v;
@@ -15199,7 +15615,20 @@ function frontierRelease(e,v){
   e.lunge={from:{x:q.x,y:q.y},to:{...q.end,w:q.w},a,time:.16,col,next:stage+1<steps?stage+1:0};
   effect('bladeRay',q,.23,{end:q.end,w:q.w,col});sound('pierce',e.x);return
  }
- if(v.jump){Object.assign(e,v.jump);confine(e)}
+ if(v.jump){
+  if(k==='magmaWyrm'&&!stage){
+   const hitPillar=enemies.find(o=>o.alive&&o.type==='obsidianPillar'&&withinLane(e,v.jump,o,34));
+   if(hitPillar){
+    hitPillar.alive=false;hitPillar.life=0;
+    Object.assign(e,{x:hitPillar.x,y:hitPillar.y});confine(e);
+    e.stun=max(e.stun,2.0);
+    MonsterDefense.damagePosture(e,(e.postureMax||180)*.45,1,monsterDefenseCbs());
+    sound('shatter',e.x,.88);jolt(4.2);effect('shockwave',e,.5,{r:92,col:'#ff8844',w:3.5});
+    label(e.x,e.y-e.h-20,'✦ 撞柱翻出 · 瘫痪!','#ffdf78',12);return
+   }
+  }
+  Object.assign(e,v.jump);confine(e)
+ }
  if(v.seedPool){effect('pool',z[0],6,{owner:e,tick:.85,r:33,col});e.seq--}
  if(k==='toad')effect('mud',z[0],2.6,{r:z[0].r});
  if(k==='priest'&&v.grave!=null){
@@ -15214,23 +15643,56 @@ function frontierRelease(e,v){
   if(q.end)effect('bladeRay',q,.31,{end:q.end,col,w:q.w});
   else{effect('crest',q,.47,{col,r:q.r,inner:0,kind:k==='digger'?'hail':k==='magmaWyrm'?'melt':k});burst(q.x,q.y-6,col,6)}
  }
+ if(k==='miner'&&stage===1){
+  const mid=ahead(e.miningStart,e.heading,80);
+  effect('emberZone',mid,3.5,{r:44,tick:.55,owner:e})
+ }
  if(k==='trapper'){
-  if(hit&&p.inv<=0&&!p.guard){trip.flags.slow=1.9;label(p.x,p.y-55,'缚足',col,11)}
+  if(hit&&p.inv<=0){
+   if(p.guard&&p.parryTime>0&&!rangedWeapon()){
+    hurt(e.dmg*.5,a,e,false,k,'gold');
+   }else{
+    if(p.guard){p.st=max(0,p.st-round(guardCost()*1.5));p.wait=.7;if(!p.st)p.exhaust=true}
+    if(MonsterStatus.applyRoot(playerStatusCtx(),1.8)&&e.squadId!=null){
+     for(const ally of enemiesUp())if(ally!==e&&ally.type==='hound'&&sameSquad(e,ally)&&!ally.cast&&!ally.lunge){ally.wait=0}
+    }
+   }
+  }
  }else{
   const hook=k==='overseer'&&!stage||k==='lanternQueen'&&e.angry&&!stage;
-  const caught=hook&&castConnects(k,z[0],p),pull=caught&&!p.guard&&p.inv<=0;
-  if(hit)hurt(e.dmg,a,e,false,k);
+  const caught=hook&&castConnects(k,z[0],p);
+  const canParryHook=caught&&p.guard&&p.parryTime>0&&!rangedWeapon();
+  const prevParries=runStats().parries;
+  if(hit)hurt(e.dmg,a,e,false,k,MonsterSkills.resolveSignal(e,v),k==='digger'?{control:'root',rootDur:1.5}:null);
+  if(k==='disc'&&!stage&&runStats().parries>prevParries){
+   e.stun=max(e.stun,.8);label(e.x,e.y-e.h-12,'✦ 碎星断返','#ffdf8f',10);return
+  }
+  if(k==='digger'&&hit&&(trip.flags.pRoot||0)>0&&e.squadId!=null){
+   for(const ally of enemiesUp())if(ally!==e&&ally.type==='cult'&&sameSquad(e,ally)&&!ally.cast){ally.wait=0}
+  }
   if(home||!e.alive||e.stun>0)return;
-  if(pull){const center=k==='overseer'?e.smash:e.lights[2];move(p,dir(p,center),min(114,range(p,center)))}
-  if(hook&&!caught&&k==='lanternQueen'){e.stun=1.15;label(e.x,e.y-e.h,'缠住灯柱',col,10)}
+  const pull=caught&&p.inv<=0&&!canParryHook;
+  if(pull){
+   let center=k==='overseer'?e.smash:e.lights[2];
+   if(k==='overseer'){
+    const ember=fx.find(f=>f.k==='emberZone'&&range(e,f)<160);
+    if(ember)center=ember
+   }
+   move(p,dir(p,center),min(114,range(p,center)))
+  }
+  if(hook&&!caught&&k==='lanternQueen'){e.stun=1.5;MonsterDefense.damagePosture(e,e.postureMax*.4,1,monsterDefenseCbs());label(e.x,e.y-e.h,'缠住灯柱',col,10)}
  }
  if(v.crystal){
   e.stun=max(e.stun,GUARD_RULES.shell.stagger);
-  label(e.x,e.y-e.h-10,'开壳 · 失衡',GUARD_RULES.crystalColor,10)
+  e.shellOpen=GUARD_RULES.shell.stagger;
+  label(e.x,e.y-e.h-10,'开壳 · 易伤',GUARD_RULES.crystalColor,10)
+ }
+ if(k==='bellKeeper'&&e.phase===2){
+  for(const q of live)if(q.end)effect('echoLine',{x:q.x,y:q.y},.6,{end:q.end,w:14,dmg:round(e.dmg*.85),owner:e,done:false})
  }
  if(k==='magmaWyrm'&&!stage||k==='bellKeeper'&&stage+1===steps){
   e.wait+=.75;effect('crest',e,.54,{col:cream,r:32,inner:4});
-  if(k==='bellKeeper')label(e.x,e.y-30,'钟芯落地',gold,10)
+  if(k==='bellKeeper'){e.bellCoreExposed=1.8;label(e.x,e.y-30,'✦ 钟芯落地 · 弱点',gold,11)}
  }
  if(k==='centurion'&&!stage)e.face*=-1;
  sound(e.boss?'boss':k==='digger'?'shatter':'hammer',e.x,.95+stage*.08);
@@ -15271,9 +15733,13 @@ function specialCast(e,stage=0){
    else for(let i=0;i<5;i++)circle(along(target,a+i*TAU/5,73),31);
    break;
   case 'gravity':circle(target,58);break;
-  case 'blink':
-   details.jump=shorePoint(target.x+cos(a)*43,target.y+sin(a)*27,12);
-   laneAt(target,PI/4,112,15,true);laneAt(target,-PI/4,112,15,true);break;
+  case 'blink':{
+   const cand=shorePoint(target.x+cos(a)*43,target.y+sin(a)*27,12);
+   const plots=route?.exMap?.plots;
+   const sameRoom=!plots||typeof exPlotInside!=='function'||exPlotInside(plots,cand.x,cand.y)===exPlotInside(plots,e.x,e.y);
+   details.jump=sameRoom?cand:{x:e.x,y:e.y};
+   laneAt(target,PI/4,112,15,true);laneAt(target,-PI/4,112,15,true);break
+  }
   case 'hail':
    if(!stage)e.frostAim=target;
    circle(e.frostAim,stage?75:38,stage?37:0);
@@ -15287,8 +15753,11 @@ function specialCast(e,stage=0){
    for(let i=0;i<(e.angry?8:6);i++)laneAt(origin,e.bladeDir+i*TAU/(e.angry?8:6)+stage*.33,274,stage===2?19:12);
    break
  }
+ if(!MonsterSkills.ensureEscapeLane(z,d,escapeLane)){
+  e.wait=e.cd;windup(e,'slash',e.wind,a,{...ahead(e,a,34),r:28});return
+ }
  e.face=cos(a)<0?-1:1;
- e.cast={k,title,col,a,age:0,d,stage,steps,z,...details};
+ e.cast={k,title,col,a,age:0,d,stage,steps,z,signal:MonsterSkills.resolveSignal(e,k),...details};
  sound(k==='wolf'||k==='rushClaw'?'enemy':'wind',e.x,stage?1.32:.86,'cast')
 }
 function specialRelease(e,v){
@@ -15304,6 +15773,14 @@ function specialRelease(e,v){
  }
  if(k==='reapArc'||k==='bastion')effect('slash',e,.43,{r:77,a,enemy:true,fin:true});
  if(k==='venom')effect('pool',z[0],3.6,{r:z[0].r,col,owner:e,tick:.81});
+ if(k==='melt')for(const q of z)effect('emberZone',{x:q.x,y:q.y},3.6,{r:max(28,q.r*.72),tick:.55,owner:e});
+ if(k==='hail'&&stage===1){
+  const curPillars=enemies.filter(o=>o.alive&&o.type==='icePillar'&&o.master===e.id).length;
+  if(curPillars<3){
+   const ptCtx={ahead,shorePoint,walls,range};
+   for(const ang of [a+PI*.45,a-PI*.45])conjure('icePillar',MonsterSkills.safeArenaPoint(e,ang,92,ptCtx),18,e)
+  }
+ }
  let hit=false;
  for(let q of z){
   if(q.end){
@@ -15316,18 +15793,23 @@ function specialRelease(e,v){
    burst(q.x,q.y-6,col,k==='hail'?5:11,.72)
   }
  }
- if(hit)hurt(e.dmg*(k==='venom'?.72:1),a,e,false,k);
+ if(hit){
+  hurt(e.dmg*(k==='venom'?.72:1),a,e,false,k,MonsterSkills.resolveSignal(e,v));
+  if(k==='echoRing'&&e.alive&&!((e.healBlock||0)>0)){
+   const drain=max(1,round(e.max*.08));e.hp=min(e.max,e.hp+drain);label(e.x,e.y-e.h-10,'+'+drain,'#ff7fa8',9)
+  }
+ }
  if(steps>stage+1&&e.alive&&e.stun<=0&&phase==='play'&&!charge)specialCast(e,stage+1);
  if(charge&&steps>stage+1)e.lunge.next=stage+1;
  let cue=k==='hail'?'shatter':k==='melt'||k==='tremor'?'hammer':k==='gaze'||k==='blink'||k==='judgment'?'pierce':charge?'quick':'spell';
  sound(cue,e.x,.86+stage*.12);
  if(e.boss||e.elite)jolt(e.boss?3.2:1.8,a)
 }
-function windup(e,k,d,a,area){
- e.cast={k,d,a,age:0,area};
+function windup(e,k,d,a,area,signal=null){
+ e.cast={k,d,a,age:0,area,signal:signal||MonsterSkills.resolveSignal(e,k)};
  if(k==='volley'){
-  const n=e.type==='matron'?9:e.boss?7:e.type==='oracle'?5:e.type==='eye'?3:1;
-  e.cast.angles=Array.from({length:n},(_,i)=>a+(i-(n-1)/2)*.255)
+  const n=e.type==='matron'?9:e.boss?7:e.type==='oracle'?5:e.type==='eye'?3:['disc','huntsman','mirrorLord'].includes(e.type)?2:1;
+  e.cast.angles=Array.from({length:n},(_,i)=>a+(i-(n-1)/2)*(e.type==='disc'?.18:.255))
  }
 }
 function lungeZone(e,a,l,w){
@@ -15342,10 +15824,10 @@ function withinLane(start,end,obj,w){
  return hypot(obj.x-start.x-k*dx,(obj.y-start.y)/depth-k*dy)<w
 }
 const enemyOrbLife=3.3,enemyOrbContact=10;
-function enemyOrbSpec(e){return {r:e.boss?7:5,v:e.boss?139:e.type==='archer'?184:116}}
+function enemyOrbSpec(e){return {r:e.boss?7:e.type==='disc'?6:5,v:e.boss?139:e.type==='archer'?184:e.type==='huntsman'?168:e.type==='mirrorLord'?138:e.type==='disc'?96:116}}
 function attack(e){
- if(e.cast.z){specialRelease(e,e.cast);return}
- let {k,a,area:z,angles}=e.cast;
+ if(e.cast.z){specialRelease(e,e.cast);MonsterDefense.onAffixAttackComplete(e,{p,effect,label,safeFoot,combatSight,walls,plots:route?.exMap?.plots,exPlotInside:typeof exPlotInside==='function'?exPlotInside:null,dir,ahead,range});return}
+ let {k,a,area:z,angles,signal}=e.cast;
  sound(e.boss&&k!=='volley'?'boss':k==='volley'?'spell':'enemy',e.x);
  e.cast=null;e.swing=.27;e.wait=e.cd*(e.angry?.72:1);
  if(k==='volley'){
@@ -15355,18 +15837,46 @@ function attack(e){
  }else if(k==='leap'){
   e.lunge={from:{x:e.x,y:e.y},to:z,time:.16,a};
   effect('trail',e,.25,{a,len:z.l})
+ }else if(k==='thrust'){
+  effect('bladeRay',z,.26,{end:z.end,w:z.w,col:z.rootHit?'#7beaff':'#ffcf6e'});
+  if(withinLane(z,z.end,p,z.w+3)&&combatSight(z,p))hurt(e.dmg,a,e,false,'thrust','gold',z.rootHit?{control:'root',rootDur:1.6}:null);
+  sound('pierce',e.x)
+ }else if(k==='blizzard'){
+  effect('shockwave',e,.72,{r:340,col:'#8ef0ff',w:4});sound('shatter',e.x,.8);jolt(4.2);
+  if(MonsterSkills.shelteredByIcePillar(e,p,enemies,dir,range)){
+   label(p.x,p.y-60,'✦ 冰柱掩护 · 规避暴雪','#8ef0ff',11)
+  }else{
+   hurt(round(e.dmg*1.35),dir(e,p),e,false,'blizzard','crimson',{unparryable:true,ailment:'frost',ailmentStacks:2,traumaStacks:2})
+  }
+  e.wait+=1.2
+ }else if(k==='bellToll'){
+  effect('shockwave',e,.65,{r:290,col:'#ff535b',w:4.5});sound('boss',e.x,.75);jolt(5);
+  if(range(p,e)<=290){
+   hurt(round(e.dmg*1.25),dir(e,p),e,false,'bellToll','crimson',{unparryable:true,traumaStacks:2});
+   if(p.inv<=0)MonsterStatus.applyMicroCC(playerStatusCtx(),.7,'🔔 丧钟震晕')
+  }
+ }else if(k==='repulse'){
+  effect('shockwave',z,.35,{r:z.r,col:'#9ee6ff',w:2.5});
+  if(range(p,z)<=z.r+4){
+   hurt(round(e.dmg*.65),dir(e,p),e,false,'repulse','gold');
+   if(p.inv<=0)move(p,dir(e,p),44)
+  }
+ }else if(k==='heavySlam'){
+  if(range(p,z)<=z.r+5)hurt(round(e.dmg*1.15),dir(e,p),e,false,'heavySlam','crimson',{guardCrush:true});
+  effect('fissure',z,.5,{r:z.r});jolt(3.2)
  }else if(k==='graves'){
   for(let q of z){
    effect('fissure',q,.53,{r:q.r});
-   if(range(p,q)<=q.r+3)hurt(e.dmg,dir(q,p),e,false,k);
+   if(range(p,q)<=q.r+3)hurt(e.dmg,dir(q,p),e,false,k,signal||'gold');
    burst(q.x,q.y-6,'#ff653b',13)
   }
   jolt(4)
  }else{
-  if(range(p,z)<=z.r+5)hurt(e.dmg,dir(e,p),e,false,k);
+  if(range(p,z)<=z.r+5)hurt(e.dmg,dir(e,p),e,false,k,signal||'gold');
   if(e.boss||k==='slam'){effect('fissure',z,.5,{r:z.r});jolt(4)}
   else effect('slash',e,.24,{r:e.reach+14,a,enemy:true});
  }
+ MonsterDefense.onAffixAttackComplete(e,{p,effect,label,safeFoot,combatSight,walls,plots:route?.exMap?.plots,exPlotInside:typeof exPlotInside==='function'?exPlotInside:null,dir,ahead,range})
 }
 function enemyStep(e,dt){
  if(!e.alive)return;
@@ -15385,8 +15895,24 @@ function enemyStep(e,dt){
  if(e.ghostHp>e.hp&&e.flash<.01)e.ghostHp=max(e.hp,e.ghostHp-dt*e.max*1.65);
  e.flash-=dt;e.stun-=dt;e.freeze-=dt;e.swing-=dt;
  if((e.poiseMsg||0)>0)e.poiseMsg-=dt;
+ if((e.immuneMsg||0)>0)e.immuneMsg-=dt;
+ if((e.phaseLock||0)>0){e.phaseLock=max(0,e.phaseLock-dt);e.step=0;return}
+ if((e.overheat||0)>0)e.overheat=max(0,e.overheat-dt);
+ if((e.thornShell||0)>0){
+  e.thornShell=max(0,e.thornShell-dt);
+  if(e.hp<e.max&&!((e.healBlock||0)>0)){
+   const sup=ailmentCount(e)>0?.35:1;e.hp=min(e.max,e.hp+e.max*.012*sup*dt)
+  }
+ }
+ if((e.bellCoreExposed||0)>0)e.bellCoreExposed=max(0,e.bellCoreExposed-dt);
+ if(e.type==='lanternQueen'&&e.aggro&&e.hp<e.max&&!((e.healBlock||0)>0)){
+  const lit=enemies.filter(o=>o.alive&&o.type==='spiritLamp'&&o.master===e.id).length;
+  if(lit>0){const sup=ailmentCount(e)>0?.35:1;e.hp=min(e.max,e.hp+e.max*.008*lit*sup*dt)}
+ }
  if((e.unstoppable||0)>0){e.unstoppable=max(0,e.unstoppable-dt);if(!e.unstoppable)e.counterReady=false}
- if((e.poise||0)>0&&(e.poiseDecay-=dt)<=0){e.poise=max(0,e.poise-1);e.poiseDecay=4}
+ MonsterDefense.tickEliteCCResist(e,dt);
+ MonsterDefense.tickEnemyDefense(e,dt,{ailmentCount,inFavorableTerrain:o=>fx.some(f=>(f.k==='pool'||f.k==='mud')&&range(o,f)<(f.r||36)+o.r)});
+ MonsterDefense.tickEliteAffixes(e,dt,{p,enemiesUp,sameSquad,range,label,effect,sound,statusCtx:playerStatusCtx()});
  if(!e.alive)return;
  if(e.trainingPost){stepTrainingPost(e,dt);return}
  stepEnemyGuard(e,dt);
@@ -15399,7 +15925,10 @@ function enemyStep(e,dt){
  e.x+=e.vx*dt;e.y+=e.vy*dt;e.vx*=Math.exp(-12*dt);e.vy*=Math.exp(-12*dt);confine(e);
  if(e.stun>0)return;
  if(e.lunge){
-  if(e.type==='emberLizard')burst(e.x,e.y-5,'#ff5721',1,.6);
+  if(e.type==='emberLizard'){
+   burst(e.x,e.y-5,'#ff5721',1,.6);
+   if(!e.lunge.emberDropped&&e.lunge.time<.09){e.lunge.emberDropped=true;effect('emberZone',{x:e.x,y:e.y},2.5,{r:28,tick:.55,owner:e})}
+  }
   let l=e.lunge;l.time-=dt;
   let k=clamp(1-l.time/.16,0,1);
   e.x=l.from.x+(l.to.x-l.from.x)*k;e.y=l.from.y+(l.to.y-l.from.y)*k;confine(e);
@@ -15415,15 +15944,15 @@ function enemyStep(e,dt){
   }return
  }
  if(e.cast){
-  if(e.cast.k==='gravity'&&!p.inv&&!p.guard){
+  if(e.cast.k==='gravity'&&!p.inv){
    let q=e.cast.z[0],r=range(p,q);
-   if(r<174&&r>3)move(p,dir(p,q),dt*59)
+   if(r<174&&r>3)move(p,dir(p,q),dt*(p.guard?42:59))
   }
   e.step=0;e.cast.age+=dt;if(e.cast.age>=e.cast.d){const wasCounter=e.cast.counter;attack(e);if(wasCounter){e.unstoppable=0;e.counterReady=false}}return
  }
  const lure=!e.elite&&!e.boss&&fx.find(f=>f.k==='lure'&&range(e,f)<154),target=lure||p;
  let a=dir(e,target),d=range(e,target),isMage=['cult','archer','eye','oracle','matron','disc','stitch','trapper','huntsman','priest','mirrorLord','digger','standardBearer','lampHealer','oathStatue'].includes(e.type);
- const isFlanker=['hound','bat','stag','stalker'].includes(e.type);
+ const isFlanker=['hound','bat','stag','stalker','emberLizard'].includes(e.type);
  if(e.counterReady&&e.unstoppable>0&&!lure){
   if(d<=max(e.reach+36,92)&&combatSight(e,p)){
    e.counterReady=false;
@@ -15433,9 +15962,15 @@ function enemyStep(e,dt){
   }
   if(d>175){e.counterReady=false;e.unstoppable=0}
  }
- if(!e.aggro&&!e.returning&&range(route.entry,p)>84&&exMapWatch(e,target,d,e.boss?242:e.elite?197:isMage?209:160)&&combatSight(e,target)){
-  if(lure)e.aggro=true;else alertEncounter(e,false);
-  e.wait=.32;if(e.boss)bossHitTaken=false;label(e.x,e.y-e.h-10,'!',e.boss?'#ff8260':'#ffe7b1',11)
+ if(!e.aggro&&!e.returning&&range(route.entry,p)>84){
+  const sightR=e.boss?242:e.elite?197:isMage?209:160;
+  const alerted=typeof exMapAlertStep==='function'&&route?.exMap&&e.exRole&&!lure
+   ?exMapAlertStep(e,target,d,sightR,dt)
+   :(exMapWatch(e,target,d,sightR)&&combatSight(e,target));
+  if(alerted){
+   if(lure)e.aggro=true;else alertEncounter(e,false);
+   e.alertMeter=0;e.wait=.32;if(e.boss)bossHitTaken=false;label(e.x,e.y-e.h-10,'!',e.boss?'#ff8260':'#ffe7b1',11)
+  }
  }
  if(!e.aggro){
   if(e.exPatrol&&exMapWalk(e,dt))return;
@@ -15446,17 +15981,11 @@ function enemyStep(e,dt){
   }else e.step=0;
   return
  }
- if(e.boss&&e.hp<=e.max*(hasCovenant('bossFury')?.75:J.secondPhase)&&!e.angry){
-  e.angry=true;e.speed*=1.32;
-  if(hasCovenant('bossFury')){e.dmg=round(e.dmg*1.15);e.cd*=.85}
-  showBossBanner('🔥 '+e.name+' · 狂怒觉醒 🔥','攻速与招式强化 · 决战加速','angry');
-  sound('bossEnrage',e.x);zoomPunch(.065);flashScreen('#ff2a38',.24);jolt(5.5);hitstop=max(hitstop,.09);
-  effect('shockwave',e,.55,{r:165,col:'#ff4938',w:4});
-  const pair={lord:['bone','hound'],alpha:['hound','hound'],colossus:['eye','eye'],matron:['bat','cult']}[e.type];
-  pair?.forEach((key,i)=>{let minion=spawn(key,e.x+(i?128:-128),e.y+(i?60:-60),.76);minion.aggro=true;minion.summon=true});
-  burst(e.x,e.y-43,'#ff552b',34);burstSparks(e.x,e.y-36,0,'#ff7744',16);syncMusicState()
+ if(e.boss&&e.hp<=e.max*(hasCovenant('bossFury')?.75:(e.abyssFuryPhase||.55))&&(e.phase||1)===1){
+  triggerBossP2Now(e);return
  }
- e.wait-=dt;if(abs(e.x-p.x)>2)e.face=e.x<p.x?1:-1;
+ const inEmberBoost=['miner','emberLizard','overseer','knight','eye'].includes(e.type)&&fx.some(f=>f.k==='emberZone'&&range(e,f)<(f.r||40)+e.r);
+ e.wait-=dt*(inEmberBoost?1.2:1);if(abs(e.x-p.x)>2)e.face=e.x<p.x?1:-1;
  const squadBusy=()=>{
   if(e.boss||e.type==='mimic'||(e.coordWait||0)>=.6)return false;
   const near=enemies.filter(q=>q!==e&&q.alive&&q.aggro&&q.cast&&range(q,e)<185);
@@ -15489,12 +16018,11 @@ function enemyStep(e,dt){
    windup(e,'graves',time*scale,a,points)
   }
   if(lure){windup(e,'slash',e.wind,a,{x:lure.x,y:lure.y,r:29});return}
+  if(e.boss){
+   if(MonsterSkills.dispatchBossAI(e,turn,d,a,scale,{p,windup,ahead,lungeZone,combatRayEnd,rain,conjure,enemies,fx,effect,label,shorePoint,walls,range}))return
+  }
   if(frontier[e.type]){
-   if(e.boss&&turn%2)rain(3,36,1.04);
-   else if(isMage)shoot(e.wind);
-   else if(d>83)jump(min(d+10,188),e.boss?23:14,e.wind);
-   else smash(min(84,e.reach+12),e.wind);
-   return
+   if(MonsterSkills.dispatchNormalProto(e,turn,d,a,scale,{windup,ahead,lungeZone,combatRayEnd,rain}))return
   }
   switch(e.type){
    case 'lord':
@@ -15926,7 +16454,7 @@ function relicIcon(key){
 const catalog=Object.fromEntries(expedition.items.map(row=>[row[0],row]));
 const kinds={flash:'照明',currency:'金币',gear:'装备',relic:'收藏品',material:'材料',potion:'补给',return:'回城',plan:'图纸',temper:'强化材料',core:'高阶晶核',tonic:'战术补给',tome:'技能残卷',rune:'符文'};
 exCargoRegister();
-try{Econ.install()}catch(error){
+try{Econ.install();m6SyncTables()}catch(error){
  document.documentElement.dataset.incomplete='true';
  document.body.textContent='物品配置不完整，已暂停存档读写。请重新加载。';
  throw error
@@ -16133,6 +16661,7 @@ function resetWeaponPose(){
  p.link=p.combo=0;buffer=null
 }
 function equip(o){
+ if(m6AwaitingChoice()&&[o.id,p.gear[o.type]?.id].includes(exProfile.reforge.id))return false;
  if(o.kind!=='gear'||!p.bag.includes(o)||!weaponAvailable(o.key))return false;
  let old=p.gear[o.type],others=p.bag.filter(q=>q!==o);
  let cell=old&&locate(others,old);
@@ -16146,6 +16675,7 @@ function equip(o){
  sound('guard');return true
 }
 function unequip(o,cell=null){
+ if(m6AwaitingChoice()&&o?.id===exProfile.reforge.id)return false;
  if(!p.gear.includes(o)||!insert(o,p.bag,BW,BH,cell))return false;
  cancelGear(o);
  p.gear[o.type]=null;if(!o.type)resetWeaponPose();
@@ -16158,6 +16688,7 @@ function spend(n,allowVault=home){
  if(Econ.active&&!Econ.validGold(n))return false;
  const avail=allowVault?campGold():p.gold;
  if(n>avail)return false;
+ if(!home&&trip?.ex?.cashFlow)trip.ex.cashFlow.paid+=n;
  for(let o of [...p.bag])if(o.kind==='currency'&&n>0){
   let used=min(n,o.count);exCargoDebit(o,used);n-=used;
   if(!o.count)removeItem(p.bag,o)
@@ -16204,6 +16735,7 @@ function salePrice(o){
 }
 function itemClass(o){return Econ.special(o.key)?Econ.meta(o.key).relic.pool:relicInfo[o.key]?.[1]||kinds[o.kind]}
 function sellItem(o){
+ if(m6AwaitingChoice()&&o?.id===exProfile.reforge.id)return false;
  if(modal!=='merchant'||!home)return false;
  if(!p.bag.includes(o)||o.kind==='currency'||o.kind==='escort'||o.locked||Econ.mercy(o))return false;
  const value=price(o);
@@ -16263,7 +16795,7 @@ function chestSpace(box,o){
 function guaranteeChestReward(box,z,plan){
  const grade=chestGuarantee(box.size,worldTier),items=box.items;
  if(grade==null||items.some(o=>o.grade===grade&&(o.kind==='material'||o.kind==='relic')))return;
- const mat=items.find(o=>o.kind==='material'&&o.grade<grade);
+ const mat=items.find(o=>o.kind==='material'&&!o.m6Filler&&o.grade<grade);
  if(mat){mat.grade=grade;return}
  // Relic quality belongs to its key. Swap only for a real relic with the same footprint.
  for(const o of items){
@@ -16280,7 +16812,7 @@ function guaranteeChestReward(box,z,plan){
  if(!cell)throw Error('No space for guaranteed chest reward');
  items.push(Object.assign(extra,cell,{known:false}))
 }
-// Chests hold relics, crafting materials, plus occasional temper stones or coins (never gear).
+// Keep the old coin slot's weight and footprint when substituting a supply.
 const chestLootKinds=['relic','relic','relic','material','material','material','material','temper','coin','rune'];
 function makeChest(x,y,size,plan){
  const z=zoneAt(x,y),[,lo,hi]=expedition.boxes[size],total=rndInt(lo,hi);
@@ -16291,6 +16823,7 @@ function makeChest(x,y,size,plan){
    let cat=j===21?pick(['coin','temper','material']):pick(chestLootKinds);
    const rPool=runePool();
    if(cat==='relic')o=rollChestRelic(relicPools[grade],z,plan);
+   else if(cat==='coin'&&m6Active())o=m6Replacement('legacy',z);
    else{
     const key=cat==='coin'?'coin':cat==='temper'?'dust':cat==='rune'?pick(rPool):j===21?pick(['leaf','coreIron','wax','slag','ore','coal']):localPick(materials,z);
     o=loot(key,cat==='temper'||cat==='coin'?0:grade,cat==='coin'?Econ.gold(rndInt(6,13)*(grade+1)):cat==='material'?rndInt(1,2):1)
@@ -16309,6 +16842,7 @@ function makeChest(x,y,size,plan){
   if(cell)box.items.push(Object.assign(extra,cell,{known:false}))
  }
  guaranteeChestReward(box,z,plan);
+ for(const o of box.items)delete o.m6Filler;
  box.total=box.items.length;
  box.items.sort((a,b)=>a.gy-b.gy||a.gx-b.gx);
  chests.push(box);return box
@@ -16332,7 +16866,8 @@ function makeCorpse(x,y,rich=false){
  for(let i=0;i<extraCount;i++){
   let pickKind=pick(supplyPool),grade=rollTier(rich?4:3);
   let key=pickKind==='plan'?localPick(unlockedPlans(),z):pickKind;
-  let o=loot(key,pickKind==='plan'?grade:0,pickKind==='coin'?Econ.gold(rndInt(8,18)*(grade+1)):1);
+  let o=pickKind==='coin'&&m6Active()?m6Replacement('corpse',z):
+   loot(key,pickKind==='plan'?grade:0,pickKind==='coin'?Econ.gold(rndInt(8,18)*(grade+1)):1);
   let cell=chestSpace(box,o);
   if(cell)box.items.push(Object.assign(o,cell,{known:false}))
  }
@@ -16342,7 +16877,9 @@ function makeCorpse(x,y,rich=false){
 }
 function nearbyGroundDrops(){
  if(home)return [];
- return drops.filter(g=>!g.gone&&range(g,p)<=140&&exTrialReach(g))
+ const near=drops.filter(g=>!g.gone&&range(g,p)<=140&&exTrialReach(g));
+ for(const q of m6GroundViews())if(range(q,p)<=140&&m6GroundReach(q))near.push(q);
+ return near
 }
 function dropToItem(g){
  return g.k==='gear'?g.value:g.k==='coin'?exCargoCoinDrop(g):loot('bottle')
@@ -16360,11 +16897,12 @@ function talentLoot(at){
  if(!home&&!abyss&&talent(34)&&Math.random()<nodeRate(34,'chance'))drop(at,'gear',loot('dust'))
 }
 function goldPickup(o){
- if(home||!bonus.goldGuard)return;
+ if(home||m6Active()||!bonus.goldGuard)return;
  if(Math.random()<perkRate('goldGuard','chance'))o.count*=2;
  gainShield((trip.flags.shield||0)+perk('goldGuard','flat'))
 }
 function gather(g){
+ if(g.m6Id)return m6GroundTake(g);
  let o=dropToItem(g);
  if(g.k==='flask'&&p.pots<maxPots()){p.pots++;label(p.x,p.y-56,'血瓶 +1','#ff9c90')}
  else if(!(g.k==='coin'?exCargoCollectCoin(o,g.exOwn):insert(o))){
@@ -16379,6 +16917,7 @@ function gather(g){
  g.gone=true;burst(p.x,p.y-10,g.k==='gear'?itemColor(o):gold,3,.5)
 }
 function updateDrops(dt){
+ if(trip?.ex?.ground)m6GroundUpdate(dt);
  for(let g of drops){
   g.age+=dt;
   if(g.wait>0){g.wait-=dt;continue}
@@ -16420,6 +16959,13 @@ function step(dt){
   }
   if(abyss&&!abyss.floorDone){
    abyss.elapsed+=dt;
+   if(abyss.mutator?.id==='frostTide'){
+    abyss.frostClock=(abyss.frostClock??6)-dt;
+    if(abyss.frostClock<=0){
+     abyss.frostClock=6;
+     effect('frostTideDrop',{x:p.x,y:p.y},1.1,{r:56,done:false})
+    }
+   }
    if(enemies.length&&enemies.every(e=>!e.alive)){
     abyss.clearDelay+=dt;
     if(abyss.clearDelay>=.65){settleAbyssFloor();return}
@@ -16431,6 +16977,7 @@ function step(dt){
  const lastX=p.x,lastY=p.y;
  heroStep(dt);
  sampleTrail(lastX,lastY,dt);
+ if(!home&&phase==='play')MonsterStatus.tickPlayerAilments(playerStatusCtx(range({x:lastX,y:lastY},p)),dt);
  if(playerMinions.length)stepPlayerMinions(dt);
  if(playerProjectiles.length)stepPlayerProjectiles(dt);
  for(let f of fx){
@@ -16483,9 +17030,32 @@ function step(dt){
     }
    }
   }
+  if(f.k==='emberZone'&&(f.tick-=dt)<=0){
+   f.tick=.55;
+   if(range(p,f)<f.r)MonsterStatus.applyPlayerStatus(playerStatusCtx(),'burn',1,max(3,round((f.owner?.dmg||14)*.35)));
+   if(modal||home)return
+  }
+  if(f.k==='frostTideDrop'&&!f.done&&f.age>=f.d){
+   f.done=true;sound('shatter',f.x,1.1);effect('crest',f,.45,{r:f.r,inner:0,col:'#7beaff'});
+   if(range(p,f)<=f.r+4)MonsterStatus.applyPlayerStatus(playerStatusCtx(),'frost',1)
+  }
+  if(f.k==='echoLine'&&!f.done&&f.age>=f.d){
+   f.done=true;sound('pierce',f.x,1.15);
+   effect('bladeRay',f,.24,{end:f.end,w:f.w,col:'#ff6874'});
+   if(withinLane(f,f.end,p,f.w+3))hurt(f.dmg,dir(f,p),f.owner,false,'bellKeeper','crimson',{traumaStacks:1})
+  }
+  if(f.k==='scorchingBomb'&&!f.done&&f.age>=f.d){
+   f.done=true;sound('erupt',f.x,1.05);jolt(2.6);burst(f.x,f.y-10,'#ff6b3d',18);
+   effect('crest',f,.42,{r:f.r,inner:0,col:'#ff4d5a'});
+   if(range(p,f)<=f.r+4)hurt(f.dmg,dir(f,p),{name:f.ownerName||'蚀火',type:'scorching'},false,'heavySlam','crimson',{ailment:'burn',guardCrush:true})
+  }
   if(f.k==='pool'&&f.owner?.alive&&(f.tick-=dt)<=0){
-   f.tick=.76;
-   if(range(p,f)<f.r)hurt(f.owner.dmg*.54,dir(f,p),f.owner);
+   f.tick=.65;
+   if(range(p,f)<f.r){
+    const sCtx=playerStatusCtx();
+    MonsterStatus.applyPlayerStatus(sCtx,'blight',1,max(2,round(f.owner.dmg*.24)));
+    MonsterStatus.applyPlayerAilmentDamage(sCtx,max(1,round(f.owner.dmg*.28)),'blight','腐毒泥沼')
+   }
    if(modal||home)return
   }
   if(f.k==='star'&&!f.done&&f.age>=A.star[6]){
@@ -16586,18 +17156,32 @@ function lane(x,y,q,w,k){
  line(x,y,x+(q.x-x)*k,y+(q.y-y)*k,'#ffba77',2)
 }
 function warningRing(q,v,k){
- const {x,y,r,inner}=q,col=v.col;
+ const {x,y,r,inner}=q,sig=v.signal||MonsterSkills.resolveSignal(null,v),col=MonsterSkills.signalColor(sig,v.col);
  if(r>0){
   c.fillStyle=k>.82?col+'55':col+'30';
   c.beginPath();c.ellipse(round(x),round(y),r,r*depth,0,0,TAU);
   if(inner>0)c.ellipse(round(x),round(y),inner,inner*depth,0,0,TAU,true);
   c.fill('evenodd')
  }
- ring(x,y,r,r*depth,col);
+ if(sig==='cyan'){
+  for(let i=0;i<16;i+=2)ring(x,y,r,r*depth,col,i*TAU/16,(i+1)*TAU/16,1.6);
+ }else{
+  ring(x,y,r,r*depth,col);
+  if(sig==='crimson'){
+   ring(x,y,max(2,r-3),max(2,r-3)*depth,'#ff9ca3',0,TAU,1.2);
+   if(gfxSettings.quality!=='low'){
+    for(let i=0;i<12;i++){
+     const a=i*TAU/12+t*.4,tx=x+cos(a)*(r+3),ty=y+sin(a)*(r+3)*depth,ix=x+cos(a)*(r-2),iy=y+sin(a)*(r-2)*depth;
+     line(ix,iy,tx,ty,'#ff4d5a',1.4)
+    }
+   }
+   poly('#ff4d5a',x,y-6,x+5,y,x,y+6,x-5,y);rect(x-1,y-3,2,4,cream);dot(x,y+2,cream)
+  }
+ }
  if(inner)ring(x,y,inner,inner*depth,col);
  let n=r-(r-inner)*k;
  ring(x,y,n,n*depth,col+'cc');
- ring(x,y,r,r*depth,cream,-PI*.5,TAU*k-PI*.5,2);
+ ring(x,y,r,r*depth,sig==='cyan'?'#c4f8ff':cream,-PI*.5,TAU*k-PI*.5,2);
  for(let j=0;j<6;j++){
   let a=j*TAU/6+t*.5;
   let X=x+cos(a)*r,Y=y+sin(a)*r*depth;
@@ -16654,10 +17238,17 @@ function warningStrip(q,v,k){
  let {x,y,w,end,angle:a}=q;
  if(v.rush||v.k==='wolf'||v.k==='rushClaw')w+=4;
  else if(directRaySkills.has(v.k))w+=3;
- let col=v.col,u=sin(a)*w,b=-cos(a)*w*depth;
+ const sig=v.signal||MonsterSkills.resolveSignal(null,v),col=MonsterSkills.signalColor(sig,v.col);
+ let u=sin(a)*w,b=-cos(a)*w*depth;
  let quad=[x-u,y-b,end.x-u,end.y-b,end.x+u,end.y+b,x+u,y+b];
  poly(col+(k>.82?'68':'37'),...quad);
  path(col,...quad,x-u,y-b);
+ if(sig==='crimson'){
+  const iu=u*.8,ib=b*.8;
+  path('#ff9ca3',x-iu,y-ib,end.x-iu,end.y-ib,end.x+iu,end.y+ib,x+iu,y+ib,x-iu,y-ib);
+  const mx=(x+end.x)/2,my=(y+end.y)/2;
+  poly('#ff4d5a',mx,my-5,mx+4,my,mx,my+5,mx-4,my)
+ }
  line(x,y,mixNum(x,end.x,k),mixNum(y,end.y,k),cream,2);
  for(let i=0;i<4;i++){
   let m=(t*.88+i*.25)%1,X=mixNum(x,end.x,m),Y=mixNum(y,end.y,m);
@@ -16701,6 +17292,18 @@ function drawSupportArea(e,v){
 function telegraph(e){
  let {x,y,cast:v}=e;
  if(e.delay>0){if(e.delay<.8)marker(x,y,20,1-e.delay/.8);return}
+ // M4: Visible stealth vision sector for non-aggro expedition guards/patrols
+ if(!e.aggro&&!e.boss&&e.exRole&&e.exHeading!=null&&route?.exMap&&nearScreen(e)&&inSight(e)){
+  const sightR=e.elite?145:120,ha=e.exHeading;
+  if(gfxSettings.quality==='low'){
+   const tip=ahead(e,ha,28);line(x,y,tip.x,tip.y,'#ffe27888',1.5)
+  }else{
+   c.save();c.fillStyle=(e.alertMeter||0)>0?'#ffe2782e':'#d8e8ff1a';
+   c.beginPath();c.moveTo(round(x),round(y));
+   for(let i=-4;i<=4;i++){const ang=ha+i*.26;c.lineTo(round(x+cos(ang)*sightR),round(y+sin(ang)*sightR*depth))}
+   c.closePath();c.fill();c.restore()
+  }
+ }
  if(e.type==='warBanner'||e.wardTime>0)drawSupportArea(e);
  if(aidChannel(v?.k)){
   if(v.k!=='lampHealer')drawSupportArea(e,v);
@@ -16722,6 +17325,9 @@ function telegraph(e){
   const spec=enemyOrbSpec(e);
   for(let a of v.angles)lane(x,y,combatRayEnd(e,a,spec.v*enemyOrbLife,spec.r),spec.r+enemyOrbContact,k)
  }else if(v.k==='leap')lane(x,y,z,z.w+4,k);
+ else if(v.k==='thrust')warningStrip(z,{k:'thrust',col:'#ffcf6e',signal:'gold'},k);
+ else if(v.k==='heavySlam'||v.k==='blizzard'||v.k==='bellToll')warningRing(z,{k:v.k,col:'#ff4d5a',signal:'crimson'},k);
+ else if(v.k==='repulse')warningRing(z,{k:'repulse',col:'#63e6ff',signal:'gold'},k);
  else for(let r of v.k==='graves'?z:[z])marker(r.x,r.y,r.r,k)
 }
 function drawShadow(o){
@@ -16874,6 +17480,11 @@ function drawFrontier(e,angle,b){
   const tone=raised?'#80e4ff':light;rect(-5,-35,11,2,tone);shard(0,-22,4,tone);
   if(raised)glow(0,-22,19,tone,.6*raised);return
  }
+ if(k==='icePillar'){poly('#2c5875',-11,0,-9,-42,0,-50,9,-42,11,0);poly('#9ef0ff',-7,-4,-6,-38,0,-44,4,-38,5,-4);return}
+ if(k==='thornRoot'){poly('#1b3328',-9,0,-6,-34,0,-40,6,-34,9,0);ring(0,-18,14,7,'#63e6ff',0,TAU,1.5);return}
+ if(k==='obsidianPillar'){poly('#231d2c',-13,0,-10,-46,0,-52,10,-46,13,0);poly('#ff742e',-4,-8,-2,-32,2,-32,4,-8);return}
+ if(k==='spiritLamp'){line(0,0,0,-32,'#6e5642',3);lantern(0,-34,6);return}
+ if(k==='wolfShadow'){c.globalAlpha=.55;beast(e.step,e.cast,false);glow(0,-18,18,'#69ffcf',.35);return}
  if(k==='lens'){shard(0,-18+b,9);ring(0,-18+b,15,6,gold);return}
  if(k==='shadeGuard'){c.globalAlpha=.58;skeleton(e.step,false,angle);glow(0,-24,20,col,.25);return}
  if(k==='shell'){
@@ -17150,6 +17761,15 @@ function drawUnit(o,death=null){
    glow(o.x,o.y-18,27,'#8acfff',.25);
    ring(o.x,o.y-22,30,25,o.parryTime>0?'#ffe78f':'#9bddfe',o.face===1?-1.18:1.96,o.face===1?1.18:4.32,2)
   }
+  const pf=trip?.flags;
+  if(pf){
+   if((pf.pRoot||0)>0)ring(o.x,o.y,18,7,'#ffa857',0,TAU,2);
+   if((pf.pCCImmunity||0)>0)ring(o.x,o.y-18,22,18,'#e6f7ff88',0,TAU,1.2);
+   if((pf.pBurn||0)>0)flame(o.x-5,o.y-12,3,7);
+   if((pf.pFrost||0)>0)ring(o.x,o.y,15,6,'#7beaff99',0,TAU,1.3);
+   if((pf.pBlight||0)>0)ring(o.x,o.y,14,5.5,'#7be06b99',0,TAU,1.3);
+   if((pf.pBleed||0)>0)ring(o.x,o.y,13,5,'#ff4d6d99',0,TAU,1.3);
+  }
   if(phase==='ready'||!o.act){
    let y=o.y-64+round(1.5*sin(t*4));
    local(o.x,y,1,()=>{poly(ink,-6,-3,6,-3,0,4);poly('#ffcb64',-5,-2,5,-2,0,3);rect(-3,-2,7,1,cream)})
@@ -17190,16 +17810,38 @@ function drawUnit(o,death=null){
    poly('#ff773d',x-4,y-3,x+4,y-3,x+4,y+1,x,y+5,x-4,y+1);
    path(ink,x+1,y-4,x-1,y,x+1,y,x-1,y+5)
   }
+  if(o.thornsActive>0)ring(o.x,o.y-o.h*.4,o.r+7,(o.r+7)*.45,'#c882ff',0,TAU,2);
+  if(MonsterDefense.hasAffix(o,'chilling'))ring(o.x,o.y,95,95*depth,'#7beaff44',0,TAU,1);
   if(o.unstoppable>0)ring(o.x,o.y,o.r+5,(o.r+5)*.4,'#ffd966',0,TAU,1.5);
   else if(o.affix&&eliteAffixes[o.affix])ring(o.x,o.y,o.r+3,(o.r+3)*.36,eliteAffixes[o.affix].color+'aa',0,TAU,1.2);
+  if(o.defArchetype==='ethereal')ring(o.x,o.y-o.h*.45,o.r+2,o.h*.35,'#b98cff55',0,TAU,1);
+  if(o.defArchetype==='flesh'&&o.hp<o.max&&!ailmentCount(o))ring(o.x,o.y,o.r+2,(o.r+2)*.35,'#64f09a66',0,TAU,1);
+  if(!o.aggro&&(o.alertMeter||0)>0&&!o.boss){
+   const ay=o.y-o.h-18,pctA=unit(o.alertMeter);
+   rect(o.x-12,ay,24,3,'#1a140c');rect(o.x-12,ay,24*pctA,3,'#ffe278');
+   c.save();c.font='bold 10px Arial';c.textAlign='center';c.fillStyle='#ffe278';c.fillText('?',round(o.x),round(ay-2));c.restore()
+  }
   if(!o.boss&&!o.trainingPost){
    let y=o.y-o.h-(o.type==='cult'?12:8),w=o.elite?43:o.type==='knight'?34:26;
+   if(o.wardHp>0&&o.wardMax>0){
+    rect(o.x-w/2-1,y-4,w+2,3,'#0e1b28');
+    rect(o.x-w/2,y-3,w*unit(o.wardHp/o.wardMax),2,'#63e6ff');
+   }
    rect(o.x-w/2-1,y-1,w+2,5,'#120a15');rect(o.x-w/2,y,w,3,'#431c2b');
    if(o.ghostHp>o.hp)rect(o.x-w/2,y,w*o.ghostHp/o.max,3,'#ffc67a');
    rect(o.x-w/2,y,w*o.hp/o.max,3,o.elite?'#d8781f':'#a7142d');rect(o.x-w/2,y,w*o.hp/o.max,1,'#ff6652');
-   if(o.cast){let ratio=o.cast.age/o.cast.d;
-    rect(o.x-w/2,y+4,w*ratio,1,'#ffbd69');
-    if(ratio>.52){rect(o.x-1,y-10,3,5,'#ffda63');rect(o.x-1,y-4,3,2,cream)}
+   if(o.defArchetype==='armored'){
+    const ax=o.x-w/2-5,ay=y+1;
+    poly('#cbd8e8',ax-2,ay-2,ax+2,ay-2,ax+2,ay+1,ax,ay+3,ax-2,ay+1)
+   }
+   if(o.postureMax>0){
+    const pr=unit((o.posture??o.postureMax)/o.postureMax);
+    rect(o.x-w/2-1,y+4,w+2,3,'#1a120a');
+    rect(o.x-w/2,y+5,w*pr,1.5,o.postureBroken>0?'#fff2b2':'#f0b84a')
+   }
+   if(o.cast){let ratio=o.cast.age/o.cast.d,sig=o.cast.signal||MonsterSkills.resolveSignal(o,o.cast);
+    rect(o.x-w/2,y+(o.postureMax>0?8:4),w*ratio,1.5,MonsterSkills.signalColor(sig,'#ffbd69'));
+    if(ratio>.52){rect(o.x-1,y-10,3,5,MonsterSkills.signalColor(sig,'#ffda63'));rect(o.x-1,y-4,3,2,cream)}
    }
   }
  }
@@ -17544,6 +18186,10 @@ function drawLow(f){
   }
  }
  if(f.k==='mud'){oval(f.x,f.y,f.r,f.r*depth,'#93834188');ring(f.x,f.y,f.r,f.r*depth,'#f9d458')}
+ if(f.k==='emberZone'){oval(f.x,f.y,f.r,f.r*depth,'#ff5e2255');ring(f.x,f.y,f.r,f.r*depth,'#ff8c42')}
+ if(f.k==='scorchingBomb'){warningRing({x:f.x,y:f.y,r:f.r,inner:0},{k:'heavySlam',col:'#ff4d5a',signal:'crimson'},unit(f.age/f.d))}
+ if(f.k==='echoLine'){warningStrip({x:f.x,y:f.y,end:f.end,w:f.w,angle:dir(f,f.end)},{k:'bellKeeper',col:'#ff4d5a',signal:'crimson'},unit(f.age/f.d))}
+ if(f.k==='frostTideDrop'){warningRing({x:f.x,y:f.y,r:f.r,inner:0},{k:'hail',col:'#7beaff',signal:'gold'},unit(f.age/f.d))}
  if(f.k==='essence'){
   const y=f.y-10+2*sin(t*5+f.x);
   glow(f.x,y,17,'#eb2451',.8);rect(f.x-3,y-2,7,6,'#e20f46');rect(f.x-1,y-5,3,10,'#ff3351');
@@ -17693,9 +18339,9 @@ function travelCameraY(){
  // Keep the player's feet above the thumb controls even at the southern boundary.
  return mobile?clamp(198-p.y,225-MAXY,0):clamp(211-p.y,294-MAXY,0)
 }
-function drawCampShowcase(){
+function drawCampShowcase(fireCount=2){
  const cnt=discoveredRelics.length,wt=unlockedWorldTier,cp=camp||newCamp();
- if(wt>=1||cp.bonfire>=1)for(let i=0;i<2;i++){
+ if(wt>=1||cp.bonfire>=1)for(let i=0;i<fireCount;i++){
   let [x,y,s]=fires[i],fx0=x+W/2-320,fy0=y-24*s;
   const rad=42+wt*12+cp.bonfire*7;
   glow(fx0,fy0,rad,wt>=2?'#ff5268':cp.bonfire>=4?'#ff9848':'#ffd066',.26+cp.bonfire*.04+.06*sin(t*5+i))
@@ -17783,8 +18429,11 @@ function render(){
   for(let i=0;i<12;i++)oval(j.x+noise(i,j.seed)*32-16,j.y+noise(j.seed,i)*13-6,i%4+1,i%2+1,'#5713299c')
  }
  if(home&&dy>-166){
-  for(let i=0;i<2;i++){let [x,y,s]=fires[i];flame(x+W/2-320,y-24*s,8*s,i)}
-  drawCampShowcase()
+  // The altar's braziers replace the orange flame behind the crystal.
+  const altar=exHeartAltar(),fireCount=altar?1:2;
+  for(let i=0;i<fireCount;i++){let [x,y,s]=fires[i];flame(x+W/2-320,y-24*s,8*s,i)}
+  drawCampShowcase(fireCount);
+  if(altar)exHeartPaintAltar(altar)
  }
  if(recall){
   for(let i=0;i<5;i++)ring(p.x,p.y-(t*25+i*12)%62,31,12,'#68f2e699',i+t,i+t+4);
@@ -17803,6 +18452,7 @@ function render(){
   }
  }
  for(let g of drops)if(nearScreen(g)&&exTrialVisible(g))drawDrop(g);
+ if(trip?.ex?.ground)m6GroundDraw();
  if(home)units.push(...campResidents());
  else if(nearScreen(route.entry,140))units.push({...route.entry,x:route.entry.x-53,job:'back'});
  units.push(...sceneryProps.filter(o=>nearScreen(o,o.kind==='mine'||o.kind==='plot'?240:119)),...chests.filter(o=>nearScreen(o)&&exTrialVisible(o)),...events.filter(o=>nearScreen(o)));
@@ -17895,7 +18545,9 @@ function render(){
   c.restore()
  }
  const z=textCtx;z.setTransform(ui.width/640,0,0,ui.height/360,0,0);z.clearRect(0,0,640,360);
+ const titleLabels=home&&achievements.title&&exHeartWearsTitle()?[]:null;
  const drawPill=(cx,cy,w,h,bg,stroke,rad=3.5)=>{
+  if(titleLabels)titleLabels.push({cx,cy,w,h});
   const x0=cx-w/2,y0=cy-h/2;
   z.beginPath();
   if(z.roundRect)z.roundRect(x0,y0,w,h,rad);else z.rect(x0,y0,w,h);
@@ -17904,6 +18556,7 @@ function render(){
  };
  if(home){
   const liveRes=campResidents();
+  exHeartAltarLabel(z,dx,dy,drawPill);
   for(let a of liveRes){
    let x=a.x+dx,y=a.y+dy+(a.job==='gate'?-94:19),txt=a.name;
    if(x<-60||x>700)continue;
@@ -17921,6 +18574,7 @@ function render(){
    drawPill(x,y,w,16,'#1a1224f2','#ffd888',4);
    z.fillStyle='#fff4d6';z.fillText(b.text,x,y+3);z.restore()
   }
+  if(titleLabels)exHeartDrawTitle(z,p.x+dx,p.y+dy,titleLabels)
  }
  if(dark()){
   let s=flashLeft>0?'闪光　'+Math.ceil(flashLeft)+' 秒':'无光　'+keyName('KeyX')+' 闪光卷轴';
@@ -18397,13 +19051,13 @@ function gateHTML(){
   ?'<div class="mBody"><div class="waxRow">'+waxSeals+'</div><div class="diffRow">'+diffBtns+'</div><div class="mHint" style="color:#ffd899">四王连战 · 阵亡完全无损<br>历史最快：'+(chronicle.bestRushTime?duration(chronicle.bestRushTime):'暂无纪录')+'</div></div>'+button('👑 开启首领连战 · '+wt.short,'bossrush',true)
   :'<div class="mBody"><div class="mHint" style="color:#b8a59d">点击点亮此石碑<br>四王擂台 · 阵亡无损</div></div>';
  return campNav()+'<div class="sub">余 烬 传 送 圣 坛</div><h2>择 碑 出 征</h2><div class="gOrnament"></div>'+
-  '<div class="monolithRow">'+
+  '<div class="monolithRow'+(mission&&m6Active()?' m6Gate':'')+'">'+
    '<div class="gMonolith'+(gateTab==='expedition'?' on':'')+'" data-do="monolith-expedition" style="--mcol:#ffcf78;--mtop:#462a24"><div><div class="mCrest"><span>🗺</span></div><h3>九境远征</h3><div class="mSub">搜刮撤离 · '+(mission?mission.zones.length+' 区 '+mission.bosses.length+' 首领':mapMode?'选择路线':'4 首领')+'</div></div>'+expBody+'</div>'+
    '<div class="gMonolith'+(gateTab==='abyss'?' on':'')+'" data-do="monolith-abyss" style="--mcol:#d8a6ff;--mtop:#361c52"><div><div class="mCrest"><span>✦</span></div><h3>无尽深渊</h3><div class="mSub">贪婪爬塔 · 阵亡保装</div></div>'+abBody+'</div>'+
    '<div class="gMonolith'+(gateTab==='rush'?' on':'')+'" data-do="monolith-rush" style="--mcol:#ff8e78;--mtop:#4c1d28"><div><div class="mCrest"><span>👑</span></div><h3>首领连战</h3><div class="mSub">四王擂台 · 阵亡无损</div></div>'+rushBody+'</div>'+
   '</div>'+
   (mapMode?'<small class="risk">'+(mission?exMapCrowns()+'<br>':'')+
-   (M5_ENABLED&&Econ.active?exRiskText('warning'):'远征阵亡保留离营穿戴和匣内物，丢失其他随身物与王印。')+'深渊损失 70% 未兑奖池，擂台无损。</small>':
+   (M5_ENABLED&&Econ.active?exRiskText('warning'):'远征阵亡保留离营穿戴和匣内物，丢失其他随身物与王印。')+(m6Active()?'深渊失败只保留奖池中 30% 的淬火石。':'深渊损失 70% 未兑奖池，')+'擂台无损。</small>':
   '<small class="risk">远征阵亡损失随身装备与行囊（仓库与保险匣保留）；深渊阵亡不掉装仅损 70% 未兑奖池；擂台阵亡无损。</small>')
 }
 function relicDistrictGuide(){
@@ -18553,6 +19207,8 @@ let radarTime=0;
 function updateRadar(){
  if(gmTraining){guideTarget=visibleChest=visibleEvent=null;return}
  let candidates=home?campResidents():exActive()?[]:[{...route.entry,x:route.entry.x-53,job:'back',name:'返回营地'}];
+ const altar=home&&exHeartAltarAvailable();
+ if(altar)candidates.push(altar);
  guideTarget=candidates.filter(o=>range(p,o)<(home?86:80)).sort((a,b)=>range(p,a)-range(p,b))[0]||null;
  const trail=relicDistrictGuide();
  if(!home)paintMap($('#radar canvas'),false,trail);
@@ -18571,7 +19227,7 @@ function updateRadar(){
  trigger.classList.toggle('expeditionAction',exActive());
  if(box||ev)guideTarget=null;
  trigger.hidden=(!box&&!ev&&!guideTarget)||!!modal||notice>0||!!recall||(home&&phase==='ready');
- if(guideTarget)trigger.innerHTML=(mobile?'':'<kbd>'+keyName('KeyG')+'</kbd>')+guideTarget.name;
+ if(guideTarget)trigger.innerHTML=(guideTarget.job==='emberAltar'&&gpState.connected?'A　':mobile?'':'<kbd>'+keyName('KeyG')+'</kbd>')+guideTarget.name;
  if(ev)trigger.textContent=fieldInteractPrefix()+'交互　'+eventTitle(ev);
  else if(box)trigger.textContent=fieldInteractPrefix()+(box.searched?(box.items.length?'查看':box.kind==='corpse'?'已搜空':'空箱'):box.revealed?'继续搜索':'搜索')+'　'+cacheTitle(box)+' · '+box.size+'×'+box.size;
  if(exActive()){
@@ -18759,11 +19415,18 @@ function hud(){
  const dDot=el('dockTalentDot');if(dDot){dDot.hidden=points<=0;if(points>0)dDot.textContent='+'+points}
  const echo=activeMirror(),starBuffOn=!!echo||(trip?.flags?.bloodDomain||0)>0||fx.some(o=>o.k==='astralField');
  const shieldVal=trip?.flags?.shield||0;
- let next=[phase,modal,career.level,points,notice>0,Math.ceil(p.hp),shieldVal,p.st,p.exhaust,p.pots,p.gold,p.new,p.guard,p.running,p.act?.k,stat('hp'),curSkills,starBuffOn,echo?.skRank,canWindLunge('dash'),currentWeapon(),trip.flags.revAmmo,trip.flags.hookCd,trip.flags.chakramCount,trip.flags.element2,...Object.values(p.cd)].join('|');
+ const ailBadges=MonsterStatus.activeBadges(trip?.flags);
+ const ailSig=ailBadges.map(b=>b.k+b.stacks+':'+Math.ceil(b.left*10)).join(',');
+ let next=[phase,modal,career.level,points,notice>0,Math.ceil(p.hp),shieldVal,ailSig,p.st,p.exhaust,p.pots,p.gold,p.new,p.guard,p.running,p.act?.k,stat('hp'),curSkills,starBuffOn,echo?.skRank,canWindLunge('dash'),currentWeapon(),trip.flags.revAmmo,trip.flags.hookCd,trip.flags.chakramCount,trip.flags.element2,...Object.values(p.cd)].join('|');
  if(next===hudState)return;
  hudState=next;
+ const ailEl=el('playerAilments');
+ if(ailEl){
+  ailEl.innerHTML=ailBadges.map(b=>'<span class="ailBadge" style="color:'+b.color+'">'+b.label+(b.stacks>1?'×'+b.stacks:'')+' '+b.left.toFixed(1)+'s</span>').join('')
+ }
  const oathObj=currentOath();
- const levelText='Lv. '+career.level+(oathObj?' · '+oathObj.name:'')+(achievements.title?' · '+achievements.title:'')+(points>0?'  +'+points:'');
+ const wornTitle=exRetry&&achievements.title===exHeartText('title')?'':achievements.title;
+ const levelText='Lv. '+career.level+(oathObj?' · '+oathObj.name:'')+(wornTitle?' · '+wornTitle:'')+(points>0?'  +'+points:'');
  if(el('level').textContent!==levelText){
   el('level').textContent=levelText;
   el('talentDot').hidden=points<=0;
@@ -19019,6 +19682,7 @@ function provinceIcon(k){
 }
 function treasureIcon(key,hidden=false){
  const cv=surface(32,32);
+ if(!hidden&&key===EX_EMBER_HEART_KEY)cv.classList.add("emberHeartIcon");
  drawTo(cv,()=>{
   if(key.startsWith('ex'))exCargoIcon(key);
   if(relicInfo[key]?.length>6)relicIcon(key);else if(province.has(key))provinceIcon(key);else if(relicInfo[key]?.length>2)relicIcon(key);
@@ -20010,6 +20674,7 @@ function vaultHTML(){
  return '<button class="close" data-do="back" aria-label="关闭">×</button>'+campNav()+'<div class="cargoHead"><h2>守夜库房 · 巴顿</h2><span class="where secure">仓库保管　'+Econ.format(cash)+' 金</span>'+insBtn+purseHTML()+'</div><div class="cols">'+board(true,vault.items,VW,rows)+board(false,p.bag,BW,BH)+'<div class="col"><div class="colTitle">物品详情<small>'+(o?stored?'仓库内':'背包内':'')+'</small></div>'+summary+'</div></div><div class="statusLine"><span id="feedback" class="'+(errorMsg?'bad':'')+'">'+(message||'仓库仅在营地开放，扩容自动合并随身与仓库金币。')+'</span><span class="quiet">'+(mobile?'双击转移 · 点选后点空格移动':'WASD 选格 · 空格抓取 · R 转向 · F 存取 · Tab 切栏 · Esc 关闭')+'</span></div>'
 }
 function vaultTransfer(o,half=false){
+ if(m6AwaitingChoice()&&o?.id===exProfile.reforge.id)return false;
  let bank=vault.items.includes(o),from=bank?vault.items:p.bag,to=bank?p.bag:vault.items,w=bank?BW:VW,h=bank?BH:vaultRows();
  if(!from.includes(o))return false;
  if(!half||o.count<2)return exchange(o,from,to,w,h);
@@ -20071,15 +20736,17 @@ function groundListHTML(){
  return '<div class="groundList">'+list.map((g,idx)=>{
   const isGear=g.k==='gear',o=isGear?g.value:null;
   const key=isGear?o.key:g.k==='coin'?'coin':'bottle';
-  const title=isGear?itemName(o)+(o.count>1?' ×'+o.count:''):g.k==='coin'?'金币 ×'+Econ.format(g.value):'血瓶';
+  const title=g.m6Id?(g.large?'大金币堆':'小金币堆'):isGear?itemName(o)+(o.count>1?' ×'+o.count:''):g.k==='coin'?'金币 ×'+Econ.format(g.value):'血瓶';
   const col=isGear?itemColor(o):gold;
   const sub=isGear?(o.kind==='gear'?'评分 '+gearScore(o)+(isBetterGear(o)?' ▲':'')+' · '+o.w+'×'+o.h+' · '+Econ.format(price(o))+'金':o.w+'×'+o.h+' · '+Econ.format(price(o))+'金 · '+Econ.format(round(price(o)/(o.w*o.h)))+'金/格'):'1×1';
   const active=selectedDrop===g;
   const kb=!batch&&modal==='ground'&&bagCursor.area==='ground'&&bagCursor.idx===idx;
-  return '<button class="ware'+(active?' active':'')+(kb?' kbFocus':'')+'" data-cmd="ground-'+drops.indexOf(g)+'"><span data-sprite="'+key+'"></span><span style="color:'+col+'">'+title+'<small>'+sub+'</small></span><em>'+(isGear&&canFitInBag(o)?'可拾':'待腾格')+'</em></button>'
+  const id=g.m6Id?'pile-'+g.m6Id:drops.indexOf(g);
+  return '<button class="ware'+(active?' active':'')+(kb?' kbFocus':'')+'" data-cmd="ground-'+id+'"><span data-sprite="'+key+'"></span><span style="color:'+col+'">'+title+'<small>'+sub+'</small></span><em>'+(g.m6Id?'露天':isGear&&canFitInBag(o)?'可拾':'待腾格')+'</em></button>'
  }).join('')+'</div>'
 }
 function groundInspector(g){
+ if(g.m6Id)return '<div class="inspector"><span data-sprite="coin"></span><b>'+(g.large?'大金币堆':'小金币堆')+'</b><div class="quiet">靠近自动拾取，入袋时结算拾金加成。</div></div><div class="ops">'+cargoBtn('拾取到行囊','pickGround',false,true)+'</div>';
  const isGear=g.k==='gear',o=isGear?g.value:{key:g.k==='coin'?'coin':'bottle',kind:g.k==='coin'?'currency':'potion',name:g.k==='coin'?'金币':'血瓶',w:1,h:1,grade:0,count:g.k==='coin'?g.value:1};
  const col=isGear?itemColor(o):gold;
  const actions=[cargoBtn('拾取到行囊','pickGround',false,true)];
@@ -20230,7 +20897,7 @@ function attributeNotes(k){
   case 'stacks':return '可叠层异常的额外层数。燃烧上限 '+(1+talent(37))+' 层。'+(w==='knife'?'双匕叠层上限 '+knifeCap()+' 层。':'');
   case 'luck':return '个人寻宝加成会影响战利品品质。'+(!home?'当前环境 ×'+attrNumber(calcLuckState().envLuck)+'，衰减后综合幸运 ×'+attrNumber(calcLuckState().effectiveLuck)+'。':'实际收益还受远征环境和掉落上限影响。');
   case 'xp':return '个人击杀经验加成。世界层级、难度和低层衰减另行结算。';
-  case 'search':return '宝箱和遗骸的搜索速度为基础的 '+pct(searchSpeedMul())+'。';
+  case 'search':return '宝箱和遗骸的搜索速度为基础的 '+pct(searchSpeedMul())+'。'+(m6Active()?'九境露天拾金 +'+m6BonusBp()/100+'%（上限 +'+m6Config().capBp/100+'%）。':'');
   case 'lamp':return '无光环境下的灯光半径。'+(dark()&&flashLeft>0?'当前已计入闪光效果。':dark()?'当前无光环境生效中。':'当前环境无需照明。')
  }
 }
@@ -20433,6 +21100,7 @@ function resolveLoadoutGear(lo){
  return {pool,desired,hint:missing.length?'缺少'+missing.join('、')+'，对应槽位保持不变':''}
 }
 function applyLoadout(slot){
+ if(m6ForgeResume())return false;
  if(!home||slot<0||slot>2||!loadouts[slot])return false;
  const lo=loadouts[slot],{pool,desired,hint}=resolveLoadoutGear(lo);
  const bakGear=p.gear.slice(),bakBag=p.bag.map(o=>({...o})),bakVault=vault.items.map(o=>({...o}));
@@ -20476,6 +21144,7 @@ function applyLoadout(slot){
  status(hint?'方案 '+(slot+1)+' · '+hint:'已切换至 BD 方案 '+(slot+1)+'（总评分 '+totalGearScore()+' · '+(lo.weaponBranches?'武器分支已同步':'保留现有武器分支')+'）',!!hint);return true
 }
 function command(cmd){
+ if(m6ForgeResume())return false;
  if(cmd!=='dropItem')confirmDropId=0;
  if(cmd==='ex-claim'&&modal==='vault'){exClaim();return}
  if(drag)return;
@@ -20505,11 +21174,17 @@ function command(cmd){
  if(cmd==='flash'&&o?.kind==='flash'){flashScroll(o);return}
  if(cmd==='recall'&&o?.kind==='return'){readScroll(o);return}
  if(cmd.startsWith('ground-')){
-  let idx=Number(cmd.slice(7)),g=drops[idx];
+  const g=cmd.startsWith('ground-pile-')?nearbyGroundDrops().find(v=>v.m6Id===cmd.slice(12)):drops[Number(cmd.slice(7))];
   if(g&&!g.gone){selectedDrop=g;selected=null;confirmDropId=0;bagCursor.area='ground';bagCursor.idx=max(0,sortedGroundDrops().indexOf(g));bagCursor.carry=null;status('已选中地面散落物')}
   renderCargo();return
  }
  if(cmd==='pickGround'&&selectedDrop&&!selectedDrop.gone){
+  if(selectedDrop.m6Id){
+   const paid=m6GroundTake(selectedDrop);
+   if(paid)selectedDrop=null;
+   status(paid?'已拾取 '+Econ.format(paid)+' 金':'金币未能入袋 · 请检查行囊和持金上限',!paid);
+   renderCargo();return
+  }
   let g=selectedDrop,it=dropToItem(g);
   if(g.k==='flask'&&p.pots<maxPots()){p.pots++;g.gone=true;selectedDrop=null;sound('potion');status('已补充快捷血瓶 +1')}
   else if(g.k==='coin'?exCargoCollectCoin(it,g.exOwn):insert(it,p.bag,BW,BH)){
@@ -20528,6 +21203,7 @@ function command(cmd){
  if(cmd==='pickAllGround'){
   let got=0,left=0;
   for(let g of nearbyGroundDrops()){
+   if(g.m6Id){if(m6GroundTake(g))got++;else left++;continue}
    let it=dropToItem(g);
    if(g.k==='flask'&&p.pots<maxPots()){p.pots++;g.gone=true;got++}
    else if(g.k==='coin'?exCargoCollectCoin(it,g.exOwn):insert(it,p.bag,BW,BH)){if(g.k==='gear'){found++;celebrateLater(it);it.looted=true}g.gone=true;got++}
@@ -20557,6 +21233,7 @@ function command(cmd){
   }else{
    if(exCargoProtected(o)&&confirmDropId!==o.id){confirmDropId=o.id;status(trip.ex.riskVersion?exRiskText('forfeit'):'丢弃将永久解除原装备保护，再次点击确认',true);renderCargo();return}
    exCargoRelease(o);removeItem(p.bag,o);
+   if(o.kind==='currency'&&trip?.ex?.cashFlow)trip.ex.cashFlow.discarded+=o.count;
    const a=random(0,TAU);
    drops.push({x:clamp(p.x+cos(a)*16,24,W-24),y:clamp(p.y+sin(a)*10,MINY+8,MAXY-8),k:o.kind==='currency'?'coin':'gear',value:o.kind==='currency'?o.count:o,exOwn:true,exLots:o.kind==='currency'?o.exLots:undefined,age:.4,wait:2.5,blocked:true,a,speed:0});
    selected=null;confirmDropId=0;sound('drop');status('已丢弃 '+itemName(o)+' 至地面（可随时从地面战利品重新拾回）')
@@ -20619,6 +21296,7 @@ function destination(ev){
  return {...target,cell,valid:w<=target.w&&maxY>=minY&&(merge||((!target.paged||!crossesPage(gy,h,target.h))&&fits(target.items,o,gx,gy,target.w,target.h,drag.turn)))}
 }
 function moveTo(o,target,box=opened){
+ if(m6AwaitingChoice()&&o?.id===exProfile.reforge.id)return false;
  let {items,w,h,cell}=target;
  if(p.gear.includes(o))return items===p.bag&&unequip(o,cell);
  let from=p.bag.includes(o)?p.bag:safe.items.includes(o)?safe.items:modal==='vault'?vault.items:box.items;
@@ -20874,15 +21552,13 @@ function salvageYield(g){
  const coreKey=(g.tier||0)>=1&&g.grade>=3?gearTiers[g.tier].core:null;
  return {matKey,matGrade:g.grade,matCount,dustCount,coinCount,coreKey,runes:(g.runes||[]).slice()}
 }
-function workCost(){
+function workCost(locks=reforgeLocks.size,disc=1-campBonus().forgeDisc){
  let level=chosenGear?.plus||0;
  let coreKey=level>=7?'nightCore':level>=5?'erodeCore':null;
- let locks=reforgeLocks.size;
  let reforgeCore=locks>=2?'erodeCore':null;
  let nextTier=min(2,(chosenGear?.tier||0)+1);
  let ascCore=nextTier===1?'erodeCore':'nightCore';
  let ascGold=nextTier===1?132:286;
- const disc=1-campBonus().forgeDisc;
  return {
   gold:Econ.gold(max(1,round((market.temperCost*(level+1)+(level>=5?28*(level-4):0))*disc))),
   dust:level+1,coreKey,coreNeed:coreKey?1:0,
@@ -20923,6 +21599,7 @@ function bulkSalvageTotals(items){
  return {mats:[...mats.values()],dust,cores,runes,coin}
 }
 function renderSmith(note=''){
+ if(m6ForgeResume())return;
  const isEnch=modal==='enchanter';
  if(!isEnch&&!['craft','temper','salvage'].includes(smithTab))smithTab='craft';
  const basicEnchants=['socket','fuse','reforge'];
@@ -20997,10 +21674,10 @@ function renderSmith(note=''){
   const tot=bulkSalvageTotals(bulkItems);
   const matLines=tot.mats.slice(0,5).map(m=>'· '+tiers[m.grade][0]+' '+catalog[m.key][1]+' ×'+m.count).join('<br>')+(tot.mats.length>5?'<br>· 及其余 '+(tot.mats.length-5)+' 种材料':'');
   const coreLines=Object.entries(tot.cores).map(([k,n])=>'<br>· '+catalog[k][1]+' ×'+n).join('');
-  extraBox='<div class="filigree"></div><div class="curioNeed"><b>批量拆解预计返还（共 '+bulkItems.length+' 件）：</b><br>'+matLines+(tot.dust?'<br>· 淬火石 ×'+tot.dust:'')+coreLines+(tot.runes.length?'<br>· 完整返还已镶嵌符文 ×'+tot.runes.length:'')+'<br>· 金币 +'+Econ.format(tot.coin)+'<br><small style="color:#9ad8be">已自动跳过：已穿戴、已锁定、暗金唯一及传说/神话装备</small></div>'
+  extraBox='<div class="filigree"></div><div class="curioNeed"><b>批量拆解预计返还（共 '+bulkItems.length+' 件）：</b><br>'+matLines+(tot.dust?'<br>· 淬火石 ×'+tot.dust:'')+coreLines+(tot.runes.length?'<br>· 完整返还已镶嵌符文 ×'+tot.runes.length:'')+(tot.coin?'<br>· 金币 +'+Econ.format(tot.coin):'')+'<br><small style="color:#9ad8be">已自动跳过：已穿戴、已锁定、暗金唯一及传说/神话装备</small></div>'
  }else if(salvage&&chosenGear){
   let y=salvageYield(chosenGear);
-  extraBox='<div class="filigree"></div><div class="curioNeed"><b>预计拆解返还：</b><br>· '+tiers[y.matGrade][0]+' '+catalog[y.matKey][1]+' ×'+y.matCount+(y.dustCount?'<br>· 淬火石 ×'+y.dustCount:'')+(y.coreKey?'<br>· '+catalog[y.coreKey][1]+' ×1':'')+(y.runes.length?'<br>· 完整返还已镶嵌符文：'+y.runes.map(k=>runeDefs[k]?.name||k).join('、'):'')+'<br>· 金币 +'+Econ.format(y.coinCount)+'</div>'
+  extraBox='<div class="filigree"></div><div class="curioNeed"><b>预计拆解返还：</b><br>· '+tiers[y.matGrade][0]+' '+catalog[y.matKey][1]+' ×'+y.matCount+(y.dustCount?'<br>· 淬火石 ×'+y.dustCount:'')+(y.coreKey?'<br>· '+catalog[y.coreKey][1]+' ×1':'')+(y.runes.length?'<br>· 完整返还已镶嵌符文：'+y.runes.map(k=>runeDefs[k]?.name||k).join('、'):'')+(y.coinCount?'<br>· 金币 +'+Econ.format(y.coinCount):'')+'</div>'
  }else if(reforge&&chosenGear){
   const ms=gearMods(chosenGear),maxLocks=ms.length>=3?1:0;
   const lockRows=ms.map((m,i)=>{
@@ -21009,7 +21686,7 @@ function renderSmith(note=''){
   }).join('');
   const core=coreFor(chosenGear);
   const mythBtn=chosenGear.grade===4?'<div class="ops">'+workBtn('神话重铸 · '+Econ.format(Econ.gold(72))+' 金 + '+catalog[core][1],'rerollMythic',false,!coreCount(core)||campGold()<Econ.gold(72))+'</div>':'';
-  extraBox='<div class="modLockList">'+lockRows+'</div><div class="curioNeed"><b>锁定洗练：</b>锁定 '+reforgeLocks.size+' / '+maxLocks+' 条，重随其余词缀（17 词条池不重复）。<br>消耗：淬火石 '+total+' / '+reforgeDust+' · 金币 '+Econ.format(campGold())+' / '+Econ.format(reforgeGold)+(reforgeCore?' · '+catalog[reforgeCore][1]+' '+reforgeCoreHave+'/'+reforgeCoreNeed:'')+'</div>'+mythBtn
+  extraBox='<div class="modLockList">'+lockRows+'</div>'+(m6ServiceEnabled('reforge')?'':'<div class="curioNeed"><b>锁定洗练：</b>锁定 '+reforgeLocks.size+' / '+maxLocks+' 条，重随其余词缀（17 词条池不重复）。<br>消耗：淬火石 '+total+' / '+reforgeDust+' · 金币 '+Econ.format(campGold())+' / '+Econ.format(reforgeGold)+(reforgeCore?' · '+catalog[reforgeCore][1]+' '+reforgeCoreHave+'/'+reforgeCoreNeed:'')+'</div>')+mythBtn
   if(showAdvancedGear()&&chosenGear.mythicMod)extraBox+='<small>❖ '+mythicMods[chosenGear.mythicMod].name+' · '+mythicMods[chosenGear.mythicMod].desc+'</small>'
  }else if(socket&&chosenGear){
   const sk=runeSlotKind(chosenGear.type),rs=chosenGear.runes||[];
@@ -21057,7 +21734,7 @@ function renderSmith(note=''){
    const out=batch.map(salvageYield),sum=k=>out.reduce((n,y)=>n+y[k],0);
    const priceSum=batch.reduce((n,g)=>n+price(g),0),extra=batch.some(g=>(g.plus||0)>=2||g.runes?.length);
    summary='<div class="salvageQuote">直售 '+Econ.format(priceSum)+' 金　·　拆解基础价值 '+Econ.format(sum('budget'))+
-    ' 金<small>现金 +'+Econ.format(sum('coinCount'))+'　材料估值 '+Econ.format(sum('materialGold'))+
+    ' 金<small>'+(m6Active()?'只返实物':'现金 +'+Econ.format(sum('coinCount'))+'　材料估值 '+Econ.format(sum('materialGold')))+
     (extra?'　另退强化石或符文':'')+'</small></div>'
   }
  }
@@ -21065,13 +21742,22 @@ function renderSmith(note=''){
  let btnLabel=craft&&forgeResult?'继 续 选 材':reason||(inherit?'确认销毁祭品并融合':craft?'🔨 铸 造 '+gt.label+' · '+Econ.format(cost)+' 金':temper?'🔥 淬 火 强 化 · '+Econ.format(cost)+' 金':salvage?(bulkSalvageMode?'♻ 批 量 拆 解 ('+bulkItems.length+' 件)':'♻ 确 认 拆 解'):socket?'💎 镶 嵌 符 文':fuse?(recipe.red?'神话自选重铸 · ':'三合一升品 · ')+Econ.format(cost)+' 金':ascend?'⬆ 阶 位 升 阶 · '+Econ.format(cost)+' 金':'🎲 洗 练 未 锁 词 缀 · '+Econ.format(cost)+' 金');
  let gemHTML=item&&item.kind==='gear'?'<div class="anvilGems"><span class="'+(item.m3?'lit':'')+'">◆ +3 词缀</span><span class="'+(item.m6?'lit':'')+'">◆ +6 精铸</span><span class="'+(item.m9?'lit':'')+'">◆ +9 精铸</span></div>':'';
  let haloCol=item?itemColor(item):isEnch?'#8ec4ff':'#ffaa54';
- pane.className='panel cargo workshop';
+ const advanced=reforge&&m6ServiceEnabled('reforge');
+ if(advanced){
+  if(chosenGear){
+   extraBox+='<details><summary>装备详情与对比</summary>'+gemHTML+detail+'</details>';
+   gemHTML=detail=''
+  }
+  if(!note)note='原生词条固定。三条起可手动锁一条。两种洗练均消耗 '+reforgeDust+' 颗淬火石。'
+ }
+ pane.className='panel cargo workshop'+(advanced?' m6Workshop':'');
  pane.innerHTML='<button class="close" data-do="back">×</button>'+campNav()+'<div class="cargoHead"><h2>'+(isEnch?'刻纹师 · 卢恩':'铁匠 · 铁山')+'</h2><span class="where">淬火石 ×'+total+' · 侵蚀核 ×'+coreCount('erodeCore')+' · 永夜核 ×'+coreCount('nightCore')+'</span>'+purseHTML()+'</div>'+
   '<div class="anvilGrid"><div class="craftRail">'+railBtns+'</div>'+
   '<div class="anvilPedestal'+(forgeResult?' newFind':'')+'"><div class="anvilBody"><div class="colTitle" style="justify-content:center;border:none;padding:0;margin-bottom:.25cqw">'+(showResult?'✦ 铸 造 完 成 ✦':craft?'铸 造 铁 砧':temper?'淬 火 强 化':salvage?'熔 炉 拆 解':socket?'符 文 铭 刻':fuse?'符 文 升 品':ascend?'阶 位 升 阶':'词 缀 洗 练')+'</div>'+
   '<div class="anvilHalo" style="border-color:'+haloCol+'88;box-shadow:0 0 1.4cqw '+haloCol+'33"><span data-sprite="'+key+'"></span></div>'+
   '<b style="display:block;font-size:1.12cqw;margin:.2cqw 0;color:'+haloCol+'">'+(item?(item.unique?'★ 暗金 · ':tiers[item.grade][0]+' · '):'')+label+'</b>'+gemHTML+detail+extraBox+'</div>'+summary+
-  '<div class="ops" style="margin-top:.3cqw;flex:none">'+workBtn(btnLabel,'apply',true,!!reason&&!showResult)+'</div></div>'+
+  '<div class="ops" style="margin-top:.3cqw;flex:none">'+(advanced?
+   m6ForgeButtons(chosenGear,cost,reason):workBtn(btnLabel,'apply',true,!!reason&&!showResult))+'</div></div>'+
   trayHTML+'</div>'+
   '<div class="statusLine"><span id="feedback">'+(note||(isEnch?'升阶后可在「传承」补完折损，或融合同款神话与暗金装备。':craft?'铁山专注物理锻造：图纸打造、淬火强化与批量拆解。':salvage?'拆解高阶装备返还晶核，已镶嵌符文自动退回。':'每逢 +3 / +6 / +9，随机一条已有词条提高基础值的 25%。传说装备 +6 开启第二孔。'))+'</span><span class="quiet">Esc 离开工坊</span></div>';
  if(note.includes('突破'))pane.querySelector('.anvilPedestal')?.classList.add('breakthrough');
@@ -21090,6 +21776,7 @@ function giveCampItem(item){
  return ''
 }
 function smithAction(){
+ if(m6ForgeResume())return;
  if(!home||(modal!=='smith'&&modal!=='enchanter')||Econ.mercy(chosenGear))return;
  smithTier=clamp(smithTier,0,unlockedWorldTier);
  const proposed=Econ.active&&smithTab==='salvage'&&!bulkSalvageMode?chosenGear:null;
@@ -21154,7 +21841,7 @@ function smithAction(){
    if(amounts.dust)desc.push('淬火石 ×'+amounts.dust);
    for(const [k,n] of Object.entries(amounts.cores))desc.push(catalog[k][1]+' ×'+n);
    if(amounts.runes.length)desc.push('符文 ×'+amounts.runes.length);
-   desc.push('金币 +'+Econ.format(amounts.coin));
+   if(amounts.coin)desc.push('金币 +'+Econ.format(amounts.coin));
    smithDone('拆解 '+targets.length+' 件 · '+desc.join('、'));
    return
   }
@@ -21238,6 +21925,7 @@ el('panel').addEventListener('click',e=>{
  }
  let b=e.target.closest('[data-work]');if(!b||b.disabled||(modal!=='smith'&&modal!=='enchanter')||!home)return;
  let key=b.dataset.work;
+ if(key==='advanced'){m6ForgeOpen();return}
  if(Econ.mercy(chosenGear))return;
  if(key==='resetTemper'&&smithTab==='temper'&&chosenGear?.plus){
   if(!countCampItem('dust')||!spend(Econ.gold(market.temperCost)))return;
@@ -22348,7 +23036,8 @@ function relicGallery(){
  const navButton=(label,action,on)=>'<button type="button" data-do="'+action+'" aria-pressed="'+on+'">'+label+'</button>';
  const returnCount=Econ.active?'带回 <strong>'+returned.size+' / '+all.length+'</strong>　':'';
  const head=campNav()+'<div class="relicHead"><h2>珍藏馆</h2><span>'+returnCount+'陈列 <strong>'+owned.size+' / '+displayCount+'</strong>　集齐 <strong>'+done+' / '+relicSets.length+' 套</strong></span>'+
-  '<nav>'+[['sets','主题套组'],['types','分类图鉴'],['milestones','陈列里程碑']].map(([id,label])=>navButton(label,'relicView-'+id,galleryView===id)).join('')+'</nav></div>';
+  '<nav>'+[['sets','主题套组'],['types','分类图鉴'],['milestones','陈列里程碑']].map(([id,label])=>navButton(label,'relicView-'+id,galleryView===id)).join('')+
+  (Econ.active&&!confirmHTML?navButton(exHeartText('exhibit'),'heartView',false):'')+'</nav></div>';
  const back=button(pausedFromMenu?'返回暂停':'返回','back');
  if(confirmHTML)return head+confirmHTML;
  if(galleryView==='milestones')return head+'<div class="milestoneBar">'+milestones+'</div><div class="note">'+
@@ -22363,6 +23052,7 @@ function relicGallery(){
  const shown=tabs.filter(g=>g.keys.some(show));
  const group=shown.find(g=>g.name===galleryGroup)||shown.find(g=>g.keys.includes(track))||shown[0];
  galleryGroup=group?.name||'';
+ if(group?.keys.includes(EX_EMBER_HEART_KEY))return exHeartGallery(held,pending,track);
  const trail=track?'<button data-do="relicLocate">◎ '+catalog[track][1]+'　·　'+(held.has(track)?(home||!exCustodyDisplay(track)?'已有实物':'回营陈列'):originText(track)||'全境可寻')+'　›</button><button data-do="relicClear">取消追踪</button>':done===relicSets.length?'全部套组故事已解锁。':'追踪一件未陈列藏品，在远征地图查看产地。';
  const filters=[['all','全部'],['missing','未陈列'],['ready',home?'可陈列':'回营可陈列']];
  if(Econ.active)filters.push(['unreturned','未带回']);
@@ -22422,7 +23112,7 @@ const foeTips={
  shell:'合甲时正面连击会蓄满晶刺，躲开扇形射线后趁开壳反击',stag:'角尖闪亮时方向锁定，躲开后追击',miner:'抡锤后矿缝延迟喷火，两段预警分开躲',toad:'跳落留下短时泥圈，落地僵直时反击',
  standardBearer:'战旗加速同队并指挥一次冲锋，拆旗或横移躲开',lampHealer:'每盏灯可治疗一次，打断引导或拉远目标',oathStatue:'圈内同伴减伤且抗击退，引出圈或直击石像',
  stitch:'牵线后分担普通战友的直击伤害，控制人偶或拉断线',emberLizard:'先直冲再折线冲刺，留意转角方向',stalker:'实线爪痕先扑、虚线为假，看清实线招架',duelist:'先举剑骗招，等剑柄下沉再完美招架',
- mimic:'受击掉金并逃跑，追击斩杀可获藏品',warden:'锁向架盾保护同伴，绕端、用贯穿重箭或落点法术，收盾后留意破城震波',wraith:'影遁十字斩瞬移切入，留意落点预警',oracle:'虚空引力牵引，及时向外翻滚脱身',
+ get mimic(){return m6Active()?'受击后逃跑，追击斩杀可获藏品':'受击掉金并逃跑，追击斩杀可获藏品'},warden:'锁向架盾保护同伴，绕端、用贯穿重箭或落点法术，收盾后留意破城震波',wraith:'影遁十字斩瞬移切入，留意落点预警',oracle:'虚空引力牵引，及时向外翻滚脱身',
  centurion:'侧身举盾蓄力，重击打断或绕背侧',huntsman:'幻树间拉弦齐射，击碎一棵幻树解射线',priest:'同一具尸体只能招魂一次，击碎墓标或打断司祭',overseer:'钩索拖拽，格挡钩头或绷紧前闪避',
  mirrorLord:'双镜接力折射，重击可碎镜或站末扫位',mireMother:'吞毒池吐出带豁口毒环，沿缺口向内穿',
  matron:'冰棘花冠大范围封锁，把握间隙贴身',colossus:'熔脉多段喷发，沿冷却地面规避',alpha:'逐月三连扑击，节奏翻滚后反击',lord:'丧钟裁决高压连击，招架创造输出窗',
@@ -22902,26 +23592,38 @@ function archiveHTML(){
 }
 function buyRavenOffer(id){
  const off=DB.get('raven_offer',id);if(!off||!home)return;
+ if(m6Active()&&(!story.ravenPresent||modal!=='raven'||m6RavenPending))return;
  const cost=Econ.gold(story.ravenHalfUsed?off.gold:max(1,round(off.gold*.5)));
  if(off.kind!==3)return exCargoRavenBuy(off,cost);
  if(services.tabooRun)return;
+ if(m6Active()){
+  const result=m6ServiceCommit(()=>{
+   if(!spend(cost))throw Error('金币不足（需 '+Econ.format(cost)+' 金）');
+   story.ravenHalfUsed=true;services.tabooRun=true
+  });
+  if(!result.ok){toast(result.error,2.5);return}
+  sound('uncover4');panel('raven');toast('已饮下猩红禁忌药瓶 · '+off.desc,2.8);return
+ }
  if(!spend(cost)){toast('金币不足（需 '+Econ.format(cost)+' 金）',1.4);return}
  story.ravenHalfUsed=true;
  if(off.kind===3){
   services.tabooRun=true;sound('uncover4');saveGame();panel('raven');
-  toast('🐦‍⬛ 已饮下猩红禁忌药瓶：下局攻击 +18% · 掉金 +20% · 生命 −12%',2.8);return
+  toast('已饮下猩红禁忌药瓶 · '+off.desc,2.8);return
  }
 }
 function ravenHTML(){
+ m6RavenPending=null;
  const offers=DB.all('raven_offer'),half=!story.ravenHalfUsed;
  const cards=offers.map(o=>{
   const c=Econ.gold(half?max(1,round(o.gold*.5)):o.gold);
   const dis=o.kind===3&&services.tabooRun,sold=o.kind!==3&&exCargoRavenSold(o);
+  if(sold&&m6RavenEligible(o))return m6RavenCard(o);
   let desc=o.kind===3?o.desc:sold?exCfg('cargo').ravenAllSold:'本批限购 '+exCfg('cargo').raven.limit+' 次 · '+(unlockedWorldTier?'史诗至神话':'史诗至传说');
   if(Econ.active&&!sold&&o.kind!==3){
    const offer=exCargoRavenChoices(o),sum=offer.reduce((n,c)=>n+c.weight,0);
    if(sum)desc+=' · '+offer.map(c=>tiers[c.grade][0]+' '+(100*c.weight/sum).toFixed(2)+'%').join(' / ')
   }
+  if(m6Active()&&!sold&&!dis)desc+=m6RavenGap(c);
   return '<div class="npcCard'+(dis?' active':'')+'"><div><h4 style="color:#ff94a8">'+o.name+'</h4><p>'+desc+'</p></div>'+
    (dis||sold?button(dis?'✦ 本局禁忌已生效':'本批售罄','noop',false,true):button((half?'半价体验 · ':'购买 · ')+Econ.format(c)+' 金','rvBuy-'+o.id,true,campGold()<c))+'</div>'
  }).join('');
@@ -22940,8 +23642,8 @@ function rollDivination(){
 }
 function astrologerHTML(){
  const div=services.divination;
- const curCard=div?'<div class="npcCard active" style="text-align:center;margin:.45cqw auto;max-width:48cqw"><div><h4 style="color:#d6b8ff">✦ 当前星签：'+div.name+'</h4><p>'+div.desc+'（下一次远征或深渊全程生效）</p></div>'+button('重新求签 · '+Econ.format(Econ.gold(35))+' 金','astroRoll',false,campGold()<Econ.gold(35))+'</div>':
-  '<div class="npcCard" style="text-align:center;margin:.45cqw auto;max-width:48cqw"><div><h4 style="color:#d6b8ff">尚未求取本局星象</h4><p>占星师可为你观测一次免费战前星象吉兆（攻击/减伤/暴击/寻宝/掉金/冷却）。</p></div>'+button('✦ 免费星象求签','astroRoll',true)+'</div>';
+ const curCard=div?'<div class="npcCard active" style="text-align:center;margin:.45cqw auto;max-width:48cqw"><div><h4 style="color:#d6b8ff">✦ 当前星签：'+div.name+'</h4><p>'+div.desc+(m6Active()&&div.statKey==='gold'?'（限九境，挑战其他模式保留此签）':'（下一次远征或深渊全程生效）')+'</p></div>'+button('重新求签 · '+Econ.format(Econ.gold(35))+' 金','astroRoll',false,campGold()<Econ.gold(35))+'</div>':
+  '<div class="npcCard" style="text-align:center;margin:.45cqw auto;max-width:48cqw"><div><h4 style="color:#d6b8ff">尚未求取本局星象</h4><p>占星师可为你观测一次免费战前星象吉兆（攻击/减伤/暴击/寻宝/'+(m6Active()?'露天拾金':'掉金')+'/冷却）。</p></div>'+button('✦ 免费星象求签','astroRoll',true)+'</div>';
  return campNav()+'<div class="sub">盲眼星语者 · 星穹观象台 · 终局指引与战前求签</div><h2>占星师 · 瑟琳</h2><div class="gOrnament"></div>'+
   curCard+
   '<div class="npcGrid3" style="margin-top:.55cqw">'+
@@ -22950,7 +23652,11 @@ function astrologerHTML(){
    '<div class="npcCard"><div><h4>👑 四王首领连战</h4><p>最快通关纪录：<b>'+(chronicle.bestRushTime?duration(chronicle.bestRushTime):'暂无')+'</b>。阵亡完全无损，锤炼极限配装。</p></div>'+button('前往首领连战','astroGo-rush',true)+'</div>'+
   '</div>'+button('返回长街','back')
 }
-function panel(k){
+function panel(k,entry){
+ if(m6AwaitingChoice()&&k!=='m6Forge'&&!['cloud','github','pause','help','settings','update','pads','archive','bestiary','chronicle','dialogue'].includes(k)){m6ForgeResume();return}
+ if(k==='m6Forge'&&!m6AwaitingChoice()&&!m6ForgeReview)return;
+ if(k!=='m6Forge')m6ForgeReview=null;
+ if(exHeartPlaying()&&k!==modal)exHeartReset();
  if(k==='recovery'&&(!exPriestEnabled()||!exPriestView||exRetry))return;
  if(modal==='recovery'&&k!=='recovery')exPriestView=null;
  if(k==='inventory'&&exSearchManage())return;
@@ -22972,6 +23678,7 @@ function panel(k){
  if(recall&&!['pause','import','confirm','cloud','github','tree','respec','bless'].includes(k))breakRecall();
  if(k!=='import')incoming=null;
  if(k==='gallery'&&modal!=='gallery')resetRelicGallery();
+ if(k==='gallery'&&entry==='heart')exHeartChooseGroup(true);
  attributePage=null;
  if(exSearchState)exScanHide();
  modal=k;resetInput();el('tip').hidden=true;el('veil').hidden=false;syncMusicState();
@@ -22985,6 +23692,7 @@ function panel(k){
   p.new=0;el('panel').scrollTop=0;initBagCursor(k);renderCargo();return
  }
  if(k==='arsenal'){openArsenal();return}
+ if(k==='m6Forge'){m6ForgeRender();return}
  if(k==='smith'||k==='enchanter'){renderSmith();return}
  if(k==='alchemy'){el('panel').className='panel gallery';el('panel').innerHTML='<button class="close" data-do="back">×</button>'+alchemyHTML();return}
  if(k==='master'){el('panel').className='panel gallery';el('panel').innerHTML='<button class="close" data-do="back">×</button>'+masterHTML();fillArt(el('panel'));
@@ -23056,8 +23764,8 @@ function panel(k){
   const pendingHTML=r.pending.length?'<div class="note" style="color:#ffd18c">空间不足，以下奖励待领取：'+r.pending.map(o=>itemName(o)+' ×'+o.count).join(' · ')+'。<br>在营地腾出空间后，重新打开背包或仓库即可自动补领。</div>':'';
   const title=r.cashout?(pendingHTML?'深渊凯旋 · 奖励待领':'✦ 深渊凯旋 · 满额兑现 ✦'):'⚠ 深渊撤退 · 装备完好';
   html='<div class="sub">无尽深渊　 / 　第 '+r.startFloor+' 层 → 第 '+r.topFloor+' 层</div><h2 style="color:'+(r.cashout?'#98f2cf':'#ff9a7c')+'">'+title+'</h2>'+
-   '<div class="note">'+(r.cashout?(pendingHTML?'本次奖池已结算，未入库的奖励可回营补领。':'见好就收！本次连胜 '+r.cleared+' 层，100% 奖池已全部存入行囊或仓库。'):'深渊挑战中断，穿戴装备与原有行囊完好。仅保留 30% 金币与淬火石（损失 '+Econ.format(r.lostGold)+' 金）。')+'</div>'+
-   statBox([['连胜层数',r.cleared+' 层'],['历史最高','第 '+(chronicle.abyssBest||0)+' 层'],['已入库金币','+'+Econ.format(r.gold)],['已入库淬火石 / 晶核',r.dust+' / '+(r.erodeCore+r.nightCore)]])+
+   '<div class="note">'+(r.cashout?(pendingHTML?'本次奖池已结算，未入库的奖励可回营补领。':'见好就收！本次连胜 '+r.cleared+' 层，100% 奖池已全部存入行囊或仓库。'):m6Active()?'深渊挑战中断，装备与原行囊完好。奖池仅保留 30% 淬火石。':'深渊挑战中断，穿戴装备与原有行囊完好。仅保留 30% 金币与淬火石（损失 '+Econ.format(r.lostGold)+' 金）。')+'</div>'+
+   statBox([['连胜层数',r.cleared+' 层'],['历史最高','第 '+(chronicle.abyssBest||0)+' 层'],m6Active()?['带回珍品',r.keptItems.length+' 组']:['已入库金币','+'+Econ.format(r.gold)],['已入库淬火石 / 晶核',r.dust+' / '+(r.erodeCore+r.nightCore)]])+
    itemHTML+pendingHTML+button('再次挑战深渊','abyssMenu',true)+button('返回营地','back')
  }else if(k==='event'){
   html=eventPanel();el('panel').className='panel'
@@ -23103,7 +23811,7 @@ function panel(k){
    el('panel').className='panel pauseRibbon';
    const lastAct=home
     ?'<button type="button" class="gRibbon" data-do="camp">🔥　营 地 建 设<small>'+campRankTitle()+' · Lv.'+campTotalLevel()+'</small></button>'
-    :abyss?'<button type="button" class="gRibbon danger" data-do="quitabyss">✕　退 出 深 渊<small>装备完好 · 保留 30% 金币与淬火石</small></button>'
+    :abyss?'<button type="button" class="gRibbon danger" data-do="quitabyss">✕　退 出 深 渊<small>装备完好 · 保留 30% '+(m6Active()?'淬火石':'金币与淬火石')+'</small></button>'
     :bossRush?'<button type="button" class="gRibbon danger" data-do="quitrush">✕　退 出 擂 台<small>阵亡/退出均无损</small></button>'
     :finished?'<button type="button" class="gRibbon" data-do="nextnight">⚔　迎 战 下 一 夜<small>保留当局祝福</small></button>'
     :'<button type="button" class="gRibbon danger" data-do="retreat" '+(recall||winDelay>0?'disabled':'')+'>✕　撤 离 返 回 营 地</button>';
@@ -23124,14 +23832,14 @@ function panel(k){
  }else if(k==='rushWin'&&rushResult){
   const r=rushResult;
   html='<div class="sub">首领连战　 / 　'+worldTiers[r.wt].name+' · '+modes[r.mode].name+'</div><h2>✦ 擂台制霸 ✦</h2>'+
-  statBox([['连战用时',duration(r.elapsed)],['赏金金币','+'+Econ.format(r.gold)],['淬火石','×'+r.dust],['高阶晶核',r.coreKey?catalog[r.coreKey][1]+' ×2':'—']])+
+  statBox([['连战用时',duration(r.elapsed)],m6Active()?['高阶装备','×1']:['赏金金币','+'+Econ.format(r.gold)],['淬火石','×'+r.dust],['高阶晶核',r.coreKey?catalog[r.coreKey][1]+' ×2':'—']])+
   '<div class="gears"><div class="gear">'+gearInfo(r.gear)+'</div></div>'+
   '<div class="note">'+(r.pending?r.pending+' 组奖励待领，腾出空间后重新打开行囊或仓库':'奖励装备已自动放入'+(r.dest||'营地'))+'，历史最快：'+duration(chronicle.bestRushTime)+'。</div>'+button('返回营地','back',true)
  }else if(k==='import'&&incoming){
   let s=incoming;
   html='<div class="sub">烬月城　 / 　存档迁移</div><h2>'+(saveSource==='backup'?'恢复上次备份？':'导入这份存档？')+'</h2><div class="note">v0.'+s.version+'　·　'+new Date(s.time).toLocaleString('zh-CN',{hour12:false})+'　·　'+(s.home?'余烬营地':'第 '+s.runNumber+' 次远征')+'</div>'+
    statBox([['骑士等级',s.career.level],['随身金币',Econ.format(s.hero.bag.reduce((v,o)=>v+(o.kind==='currency'?o.count:0),0))],['行囊物品',s.hero.bag.length+' 组'],['仓库物品',s.vault.items.length+' 组']])+
-   '<div class="note">穿戴　'+s.hero.gear.map(o=>o?catalog[o.key][1]:'空').join(' · ')+'<br>确认后会替换当前进度，并保留一份导入前的本地备份。<br>背包、仓库、穿戴和远征进度将一起切换。</div><small id="archiveMessage"></small>'+
+   '<div class="note">穿戴　'+s.hero.gear.map(o=>o?catalog[o.key][1]:'空').join(' · ')+'<br>' + (ECONOMY_ENABLED&&!readyToSave?'确认后会替换当前进度。当前进度无法保存，已有备份不会被替换。':'确认后会替换当前进度，并保留一份导入前的本地备份。') + '<br>背包、仓库、穿戴和远征进度将一起切换。</div><small id="archiveMessage"></small>'+
    button('取消','pause')+button('导出当前进度','export')+button('确认替换','applysave',true)
  }else if(k==='confirm'){
   html='<h2>清空本地存档？</h2><div class="note">仓库、扩容、珍藏馆、背包、穿戴和角色进度都将清空。无法撤销。</div>'+button('取消','pause',true)+button('清空并重新开始','reset')
@@ -23165,6 +23873,7 @@ function panel(k){
  if(k==='github')window.sdcCloud.github.open();
  if(k==='gallery'){
   fillArt(el('panel'));
+  exHeartMountGallery();
   el('panel').querySelector('.relicIndex [aria-pressed=true]')?.scrollIntoView({block:'nearest'})
  }
  if(k==='recovery')exPriestPaint();
@@ -23173,6 +23882,7 @@ function panel(k){
  hud()
 }
 function celebrateLater(o){
+ if(o.key===EX_EMBER_HEART_KEY)return;
  if(exCustodyInfo(o.key)&&o.known&&o.grade===4&&!o.looted){
   pendingRelics.push(o.key);
   if(!modal)toast('神话收藏品 · '+o.name+'　打开背包查看',2.5)
@@ -23227,6 +23937,8 @@ function prizeFrame(now){
  })
 }
 function leavePanel(){
+ if(modal==='m6Forge'&&m6ForgeBack())return;
+ if(exHeartPlaying()){exHeartDismiss();return}
  if(Econ.active)Econ.cancelSale();
  if(modal==='update'&&updateState.status==='downloading')return;
  if(exRetry&&modal==='summary')return;
@@ -23234,7 +23946,10 @@ function leavePanel(){
  if(modal==='attributes'){closeAttributes();return}
  if(modal==='gm')gmResetPending=false;
  if(gmMode&&gmReturn&&gmReturn===modal){panel('gm');return}
- if(isBag()&&pendingRelics.length){trophyMoment();return}
+ if(isBag()&&pendingRelics.length){
+  pendingRelics=pendingRelics.filter(k=>k!==EX_EMBER_HEART_KEY);
+  if(pendingRelics.length){trophyMoment();return}
+ }
  const prevModal=modal;
  cancelDrag();bagCursor.carry=null;batch=null;opened=null;selected=null;galleryPickKey=null;radarTime=0;
  el('panel').className='panel';
@@ -23258,6 +23973,7 @@ el('panel').onclick=e=>{
   return
  }
  let b=e.target.closest('[data-do]');if(!b||b.disabled)return;
+ if(modal==='m6Forge'){e.stopPropagation();if(e.detail<2)m6ForgeAction(b.dataset.do);return}
  if(exPriestAction(b.dataset.do))return;
  if(modal==='recovery'){if(b.dataset.do==='back')exPriestBack();return}
  if((typeof exMapCommand==='function'&&exMapCommand(b.dataset.do))||
@@ -23301,6 +24017,7 @@ el('panel').onclick=e=>{
   if(cmd==='back'){leavePanel();return}
  }
  if(modal==='raven'){
+  if(m6RavenAction(cmd,i))return;
   if(cmd==='rvBuy'){buyRavenOffer(i);return}
   if(cmd==='back'){leavePanel();return}
  }
@@ -23423,8 +24140,10 @@ el('panel').onclick=e=>{
   if(cmd==='achClaim'){claimAchievement(val);return}
   if(cmd==='achTitle'){
    const a=achievementDefs.find(x=>x.id===val);
-   if(a&&a.title&&achievements.unlocked.includes(a.id)){
-    achievements.title=achievements.title===a.title?'':a.title;
+   const title=val===EX_EMBER_HEART_KEY?(!exRetry&&exHeartHonored()&&exHeartText('title')):
+    a?.title&&achievements.unlocked.includes(a.id)&&a.title;
+   if(title){
+    achievements.title=achievements.title===title?'':title;
     hudState='';hud();saveSoon();panel('achievements');sound('pack')
    }
    return
@@ -23432,6 +24151,7 @@ el('panel').onclick=e=>{
   if(cmd==='back'){if(pausedFromMenu){pausedFromMenu=false;panel('pause')}else leavePanel();return}
  }
  if(modal==='gallery'){
+  if(exHeartGalleryCommand(cmd,b))return;
   if(cmd==='relicView'){
    galleryView=val;galleryPickKey=null;galleryGroup='';refreshRelicGallery();return
   }
@@ -23610,6 +24330,7 @@ document.addEventListener('keydown',e=>{
  }
  if(bindInput(e))return;
  let code=logicalKey(e.code);
+ if(m6ServiceKey(e,code))return;
  if(exPriestKey(e,code))return;
  if(modal==='recovery'){
   if(!e.repeat&&(code==='Escape'||code==='KeyG'))exPriestBack();
@@ -23647,7 +24368,11 @@ document.addEventListener('keydown',e=>{
  }
  if(e.repeat)return;
  if(modal){
-  if(modal==='gallery'){if(code==='Escape')el('panel').querySelector('[data-do=back]')?.click();return}
+  if(modal==='gallery'){
+   if(code==='Escape')el('panel').querySelector('[data-do=back]')?.click();
+   else exHeartGalleryKey(e);
+   return
+  }
   if(['import','bestiary','chronicle','update'].includes(modal)){if(code==='Escape')panel('pause');return}
   if(modal==='dialogue'){if(code==='Space'||code==='Enter'){e.preventDefault();advanceDialogue(false)}else if(code==='Escape'){e.preventDefault();advanceDialogue(true)}return}
   if(['gate','replace','smith','enchanter','alchemy','master','archive','raven','astrologer','priest','rebuild','arsenal','antiquary','board','event','expand','camp','abyssMenu','abyssEnd'].includes(modal)){if(code==='Escape'||code==='KeyG'||code==='Tab')leavePanel();return}
@@ -24003,6 +24728,7 @@ function tapSceneObject(){
  if(obj){
   if(!home&&range(obj,p)>=83)toast('靠近传送门后可回营');else callResident(obj);return true
  }
+ if(home&&exHeartTapAltar())return true;
  let targetEv=events.find(q=>!q.used&&abs(q.x+camera.x-mouse.x)<24&&abs(q.y-14+camera.y-mouse.y)<24);
  if(targetEv){if(range(targetEv,p)<=expedition.chestRange&&lineClear(p,targetEv))openEvent(targetEv);else toast('再靠近一些即可交互',1);return true}
  const targetBox=chests.find(o=>pointsAtBox(o)&&exTrialVisible(o));
@@ -24061,12 +24787,12 @@ joy.onpointerup=releaseStick;joy.onpointercancel=releaseStick;joy.onlostpointerc
 // Persist inventory identities and the route, then reconstruct the terrain canvas from its seed.
 // Both web releases can share an origin. Only stable owns the original storage keys.
 const BETA_SAVES=window.sdcPlatform?.channel==='beta';
-const saveSlot=name=>BETA_SAVES?name+'.beta':name;
+const saveSlot=name=>M6_ENABLED?name+'.beta.m6':BETA_SAVES?name+'.beta':name;
 const SAVE_KEY=saveSlot('emberWatch.camp.v22'),GM_SAVE_KEY=saveSlot('emberWatch.gm.v22'),BACKUP_KEY=SAVE_KEY+'.beforeImport';
 const LEGACY_KEYS=[21,20,19,18,17,16,15,14,10,9,8,7,6].map(v=>saveSlot('emberWatch.camp.v'+v));
 const ECONOMY_ENABLED=typeof Econ!=='undefined'&&Econ.enabled;
-const SAVE_VERSION=M5_ENABLED?31:ECONOMY_ENABLED?30:29,MAX_SAVE_BYTES=3200000;
-const savedEffects=new Set(['spirit','butterfly','pool','star','trailFire','emberEcho','lure','mud','essence','afterWave','lavaRing','frostZone','miniStar','astralField','thunderShade','iceMine','plagueField','mirrorCast','mirrorSlash','mirrorBolt','glyphWave','meteorFire','katanaBloom',...melee3Effects]);
+const SAVE_VERSION=M6_ENABLED?32:M5_ENABLED?31:ECONOMY_ENABLED?30:29,MAX_SAVE_BYTES=3200000;
+const savedEffects=new Set(['spirit','butterfly','pool','star','trailFire','emberEcho','lure','mud','essence','afterWave','lavaRing','frostZone','miniStar','astralField','thunderShade','iceMine','plagueField','mirrorCast','mirrorSlash','mirrorBolt','glyphWave','meteorFire','katanaBloom','emberZone','scorchingBomb','echoLine','frostTideDrop',...melee3Effects]);
 // 游戏和云同步共用 gmMode。测试脚本可直接赋值，正式版始终读取 false。
 Object.defineProperty(window,'gmMode',GM_ENABLED
  ?{value:false,writable:true}
@@ -24126,7 +24852,7 @@ function saveGame(opts){
   if(ECONOMY_ENABLED){
    decodeProgress(raw,reserve);
    ecoCommit(raw,forceDisk);
-   if(!Econ.active&&home){
+   if((!Econ.active||m6LegacyVersion)&&home){
     if(!ecoAfterSettlement(raw))return false;
     data=JSON.parse(ecoExpected.get(activeSaveKey()))
    }
@@ -24483,6 +25209,7 @@ function gmGiveItem(key,count=1,grade=0,tier=0){
  const it=loot(key,clamp(grade,0,4),max(1,count),clamp(tier,0,2));
  const dest=giveCampItem(it);
  if(!dest)throw Error('行囊与仓库空间均不足，无法放入 '+itemName(it));
+ if(key==='coin'&&dest==='行囊'&&trip?.ex?.cashFlow)trip.ex.cashFlow.debug+=count;
  hudState='';hud();saveSoon();
  return '已发放 '+tiers[it.grade][0]+' · '+itemName(it)+(it.count>1?' ×'+it.count:'')+' → '+dest+(weaponAvailable(key)?'':' · '+weaponLockHint)
 }
@@ -24497,7 +25224,40 @@ function dispatchGMCommand(raw){
  const parts=line.split(/\s+/),cmd=parts[0].toLowerCase(),a1=parts[1],a2=parts[2],a3=parts[3],a4=parts[4];
  const ok=m=>gmLog(m,'ok'),err=m=>gmLog(m,'err');
  parts[0]=cmd;
- if(gmWeaponCommand(parts)||gmGearCommand(parts)||gmCombatCommand(parts)||gmLuckCommand(parts))return;
+function gmMonsterCommand(parts){
+ if(!gmMode)return false;
+ const [cmd,a1,a2,a3]=parts;
+ if(cmd==='spawn'&&a1){
+  const code=Object.hasOwn(F,a1)?a1:Object.keys(F).find(k=>F[k][0]===a1);
+  if(!code)throw Error('未知怪物代号或名称: '+a1);
+  const foe=spawn(code,clamp(p.x+110,40,W-40),p.y);foe.aggro=true;
+  const afs=[a2,a3].filter(Boolean);
+  if(afs.length){MonsterDefense.setAffixes(foe,afs);MonsterDefense.initEnemyDefense(foe,worldTiers[worldTier]||worldTiers[0],false)}
+  gmLog('已生成 '+foe.name+(foe.affixes?.length?' ['+foe.affixes.join(',')+']':''));return true
+ }
+ if(cmd==='bossphase'){
+  const b=enemiesUp().find(o=>o.boss);
+  if(!b)throw Error('当前场内无存活首领');
+  if(a1==='2'){b.hp=min(b.hp,Math.ceil(b.max*.55));triggerBossP2Now(b);gmLog('已强制 '+b.name+' 切入 P2')}
+  else{b.phase=1;b.angry=false;b.phaseLock=0;b.hp=b.max;gmLog('已重置 '+b.name+' 至 P1')}
+  return true
+ }
+ if(cmd==='ailment'&&a1){
+  if(a1==='clear'){MonsterStatus.clearPlayerAilments(trip.flags);trip.flags.traumaStacks=0;trip.flags.traumaTime=0;gmLog('已清除全部玩家异常与重创');return true}
+  MonsterStatus.applyPlayerStatus(playerStatusCtx(),a1,Number(a2)||1);
+  gmLog('已施加异常: '+a1+' ×'+(Number(a2)||1));return true
+ }
+ if(cmd==='posture'){
+  const t=enemiesUp().find(o=>o.boss&&o.postureMax>0)||enemiesUp().find(o=>o.postureMax>0);
+  if(!t)throw Error('当前场内无带架势条的目标');
+  const val=clamp(Number(a1)||0,0,t.postureMax);
+  t.phaseLock=0;t.postureImmune=0;t.posture=val;
+  if(val<=0)MonsterDefense.damagePosture(t,1,1,monsterDefenseCbs());
+  gmLog('已将 '+t.name+' 架势设为 '+val+'/'+t.postureMax);return true
+ }
+ return false
+}
+ if(gmWeaponCommand(parts)||gmGearCommand(parts)||gmCombatCommand(parts)||gmLuckCommand(parts)||gmMonsterCommand(parts))return;
  if(cmd==='help'||cmd==='?'){gmTab='help';ok('点击示例可填入指令，回车执行');return}
  if(cmd==='vault'){
   if(!GM_ENABLED||!Econ.active||!exEnabled()||!home||!readyToSave||exBusy)return err('请在测试版 GM 营地使用');
@@ -24944,8 +25704,9 @@ function decodeProgress(raw,reserve=false){
   if(s.game==='ember-watch-beta')s.game='ember-watch'
  }
  valid(s?.channel===undefined||s.channel==='stable'||s.channel==='beta','无法识别存档渠道');
- valid(s&&[6,7,8,9,10,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,SAVE_VERSION].includes(s.version)&&(s.version===6||s.game==='ember-watch'),'请选择《烬月城》v0.6 至 v0.'+SAVE_VERSION+' 存档');
- valid(s.version===31?M5_ENABLED&&s.economyVersion===1:s.version===30?ECONOMY_ENABLED&&[0,1].includes(s.economyVersion):s.economyVersion===undefined,'存档经济版本无效');
+ valid(s&&[6,7,8,9,10,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33].includes(s.version)&&(s.version<=SAVE_VERSION||s.version===33&&s.channel==='beta'&&M5_ENABLED&&!M6_ENABLED)&&(s.version===6||s.game==='ember-watch'),'请选择《烬月城》v0.6 至 v0.'+SAVE_VERSION+' 存档');
+ valid(s.version>=31?ecoModeFor(s):s.version===30?ECONOMY_ENABLED&&[0,1].includes(s.economyVersion):s.economyVersion===undefined,'存档经济版本无效');
+ if(s.version===32)valid(s.channel==='beta','实验存档渠道无效');
  if(!ECONOMY_ENABLED)return decodeSaveBody(s,valid);
  const oldMode=Econ.active;
  if(oldMode===ecoModeFor(s))return decodeSaveBody(s,valid,reserve===true?bytes:0);
@@ -25058,12 +25819,13 @@ function decodeSaveBody(s,valid,reserveBytes=0){
  function item(o,known=true){
   valid(o&&Object.hasOwn(catalog,o.key)&&int(o.id,1,s.serial-1)&&!ids.has(o.id)&&int(o.grade,0,4)&&(o.kind==='currency'?amount(o.count,1):int(o.count,1))&&typeof o.name==='string');
   ids.add(o.id);
+  if(modern&&o.key===EX_EMBER_HEART_KEY)o.name=catalog[o.key][1];
   const [,,w,h,kind,slot]=catalog[o.key];
   valid(typeof o.turned==='boolean'&&o.w===(o.turned?h:w)&&o.h===(o.turned?w:h)&&o.kind===kind&&typeof o.known==='boolean'&&(!known||o.known)&&(o.locked===undefined||typeof o.locked==='boolean'));
   if(ECONOMY_ENABLED&&!modern)valid(o.birthQuality===undefined&&o.birthLegacy===undefined&&o.legacyRecoveryFee===undefined,'旧制存档混入新制物品');
   if(o.mercy!==undefined){
    valid(modern&&!hasMercy&&exValidMercy(s,o),'救济装备标记无效');
-   hasMercy=s.version===31
+   hasMercy=s.version>=31
   }
   if(modern){
    if(kind==='currency'&&o.exLots)valid(exCargoValidate(o),'货币来源与余额不符');
@@ -25157,6 +25919,7 @@ function decodeSaveBody(s,valid,reserveBytes=0){
   grid(s.safe.items,s.safe.level===2?3:SAFE_W,s.safe.level?2:1);
   valid(s.bestiary&&typeof s.bestiary==='object'&&!Array.isArray(s.bestiary)&&Object.entries(s.bestiary).every(([k,v])=>Object.hasOwn(F,k)&&int(v,0,1e9)));
   valid(arr(s.contracts,5)&&s.contracts.every(c=>c&&['zoneKill','elite','corpse','chest','boss','extractRelic'].includes(c.kind)&&typeof c.title==='string'&&typeof c.desc==='string'&&int(c.target,1,99)&&int(c.progress,0,99)&&int(c.zone,-1,8)&&amount(c.rewardGold,0,1e6)&&Object.hasOwn(catalog,c.rewardKey)&&int(c.rewardGrade,0,4)&&int(c.rewardCount,1,99)&&typeof c.claimed==='boolean'));
+  valid(s.contracts.every(c=>s.version===32?c.rewardKey!=='coin'&&c.goldRules===(c.rewardGold?0:1):c.goldRules===undefined),'悬赏报价版本无效');
   const ch=s.chronicle;
   valid(ch&&['runs','extracts','clears','deaths','bossKills'].every(k=>int(ch[k]))&&amount(ch.bestLoot)&&(ch.maxCycle===undefined||int(ch.maxCycle,1))&&(ch.maxCovenants===undefined||int(ch.maxCovenants,0,4))&&(ch.rushClears===undefined||int(ch.rushClears))&&(ch.bestRushTime===undefined||num(ch.bestRushTime,0,1e9))&&(ch.riftExtracts===undefined||int(ch.riftExtracts))&&(ch.abyssBest===undefined||int(ch.abyssBest,0,9999))&&(ch.abyssRuns===undefined||int(ch.abyssRuns))&&(ch.abyssBossKills===undefined||int(ch.abyssBossKills))&&arr(ch.modeClears,3)&&ch.modeClears.length===3&&ch.modeClears.every(n=>int(n))&&arr(ch.logs,8)&&ch.logs.every(l=>l&&int(l.time,1,1e14)&&int(l.cycle,1)&&int(l.mode,0,2)&&(l.wt===undefined||int(l.wt,0,worldTiers.length-1))&&['clear','extract','death'].includes(l.result)&&int(l.kills)&&amount(l.value)));
   if(!ch.maxCycle)ch.maxCycle=max(1,s.cycle||1);
@@ -25240,7 +26003,12 @@ function decodeSaveBody(s,valid,reserveBytes=0){
    for(const key of ['glyphBreak','iceBreak','fireBreak','counterBreak'])if(e[key]!==undefined||e[key+'Time']!==undefined)valid(num(e[key],0,1)&&num(e[key+'Time'],0,5));
    if(e.knifeTime!==undefined)valid(num(e.knifeTime,0,bonusDurationLimit)&&int(e.knifeMarks,0,WR.knife.capUp+rankLimit(37))&&num(e.knifeTick,0,.501)&&typeof e.knifePoison==='boolean');
    if(e.shred!==undefined)valid(num(e.shred,0,WR.axe.shred));
-   valid((e.poise===undefined||num(e.poise,0,10))&&(e.unstoppable===undefined||num(e.unstoppable,0,20))&&(e.affix===undefined||Object.hasOwn(eliteAffixes,e.affix)));
+   valid((e.poise===undefined||num(e.poise,0,10))&&(e.ccResist===undefined||int(e.ccResist,0,5))&&(e.unstoppable===undefined||num(e.unstoppable,0,20))&&(e.affix===undefined||Object.hasOwn(eliteAffixes,e.affix)));
+   if(e.alertMeter!==undefined)valid(num(e.alertMeter,0,1),'警戒槽无效');
+   if(e.phase!==undefined)valid(e.boss?[1,2].includes(e.phase):e.phase===undefined,'首领阶段无效');
+   if(e.posture!==undefined)valid(num(e.posture,0,max(1,MonsterData.postureMaxOf(e)||e.postureMax||300)),'架势值无效');
+   if(e.wardHp!==undefined)valid(num(e.wardHp,0,max(1e13,e.max*2)),'秘法护盾无效');
+   if(e.affixes!==undefined)valid(arr(e.affixes,2)&&new Set(e.affixes).size===e.affixes.length&&e.affixes.every(a=>Object.hasOwn(eliteAffixes,a)),'精英词缀数组无效');
    const impact=q=>pt(q)&&(q.end?pt(q.end)&&num(q.w,0,400):num(q.r,0,400));
    if(e.cast){
     let v=e.cast;valid(num(v.d,.001,30)&&num(v.age,0,30)&&num(v.a));
@@ -25250,10 +26018,15 @@ function decodeSaveBody(s,valid,reserveBytes=0){
     }else if(v.k==='volley')valid(arr(v.angles,30)&&v.angles.every(a=>num(a)));
     else if(v.k==='graves')valid(arr(v.area,32)&&v.area.every(impact));
     else if(v.k==='leap')valid(pt(v.area)&&num(v.area.w,0,200));
-    else valid(['slash','slam'].includes(v.k)&&impact(v.area))
+    else valid(['slash','slam','thrust','heavySlam','repulse','blizzard','bellToll'].includes(v.k)&&impact(v.area))
    }
    if(e.lunge)valid(pt(e.lunge.from)&&pt(e.lunge.to))
   });
+  const tf=s.trip?.flags;
+  if(tf&&typeof tf==='object'){
+   for(const sk of ['pFrostStacks','pBlightStacks','pBleedStacks','traumaStacks'])if(tf[sk]!==undefined)valid(int(tf[sk],0,3),'异常层数无效: '+sk);
+   for(const tk of ['pFrost','pBlight','pBleed','traumaTime','pBurn','pRoot','pCCImmunity','pMicroCC','pGuardCrush'])if(tf[tk]!==undefined)valid(num(tf[tk],0,10),'异常计时无效: '+tk);
+  }
   for(let d of l.drops){valid(pt(d)&&['coin','gear','flask'].includes(d.k));if(d.k==='gear')item(d.value);else if(modern&&d.k==='coin'){
    valid(amount(d.value,1)&&(!d.exLots||exCargoValidate({count:d.value,kind:'currency',exLots:d.exLots})),'地面金币批次无效')
   }}
@@ -25436,10 +26209,26 @@ function decodeSaveBody(s,valid,reserveBytes=0){
   if(f.k==='trailFire')valid(pt(f.end)&&arr(f.hits,1024)&&f.hits.every(i=>int(i,0,1023)))
  }
  if(modern)valid(amount(s.trip.stats?.gold??0),'远征金币记录无效');
+ m6ReforgeValidate(s,valid);
  exValidate(s,valid,num,int,item);
  exCustodyValidate(s,valid);
- if(reserveBytes&&s.version===31&&s.trip?.ex){
+ if(s.achievements.title===exHeartText('title')){
+  valid(modern&&s.exProfile.returned.includes(EX_EMBER_HEART_KEY),'执月者头衔缺少带回记录')
+ }
+ if(modern){
+  s.pendingRelics=s.pendingRelics.filter(key=>key!==EX_EMBER_HEART_KEY);
+  const r=s.exProfile.last;
+  for(const list of [r?.retained,r?.shipped,r?.lost,r?.rewards,s.trip?.ex?.shipped]){
+   for(const row of list||[])if(row.key===EX_EMBER_HEART_KEY)row.name=catalog[row.key][1]
+  }
+ }
+ if(reserveBytes&&s.version>=31&&s.trip?.ex){
   const room=exRiskHeadroom(s);
+  // Reserve space for a first receipt before a full save reaches settlement.
+  if(!s.exProfile.emberHeart&&s.trip.ex.treasureLog?.some(l=>l.key===EX_EMBER_HEART_KEY&&l.taken)){
+   room.emberHeart={...exHeartLegacy(),firstDay:'9999-12-31',firstZone:0,returnTrips:1,lastTripId:s.trip.id};
+   if(!s.achievements.title)room.title=exHeartText('title')
+  }
   valid(reserveBytes+new TextEncoder().encode(JSON.stringify(room)).length<=MAX_SAVE_BYTES,exRiskText('capacity'));
   try{scan(room)}catch{throw Error(exRiskText('capacity'))}
  }
@@ -25524,6 +26313,8 @@ function loadGame(){
  }
 }
 function restoreProgress(s){
+  m6LegacyVersion=M6_ENABLED&&s.version<32?Math.max(30,s.version):0;
+  exHeartReset();
   if(ECONOMY_ENABLED&&Econ.active!==ecoModeFor(s))Econ.switchMode(ecoModeFor(s));
   exDock=null;exRetry=false;confirmDropId=0;exProfile=s.exProfile||exBlank();lastRunSummary=exProfile.last;
   if(M5_ENABLED&&s.home&&Econ.active&&s.version<31)exProfile.priest=[];
@@ -25549,11 +26340,16 @@ function restoreProgress(s){
    el('radar').hidden=true;el('guide').hidden=true;el('pips').innerHTML=''
   }
   ({vault,safe,bestiary,contracts,chronicle,serial,BH,stock,curios,discoveredRelics,runNumber,cycle,wave,elapsed,kills,found,xp,experienceGoal,slain,finished,winDelay,career,trip,bonus,bonusIds,offers,waypoint,record,t}=s);
+  if(M6_ENABLED)m6SyncTables();
   curioRefreshes=s.curioRefreshes||0;bagReq=s.bagReq||null;expandModal=null;
   if(!safe)safe={level:0,items:[]};
   if(!bestiary)bestiary={};
   if(!chronicle)chronicle=newChronicle();
-  if(!contracts?.length)contracts=rollContracts(false);
+  if(!contracts?.length){
+   contracts=rollContracts(false);
+   // A legacy camp with no board has no outstanding quote to honor.
+   if(m6LegacyVersion&&home)for(const c of contracts)c.rewardGold=0
+  }
   if(!Array.isArray(discoveredRelics))discoveredRelics=[];
   relicTrack=s.relicTrack??null;resetRelicGallery();
   Object.assign(p,s.hero);p.hp=min(p.hp,stat("hp"));p.st=min(p.st,stamina());
@@ -25569,6 +26365,19 @@ function restoreProgress(s){
   }
   xpFrac=s.xpFrac||0;
   for(const key of ['seen','phantomSeen'])if(p.act?.[key])p.act[key]=new Set(p.act[key].map(i=>enemies[i]).filter(Boolean));
+  if(!home&&Array.isArray(enemies)){
+   const wt=worldTiers[worldTier]||worldTiers[0];
+   for(const e of enemies){
+    if(e.boss&&e.phase===undefined)e.phase=e.angry?2:1;
+    if(e.ccResist===undefined)e.ccResist=e.poise||0;
+    if(e.affix&&!Array.isArray(e.affixes))e.affixes=[e.affix];
+    if(e.defArchetype===undefined||e.postureMax===undefined)MonsterDefense.initEnemyDefense(e,wt,true);
+    if(e.summon&&e.alive&&Object.hasOwn(MonsterSkills.BOSS_CONSTRUCT_SPECS,e.type)){
+     const m=enemies[e.master];
+     if(!m||!m.alive){e.alive=false;e.life=0}
+    }
+   }
+  }
   const owner=o=>({...o,owner:enemies[o.owner]});
   orbs=s.orbs.map(owner);fx=s.effects.map(owner);
   restorePlayerMinions(s.playerMinions||[]);restorePlayerProjectiles(s.playerProjectiles||[]);
@@ -25585,7 +26394,8 @@ function restoreProgress(s){
   saveTime=s.time;hudState='';updateZone();render();updateRadar();hud();
   syncOaths(false);
   if(s.screen==='reward'&&!offers.length)rollChoices();
-  if(s.screen&&(s.screen!=='reward'||offers.length))panel(s.screen);
+ if(m6AwaitingChoice())m6ForgeResume();
+ else if(s.screen&&(s.screen!=='reward'||offers.length))panel(s.screen);
   else if(!home){panel('pause');if(!s.trip.ex)toast('旧版远征 · 下次离营启用新规则',3)}
   else toast('已读取本地存档 · '+vault.items.length+' 组物品保管中',1.8);
   nextSave=performance.now()+(mobile?8000:2200);
@@ -25723,6 +26533,7 @@ function pollGamepad(now){
  if(!gpState.connected){gpState.connected=true}
  const cur=Array.from({length:18},(_,i)=>!!(g.buttons[i]&&(g.buttons[i].pressed||g.buttons[i].value>.45)));
  const just=i=>cur[i]&&!gpState.prev[i];
+ if(exHeartGamepad(cur,just)){gpState.prev=cur;return}
  let ax=g.axes[0]||0,ay=g.axes[1]||0;
  const mag=hypot(ax,ay);
  if(mag<.18){ax=0;ay=0}else{const sc=min(1,(mag-.18)/.82);ax=ax/mag*sc;ay=ay/mag*sc}
@@ -25848,6 +26659,8 @@ function frame(now){
   const fStart=gfxSettings.showFps?performance.now():0;
   let dt=clamp((now-last)/1000,0,.075);last=now;
   pollGamepad(now);
+  exHeartFrame(now);
+  if(modal==='gallery')exHeartGalleryFrame(now);
   if(modal==='trophy')prizeFrame(now);
   if(modal==='arsenal')showDemo(now);
   if(modal==='chest'&&!opened?.exSearch)searchStep(dt);
@@ -25970,8 +26783,9 @@ function applyLoadedTables(){
   if(lv.level>=1&&lv.level<=campCosts.length)campCosts[lv.level-1]={gold:lv.gold,mats:lv.mats,dust:lv.dust,core:lv.core||'',coreN:lv.coreN||0}
  }
  for(const wt of DB.all('world_tier')){
-  if(worldTiers[wt.tierIdx])Object.assign(worldTiers[wt.tierIdx],{roman:wt.roman,name:wt.name,short:wt.short,life:wt.life,dmg:wt.dmg,luck:wt.luck,minGradeBoost:wt.minGradeBoost,chestGuaranteeJson:wt.chestGuaranteeJson,color:wt.color,unlockTip:wt.unlockTip})
+  if(worldTiers[wt.tierIdx])Object.assign(worldTiers[wt.tierIdx],{roman:wt.roman,name:wt.name,short:wt.short,life:wt.life,dmg:wt.dmg,luck:wt.luck,minGradeBoost:wt.minGradeBoost,chestGuaranteeJson:wt.chestGuaranteeJson,color:wt.color,unlockTip:wt.unlockTip,eliteBossExtraHp:wt.eliteBossExtraHp??1,baseResAdd:wt.baseResAdd??0})
  }
+ MonsterData.sync({F,frontier,expedition,foeRoles,foeTips,eliteAffixes,worldTiers});
  for(const ac of DB.all('achievement')){
   const t=achievementDefs.find(a=>a.id===ac.code);
   if(t)Object.assign(t,{name:ac.name,desc:ac.desc,gold:ac.gold,title:ac.title||''})

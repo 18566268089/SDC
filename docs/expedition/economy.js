@@ -147,9 +147,10 @@ const Econ=(()=>{
   const coreKey=t>=1&&g>=3?gearTiers[t].core:null;
   const materialGold=money(unitPrice(meta(matKey),g)*matCount+unitPrice(meta('dust'))*stones+
    (coreKey?unitPrice(meta(coreKey)):0));
-  const p=quoteItem(o).total,budget=scaleRate(p,rule('salv')),coinCount=budget-materialGold;
+  const p=quoteItem(o).total,physical=m6Active();
+  const budget=physical?materialGold:scaleRate(p,rule('salv')),coinCount=budget-materialGold;
   const [low,high]=rule('salvRange');
-  if(coinCount<0||budget<p*low||budget>p*high)throw Error('拆解预算越界 '+o.key);
+  if(physical?materialGold>p:coinCount<0||budget<p*low||budget>p*high)throw Error('拆解预算越界 '+o.key);
   return {matKey,matGrade:g,matCount,dustCount:stones+Math.floor((o.plus||0)/2),coinCount,coreKey,
    runes:(o.runes||[]).slice(),materialGold,budget}
  }
@@ -160,7 +161,8 @@ const Econ=(()=>{
   if(!special(o.key)&&!o.runes?.length)return true;
   if(pendingSale?.item===o&&pendingSale.total===total&&performance.now()<pendingSale.until){pendingSale=null;return true}
   pendingSale={item:o,total,until:performance.now()+5000};
-  toast(o.name+' ×'+o.count+' · '+format(total)+' 金'+(o.runes?.length?'，仍有符文，建议先卸下':'，珍藏原件将被移除')+'。再次点击确认出售',4.8);
+  if(o.key===EX_EMBER_HEART_KEY)toast(o.name+' · '+format(total)+' 金。'+exHeartText('sale'),4.8);
+  else toast(o.name+' ×'+o.count+' · '+format(total)+' 金'+(o.runes?.length?'，仍有符文，建议先卸下':'，珍藏原件将被移除')+'。再次点击确认出售',4.8);
   return false
  }
  return Object.freeze({enabled,get active(){return active},install,switchMode,validate,meta,rule,gold,feeRow,format,ratio,scaleRate,validGold,

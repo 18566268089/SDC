@@ -56,8 +56,9 @@ try{
   check(eye.hp===eye.max,'summon shot bypassed tree');
   orb(eye);check(!orbs.length&&p.hp===hp,'enemy orb tunneled through tree');
   cover.kind='grave';check(combatSight(p,eye)&&combatSight(eye,p),'grave blocked sight');
-  fire();check(eye.hp<eye.max,'grave blocked arrow');
-  const before=eye.hp;swords('arcaneSword');check(eye.hp<before,'grave blocked sword');
+  const effHp=e=>e.hp+(e.wardHp||0),effMax=e=>e.max+(e.wardMax||0);
+  fire();check(effHp(eye)<effMax(eye),'grave blocked arrow');
+  const before=effHp(eye);swords('arcaneSword');check(effHp(eye)<before,'grave blocked sword');
   orb(eye);check(p.hp<hp,'grave blocked enemy orb');
   prepare();
   const book='abyssGrimoire';

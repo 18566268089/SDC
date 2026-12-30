@@ -1,6 +1,7 @@
 // Synchronous camp exchanges. Inputs are live objects; build and validate a
 // complete placement on private inventory lists before publishing any changes.
-function economyTrade({take=[],fee=0,make,bagOnly=false}){
+function economyTrade({take=[],fee=0,make,bagOnly=false,persist=false}){
+ if(m6AwaitingChoice()&&take.some(([o])=>o?.id===exProfile.reforge.id))return null;
  if(!Econ.active||!home||!Number.isSafeInteger(fee)||fee<0||campGold()<fee)return null;
  const original=[p.bag,vault.items],firstId=serial;
  const all=new Map(original.flat().map(o=>[o.id,o])),counts=new Map();
@@ -11,6 +12,7 @@ function economyTrade({take=[],fee=0,make,bagOnly=false}){
   counts.set(o.id,total)
  }
  const [bag,store]=original.map(items=>items.map(o=>({...o})));
+ const insured=services.insuredIds;
  let published=false;
  try{
   // Reuse normal stack caps, page geometry, rotations and vault spending.
@@ -27,6 +29,9 @@ function economyTrade({take=[],fee=0,make,bagOnly=false}){
    dest.push(place)
   }
   if(!Econ.validGold(campGold()))return null;
+  if(counts.size&&insured?.length)services.insuredIds=insured.filter(id=>!counts.has(id)||bag.some(o=>o.id===id)||store.some(o=>o.id===id));
+  // Persist the detached inventory, so a failed salvage never consumes gear.
+  if(persist&&!saveGame({forceDisk:true,exCommit:true}))return null;
   for(const [i,draft] of [bag,store].entries()){
    // Retain references used by the current selection, equipment and tooltips.
    const committed=draft.map(o=>{
@@ -37,11 +42,10 @@ function economyTrade({take=[],fee=0,make,bagOnly=false}){
    });
    original[i].splice(0,original[i].length,...committed)
   }
-  if(counts.size&&services.insuredIds?.length)services.insuredIds=services.insuredIds.filter(id=>!counts.has(id)||bag.some(o=>o.id===id)||store.some(o=>o.id===id));
   published=true;return {goods,dest}
  }finally{
   [p.bag,vault.items]=original;
-  if(!published)serial=firstId
+  if(!published){serial=firstId;services.insuredIds=insured}
  }
 }
 function commitEconomySale(items,total){
@@ -56,7 +60,7 @@ function commitEconomySalvage(items){
     items.some(o=>o?.kind!=='gear'||o.locked||Econ.mercy(o)||o.count!==1||p.gear.includes(o)||(!p.bag.includes(o)&&!vault.items.includes(o))))return null;
  const totals=bulkSalvageTotals(items);
  if(totals.runes.some(k=>!runeDefs[k]))return null;
- const result=economyTrade({take:items.map(o=>[o,1]),make:()=>{
+ const result=economyTrade({take:items.map(o=>[o,1]),persist:m6Active(),make:()=>{
   const goods=totals.runes.map(k=>loot(k));
   for(const m of totals.mats)goods.push(loot(m.key,m.grade,m.count));
   if(totals.dust)goods.push(loot('dust',0,totals.dust));
