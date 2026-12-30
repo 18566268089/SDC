@@ -116,10 +116,13 @@ const U2Vault=(()=>{
  function filterButton(key,label,on=search.filter===key){
   return button('uv-filter-'+key,label,'uv-filter',pressed(on))
  }
+ function rememberScroll(){
+  const prev=el('panel').querySelector('.uv-list');
+  if(search&&prev)search.scroll=prev.scrollTop
+ }
  function results(){
   if(!search)return '';
-  const prev=el('panel').querySelector('.uv-list');
-  if(prev)search.scroll=prev.scrollTop;
+  rememberScroll();
   const list=ordered(),weapons=search.filter==='weapons'||search.filter.startsWith('w-');
   const tabs=filterButton('','全部')+filterButton('weapons','武器',weapons||search.types)+filterButton('gear','装备')+
    filterButton('materials','材料')+filterButton('rune','符文')+filterButton('rest','其他');
@@ -300,5 +303,5 @@ const U2Vault=(()=>{
   }else return false;
   return true
  }
- return {findButton,results,actions,storeButtons,morePanel,command:dispatch,reset,input,sync,afterRender,searching}
+ return {findButton,results,rememberScroll,actions,storeButtons,morePanel,command:dispatch,reset,input,sync,afterRender,searching}
 })();

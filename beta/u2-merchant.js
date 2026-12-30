@@ -46,8 +46,8 @@ const U2Merchant=(()=>{
   return [['buy','买入'],['sell','售出']].map(([k,label])=>'<button type="button" class="u2-tab'+(k===mode?' on':'')+'" data-market="umk-'+k+'" aria-pressed="'+(k===mode)+'"'+(bagCursor.carry?' disabled':'')+'>'+label+'</button>').join('')
  }
  function expand(){
-  const fee=Econ.gold(market.expansion[BH-6]||0);
-  return fee?btn('expand','扩容 '+BW+' 格 · '+fmt(fee)+' 金',campGold()<fee):
+  const fee=goldExpansionCost('bag');
+  return fee?btn('expand','扩容 '+BW+' 格 · '+fmt(fee)+' 金'):
    BH<BAG_MAX_ROWS?btn('openExpandBag','藏品扩包 · '+BW*(BH+1)+' 格'):tip('背包容量已达上限')
  }
  const space=()=>p.bag.reduce((s,o)=>s+o.w*o.h,0)+' / '+(BW*BH)+' 格';
@@ -220,9 +220,7 @@ const U2Merchant=(()=>{
  function preflight(cmd,o){
   if(cmd!=='sell'&&Econ.active)Econ.cancelSale();
   if(cmd==='expand'){
-   const rows=BH,cost=Econ.gold(market.expansion[BH-6]||0);
-   if(cost&&cost<=campGold())U2Trade.confirm({title:'扩充背包',html:row('背包容量',BW*BH+' → '+BW*(BH+1)+' 格')+U2Trade.balance(cost),
-    label:'确认扩容',commit:()=>{if(rows===BH&&cost===Econ.gold(market.expansion[BH-6]||0))shopCommand('expand')}});
+   if(goldExpansionCost('bag'))openExpandContract('bag','merchant');
    return true
   }
   if(cmd==='sell'&&o&&!unsellable(o)&&!rare(o)&&undisplayedLastRelics([o]).length){

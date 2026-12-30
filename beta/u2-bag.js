@@ -24,12 +24,15 @@ const U2Bag=(()=>{
   U2Vault.reset();U2Gear.reset()
  }
  function beforePanel(k){
+  if(modal==='expand'&&expandModal?.back===k)return;
   if(modal==='insure'&&k===U2Strongbox.source()&&U2Strongbox.active())return;
-  if(active()&&(k==='inventory'||k==='vault'||k==='insure'&&exEnabled())){
+  if(active()&&(k==='inventory'||k==='vault'||k==='expand'||k==='insure'&&exEnabled())){
    pages={bagPage,vaultPage};
    saved[modal]={area:bagCursor.area,x:bagCursor.x,y:bagCursor.y,idx:bagCursor.idx,id:selected?.id};
    if(bagCursor.area==='bag')shared=saved[modal];
-   if(modal==='vault')U2Vault.reset();
+   if(modal==='vault'){
+    if(k==='expand')U2Vault.rememberScroll();else U2Vault.reset()
+   }
    locked=false;blur()
   }else if(active()||k==='inventory'||k==='vault')close()
  }
@@ -138,8 +141,8 @@ const U2Bag=(()=>{
   const results=bank&&U2Vault.results();
   let tools='';
   if(bank){
-   const price=Econ.gold(vaultRules.prices[vault.level]||0);
-   const expand=price?cargoBtn('扩容 '+VW*vaultRules.addRows+' 格 · '+Econ.format(price)+' 金','upgradeVault',campGold()<price):vault.level<VAULT_MAX_LEVEL?cargoBtn('藏品扩仓 · Lv.'+(vault.level+1),'openExpandVault'):cargoBtn('容量已满级','upgradeVault',true);
+   const price=goldExpansionCost('vault');
+   const expand=price?cargoBtn('扩容 '+VW*vaultRules.addRows+' 格 · '+Econ.format(price)+' 金','upgradeVault'):vault.level<VAULT_MAX_LEVEL?cargoBtn('藏品扩仓 · Lv.'+(vault.level+1),'openExpandVault'):cargoBtn('容量已满级','upgradeVault',true);
    tools=cargoBtn('整理仓库','arrangeVault')+expand;
   }else{
    tools=cargoBtn('一键整理'+(mobile?'':'  T'),'sort')+cargoBtn('转向'+(mobile?'':'  R'),'turn',!selected||selected.w===selected.h||p.gear.includes(selected)||bagCursor.area==='uvResults');

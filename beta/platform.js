@@ -1,7 +1,7 @@
 (() => {
   const CHANNEL = 'beta';
-  const RELEASE = { version: '0.35.0-beta.21', build: 3521 };
-  const RELEASE_LOG = [{"channel":"beta","version":"0.35.0-beta.21","build":3521,"time":"2026-12-30T02:16:17.527Z","notes":"重构巴顿保险匣扩容与牧师救济。交付前可核对实物和费用，旧版打捞件按原价取回。测试版仅本地存档。"},{"channel":"beta","version":"0.35.0-beta.20","build":3520,"time":"2026-12-29T20:31:11.197Z","notes":"重构怪物图鉴和史官生态研读。按类别与地区查询对策，回看战报可定位当前待领物品。测试版仅本地存档。"},{"channel":"beta","version":"0.35.0-beta.19","build":3519,"time":"2026-12-29T20:11:46.932Z","notes":"重构占星师、悬赏板与守夜成就。重抽先核对费用，悬赏和委托分开领取，称号单独管理。测试版仅本地存档。"},{"channel":"beta","version":"0.35.0-beta.18","build":3518,"time":"2026-12-29T19:52:40.486Z","notes":"重构新手剧情、牧师入驻、工地修复与营地建设。设施升级可核对物资来源，测试版仅本地存档。"},{"channel":"beta","version":"0.35.0-beta.17","build":3517,"time":"2026-12-29T18:02:50.470Z","notes":"区分另一页更新、读档异常与保存失败。战报可先导出再重试，若另一页更新则停止写入并保留本次结果。测试版仅本地存档。"}];
+  const RELEASE = { version: '0.35.0-beta.22', build: 3522 };
+  const RELEASE_LOG = [{"channel":"beta","version":"0.35.0-beta.22","build":3522,"time":"2026-12-30T02:45:47.878Z","notes":"重构背包与仓库扩容。可按槽位挑选藏品，交付前核对原件、末件提醒和两处付款金额。测试版仅本地存档。"},{"channel":"beta","version":"0.35.0-beta.21","build":3521,"time":"2026-12-30T02:16:17.527Z","notes":"重构巴顿保险匣扩容与牧师救济。交付前可核对实物和费用，旧版打捞件按原价取回。测试版仅本地存档。"},{"channel":"beta","version":"0.35.0-beta.20","build":3520,"time":"2026-12-29T20:31:11.197Z","notes":"重构怪物图鉴和史官生态研读。按类别与地区查询对策，回看战报可定位当前待领物品。测试版仅本地存档。"},{"channel":"beta","version":"0.35.0-beta.19","build":3519,"time":"2026-12-29T20:11:46.932Z","notes":"重构占星师、悬赏板与守夜成就。重抽先核对费用，悬赏和委托分开领取，称号单独管理。测试版仅本地存档。"},{"channel":"beta","version":"0.35.0-beta.18","build":3518,"time":"2026-12-29T19:52:40.486Z","notes":"重构新手剧情、牧师入驻、工地修复与营地建设。设施升级可核对物资来源，测试版仅本地存档。"}];
   const CHANNEL_URLS = {
     stable: 'https://18566268089.github.io/SDC/',
     beta: 'https://18566268089.github.io/SDC/beta/'
