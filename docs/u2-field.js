@@ -6,9 +6,9 @@ const U2Field=(()=>{
  const selector=(cmd,label,on)=>'<button type="button" class="uhf-option" data-do="'+cmd+'" aria-pressed="'+on+'">'+label+'</button>';
  const section=(i,body)=>'<section class="uhf-preview" data-index="'+i+'"'+(i?' hidden':'')+'>'+body+'</section>';
  const parse=markup=>{const t=document.createElement('template');t.innerHTML=markup;return t.content};
- function head(title,sub,close='继续探索'){
+ function head(title,sub,close='继续探索',extra=''){
   const key=gpState.connected?'B':mobile?'':'Esc';
-  return '<header class="uhf-head"><h2><i></i>'+title+'</h2><span>'+sub+'</span>'+
+  return '<header class="uhf-head"><h2><i></i>'+title+'</h2><span>'+sub+'</span>'+extra+
    (close?'<button type="button" class="u2-close close" data-do="back">'+(key?'<kbd>'+key+'</kbd>':'')+close+'</button>':'')+'</header>'
  }
  // Ground remains a bag modal. Reuse its cursor, rotation, discard confirmation,
@@ -47,6 +47,58 @@ const U2Field=(()=>{
    else if(names[cmd])b.textContent=names[cmd]
   }
   return source.querySelector('.inspector').outerHTML+actions.outerHTML
+ }
+ // U2-X · older expeditions pause combat while searchStep reveals one item
+ // at a time. Keep the inventory cursor, both drag surfaces and all commands.
+ const hintKey=(keyboard,pad)=>gpState.connected?(pad?'　'+pad:''):mobile?'':'　'+keyText(keyboard);
+ function allLabel(complete){
+  return (complete?'全部拿取':'拿取已发现')+hintKey('T','RT')
+ }
+ function chestDetail(ch){
+  // Never inspect an unknown item, including while the cursor is over it.
+  const o=selected?.known?selected:null,inside=o&&ch.items.includes(o);
+  const detail=parse(inspection(o)),actions=detail.querySelector('.ops');
+  if(!o)return detail.querySelector('.inspector').outerHTML;
+  const labels={
+   take:'拿入行囊'+hintKey('F','X'),store:(ch.kind==='corpse'?'放入遗骸':'存入箱中')+hintKey('F','X'),
+   equip:'穿戴装备',toggleLock:o.locked?'解锁':'锁定',toSafe:'存入保险匣',
+   dropItem:o.locked?'已锁定':confirmDropId===o.id?'确认丢弃':'丢弃',
+   flash:'照明',recall:'回城',
+   consume:o.kind==='potion'?'补充血瓶':'使用药剂'
+  };
+  for(const b of actions.querySelectorAll('button')){
+   const cmd=b.dataset.cmd;
+   if(cmd==='turn')b.remove(); // permanently available beneath the bag
+   else if(labels[cmd])b.textContent=labels[cmd]
+  }
+  const fits=inside&&canFitInBag(o);
+  const room=inside?(stackOf(p.bag,o)?'可叠放至行囊':fits?'可放入行囊':spaceFailMsg(o)):'';
+  return detail.querySelector('.inspector').outerHTML+
+   (room?'<div class="ux-fit'+(fits?'':' uhf-risk')+'">'+room+'</div>':'')+actions.outerHTML
+ }
+ function chest(){
+  const ch=opened,body=ch.kind==='corpse',pad=gpState.connected;
+  pane().classList.add('uhf','uhf-chest');
+  const source=selected&&ch.items.includes(selected)?(body?'遗骸':'箱中'):selected?'行囊':'';
+  const note=pad?'方向键选格　A 抓放　X 存取　LB / RB 切栏':mobile?'双击左栏拿取 · 拖动摆放':
+   'WASD 选格　空格抓放　F 存取　Tab 切栏';
+  const guide=bagCursor.carry?(pad?'方向键移动　Y 转向　A 放置　B 取消':'WASD 移动　R 转向　空格放置　Esc 取消'):note;
+  const feedback=bagCursor.carry&&message.startsWith('已抓取 ')?'已抓取 '+itemName(bagCursor.carry.o):message;
+  const title=(text,tag)=>'<div class="ux-section"><h3>'+text+'</h3><span>'+tag+'</span></div>';
+  const top=head(body?'尸骸搜寻':'宝箱搜索','战斗已暂停　·　'+expedition.zones[region][0]+'　Lv.'+career.level,'继续探索',purseHTML());
+  const left=title(cacheTitle(ch),ch.size+' × '+ch.size)+
+   '<div class="ux-board">'+gridHTML(ch.items,ch.size,ch.size,'chestGrid')+'</div>'+
+   '<div class="ux-meter"><span id="scanText"></span><div class="scanBar"><div id="scanFill"></div></div></div>'+
+   '<div class="ops">'+cargoBtn(allLabel(ch.searched),'all',!ch.items.some(o=>o.known),!selected)+'</div>';
+  const middle=title('随身行囊',(BW*BH-bagFreeArea())+' / '+BW*BH+pageBarHTML('bag',bagPage,bagPages()))+
+   '<div class="ux-board">'+gridHTML(p.bag,BW,BH,'bagGrid')+'</div>'+
+   '<div class="ops">'+cargoBtn('整理','sort')+
+    cargoBtn('转向'+hintKey('R','Y'),'turn',!selected||selected.w===selected.h||p.gear.includes(selected))+
+    cargoBtn('背包'+hintKey('B',''),'bag')+'</div>';
+  return top+'<div class="ux-columns"><section class="ux-source">'+left+'</section><section class="ux-pack">'+middle+
+   '</section><section class="ux-detail">'+title('物品详情',source)+chestDetail(ch)+'</section></div>'+
+   '<footer class="uhf-foot"><span id="feedback" role="status" class="'+(errorMsg?'bad':'')+'">'+
+    U2UI.escape(feedback||'离开后保留搜索进度')+'</span><span class="ux-guide">'+(pad?guide:keyText(guide))+'</span></footer>'
  }
  function ground(){
   const list=sortedGroundDrops(),inBag=bagCursor.area==='bag',busy=!!(bagCursor.carry||drag);
@@ -257,5 +309,5 @@ const U2Field=(()=>{
   else if(fire)move(dx,dy);
   return true
  }
- return {html,after,ground,mark,command,key,pad}
+ return {html,after,ground,chest,allLabel,mark,command,key,pad}
 })();

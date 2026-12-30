@@ -63,3 +63,19 @@
  #panel.uo.uq .uq-check{gap:.2cqw 1.34cqw}
  #panel.uo.uq .uo-work .uo-lead{gap:.4cqw}
 }
+/* Classic worn gear and recovered equipment share Barton's service frame. */
+#panel.uo.uq-old .uo-items button{
+ flex-direction:row;align-items:center;justify-content:flex-start;gap:.72em
+}
+#panel.uo.uq-old .uo-items button span:last-child{min-width:0}
+#panel.uo.uq-old .uo-items button small{margin-top:.12em}
+#panel.uo.uq-old .uo-items canvas{width:2.4em;height:2.4em}
+#panel.uo.uq-old [data-do="vault"]{margin-top:auto;border-top:var(--rule);color:var(--u-cyan)}
+#panel.uo.uq-old .uo-work .uo-lead>div{flex:1;min-width:0;overflow-wrap:anywhere}
+#panel.uo.uq-old .uq-block{padding-top:.76cqw}
+#panel.uo.uq-old .uq-block p{margin-bottom:.4em}
+#panel.uo.uq-old .uq-good{color:var(--u-good)}
+@media(max-width:710px),(max-height:365px){
+ #panel.uo.uq-old .uo-items button{gap:.45em}
+ #panel.uo.uq-old .uo-items canvas{width:2em;height:2em}
+}

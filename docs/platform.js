@@ -1,7 +1,7 @@
 (() => {
   const CHANNEL = 'beta';
-  const RELEASE = { version: '0.35.0-beta.28', build: 3528 };
-  const RELEASE_LOG = [{"channel":"beta","version":"0.35.0-beta.28","build":3528,"time":"2026-12-30T07:38:27.211Z","notes":"营地与战场的交互提示可与短消息同时显示。优化地面拾取、按键提示和快捷栏说明。测试服仅本地存档。"},{"channel":"beta","version":"0.35.0-beta.27","build":3527,"time":"2026-12-30T07:14:07.172Z","notes":"神话符文重铸可先比较部位效果、共鸣搭配和成品去向，核对消耗后再确认。测试服仅本地存档。"},{"channel":"beta","version":"0.35.0-beta.26","build":3526,"time":"2026-12-30T06:37:44.848Z","notes":"旧版远征统一四王胜利、撤离和战报。分清随身估值、实际遗失与投保打捞，修复旧档首次胜利回营时的剧情衔接。"},{"channel":"beta","version":"0.35.0-beta.25","build":3525,"time":"2026-12-30T04:08:46.398Z","notes":"调整营地进阶武器解锁提示，避开任务标题和远征之门。测试版仅本地存档。"},{"channel":"beta","version":"0.35.0-beta.24","build":3524,"time":"2026-12-30T04:04:27.240Z","notes":"重构神话收藏揭晓与进阶武器解锁提示。分开显示本次获得和同名持有，标明武器与图纸去向。保留烬月之心独立演出，测试版仅本地存档。"}];
+  const RELEASE = { version: '0.35.0-beta.29', build: 3529 };
+  const RELEASE_LOG = [{"channel":"beta","version":"0.35.0-beta.29","build":3529,"time":"2026-12-30T08:02:07.814Z","notes":"统一旧远征宝箱和尸骸搜索、历史保险、GM 指令台与训练暂停界面。测试服仅本地存档。"},{"channel":"beta","version":"0.35.0-beta.28","build":3528,"time":"2026-12-30T07:38:27.211Z","notes":"营地与战场的交互提示可与短消息同时显示。优化地面拾取、按键提示和快捷栏说明。测试服仅本地存档。"},{"channel":"beta","version":"0.35.0-beta.27","build":3527,"time":"2026-12-30T07:14:07.172Z","notes":"神话符文重铸可先比较部位效果、共鸣搭配和成品去向，核对消耗后再确认。测试服仅本地存档。"},{"channel":"beta","version":"0.35.0-beta.26","build":3526,"time":"2026-12-30T06:37:44.848Z","notes":"旧版远征统一四王胜利、撤离和战报。分清随身估值、实际遗失与投保打捞，修复旧档首次胜利回营时的剧情衔接。"},{"channel":"beta","version":"0.35.0-beta.25","build":3525,"time":"2026-12-30T04:08:46.398Z","notes":"调整营地进阶武器解锁提示，避开任务标题和远征之门。测试版仅本地存档。"}];
   const CHANNEL_URLS = {
     stable: 'https://18566268089.github.io/SDC/',
     beta: 'https://18566268089.github.io/SDC/beta/'

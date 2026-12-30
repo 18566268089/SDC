@@ -14,10 +14,10 @@ const U2Strongbox=(()=>{
  const homeLabels={vault:'返回仓库',inventory:'返回背包',exOrders:'返回委托'};
  let tab='expand',origin='',itemId=0,top=0,review=null,note='',focus='',usingKeys=false;
  function enter(entry){
-  if(entry==='resume'){focus='exCargo-go';return}
+  if(entry==='resume'&&exEnabled()){focus='exCargo-go';return}
   if(modal==='insure')return;
-  origin=Object.hasOwn(homeLabels,entry)?entry:'';
-  review=null;tab='expand';itemId=0;top=0;note='';focus='';usingKeys=false
+  origin=exEnabled()&&Object.hasOwn(homeLabels,entry)?entry:'';
+  review=null;tab=exEnabled()?'expand':'worn';itemId=0;top=0;note='';focus='';usingKeys=false
  }
  function row(label,value){return '<div class="uq-line"><span>'+label+'</span>'+value+'</div>'}
  const hint=t=>'<p class="uq-sub">'+t+'</p>';
@@ -151,22 +151,84 @@ const U2Strongbox=(()=>{
   return page(heading(name)+detail+row(gear?'原取回费':'本次费用',fee?gold(fee):'<b class="uq-good">免费</b>')+
    row('支付后余额',gold(cash-fee)),button('取消','uq-cancel')+btn(prompt,cmd,!valid))
  }
+ // Classic expeditions insure the actual worn instance. Never consult the
+ // modern cargo profile or simulate a repack here: giveCampItem places the
+ // returned gear in an empty rectangle before payment frees any gold cells.
+ let shown='';
+ const oldItems=()=>tab==='worn'?p.gear.filter(Boolean):mail();
+ function oldQuote(o){
+  const redeem=tab==='rescue',covered=!redeem&&!!services.insuredIds?.includes(o.id);
+  const fee=redeem?salvageFee(o):insureFee(o),cash=campGold();
+  const dest=!redeem?'':locate(p.bag,o,BW,BH)?'背包':locate(vault.items,o,VW,vaultRows())?'仓库':'';
+  const cmd=redeem?'insRedeem-'+mail().indexOf(o):'insBuy-'+o.id;
+  const blocked=covered?'已投保':Econ.mercy(o)?'救济装备不可办理':cash<fee?shortage(fee):
+   redeem&&!home?'请先回营':redeem&&!dest?'背包与仓库均无空位':'';
+  return {redeem,fee,covered,dest,cmd,blocked,stamp:JSON.stringify([cmd,o.id,fee,cash,dest,blocked])}
+ }
+ function oldPage(){
+  const rows=oldItems(),o=rows.find(r=>r.id===itemId)||rows[0];
+  shown='';
+  if(!o)return page(heading(tab==='worn'?'当前没有穿戴装备':'打捞箱为空')+
+   hint(tab==='worn'?'穿戴装备后可逐件投保。':'常规远征阵亡时，仍穿戴的投保装备会送到这里。'));
+  itemId=o.id;
+  const q=oldQuote(o),tag=q.redeem?'待取回':q.covered?'已投保':'未投保';
+  shown=q.stamp;
+  const list=rows.map(g=>{
+   const status=q.redeem?'取回 '+fmt(salvageFee(g)):services.insuredIds?.includes(g.id)?'已投保':'投保 '+fmt(insureFee(g));
+   return '<button type="button" data-do="uq-old-'+g.id+'" aria-pressed="'+(g===o)+'">'+
+    sprite(g.key)+'<span><b style="color:'+itemColor(g)+'">'+esc(itemName(g))+'</b>'+small(status)+'</span></button>'
+  }).join('');
+  const detail=lead(sprite(o.key),esc(itemName(o)),tag+'　#'+o.id)+
+   '<p>'+esc(gearStat(o))+'　评分 '+gearScore(o)+'</p>'+
+   '<div class="uq-block">'+(q.covered?'<b class="uq-good">已投保 · 无需重复付费</b>':
+    row(q.redeem?'取回费':'保费',gold(q.fee))+small(q.blocked||shortage(q.fee),q.blocked?'uo-warn':''))+
+   hint(q.redeem?(q.dest?'取回后放入'+q.dest+'。':'请先为这件装备腾出空间。'):
+    '常规远征阵亡时，仍穿戴的投保装备会送入打捞箱。')+'</div>';
+  return '<div class="uo-work"><div class="uo-items" aria-label="'+(q.redeem?'打捞箱':'当前穿戴')+'">'+list+'</div>'+
+   page(detail,btn(q.redeem?'取回装备':q.covered?'已投保':'为此件投保',q.cmd,!!q.blocked))+'</div>'
+ }
+ function oldCommand(raw){
+  if(raw==='back'){leavePanel();return true}
+  if(raw==='vault'){panel('vault');return true}
+  if(raw.startsWith('uq-tab-')){itemId=top=0;choose(raw.slice(7));return true}
+  if(raw.startsWith('uq-old-')){
+   itemId=Number(raw.slice(7));note='';paint(raw);return true
+  }
+  const o=oldItems().find(g=>g.id===itemId),q=o&&oldQuote(o);
+  if(!q||raw!==q.cmd||shown!==q.stamp||q.blocked){
+   note='装备、费用或存放位置有变化，请重新核对。';paint();return true
+  }
+  if(q.redeem){
+   const i=mail().indexOf(o);
+   itemId=mail()[i+1]?.id||mail()[i-1]?.id||0;
+   note='已取回至'+q.dest+' · '+itemName(o);
+   redeemSalvage(i)
+  }else{
+   note='已投保 · '+itemName(o);
+   insureGear(o.id)
+  }
+  return true
+ }
  function paint(target=''){
-  const d=delivery(),letters=mail().length;
-  const tabs={expand:safe.level===2?'守夜保险匣':!safe.level?'四格扩容':'六格扩容',escort:'押运挑战',materials:'交付材料',mail:'旧版打捞邮件'};
-  const sub={expand:safe.level===2?'满级':'',escort:safe.level===2?'完成':safe.level===1&&!d.found?d.status:'',
+  const old=!exEnabled(),d=old?null:delivery(),letters=mail().length;
+  const tabs=old?{worn:'当前穿戴',rescue:'尸骸打捞箱'}:{expand:safe.level===2?'守夜保险匣':!safe.level?'四格扩容':'六格扩容',escort:'押运挑战',materials:'交付材料',mail:'旧版打捞邮件'};
+  const sub=old?{worn:p.gear.filter(Boolean).length+' 件',rescue:letters+' 件'}:{expand:safe.level===2?'满级':'',escort:safe.level===2?'完成':safe.level===1&&!d.found?d.status:'',
    materials:safe.level===1&&d.ready?'齐备':'',mail:letters?letters+' 件':''};
   const rail=Object.entries(tabs).map(([k,label])=>'<button type="button" data-do="uq-tab-'+k+'" aria-pressed="'+(k===tab)+'"'+(review?' disabled':'')+'>'+
    label+small(sub[k],'uo-blue')+'</button>').join('');
   const back=homeLabels[origin]||(U2Camp.returnService()?'返回目录':'返回营地');
-  const body=review?confirmation():({expand,escort,materials,mail:letter})[tab](d);
+  const body=old?oldPage():review?confirmation():({expand,escort,materials,mail:letter})[tab](d);
+  const title=old?'巴顿 · 装备投保':'巴顿 · 守夜保险匣';
+  const status=old?(tab==='worn'?'按估值的 15% 投保，最低 '+fmt(Econ.gold(12))+'。':
+   '取回费通常为估值的 20%，最低 '+fmt(Econ.gold(16))+'。'):
+   review?'确认前不会扣除物品或金币。':tab==='mail'?'旧件与牧师保管的装备分开取回。':'背包和仓库可存取，匣内物品阵亡保留。';
   const panel=pane();
-  panel.className='panel uo uq';panel.scrollTop=0;
-  panel.innerHTML='<header><h2>巴顿 · 守夜保险匣</h2>'+small('当前 '+size()+' 格')+
+  panel.className='panel uo uq'+(old?' uq-old':'');panel.scrollTop=0;
+  panel.innerHTML='<header><h2>'+title+'</h2>'+small(old?'常规远征':'当前 '+size()+' 格')+
    (review?'':campNav()+button(back,'back'))+'</header><main><aside><div class="uo-scene uq-art" aria-hidden="true"></div>'+
-   '<nav aria-label="保险匣服务">'+rail+
-   (!review&&origin!=='vault'&&npcRebuilt('vault')?'<button data-do="exCargo-vault">打开仓库　›</button>':'')+'</nav></aside>'+body+'</main>'+
-   '<footer><small class="'+(note?'uo-blue':'')+'" role="status">'+esc(note||(review?'确认前不会扣除物品或金币。':tab==='mail'?'旧件与牧师保管的装备分开取回。':'背包和仓库可存取，匣内物品阵亡保留。'))+'</small>'+
+   '<nav aria-label="'+title+'">'+rail+
+   (old?'<button data-do="vault">返回仓库　›</button>':!review&&origin!=='vault'&&npcRebuilt('vault')?'<button data-do="exCargo-vault">打开仓库　›</button>':'')+'</nav></aside>'+body+'</main>'+
+   '<footer><small class="'+(note?'uo-blue':'')+'" role="status">'+esc(note||status)+'</small>'+
    '<span>营地可用　'+gold(campGold())+'</span></footer>';
   fillArt(panel);
   const list=panel.querySelector('.uo-items');
@@ -216,6 +278,7 @@ const U2Strongbox=(()=>{
   usingKeys=gpState.connected||!!document.activeElement?.matches(':focus-visible');
   const list=pane().querySelector('.uo-items');
   if(list)top=list.scrollTop;
+  if(pane().classList.contains('uq-old'))return oldCommand(raw);
   if(review){confirm(raw);return true}
   if(raw==='back'){
    if(origin)panel(origin);else leavePanel()
@@ -249,7 +312,7 @@ const U2Strongbox=(()=>{
    if(dy){
     const next=dy<0?b.previousElementSibling:b.nextElementSibling;
     if(!next)U2UI.focus(dy<0?by('back'):primary()||rail());
-    else if(next.dataset.do==='exCargo-vault')U2UI.focus(next);
+    else if(next.dataset.do==='exCargo-vault'||next.dataset.do==='vault')U2UI.focus(next);
     else next.click()
    }else if(dx>0)U2UI.focus((b.closest('aside')&&marked())||primary()||by('back'));
    else if(dx<0)U2UI.focus(rail());

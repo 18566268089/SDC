@@ -13,6 +13,7 @@ const rootTracked = [
   'cloud.css',
   ...['base','vault','gear','bag','camp','study','stars','skills','master','forge','craft','temper','runes','trade','merchant','supply','curio','codex','gate','orders','hud','search','field','dock','report','challenge','pause','layout','system','failures','haven','omens'].flatMap(name => ['js','css'].map(ext => 'u2-'+name+'.'+ext)),
   'u2-recovery.css',
+  'u2-gm.css',
   'u2-bestiary.js','u2-bestiary.css','u2-specimens.js',
   'u2-strongbox.js','u2-strongbox.css','assets/camp/strongbox.webp',
   'u2-expand.js','u2-expand.css','assets/camp/expand-bag.webp','assets/camp/expand-vault.webp',
