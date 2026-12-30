@@ -1,20 +1,20 @@
 {
   "channel": "beta",
-  "version": "0.35.0-beta.22",
-  "build": 3522,
-  "time": "2026-12-30T02:45:47.878Z",
-  "notes": "重构背包与仓库扩容。可按槽位挑选藏品，交付前核对原件、末件提醒和两处付款金额。测试版仅本地存档。",
+  "version": "0.35.0-beta.23",
+  "build": 3523,
+  "time": "2026-12-30T03:05:08.930Z",
+  "notes": "重构天赋重置与当局祝福。分开核对天赋点、巅峰点和扣款，逐项查看祝福当前及下阶效果，区分深渊加成。测试版仅本地存档。",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "12ce510086e152444866c134b7a05ba624199dfcea059ea1a26f324a65891adf",
-      "size": 1343174
+      "sha256": "bde952debc97ec478144991d830f378971594fe11783dd5764f64b1b3fee47da",
+      "size": 1340172
     },
     {
       "path": "platform.js",
-      "sha256": "58aa62609decac3b14fe877c965cffac37112159446d143147851c5ab92f3d22",
-      "size": 15440
+      "sha256": "3639cdf0be6618f81561533977d28dc243b7192ab988f66b720f8fe8e88f196d",
+      "size": 15482
     },
     {
       "path": "cloud.js",
@@ -78,8 +78,8 @@
     },
     {
       "path": "u2-study.js",
-      "sha256": "870166bcfc4866b4c3ff083eabf3622ba89fa9cb114428bd8fbb2ede7eac12b3",
-      "size": 13288
+      "sha256": "be73490af158189fdefdcb6305c4fce9d968e9f777250f4781e21b5853c57297",
+      "size": 13357
     },
     {
       "path": "u2-study.css",
@@ -228,8 +228,8 @@
     },
     {
       "path": "u2-hud.js",
-      "sha256": "eefe374ffad71f55fcab832f5f4e52ddafc63b7717011b6b3b2f9f80ee6b9594",
-      "size": 7125
+      "sha256": "2a60d971386945aa114e928cbea2f6d3ece65bbdd458e137afa29da012290bb7",
+      "size": 7133
     },
     {
       "path": "u2-hud.css",
@@ -400,6 +400,16 @@
       "path": "assets/camp/expand-vault.webp",
       "sha256": "547d537a24d6a825c0294d72d8de63229022773582a66e180447f5e52fb9e85b",
       "size": 2348
+    },
+    {
+      "path": "u2-growth.js",
+      "sha256": "00832cb896c92364f3358023c69b2bcde031440a8449f5fe3b3188d0189e23af",
+      "size": 9744
+    },
+    {
+      "path": "u2-growth.css",
+      "sha256": "698f8ff85b416dfe358854aa2cdcc42d7138d4b138151c75868c61311aea34a4",
+      "size": 4400
     },
     {
       "path": "assets/gate/expedition.webp",
