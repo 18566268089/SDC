@@ -92,3 +92,80 @@
  #panel.u2-work :is(.ur-row>span>b,.ur-slot){font-size:1.34cqw}
  #panel.u2-work .ur-slots{padding:.34cqw 0}
 }
+
+/* U2-V · Reforge preview. Keep the payable amount and both sources in sight. */
+#panel.u2-work .runePicker[open]{
+ display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:0;
+ width:73cqw;max-width:96cqw;height:42cqw;max-height:94cqh;
+ padding:1.45cqw 2.05cqw 1.2cqw;overflow:hidden;text-align:left;
+ background:linear-gradient(115deg,#15101f,#080615 55%,#100d1c);
+ border:1px solid #66575a;color:var(--u-ink);font:500 max(13px,1.15cqw)/1.4 var(--u-face);
+ font-variant-numeric:tabular-nums;letter-spacing:normal
+}
+.runePicker :is(header,footer,.uv-receipt,.uv-material,.uv-price>div,.uv-result,.uv-pairs){display:flex;align-items:center;gap:.68em}
+.runePicker header{justify-content:space-between;border-bottom:1px solid var(--u-line);padding-bottom:.8em}
+#panel.u2-work .runePicker h3{display:flex;align-items:center;gap:.57em;font:700 1.8em/1.2 var(--u-title);border:0;padding:0;letter-spacing:.05em}
+.runePicker h3 i{width:.94em;aspect-ratio:1;box-shadow:inset .09em -.04em var(--u-ink),inset -.07em -.03em #a73446;border-radius:50%}
+.runePicker :is(header>span,.uv-rune span,.uv-effect span,.uv-price span,.uv-material span,.uv-balance){color:var(--u-muted)}
+#panel .runePicker b{font-size:1em}
+#panel .runePicker canvas{image-rendering:pixelated;margin:0;box-shadow:none;flex:none}
+.uv-body{display:grid;grid-template-columns:40% minmax(0,1fr);gap:1.8em;padding:1.08em 0;min-height:0}
+.uv-pool{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:.56em;border-right:1px solid var(--u-line);padding-right:1.65em}
+#panel.u2-work .uv-rune{
+ min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;
+ color:inherit;letter-spacing:0;font:inherit;background:#211a2b66;
+ border:1px solid #48394a;border-radius:0;padding:.25em .15em;gap:.08em;box-shadow:none;text-shadow:none
+}
+#panel.u2-work .uv-rune:hover{background:#292134}
+#panel.u2-work .uv-rune[aria-pressed=true]{border-color:#bb626e;background:linear-gradient(135deg,#441e30,#21131f);box-shadow:inset 0 -3px #b43e56}
+#panel .uv-rune canvas{width:clamp(32px,5cqw,8.6cqh);height:auto}
+.uv-rune strong{font:700 1.12em/1.35 var(--u-title)}
+.uv-rune span,.uv-price span,.uv-material span{font-size:.92em}
+.uv-preview{display:flex;flex-direction:column;justify-content:center;gap:.57em;min-width:0}
+.uv-result{line-height:1.45;color:var(--u-muted);gap:.92em;padding-bottom:.42em;border-bottom:1px solid #52495099}
+#panel .uv-result canvas{width:5.2em;height:5.2em;background:radial-gradient(ellipse,#49263b70,transparent 72%)}
+.uv-result strong{font:700 1.63em/1.35 var(--u-title)}
+.uv-dest{color:var(--u-good)}
+.uv-blocked{color:var(--u-bad)}
+.uv-effect{display:grid;grid-template-columns:3.5em 1fr;line-height:1.52}
+.uv-pairs{font-size:.92em;color:var(--u-muted);border-top:1px solid #52495099;padding-top:.72em;gap:1.05em}
+.uv-pairs b{color:var(--u-gold);white-space:nowrap}
+.uv-pairs div{display:flex;gap:.28em 1.2em;flex-wrap:wrap}
+.uv-pairs span{white-space:nowrap}
+.uv-receipt{padding:.8em 0;border-block:1px solid var(--u-line);gap:1.6em}
+.uv-receipt>b{color:var(--u-gold)}
+#panel .uv-material canvas{width:2.6em;height:2.6em}
+.uv-material span{display:block}
+.uv-price{margin-left:auto;text-align:right}
+.uv-price>div{justify-content:flex-end;color:var(--u-gold);gap:.4em}
+#panel .uv-price canvas{width:1.25em;height:1.25em}
+.runePicker footer{padding-top:.86em;justify-content:flex-end}
+.uv-balance{margin-right:auto;overflow-wrap:anywhere}
+.uv-balance b{color:var(--u-ink)}
+#panel.u2-work .runePicker footer button{min-height:max(36px,2.65em);min-width:7em;font:600 1.04em/1.25 var(--u-face)}
+#panel.u2-work .runePicker footer .primary{min-width:10em;font:700 1.15em/1.25 var(--u-title)}
+@media(max-width:960px),(max-height:545px),(pointer:coarse){
+ #panel.u2-work .runePicker[open]{width:92cqw;height:92cqh;font-size:max(12px,1.5cqw);padding:1.1cqw 1.7cqw}
+ .uv-body{padding:.65em 0;gap:1.1em;grid-template-columns:37% 1fr}
+ .uv-pool{padding-right:1em;gap:.4em}
+ .uv-preview{gap:.26em}
+ #panel .uv-result canvas{width:3.95em;height:3.95em}
+ .uv-result strong{font-size:1.36em}
+ .uv-pairs{padding-top:.4em;gap:.65em}
+ .uv-pairs div{gap:.15em .9em}
+ .uv-receipt{padding:.55em 0;gap:1em}
+ .runePicker header{padding-bottom:.52em}
+ .runePicker footer{padding-top:.55em}
+ #panel.u2-work .runePicker h3{font-size:1.55em}
+}
+@media(max-height:350px),(max-width:700px){
+ #panel.u2-work .runePicker[open]{width:96cqw;height:95cqh;max-height:96cqh}
+ .uv-body{padding:.45em 0}
+ .uv-preview{gap:.16em}
+ .uv-result{padding-bottom:.26em}
+ .uv-effect{line-height:1.37}
+ .uv-pairs{padding-top:.35em}
+ .uv-receipt{padding:.36em 0}
+ #panel .uv-rune canvas{width:2.75em}
+ .runePicker header{padding-bottom:.3em}
+}

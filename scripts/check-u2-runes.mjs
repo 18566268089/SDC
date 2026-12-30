@@ -99,6 +99,8 @@ for(const touch of [false,true]){
   await press('apply');await fit('choose');await press('cancelRune');
   assert.equal(await state(),red,'cancel did not spend');
   await press('apply');await press('selectRune-runeEclipse');
+  assert.equal(await state(),red,'selection is only a preview');
+  await press('uw-confirm');
   await page.evaluate(()=>check(countCampItem('runeEclipse')===1&&campGold()===750000,'chosen result and fee'));
   await page.evaluate(()=>{
    for(const k of ['ingot','ingot','dust','erodeCore','nightCore'])check(insert(loot(k)),'craft material '+k);

@@ -20343,14 +20343,9 @@ function runeRecipe(){
  return {inputs,g,red,full,target,cost}
 }
 function commitRunes(choice){
- const {inputs,g,red,full,target,cost}=runeRecipe();
+ const recipe=runeRecipe(),{inputs,g,red,full,target,cost}=recipe;
  if(!full||inputs.some(o=>o.grade!==g)||campGold()<cost)return;
- if(red&&!choice){
-  const dialog=document.createElement('dialog');dialog.className='runePicker';
-  dialog.innerHTML='<h3>神话符文 · 任选一颗</h3><div class="ops">'+runesOf(4).map(k=>workBtn(runeDefs[k].name,'selectRune-'+k)).join('')+'</div>'+workBtn('取消','cancelRune');
-  el('panel').append(dialog);dialog.addEventListener('close',()=>dialog.remove());dialog.showModal();
-  U2UI.focus(dialog.querySelector('[data-work=cancelRune]'));return
- }
+ if(red&&!choice){U2Runes.pickMythic(recipe);return}
  if(red&&!runesOf(4).includes(choice))return;
  const out=red?choice:target||pick(runesOf(g+1));
  const used=new Map();for(const o of inputs)used.set(o.id,1+(used.get(o.id)||0));
@@ -20420,9 +20415,6 @@ function workCost(locks=reforgeLocks.size){
   reforgeGold:Econ.gold(max(1,round([26,57,99][min(2,locks)]*disc))),reforgeDust:[1,2,3][min(2,locks)],reforgeCore,reforgeCoreNeed:reforgeCore?1:0,
   ascCore,ascCoreNeed:2,ascGold:Econ.gold(max(1,round(ascGold*disc)))
  }
-}
-function workBtn(txt,cmd,active=false,disabled=false){
- return '<button class="btn'+(active?' primary':'')+'" data-work="'+cmd+'" '+(disabled?'disabled':'')+'>'+txt+'</button>'
 }
 let bulkSalvageMode='';
 const bulkSalvageDefs=[
@@ -20680,10 +20672,6 @@ el('panel').addEventListener('click',e=>{
  }
  if(smithTab==='fuse'){
   if(key==='clearRunes'){runeInputs=[];chosenRune=forgeResult=null;renderSmith();return}
-  if(key==='cancelRune'||key.startsWith('selectRune-')){
-   b.closest('dialog')?.close();
-   if(key!=='cancelRune')commitRunes(key.slice(11));return
-  }
   if(/^\d+$/.test(key)){
    const o=[...p.bag,...vault.items].find(v=>v.id===Number(key)&&v.kind==='rune');
    if(!o)return;
