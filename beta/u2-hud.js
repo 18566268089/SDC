@@ -30,7 +30,7 @@ const U2Hud=(()=>{
    enemies.some(e=>(e.aggro||e.cast)&&visible(e)));
   stage.classList.toggle('uh-fighting',!!danger);
   stage.classList.toggle('uh-boss',!!boss);
-  stage.classList.toggle('uh-pending',!!trip.pending);
+  stage.classList.toggle('uh-pending',!abyss&&!!trip.pending);
   const clock=el('uhClock'),timer=exit||activeRift;
   clock.hidden=home||!timer;
   stage.classList.toggle('uh-timed',!clock.hidden);

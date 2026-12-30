@@ -1,0 +1,74 @@
+/* U2-S. Use the same spread and action bar as the other camp services. */
+#panel.uy main{grid-template-columns:31% minmax(0,1fr)}
+#panel.uy header{color:var(--u-gold)}
+#panel.uy h2,#panel.uy h3{color:var(--u-ink)}
+#panel.uy .uy-detail{padding:0 .48cqw}
+#panel.uy footer>span{margin-right:auto;color:var(--u-muted)}
+#panel.uy footer>span.uo-warn{color:var(--u-gold)}
+#panel.uy footer b{white-space:nowrap}
+#panel.uy .uy-line,#panel.uy .uy-after,#panel.uy .uy-title{
+ display:flex;align-items:center;gap:.75em;justify-content:space-between
+}
+#panel.uy .uy-line>b{color:var(--u-ink)}
+#panel.uy .uy-branches{display:grid;grid-template-rows:auto repeat(4,1fr);align-items:center;padding-bottom:.4cqw}
+#panel.uy .uy-branches>.uy-line{color:var(--u-gold);padding:.3cqw 0 .58cqw;border-bottom:var(--rule)}
+#panel.uy .uy-branch{font-size:var(--fine)}
+#panel.uy .uy-branch>div+div{margin-top:.3cqw;background:#322c39}
+#panel.uy .uy-branch i{display:block;height:max(3px,.33cqw);background:#be965d}
+#panel.uy .uy-pools{display:grid;grid-template-columns:repeat(2,1fr);margin:1.3cqw 0}
+#panel.uy .uy-pool{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.12cqw 1.45cqw;padding-right:1em}
+#panel.uy .uy-pool+.uy-pool{padding:0 0 0 2cqw;border-left:var(--rule)}
+#panel.uy .uy-pool strong{display:flex;align-items:center;justify-content:flex-end;gap:.44em;font:700 2.28cqw/1.25 var(--u-title);white-space:nowrap;text-align:right}
+#panel.uy .uy-pool strong small{font-size:.68em}
+#panel.uy .uy-pool strong b,#panel.uy .uy-gains b{color:var(--u-good)}
+#panel.uy .uy-pool>small{grid-column:1/-1}
+#panel.uy .uy-cores b{color:var(--u-gold)}
+#panel.uy .uy-fee{border-top:var(--rule);margin-top:1.1cqw;padding:1.16cqw 0 .74cqw;font-size:1.18em}
+#panel.uy .uy-fee+div+small{display:block;margin:.3cqw 0}
+#panel.uy .uy-after{border-top:var(--rule);margin-top:1.2cqw;padding-top:1.04cqw}
+#panel.uy .uy-short{color:var(--u-bad)}
+#panel.uy .uy-progress{border-bottom:var(--rule);padding-bottom:.86cqw}
+#panel.uy .uy-progress .uo-meter{margin:.57cqw 0}
+#panel.uy .uy-progress b,#panel.uy .uy-title>b{color:var(--u-gold)}
+#panel.uy .uy-list button{gap:.7em;padding-inline:.7em}
+#panel.uy .uy-list button[aria-pressed=true]{background:#2a202c;color:var(--u-ink);border-left-color:var(--u-gold)}
+#panel.uy .uy-list canvas{width:2em;height:2em}
+#panel.uy .uy-list b{color:var(--u-gold);margin-left:auto}
+#panel.uy .uy-title{border-bottom:var(--rule);padding-bottom:1.18cqw;margin-bottom:.57cqw}
+#panel.uy .uy-title div{margin-right:auto}
+#panel.uy .uy-title canvas{width:3.9em;height:3.9em}
+#panel.uy .uy-tier{
+ display:grid;grid-template-columns:2em 1fr auto;gap:.8em;align-items:baseline;padding:1.16cqw .65em;
+ color:var(--u-muted);border-left:.22cqw solid transparent;line-height:1.52
+}
+#panel.uy .uy-tier>b{text-align:center;font-family:var(--u-title)}
+#panel.uy .uy-current{border-left-color:var(--u-gold);color:var(--u-ink);background:#251d29}
+#panel.uy .uy-current :is(small,b){color:var(--u-gold)}
+#panel.uy .uy-next{color:#d3d5d3}
+#panel.uy .uy-next :is(small,b){color:var(--u-good)}
+#panel.uy .uy-empty{text-align:center;display:grid;align-content:center;min-height:100%;padding-bottom:2cqw}
+#panel.uy .uy-empty .ug-banner{width:70%;margin:0 auto 1.6cqw;mask-image:linear-gradient(90deg,transparent,black 20% 80%,transparent)}
+#panel.uy .uy-gains{margin:1em 0}
+#panel.uy .uy-gains>div{padding:.62cqw 0;border-bottom:var(--rule)}
+@media(max-height:540px),(max-width:990px),(pointer:coarse){
+ #panel.uy .uy-pools{margin:.7cqw 0}
+ #panel.uy .uy-pool strong{font-size:max(16px,2.3cqw)}
+ #panel.uy .uy-fee,#panel.uy .uy-after{padding:.5cqw 0 .25cqw;margin-top:.45cqw}
+ #panel.uy .uy-tier{padding:.86cqw .57em}
+ #panel.uy .uy-title{padding-bottom:.6cqw}
+ #panel.uy .uy-title canvas{width:3em;height:3em}
+ #panel.uy .uy-list button{padding:.26em .5em}
+ #panel.uy .uy-branches>.uy-line{padding-top:0}
+}
+@media(max-height:365px),(max-width:710px){
+ #panel.uy main{grid-template-columns:29% minmax(0,1fr)}
+ #panel.uy .uy-tier{padding:.46cqw .22em;gap:.4em}
+ #panel.uy .uy-list button{gap:.36em}
+ #panel.uy .uy-list canvas{width:1.5em;height:1.5em}
+ #panel.uy .uy-empty .ug-banner{width:58%}
+ #panel.uy .uy-pool{padding-right:.5em;gap:.2em .5em}
+ #panel.uy .uy-pool strong{gap:.32em}
+ #panel.uy .uy-fee{font-size:1.04em}
+ #panel.uy .uy-after{flex-wrap:wrap;gap:.15em .6em}
+ #panel.uy .uy-cores{margin:.21cqw 0}
+}
