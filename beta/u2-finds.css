@@ -88,6 +88,11 @@
 #weaponUnlock.ut-many .ut-sprite{width:1.6em}
 #weaponUnlock.ut-many b{font-size:1.06em}
 #weaponUnlock.ut-many [data-weapon]{justify-content:start}
+/* On the camp street, reserve the title, objective and gate label at center. */
+#game.inCamp:has(#veil[hidden]) #weaponUnlock{
+ left:calc(var(--sl) + 2cqw);top:calc(var(--st) + max(15cqh,56px));
+ max-width:36cqw;transform:none;padding:.48em .8em
+}
 /* Keep the center clear for the player, boss, countdown and attack warnings. */
 #game.uh-field #weaponUnlock{
  left:calc(var(--sl) + 1.55cqw);top:calc(var(--hud-top) + max(23cqh,72px));
@@ -114,6 +119,8 @@
  #panel.ut .ut-relic .ut-sprite{width:2em}
  #panel.ut-single h3{font-size:1.32em}
  #weaponUnlock .ut-gifts{gap:.2em .75em}
+ #game.inCamp:has(#veil[hidden]) #weaponUnlock{padding:.4em .5em;font-size:11px}
+ #game.inCamp:has(#veil[hidden]) #weaponUnlock.ut-many .ut-gifts{gap:.1em .42em}
  #game.uh-field #weaponUnlock{padding:.38em .45em;font-size:11px}
  #game.uh-field #weaponUnlock.ut-many .ut-gifts{grid-template-columns:repeat(2,1fr);gap:.1em .5em}
  #weaponUnlock .ut-sprite{width:1.75em}
