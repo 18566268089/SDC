@@ -22,6 +22,10 @@ function exPlotsInit(m,cfg){
    throw Error('远征建筑超出户型范围 '+style)
  }
  const {structures,sites,walls,doors}=m.plots={structures:[],sites:[],walls:[],doors:[]};
+ // Pre-theater v3 saves carry the original single-door plans in input.plots.
+ // Reconstruct their exact walls and object shape for the normal save comparison.
+ const multiRoomHeight=112;
+ const singleDoor=!m.mapId&&!m.bounds&&['medium','large','special'].every(k=>cfg.plans[k][1]<multiRoomHeight);
  // Weighted sampling without replacement. Rich and ordinary settlements use
  // exactly the same pool of secondary buildings and never roll extra chests.
  const ranking=m.areas.map(({z})=>{
@@ -45,18 +49,18 @@ function exPlotsInit(m,cfg){
   const micro=style==='micro',special=style==='special',large=style==='large'||special;
   const variant=stream(100)<0?0:1;
   const wide=exMapW(m)>=3000;
-  const deepened=!micro&&height>=112&&(large||style==='medium');
-  const effW=wide||micro?width:Math.min(width,style==='special'?328:style==='large'?312:style==='medium'?220:136);
-  const rawH=wide||micro?height:Math.min(height,style==='special'||style==='large'?102:style==='medium'?98:84);
+  const deepened=!micro&&height>=multiRoomHeight&&(large||style==='medium');
+  const effW=wide||micro||singleDoor?width:Math.min(width,style==='special'?328:style==='large'?312:style==='medium'?220:136);
+  const rawH=wide||micro||singleDoor?height:Math.min(height,style==='special'||style==='large'?102:style==='medium'?98:84);
   const drift=Math.max(0,Math.min(72,174-effW/2));
   const x=a.x+(drift>0?stream(drift):0),y=a.y-(micro?75:40);
-  const left=x-effW/2,right=x+effW/2,top=micro?y-rawH:Math.max(MINY+14,y-rawH),effH=y-top;
+  const left=x-effW/2,right=x+effW/2,top=micro||singleDoor?y-rawH:Math.max(MINY+14,y-rawH),effH=y-top;
   const entry=x+(style==='medium'?-43*flip:large?stream(14):0);
   const hall=y-Math.floor(effH/2),aisle=hall+(variant?7:-7);
   const sideGap=deepened?Math.max(30,Math.min(34,Math.floor(effH*.29))):0;
   const sideY=deepened?Math.max(top+sideGap+14,Math.min(y-sideGap-14,y-Math.round(effH*.44))):aisle;
   const sideDoor=deepened?{x:flip>0?right:left,y:sideY,side:flip,gap:sideGap}:null;
-  const s={x,y,z,left,right,top,entry,tag,title,style,flip,variant,aisle,sideDoor,partitions:[],furniture:[]};
+  const s={x,y,z,left,right,top,entry,tag,title,style,flip,variant,aisle,...(singleDoor?{}:{sideDoor}),partitions:[],furniture:[]};
   structures.push(s);
   function furniture(dx,dy,r,type){
    const o={x:x+dx,y:y+dy,type};
@@ -80,7 +84,7 @@ function exPlotsInit(m,cfg){
     }
     furniture(large?0:-flip*62,top-y+16,12,'rack');
     if(large)furniture(-flip*(wide&&special?140:130),-20,11,special?'urn':'barrel');
-    if(!special)furniture(flip*(large?(wide?134:130):wide?84:83),variant?-18:top-y+17,11,'crate')
+    if(!special)furniture(flip*(large?(wide?134:130):wide?84:83),variant?-18:top-y+17,singleDoor?12:11,'crate')
    }else{
     furniture(-flip*39,-Math.min(55,effH-24),12,z===6?'herbs':'bed');
     furniture(-flip*39,-Math.min(33,Math.floor(effH*.4)),11,'end')
