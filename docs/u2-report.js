@@ -158,6 +158,80 @@ const U2Report=(()=>{
     again()+(offer&&!exMercyHasWeapon()?btn('m5-loan',exRiskText('relief')):'')+
     (offer?btn('m5-open',exRiskText('visit'),'primary'):'')+btn('back','回到营地',offer?'':'primary'))+'</footer>'
  }
+ // U2-U. Old four-boss saves have no shipment or cash ledger. Use the
+ // original, unscaled values captured before camp migration throughout.
+ const legacyNumber=n=>Number(n).toLocaleString('en-US');
+ const legacyGold=n=>legacyNumber(n)+' 金';
+ const legacyTitle=(title,r)=>heading(title,
+  (worldTiers[r.wt]||worldTiers[0]).name+' · '+modes[r.mode].name+(r.covenants?' · '+r.covenants+' 契约':'')+'　 第 '+r.cycle+' 夜','旧版远征');
+ const legacyHero=(label,value,color)=>'<div class="ur-big"><span>'+label+'</span><strong class="'+color+
+  (String(value).length>12?' ur-wide':'')+'">'+value+'</strong></div>';
+ const legacyArt='<div class="ur-art" aria-hidden="true"></div>';
+ function retreat(){
+  const free=atEntrance(),scroll=p.bag.some(o=>o.kind==='return'),blocked=!free&&!scroll;
+  const action=free?'从入口撤离回营':scroll?'使用回城卷轴':'缺少回城卷轴';
+  pane().classList.add('ur-report','ur-legacy','ur-retreat');
+  return legacyTitle('撤离回营',{wt:worldTier,mode,cycle,covenants:activeCovenants.length})+
+   '<main><aside class="ur-side">'+legacyArt+legacyHero('当前位置',free?'远征入口':'远离入口',free?'aqua':'cost')+
+    msg(free?'入口可免费撤离，无需卷轴。':blocked?'返回入口可免费撤离。':'也可返回入口免费撤离。')+'</aside>'+
+   '<section class="ur-detail">'+group(free?'可立即回营':blocked?'请先返回入口':'使用回城卷轴')+
+    (free?'':msg(blocked?'行囊中没有回城卷轴。':'移动、攻击或受击会中断读条，卷轴保留。'))+
+    '<div class="ur-rule"><b class="gain">带回营地</b><p>行囊、装备与天赋全部保留。</p></div>'+
+    '<div class="ur-rule"><b class="cost">地图关闭</b><p>未拾取的战利品会随本次远征结束而消失。</p></div>'+
+    '<div class="ur-rule"><b class="cost">当局祝福</b><p>'+lossNote()+'</p></div></section></main>'+
+   '<footer>'+btn('back','继续探索',blocked?'primary':'')+
+    (blocked?'<button type="button" data-do="retire" disabled>'+action+'</button>':btn('retire',action,'primary'))+'</footer>'
+ }
+ function legacyStats(r){
+  const s=r.stats,rate=s.hits?pct(s.crits/s.hits):'—';
+  const mark=(label,value)=>'<div><span>'+label+'</span><strong>'+value+'</strong></div>';
+  return '<div class="ur-marks">'+mark('总造成伤害',legacyNumber(s.dmgDealt))+
+   mark('平均秒伤',legacyNumber(round(s.dmgDealt/max(1,r.elapsed)))+'/s')+'</div>'+
+   '<div class="ur-numbers">'+
+    field(s.maxHitCrit?'最高单次 · 暴击':'最高单次伤害',legacyNumber(s.maxHit),s.maxHitCrit?'gain':'')+field('实战暴击率',rate)+
+    field('承受伤害',legacyNumber(s.dmgTaken))+field('护盾吸收',legacyNumber(s.shieldAbs))+
+    field('极限招架',s.parries+' 次')+field('极限闪避',s.dodges+' 次')+
+    field('技能施放',s.skills+' 次')+field('使用血瓶',s.potions+' 瓶')+
+    field('搜寻点',s.chests+' 处')+field('拾取金币','+'+legacyGold(s.gold),'gain')+
+   '</div>'+field('击杀 '+legacyNumber(r.kills)+' 名','精英 '+s.elites+'　首领 '+s.bosses)
+ }
+ function loadout(r,win){
+  const gear=win?p.gear.filter(Boolean):[];
+  // The original victory panel paints one icon per worn item. Keep those
+  // canvases mounted so that tab changes never draw or roll another icon.
+  return field(win?'当前配装评分':'结算配装评分',legacyNumber(r.gearScore),'aqua')+
+   group('当局祝福',r.boons.length,'项')+
+   (r.boons.length?'<ul class="ur-boons">'+r.boons.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>':msg('未获得祝福'))+
+   (win?group('穿戴装备',gear.length,'件')+gear.map(g=>'<article class="ur-worn">'+gearInfo(g)+'</article>').join(''):'')
+ }
+ function legacy(r,rescued=0){
+  const win=r.result==='clear',dead=r.result==='death';
+  const box=pane();
+  box.classList.add('ur-report','ur-legacy');
+  if(win)box.classList.add('ur-win');
+  if(dead)box.classList.add('ur-death');
+  // lostGroups counts the entire bag plus worn items before salvage.
+  // Each rescued piece came from exactly one occupied gear slot.
+  const amount=dead?legacyNumber(r.lostGroups-rescued)+' 组':legacyGold(r.lootVal);
+  const title=win?'长夜已尽':dead?'远征阵亡':'撤离成功';
+  const details=win?
+   field('秘境首领',slain+' / 4','aqua')+(record?field('首夜最快通关',duration(record)):'')+
+   msg('继续探索或迎战下一夜可保留祝福。'+lossNote()):
+   dead?(rescued?field('阵亡时随身物品',r.lostGroups+' 组')+field('本次打捞',rescued+' 件','cost'):'')+
+    field('保险匣保留',legacyGold(r.safeVal),'aqua')+
+    msg((rescued?'投保装备可在巴顿的旧版打捞邮件中赎回。':'')+'仓库与保险匣完好，血瓶已补充。'):
+   field('其中保险匣',legacyGold(r.safeVal),'aqua')+msg('行囊和穿戴装备已带回。估值按旧版价格计算，只含行囊和保险匣。');
+  const actions=win?btn('home','回到营地')+btn('roam','继续探索')+btn('continue','迎战第 '+(r.cycle+1)+' 夜','primary'):
+   btn('back','返回营地','primary');
+  return legacyTitle(title,r)+'<main><aside class="ur-side">'+legacyArt+
+   (win?'':'<p class="ur-reason">'+esc(r.reason||(dead?'远征阵亡':'已返回余烬营地'))+'</p>')+
+   legacyHero(win?'行囊与保险匣估值':dead?'遗失物品':'带回物品估值',amount,win?'cost':dead?'loss':'gain')+
+   field('远征用时',duration(r.elapsed))+details+'</aside>'+
+   '<section class="ur-book"><nav aria-label="远征战报">'+select('battle','战绩','battle')+select('kit','配装与祝福','battle')+'</nav>'+
+   '<div class="ur-detail" tabindex="0"><section data-page="battle">'+legacyStats(r)+'</section>'+
+   '<section data-page="kit" hidden>'+loadout(r,win)+'</section></div></section></main>'+
+   '<footer>'+actions+'</footer>'
+ }
  function journal(){
   const c=chronicle,r=home&&exProfile.last;
   pane().classList.add('ur-report','ur-archive');
@@ -195,9 +269,14 @@ const U2Report=(()=>{
    '<div class="ur-detail" tabindex="0">'+body+'</div></main>'+
    '<footer>'+btn('back','返回')+(archive==='latest'?btn('ex-review','回看最近战报','primary'):'')+'</footer>'
  }
- function active(){return (current()||modal==='chronicle')&&pane().classList.contains('ur-report')}
+ function active(){return !!modal&&pane().classList.contains('ur-report')&&
+  (current()||modal==='chronicle'||pane().classList.contains('ur-legacy'))}
  function after(){
   const box=pane(),detail=box.querySelector('.ur-detail');
+  if(box.classList.contains('ur-legacy')){
+   if(gpState.connected)U2UI.focus(box.querySelector(modal==='retreat'?'[data-do=back]':'footer .primary'));
+   return
+  }
   if(box.classList.contains('ur-retry')){
    focus='';pos=0;U2UI.focus(box.querySelector('.primary:enabled'));return
   }
@@ -209,6 +288,15 @@ const U2Report=(()=>{
  }
  function command(raw){
   if(!active())return false;
+  if(pane().classList.contains('ur-legacy')){
+   if(raw!=='ur-kit'&&raw!=='ur-battle')return false;
+   const box=pane();
+   for(const page of box.querySelectorAll('[data-page]'))page.hidden=raw!=='ur-'+page.dataset.page;
+   for(const tab of box.querySelectorAll('nav button'))tab.setAttribute('aria-pressed',tab.dataset.do===raw);
+   box.querySelector('.ur-detail').scrollTop=0;
+   if(gpState.connected||box.contains(gpState.focusEl))U2UI.focus(box.querySelector('nav [aria-pressed=true]'));
+   return true
+  }
   if(exRetry)return !['ex-retry','ex-download'].includes(raw);
   if(current()&&review){
    if(raw==='back'){panel('chronicle');return true}
@@ -238,7 +326,7 @@ const U2Report=(()=>{
  function move(dx,dy){
   const box=pane(),cur=gpState.focusEl;
   if(!cur||!box.contains(cur)){U2UI.focus(box.querySelector('nav [aria-pressed=true]')||gpEnsureFocus());return}
-  if(cur.closest('nav')&&(current()?dx:dy)){cycleTab(dx||dy);return}
+  if(cur.closest('nav')&&(modal==='chronicle'?dy:dx)){cycleTab(dx||dy);return}
   U2UI.moveFocus(box,dx,dy)
  }
  function scroll(dir){
@@ -257,6 +345,8 @@ const U2Report=(()=>{
   const dy=Number(['ArrowDown','KeyS'].includes(e.code))-Number(['ArrowUp','KeyW'].includes(e.code));
   if(dx||dy){move(dx,dy);return true}
   if(['Space','Enter'].includes(e.code)){
+   if((modal==='retreat'||modal==='win'&&e.code==='Space')&&!document.activeElement.matches('#panel button'))return true;
+   if(modal==='win'&&document.activeElement.matches('.ur-detail'))return true;
    if(!e.repeat)(pane().contains(document.activeElement)&&document.activeElement.matches('button')?document.activeElement:gpEnsureFocus())?.click();
    return true
   }
@@ -271,5 +361,5 @@ const U2Report=(()=>{
   else if(fire)move(dx,dy);
   return true
  }
- return {report,journal,before,after,command,key,pad,reviewing:()=>review&&current()}
+ return {report,legacy,retreat,journal,before,after,command,key,pad,reviewing:()=>review&&current()}
 })();

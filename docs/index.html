@@ -1001,14 +1001,6 @@ html,body{overscroll-behavior:none}
 .bulkSalvageBar button:hover:not(:disabled){border-color:#ffd98a;color:#fff6d6;filter:brightness(1.2)}
 .bulkSalvageBar button.active{background:#6e3a20;border-color:#ffcf7a;color:#fff7d6}
 .bulkSalvageBar button:disabled{opacity:.42;cursor:not-allowed}
-.summaryGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:.5cqw;margin:.7cqw auto;background:#0a08149c;border:1px solid #4c3b46;padding:.6cqw;border-radius:.28cqw}
-.summaryGrid>div{background:#161223aa;border:1px solid #352b42;padding:.45cqw .4cqw;border-radius:.2cqw;text-align:center}
-.summaryGrid b{display:block;color:#ffe6b8;font:bold 1.24cqw/1.25 Georgia,"Microsoft YaHei",serif}
-.summaryGrid b.up{color:#8df2b8}.summaryGrid b.dn{color:#ff8678}.summaryGrid b.hi{color:#8ee4ff}
-.summaryGrid small{display:block;color:#b8a79c;font-size:.82cqw;margin-top:.12cqw}
-.summaryMeta{display:flex;flex-wrap:wrap;justify-content:center;gap:.45cqw .9cqw;margin:.35cqw auto .65cqw;font-size:.94cqw;color:#d6c4ae}
-.summaryMeta span{background:#141020;border:1px solid #423548;padding:.18cqw .55cqw;border-radius:.2cqw}
-#panel.summaryPanel{width:76cqw}
 #comboHud{position:absolute;right:1.4cqw;top:15.5cqw;z-index:16;pointer-events:none;text-align:right;opacity:0;transform:translateX(1cqw) scale(.92);transition:opacity .22s ease,transform .18s ease}
 #comboHud.show{opacity:1;transform:translateX(0) scale(1)}
 #comboHud.pop{animation:comboPop .22s cubic-bezier(.18,.89,.32,1.28)}
@@ -1101,7 +1093,7 @@ body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-s
 .tile{border-radius:.2cqw;transition:border-color .12s,box-shadow .12s,filter .12s}
 .option,.gear,.modeCard,.tierCard,.campCard,.contractCard,.skillCard,.covBtn{border-radius:.28cqw;transition:border-color .14s,filter .14s,transform .14s,box-shadow .14s}
 .campCard:hover,.contractCard:hover,.modeCard:hover,.tierCard:hover:not(:disabled){border-color:#dfb16c;box-shadow:0 .28cqw .85cqw #0007,inset 0 1px 0 #ffe6ad28}
-.campCard,.summaryGrid>div{box-shadow:inset 0 1px 0 #ffffff12}
+.campCard{box-shadow:inset 0 1px 0 #ffffff12}
 #tip{border-radius:.3cqw;backdrop-filter:blur(4px);box-shadow:0 .35cqw 1.2cqw #000c,inset 0 1px 0 #ffe4a830}
 #game.gfxLow #tip{backdrop-filter:none}
 /* v0.28.0 Game-Native ARPG UI Refactor */
@@ -7544,29 +7536,6 @@ function buildRunSummary(result,reason=''){
   stats:{...st}
  }
 }
-function summaryStatsHTML(sum){
- const s=sum.stats||newRunStats(),sec=max(1,sum.elapsed||elapsed||1);
- const dps=round(s.dmgDealt/sec),critRate=s.hits?pct(s.crits/s.hits):'—';
- const cards=[
-  [s.dmgDealt.toLocaleString(),'总造成伤害',''],
-  [dps.toLocaleString()+'/s','平均秒伤 DPS','hi'],
-  [(s.maxHitCrit?'✦ ':'')+s.maxHit.toLocaleString(),'最高单次伤害',s.maxHitCrit?'up':''],
-  [critRate,'实战暴击率',''],
-  [sum.kills+'（精'+s.elites+'·王'+s.bosses+'）','击杀敌群',''],
-  [s.dmgTaken.toLocaleString()+(s.shieldAbs?' · 盾'+s.shieldAbs:''),'承伤 / 护盾吸收',s.dmgTaken?'dn':'up'],
-  [s.parries+' 招架 · '+s.dodges+' 闪避','极限防守次数','hi'],
-  [(sum.result==='death'?'保匣 ':'带出 ')+sum.lootVal+' 金','战利品估值',sum.result==='death'?'':'up']
- ];
- const meta=[
-  '用时 '+duration(sec),
-  '技能施放 '+s.skills+' 次',
-  '血瓶 '+s.potions+' 瓶',
-  '搜寻点 '+s.chests+' 处',
-  '拾取金币 +'+Econ.format(s.gold)
- ];
- return '<div class="summaryGrid">'+cards.map(([v,k,cls])=>'<div><b class="'+cls+'">'+v+'</b><small>'+k+'</small></div>').join('')+'</div>'+
-  '<div class="summaryMeta">'+meta.map(t=>'<span>'+t+'</span>').join('')+'</div>'
-}
 let career,trip,xpFrac=0;
 const talent=i=>isCore(i)&&!career.cores.includes(i)?0:career.ranks[i]*J.talents[i][3];
 const nodeRule=i=>TALENTS[i].paramsJson;
@@ -7698,7 +7667,7 @@ function settleXP(show=true){
 }
 const boonLabel=i=>PERKS[i].name+' '+B.tiers[trip.stacks[i]];
 const boonMeter=()=>trip.progress+' / '+blessingNeed(trip.triggered+1);
-const lossNote=()=>trip.triggered?'回营将清除已选 '+(trip.triggered-trip.pending)+' 项祝福、待选 '+trip.pending+' 次及击杀进度。':'回营后祝福进度清零。';
+const lossNote=()=>trip.triggered?'回营将清除已选 '+(trip.triggered-trip.pending)+' 项祝福'+(trip.pending?'、待选 '+trip.pending+' 次':'')+'及击杀进度。':'回营后祝福进度清零。';
 const GEAR_SLOTS=6;
 const gearSlotNames=['武器','上衣','饰品','头盔','战靴','护手'];
 const gearSlotIcons=['sword','mail','ring','helm','boots','gloves'];
@@ -18481,7 +18450,7 @@ function endRun(win){
   slain=winDelay=0;finished=false;route=null;cycle=1;wave=1;
   toCamp('death');saveGame();
   if(rescuedCount)pushBubble('vault','已打捞 '+rescuedCount+' 件投保神装，来库房赎回！',5);
-  panel('summary');
+  panel('summary',{rescuedCount});
   return
  }
  recordRun('clear');
@@ -21921,11 +21890,7 @@ function panel(k,entry){
  if(k==='exDock'){close=false;html=U2Dock.html()}
  else if(k==='summary'&&lastRunSummary?.ex){close=false;html=U2Report.report(lastRunSummary)}
  else if(k==='retreat'&&exActive()){close=false;html=U2Dock.guide()}
- else if(k==='retreat'){
-  const free=atEntrance();
-  html='<div class="sub">第 '+cycle+' 夜　/　远征</div><h2>撤离并结束远征？</h2><div class="note">'+lossNote()+'<br>回营等同于退出本次远征，当前地图与未拾取战利品不再保留（行囊、装备与天赋安全带回）。'+(free?'已抵达入口，可直接撤离回营。':'离开入口后需使用回城卷轴，移动或受击将打断读条。')+'</div>'+
-   button('继续探索','back')+button(free?'从入口撤离回营':p.bag.some(o=>o.kind==='return')?'使用回城卷轴':'缺少卷轴 · 可从入口回营','retire',true,!free&&!p.bag.some(o=>o.kind==='return'))
- }
+ else if(k==='retreat'){close=false;html=U2Report.retreat()}
  else if(k==='gate'||k==='abyssMenu'){
   close=false;el('panel').className='panel ug-gate';html=U2Gate.html()
  }else if(k==='map'||k==='reward'||k==='event'){
@@ -21961,26 +21926,9 @@ function panel(k,entry){
  }else if(k==='import'&&incoming){close=false;html=U2System.importView(incoming)}
  else if(k==='confirm'){close=false;html=U2System.reset()}
  else if(k==='help'){close=false;html=U2Pause.help()}
- else if(k==='summary'&&lastRunSummary){
-  const r=lastRunSummary,dead=r.result==='death';
-  el('panel').className='panel summaryPanel';
-  html='<div class="sub">远征战报　 / 　'+(worldTiers[r.wt]||worldTiers[0]).name+' · '+modes[r.mode].name+(r.covenants?' · '+r.covenants+' 契约':'')+' · 第 '+r.cycle+' 夜</div>'+
-   '<h2 style="color:'+(dead?'#ff8678':'#98f2cf')+'">'+(dead?'☠ 远征阵亡':'✦ 满载撤离 ✦')+'</h2>'+
-   '<div class="note">'+(dead?(r.reason+' · 随身物品丢失 '+r.lostGroups+' 组，仓库与守夜保险匣（'+r.safeVal+' 金）完好保留，血瓶已补充。'):(r.reason||'本次远征已结束，全部战利品已安全带回余烬营地。'))+'</div>'+
-   summaryStatsHTML(r)+
-   '<div class="note" style="margin:.3cqw 0 .6cqw">结算配装评分 '+r.gearScore+'　·　祝福：'+(r.boons.length?r.boons.join(' · '):'无')+'</div>'+
-   button('返回营地','back',true)
- }else if(k==='win'){
-  close=false;
-  el('panel').className='panel summaryPanel';
-  const winSum=buildRunSummary('clear','击败全部四位秘境首领');
-  html='<div class="sub">烬月城　 / 　'+worldTiers[worldTier].name+' · '+modes[mode].name+' · 第 '+cycle+' 夜 · 首领 '+slain+' / 4</div><h2>长夜已尽</h2>'+
-  '<div class="note">继续探索或迎战下一夜可保留祝福。'+lossNote()+'</div>'+
-  summaryStatsHTML(winSum)+
-  '<div class="note">'+(bonusIds.map(boonLabel).join('　·　')||'未获得祝福')+'</div>'+
-  (record?'<small>首夜最快通关　'+duration(record)+'</small>':'')+
-  '<div class="gears">'+p.gear.filter(Boolean).map(g=>'<div class="gear">'+gearInfo(g)+'</div>').join('')+'</div>'+
-  button('回到营地','home')+button('继续探索','roam')+button('迎战第 '+(cycle+1)+' 夜','continue',true)
+ else if(k==='summary'&&lastRunSummary){close=false;html=U2Report.legacy(lastRunSummary,entry?.rescuedCount)}
+ else if(k==='win'){
+  close=false;html=U2Report.legacy(buildRunSummary('clear','击败全部四位秘境首领'))
  }
  el('panel').scrollTop=0;
  el('panel').innerHTML=(close?'<button class="close" data-do="back" aria-label="关闭">×</button>':'')+html;
@@ -21992,7 +21940,7 @@ function panel(k,entry){
  if(k==='map'){paintMap(el('atlas'),true);el('mapPane').onclick=pinMap}
  if(k==='map'||k==='event'||k==='reward')U2Field.after();
  if(k==='exDock'||k==='retreat'&&exActive())U2Dock.after(k);
- if(k==='chronicle'||k==='summary'&&lastRunSummary?.ex)U2Report.after();
+ if(el('panel').classList.contains('ur-report'))U2Report.after();
  if(el('panel').classList.contains('uj'))U2Challenge.after();
  if(el('panel').classList.contains('uk'))U2Pause.after();
  if(el('panel').classList.contains('ul'))U2System.after();
@@ -22271,7 +22219,9 @@ el('panel').onclick=e=>{
   else if(cmd==='gate')panel(cmd);
   return
  }
- if(cmd==='home'&&modal==='win'){toCamp('clear');leavePanel();sound('portal');saveGame();return}
+ // A legacy settlement can restore the migrated camp. Let it finish before
+ // leavePanel starts the first-return dialogue, or its live cursor is lost.
+ if(cmd==='home'&&modal==='win'){toCamp('clear');saveGame();leavePanel();sound('portal');return}
  if(cmd==='export'&&['pause','import'].includes(modal)){downloadProgress();archiveMessage('已发起下载，请保留 JSON 文件。');return}
  if(cmd==='import'&&modal==='pause'){const f=el('loadFile');f.value='';f.click();return}
  if(cmd==='undo'&&modal==='pause'){try{showImport(localStorage.getItem(BACKUP_KEY),'backup')}catch{archiveMessage('备份不可用，当前进度已保留。',true)}return}
