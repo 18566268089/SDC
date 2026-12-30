@@ -1,20 +1,20 @@
 {
   "channel": "beta",
-  "version": "0.35.0-beta.21",
-  "build": 3521,
-  "time": "2026-12-30T02:16:17.527Z",
-  "notes": "重构巴顿保险匣扩容与牧师救济。交付前可核对实物和费用，旧版打捞件按原价取回。测试版仅本地存档。",
+  "version": "0.35.0-beta.22",
+  "build": 3522,
+  "time": "2026-12-30T02:45:47.878Z",
+  "notes": "重构背包与仓库扩容。可按槽位挑选藏品，交付前核对原件、末件提醒和两处付款金额。测试版仅本地存档。",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "6c79642284d737382892d162cc0119c2e532c2612ac71b556f3d1cf2a19ced38",
-      "size": 1350797
+      "sha256": "12ce510086e152444866c134b7a05ba624199dfcea059ea1a26f324a65891adf",
+      "size": 1343174
     },
     {
       "path": "platform.js",
-      "sha256": "3b7d93aa4761f166dff4838ecbd711c3f7520770fc94845861ae3297973e04a9",
-      "size": 15464
+      "sha256": "58aa62609decac3b14fe877c965cffac37112159446d143147851c5ab92f3d22",
+      "size": 15440
     },
     {
       "path": "cloud.js",
@@ -38,8 +38,8 @@
     },
     {
       "path": "u2-vault.js",
-      "sha256": "0f10b527b622204612c41229b3ea35ee5ad12f8092d7ffea346e8429b87f22cb",
-      "size": 14422
+      "sha256": "b9f007a666ec1899fc3e48ce48d693f74016287295692d2dd83deb11e4c278be",
+      "size": 14495
     },
     {
       "path": "u2-vault.css",
@@ -58,8 +58,8 @@
     },
     {
       "path": "u2-bag.js",
-      "sha256": "f8d0c21282fea221d0c5149749eef0b99e190905b50d3e9aa96ae790684ad05d",
-      "size": 12364
+      "sha256": "21ad8f9c2dd4cc6c7d900502176290c9645186e40b6b8ea319d8befc09233843",
+      "size": 12452
     },
     {
       "path": "u2-bag.css",
@@ -158,8 +158,8 @@
     },
     {
       "path": "u2-trade.js",
-      "sha256": "46b7c6a3e1d3296d8d25c6187db59954c4ec5101ecd7e335f6b13df006929edd",
-      "size": 11980
+      "sha256": "37b5d05cecc2aacc2bdfc1e2f017ea4ef55dad50e4f0d3a644ccd0b7703c4293",
+      "size": 12334
     },
     {
       "path": "u2-trade.css",
@@ -168,8 +168,8 @@
     },
     {
       "path": "u2-merchant.js",
-      "sha256": "9f007ace97c264f32613245270c9bd2ba56cf4eb383847ba40f435d607c24ba2",
-      "size": 15831
+      "sha256": "179a810caf9033747791aeff872c475a37984f1d1678e50ff76e38784664b562",
+      "size": 15546
     },
     {
       "path": "u2-merchant.css",
@@ -380,6 +380,26 @@
       "path": "assets/camp/strongbox.webp",
       "sha256": "0d9475f8a9ab90aef6849f318726604adeaedb3c5c4405a4cadb28f7b53e1e95",
       "size": 2262
+    },
+    {
+      "path": "u2-expand.js",
+      "sha256": "bd97b5d844b09a93dbb60dd675bac52924f31fbcb73817f1e4148ca85e8aa4eb",
+      "size": 13766
+    },
+    {
+      "path": "u2-expand.css",
+      "sha256": "7b5b67ec0bc75000f19f29d0042b15e735bd4d525a6dfeabaaebd29dd93a173c",
+      "size": 5691
+    },
+    {
+      "path": "assets/camp/expand-bag.webp",
+      "sha256": "89a5cefb4274dfd4edb078d0bf19bb14a2dedda34e73ab83b9f9fa303ba1e072",
+      "size": 2374
+    },
+    {
+      "path": "assets/camp/expand-vault.webp",
+      "sha256": "547d537a24d6a825c0294d72d8de63229022773582a66e180447f5e52fb9e85b",
+      "size": 2348
     },
     {
       "path": "assets/gate/expedition.webp",
