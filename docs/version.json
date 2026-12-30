@@ -1,20 +1,20 @@
 {
   "channel": "beta",
-  "version": "0.35.0-beta.27",
-  "build": 3527,
-  "time": "2026-12-30T07:14:07.172Z",
-  "notes": "神话符文重铸可先比较部位效果、共鸣搭配和成品去向，核对消耗后再确认。测试服仅本地存档。",
+  "version": "0.35.0-beta.28",
+  "build": 3528,
+  "time": "2026-12-30T07:38:27.211Z",
+  "notes": "营地与战场的交互提示可与短消息同时显示。优化地面拾取、按键提示和快捷栏说明。测试服仅本地存档。",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "6e8831a54bad7655d0df09447299590d425e1d0489a2bb9c8bef4a93427e9f43",
-      "size": 1332507
+      "sha256": "12d1d579189793c934143c093fba5c4f0e876c3feb0cae48deb50fdb1b35aaad",
+      "size": 1329530
     },
     {
       "path": "platform.js",
-      "sha256": "3a0655af3cba99980b439277734a2a35f6386fbbd547b9d619fb422850d4fa16",
-      "size": 15476
+      "sha256": "0f8dd700b745642e2b4832e6dd0b05cdd607492098c953cfb0f4a71be377ed9b",
+      "size": 15446
     },
     {
       "path": "cloud.js",
@@ -228,13 +228,13 @@
     },
     {
       "path": "u2-hud.js",
-      "sha256": "2a60d971386945aa114e928cbea2f6d3ece65bbdd458e137afa29da012290bb7",
-      "size": 7133
+      "sha256": "81f46648dc9327a958de6e6866bbae237cfeb743eafea41ed10b9d41a2bb50c4",
+      "size": 13721
     },
     {
       "path": "u2-hud.css",
-      "sha256": "a866a5fc04d03fd7c269fb02b92acca4e9e183a8082c2c82f3f30873f938e2cd",
-      "size": 13212
+      "sha256": "e00ed4925b0c7fff958ea04d1d90ad151ebbaa447860fb875be385ad31d49d3a",
+      "size": 18141
     },
     {
       "path": "u2-search.js",
@@ -653,8 +653,8 @@
     },
     {
       "path": "expedition/search.js",
-      "sha256": "8f652a7548433d8cdaa352bc32eac5c9037c44621c0b018359beb4a40999583d",
-      "size": 26770
+      "sha256": "23df3ffcaa5f761a17f5568e1657b3a9c36360f9f27781d3b0616492c46fd673",
+      "size": 26867
     },
     {
       "path": "expedition/travel.js",
