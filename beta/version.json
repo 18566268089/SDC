@@ -1,20 +1,20 @@
 {
   "channel": "beta",
-  "version": "0.35.0-beta.26",
-  "build": 3526,
-  "time": "2026-12-30T06:37:44.848Z",
-  "notes": "旧版远征统一四王胜利、撤离和战报。分清随身估值、实际遗失与投保打捞，修复旧档首次胜利回营时的剧情衔接。",
+  "version": "0.35.0-beta.27",
+  "build": 3527,
+  "time": "2026-12-30T07:14:07.172Z",
+  "notes": "神话符文重铸可先比较部位效果、共鸣搭配和成品去向，核对消耗后再确认。测试服仅本地存档。",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "f0af24b24a9c43f61672b5d14521713d5290209a6ac56eabf771b3b857532767",
-      "size": 1333230
+      "sha256": "6e8831a54bad7655d0df09447299590d425e1d0489a2bb9c8bef4a93427e9f43",
+      "size": 1332507
     },
     {
       "path": "platform.js",
-      "sha256": "44760081c7d3766adbaaf033d1e85f6d5bfed140c0f832a400976c96e405ab37",
-      "size": 15491
+      "sha256": "3a0655af3cba99980b439277734a2a35f6386fbbd547b9d619fb422850d4fa16",
+      "size": 15476
     },
     {
       "path": "cloud.js",
@@ -148,13 +148,13 @@
     },
     {
       "path": "u2-runes.js",
-      "sha256": "dcf3b19be6577218be372f8256d1bffbe223110b7bb267e19a3cfe36281f461a",
-      "size": 11262
+      "sha256": "0c9b48eda96d58afa725c7c7321b9bce6102dbcb3e609fe76d16d26eafcaaadf",
+      "size": 16212
     },
     {
       "path": "u2-runes.css",
-      "sha256": "f124a6e40df0a5c5e9469a14ad9118ad162581b0cdcf71062f43637d6027a741",
-      "size": 5119
+      "sha256": "fb6fc1836b1032cf252b938a0f830edbfbbf189bc60b9d6bed6ebee5b634e560",
+      "size": 9857
     },
     {
       "path": "u2-trade.js",

@@ -84,11 +84,95 @@ const U2Runes=(()=>{
  }
  // The original free removal tries a merge or a 1 × 1 placement in this order.
  // Inspect space without minting an item, drawing RNG or touching either grid.
- function destination(k){
+ function destination(k,bag=p.bag,store=vault.items){
   const item={kind:'rune',key:k,grade:runeDefs[k].grade,known:true,w:1,h:1,count:1};
-  if(stackOf(p.bag,item)||locate(p.bag,item,BW,BH))return '背包';
-  if(stackOf(vault.items,item)||locate(vault.items,item,VW,vaultRows()))return '仓库';
+  if(stackOf(bag,item)||locate(bag,item,BW,BH))return '背包';
+  if(stackOf(store,item)||locate(store,item,VW,vaultRows()))return '仓库';
   return ''
+ }
+ // Resolve one 1×1 result after consuming both inputs. Paying off a gold
+ // stack can free the only cell. No live object, item ID or RNG is touched.
+ function reforgeTarget({inputs,cost},key){
+  const used=new Map();
+  for(const o of inputs)used.set(o.id,(used.get(o.id)||0)+1);
+  if(!Econ.active&&!hasRoomForRunes(used,[key]))return '';
+  let fee=cost;
+  function remaining(items){
+   const draft=[];
+   for(const o of items){
+    const n=o.kind==='currency'?Math.min(fee,o.count):used.get(o.id)||0;
+    if(o.kind==='currency')fee-=n;
+    if(n<o.count)draft.push(n?{...o,count:o.count-n}:o)
+   }
+   return draft
+  }
+  return destination(key,remaining(p.bag),remaining(vault.items))
+ }
+ function pickMythic(recipe){
+  const panel=el('panel'),opener=panel.querySelector('[data-work=apply]');
+  if(panel.querySelector('dialog[open]'))return;
+  const {cost,inputs}=recipe,pool=runesOf(4),coins=campGold(),fmt=Econ.format,esc=U2UI.escape;
+  const signature=()=>JSON.stringify([runeInputs,runeRecipe().cost,p.bag,vault.items,BH,vaultRows()]);
+  const ticket=signature();
+  const d=document.createElement('dialog');
+  d.className='runePicker';d.setAttribute('aria-labelledby','uv-title');
+  let chosen='';
+  const menu=pool.map(k=>'<button type="button" class="uv-rune" data-work="selectRune-'+k+'" aria-pressed="false">'+
+   icon(k)+'<strong>'+esc(runeDefs[k].name)+'</strong><span>库存 '+countCampItem(k)+'</span></button>').join('');
+  const materials=[...new Set(inputs)].map(o=>'<div class="uv-material">'+icon(o.key)+'<div><strong>'+
+   esc(runeDefs[o.key].name)+' ×'+inputs.filter(v=>v===o).length+'</strong><span>'+source(o)+'</span></div></div>').join('');
+  const fromBag=Math.min(cost,p.gold);
+  d.innerHTML='<header><h3 id="uv-title"><i></i>神话符文重铸</h3><span>消耗两颗，任选一颗</span></header>'+
+   '<div class="uv-body"><div class="uv-pool" role="group" aria-label="选择成品">'+menu+'</div>'+
+    '<div class="uv-preview" aria-live="polite"></div></div>'+
+   '<section class="uv-receipt" aria-label="本次消耗"><b>消耗</b>'+materials+
+    '<div class="uv-price"><div>'+icon('coin')+'<strong>'+fmt(cost)+' 金</strong></div>'+
+    '<span>'+(fromBag?'背包 '+fmt(fromBag):'')+(cost>fromBag?' 仓库 '+fmt(cost-fromBag):'')+'</span></div></section>'+
+   '<footer><div class="uv-balance">持有 <b>'+fmt(coins)+'</b> → 余 <b>'+fmt(coins-cost)+'</b> 金</div>'+
+    U2Forge.action('取消','cancelRune',false,'')+U2Forge.action('确认重铸','uw-confirm',true)+'</footer>';
+  const preview=d.querySelector('.uv-preview'),ok=d.querySelector('[data-work=uw-confirm]');
+  const options=[...d.querySelectorAll('.uv-rune')];
+  function show(k){
+   const rune=runeDefs[k],dest=reforgeTarget(recipe,k);
+   const status=!chosen?'效果预览 · 请点选成品':dest?'重铸后放入'+dest:'空间不足，背包和仓库均放不下';
+   const effects=['weapon','armor','acc'].map((slot,i)=>'<div class="uv-effect"><span>'+
+    ['武器','防具','饰品'][i]+'</span><div>'+esc(rune[slot].txt)+'</div></div>').join('');
+   const words=showAdvancedGear()?DB.all('runeword_def').filter(w=>w.runeA===k||w.runeB===k):[];
+   const pairs=words.map(w=>'<span>'+label(w.runeA===k?w.runeB:w.runeA)+' · '+esc(w.name)+'</span>').join('');
+   preview.innerHTML='<div class="uv-result">'+icon(k)+'<div><strong style="color:'+rune.color+'">'+esc(rune.name)+'</strong>'+
+    '<div class="'+(!chosen?'':dest?'uv-dest':'uv-blocked')+'">'+status+'</div></div></div>'+effects+
+    (pairs?'<div class="uv-pairs"><b>共鸣搭配</b><div>'+pairs+'</div></div>':'');
+   fillArt(preview);
+   options.forEach((b,i)=>b.setAttribute('aria-pressed',pool[i]===chosen));
+   ok.disabled=!chosen||!dest
+  }
+  function close(){
+   d.close();d.remove();gpClearModalFocus();
+   if(gpState.connected)gpSetFocus(opener);
+   opener?.focus({preventScroll:true})
+  }
+  d.addEventListener('cancel',e=>{e.preventDefault();close()});
+  d.addEventListener('click',e=>{
+   e.stopPropagation();
+   const button=e.target.closest('button[data-work]');
+   if(!button||button.disabled||!d.open||!d.isConnected)return;
+   const cmd=button.dataset.work;
+   if(cmd==='cancelRune'){close();return}
+   if(!home||modal!=='enchanter'||smithTab!=='fuse'){close();return}
+   const live=runeRecipe();
+   const invalid=!live.red||!live.full||live.inputs.some(o=>o.grade!==4||o.count<live.inputs.filter(v=>v===o).length);
+   if(invalid||ticket!==signature()||live.inputs.some((o,i)=>o!==inputs[i])){
+    if(invalid)runeInputs=[];
+    close();renderSmith('材料、金币或存放位置已变化，请重新核对。');return
+   }
+   if(cmd.startsWith('selectRune-')){
+    chosen=pool[options.indexOf(button)];show(chosen);return
+   }
+   if(button!==ok||!chosen||!reforgeTarget(live,chosen))return;
+   close();commitRunes(chosen)
+  });
+  fillArt(d);show(pool[0]);panel.append(d);d.showModal();
+  U2UI.focus(d.querySelector('[data-work=cancelRune]'))
  }
  function slot(k,sub,active=false,cmd='',preview=false){
   const tag=cmd?'button':'div';
@@ -157,7 +241,7 @@ const U2Runes=(()=>{
    summary+'</div>'+hint(full?'再点符文将重选配方':'改选其他品质将重选配方')+U2Forge.action('清空选择','clearRunes',!inputs.length,'');
   const right=extras(ctx)||head('本次消耗')+'<div class="ur-list">'+(consumed||empty('选择左侧符文，核对来源和消耗'))+
    (inputs.length?U2Forge.costs([['coin',cost]]):'')+'</div>'+
-   (red&&full?hint('选定结果后才扣费和消耗符文'):'')+(reason?hint(reason):'')+
+   (red&&full?hint('确认重铸后才消耗符文和金币'):'')+(reason?hint(reason):'')+
    U2Forge.action(red?'选择神话符文':out?'合成'+runeDefs[out].name:full?'随机升品':'合成符文','apply',!full||!!reason);
   return {left,center,right}
  }
@@ -179,5 +263,5 @@ const U2Runes=(()=>{
   }
   renderSmith();return true
  }
- return {view,command,reset,book}
+ return {view,command,reset,book,pickMythic}
 })();
