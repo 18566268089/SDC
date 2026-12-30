@@ -10,6 +10,9 @@ const U2Hud=(()=>{
  const short={arcaneBlade:'回闪',abyssGrimoire:'汲步',katana:'见切',moonBow:'瞬矢',eclipseStaff:'星弹',tollHammer:'敲钟',moonScythe:'勾割'};
  const setText=(node,text)=>{if(node.textContent!==text)node.textContent=text};
  function mount(){
+  el('toast').setAttribute('role','status');
+  el('toast').setAttribute('aria-atomic','true');
+  el('tip').setAttribute('role','tooltip');
   helm(el('uhHelm').getContext('2d'));
   for(const [k,btn] of Object.entries(slots)){
    const key=btn.querySelector('.key');
@@ -19,6 +22,117 @@ const U2Hud=(()=>{
     btn.firstChild.append(tag)
    }
   }
+ }
+ // U2-W. The radar has already resolved distance, visibility and event ties.
+ // Reuse the same physical buttons. Avoid rewriting their children every tick.
+ const marks={
+  cache:'M2 3h10v1H2zM1 4h2v3H1zm10 0h2v3h-2zM1 7h12v1H1zm0 2h2v2h8V9h2v3H1zm5-3h2v4H6z',
+  lock:'M5 1h4v2H5zM3 3h2v3H3zm6 0h2v3H9zM2 6h10v7H2zm4 2v3h2V8z',
+  camp:'M3 2h8v2H3zM2 4h10v2H2zM1 6h12v2H1zm2 2h2v3h4V8h2v3h1v2H2v-2h1z',
+  event:'M6 1h2v2H6zM4 3h2v2H4zm4 0h2v2H8zM2 5h2v4H2zm8 0h2v4h-2zM4 9h2v2H4zm4 0h2v2H8zm-2 2h2v2H6zM6 6h2v2H6z',
+  exit:'M1 2h6v2H3v6h4v2H1zm4 4h6v2H5zm4-4h2v2H9zm2 2h2v6h-2zM9 10h2v2H9z',
+  far:'M5 1h4v2H5zM3 3h2v2H3zm6 0h2v2H9zM2 5h2v4H2zm8 0h2v4h-2zM3 9h2v2H3zm6 0h2v2H9zm-4 2h4v2H5zM6 6h2v2H6z',
+  ground:'M6 1h2v5h3v2H9v2H5V8H3V6h3zM1 9h2v2h8V9h2v4H1z'
+ };
+ const esc=U2UI.escape;
+ function input(){
+  if(!home&&mouse.field)return 'keyboard';
+  if(gpState.connected&&(!mobile||stage.classList.contains('gpUsing')))return 'pad';
+  return mobile?'touch':'keyboard'
+ }
+ function nearbyHint(){
+  const device=input(),what=home?'摊位或传送门':'宝箱、尸骸、奇遇或入口';
+  return '靠近'+what+'后'+(device==='touch'?'点按交互':'按 '+(device==='pad'?(home?'A':'↓'):keyName('KeyG'))+' 交互')
+ }
+ let lastInput='';
+ function readyHint(){
+  lastInput=input();
+  const k=x=>'<kbd>'+esc(x)+'</kbd>';
+  let hint;
+  if(lastInput==='touch')hint=home?'拖动摇杆移动，点选摊位或传送门':'拖动摇杆移动，靠近目标后点按交互';
+  else if(lastInput==='pad')hint=home?k('左摇杆')+'移动　'+k('A')+'靠近后交互　'+k('→')+'营地服务':
+   k('左摇杆')+'移动　'+k('↓')+'交互　'+k('R3')+'背包';
+  else hint=home?k(keyText('WASD'))+'移动　·　点击摊位或靠近按 '+k(keyName('KeyG'))+'交互':
+   k(keyName('Tab'))+'地图　·　'+k(keyName('KeyB'))+'背包　·　'+k(keyName('KeyV'))+'回城';
+  el('hint').innerHTML=hint
+ }
+ function label(button,kind,action,title,key){
+  const stamp=[kind,action,title,key].join('|');
+  if(button.dataset.cue===stamp&&button.firstElementChild)return;
+  button.dataset.cue=stamp;button.dataset.kind=kind;
+  button.innerHTML='<svg viewBox="0 0 14 14" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" fill-rule="evenodd" d="'+marks[kind]+'"/></svg>'+
+   '<span class="uh-command">'+(key?'<kbd>'+esc(key)+'</kbd>':'')+
+   '<b>'+esc(action)+'</b>'+(title?'<span class="uh-object">'+esc(title)+'</span>':'')+'</span>'
+ }
+ function target(box,ev,exit){
+  const btn=el('interact');
+  btn.classList.toggle('expeditionAction',exActive());
+  if(modal||recall||home&&phase==='ready'||exSearchState){btn.hidden=true;return}
+  let prompt;
+  if(exit&&!activeRift){
+   if(!trip.ex.exit)prompt={action:exit.kind==='entry'?'原路回营':exit.kind==='rift'?'通过裂隙':'启动撤离',kind:'exit'}
+  }else if(ev)prompt={action:'交互',title:eventTitle(ev),kind:'event'};
+  else if(guideTarget)prompt={action:guideTarget.name,kind:home?'camp':'exit'};
+  else if(exActive()&&!exit&&(!box||box.exSearch))prompt=exSearchRadar(box);
+  else if(box){
+   const action=box.searched?(box.items.length?'查看':box.kind==='corpse'?'已搜空':'空箱'):box.revealed?'继续搜索':'搜索';
+   prompt={action,title:cacheTitle(box)+' · '+box.size+'×'+box.size,kind:'cache'}
+  }
+  btn.hidden=!prompt;
+  if(!prompt)return;
+  const device=input();
+  const key=device==='keyboard'?keyName('KeyG')+(home?'':' / 中键'):device==='pad'?(home?'A':'↓'):'';
+  label(btn,prompt.kind,prompt.action,prompt.title,key)
+ }
+ function ground(btn,n){
+  const device=input();
+  const key=device==='pad'?'→':device==='keyboard'&&logicalKey('KeyZ')==='KeyZ'?'Z':'';
+  label(btn,'ground','地面战利品','×'+n,key)
+ }
+ // Reflow on a layout change, never in the radar tick. Coordinates are in
+ // the safe landscape frame even when the browser is rotated.
+ function placeMessages(view,pads,prefs){
+  const {x,y,w,h}=view,style=stage.style;
+  style.removeProperty('--uh-ground');
+  style.removeProperty('--uh-notice');
+  if(!Object.keys(prefs.items).length)return;
+  const taken=Object.values(pads);
+  const free=(cx,bottom,width,height)=>taken.every(pad=>
+   Math.abs(cx-pad.x)>(width+pad.w)/2+2||Math.abs(y+h-bottom-height/2-pad.y)>(height+Math.max(34,pad.h))/2+2);
+  const span=Math.max(122,w*.2),edge=w*.022+span/2;
+  const side=x+(prefs.mirror?w-edge:edge);
+  const drop=[.41,.54,.28,.15,.02,.63].find(b=>free(side,h*b,span,Math.max(38,w*.04)));
+  if(drop!=null)style.setProperty('--uh-ground',h*drop+'px');
+  const toast=[.164,.024,.27,.35].find(b=>free(x+w/2,h*b,w*.27,Math.max(36,w*.043)));
+  if(toast!=null)style.setProperty('--uh-notice',h*toast+'px')
+ }
+ function glyph(sk){
+  const branch=activeSkillGlyph(sk.id);
+  return branch?'铭文 '+branch+' '+skillGlyphs[sk.id][branch].name:''
+ }
+ function skillLabel(btn,k,sk){
+  const mark=glyph(sk);
+  btn.setAttribute('aria-label',sk.name+' '+keyName(primaryKey[k])+(mark?' · '+mark:''))
+ }
+ function describeSlot(btn,k,title,info,main){
+  const tip=el('tip'),key=keyName(primaryKey[k]);
+  let head=title,detail=esc(info),statLine='';
+  if(main){
+   const sk=equippedSkill(k),rank=slotSkillRank(k);
+   head=sk.name+' '+['','Ⅰ','Ⅱ','Ⅲ'][rank];
+   statLine=['冷却 '+(skillBaseCD(k)*stat('cd')).toFixed(1)+' 秒',glyph(sk)].filter(Boolean).join('　');
+   detail=esc(sk.t1)+(rank>=2?'<div class="uh-rank">Ⅱ　'+esc(sk.t2)+'</div>':'')+
+    (rank>=3?'<div class="uh-rank">Ⅲ　'+esc(sk.t3)+'</div>':'')
+  }else if(k==='light'||k==='heavy'){
+   const weapon=currentWeapon(),spec=weaponSpec(weapon),heavy=k==='heavy',m=weaponMove(weapon,heavy?3:0);
+   head=(p.gear[0]?spec.title:'备用剑')+' · '+(heavy?'重击':'轻击');
+   detail=heavy?esc(m.name)+'　'+esc(spec.style):esc(spec.tech.slice(0,3).join(' / '));
+   statLine=(heavy?'出手 '+(m.contact/stat('speed')).toFixed(2)+' 秒':'连击 '+weaponRate(spec)+' 次/秒　首击')+'　'+reachLabel(m)
+  }
+  tip.dataset.side=btn.getBoundingClientRect().left<stage.getBoundingClientRect().left+stage.clientWidth/2?'left':'right';
+  tip.innerHTML='<strong><kbd>'+esc(key)+'</kbd>'+esc(head)+'</strong><div>'+detail+'</div>'+
+   (statLine?'<div class="uh-values">'+esc(statLine)+'</div>':'');
+  tip.hidden=false
  }
  function visible(e){
   return e.alive&&!(e.delay>0)&&nearScreen(e,0)&&inSight(e)&&exTrialVisible(e)&&
@@ -48,6 +162,7 @@ const U2Hud=(()=>{
  }
  // Expiring follow-up windows are not part of the slower equipment/HUD cache.
  function frame(){
+  if(phase==='ready'&&!draftPads&&lastInput!==input())readyHint();
   const field=!home&&!draftPads&&!gmTraining;
   if(field!==stage.classList.contains('uh-field')){
    stage.classList.toggle('uh-field',field);
@@ -137,5 +252,5 @@ const U2Hud=(()=>{
   for(let j=0;j<3;j++)dot(ink,34+3*j,33,1,3+j);
   dot(silver,24,31,1,4);dot(glint,25,35,2);dot(shade,29,19,2);dot(ink,18,26,2,2)
  }
- return {mount,zone,frame,warnings,occluded}
+ return {mount,zone,frame,warnings,occluded,target,ground,nearbyHint,readyHint,skillLabel,describeSlot,placeMessages}
 })();

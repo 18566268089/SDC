@@ -214,18 +214,19 @@ function exSearchOutline(o){
   glint(o.x,o.y-33,4+sin(t*6),'#fff3bd')
  }
 }
-function exSearchRadar(box,ev,trigger,exit){
- if(exSearchState){exSearchPrompt();return}
- if(exit||ev||notice>0||modal||recall)return;
- const prefix=fieldInteractPrefix();
+// Describe the visible interaction only. The live search still checks the key,
+// range and lock in exSearchBegin, and special vaults use their own lock.
+function exSearchRadar(box){
  if(box?.exSearch){
-  const action=box.exVault&&!exVaultLock(box)?.opened?'开锁':box.searched?'查看':box.exSearch.purpose==='loose'?'拾取':box.exSearch.locked?'开锁':box.revealed||box.items.some(o=>o.progress)?'继续搜索':'搜索';
-  trigger.textContent=prefix+action+'　'+cacheTitle(box)
- }else if(exHoveredBox){
-  trigger.hidden=false;trigger.textContent=cacheTitle(exHoveredBox)+'　靠近后按 '+prefix+'交互'
- }else if(!guideTarget&&chests.some(exSearchVisible)){
-  trigger.hidden=false;trigger.textContent=prefix+'高亮附近物资'
+  const locked=box.exVault?!exVaultLock(box)?.opened:!box.searched&&box.exSearch.locked;
+  const action=locked?'开锁':box.searched?'查看':box.exSearch.purpose==='loose'?'拾取':
+   box.revealed||box.items.some(o=>o.progress)?'继续搜索':'搜索';
+  let title=cacheTitle(box);
+  if(locked&&!box.exVault&&!title.includes(catalog.exKey[1]))title+=' · 需'+catalog.exKey[1];
+  return {action,title,kind:locked?'lock':'cache'}
  }
+ if(exHoveredBox)return {action:'靠近后交互',title:cacheTitle(exHoveredBox),kind:'far'};
+ if(!guideTarget&&chests.some(exSearchVisible))return {action:'高亮附近物资',kind:'far'}
 }
 function exSearchCan(box){
  return !home&&p.hp>0&&!recall&&!trip.ex?.exit&&!p.act&&!p.guard&&walkVector().len<=.05&&exSearchNear(box)

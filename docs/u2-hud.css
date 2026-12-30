@@ -155,7 +155,8 @@
 .uh-field.exScanning #groundBtn{visibility:hidden}
 .uh-field.exScanning #toast{left:74%;max-width:40cqw;white-space:normal;padding:.46cqw .84cqw}
 html[data-channel=beta] #game.uh-field:has(#veil[hidden])::before{left:81%;bottom:1.3cqh;opacity:.83}
-html[data-channel=beta] #game.uh-field.touchPlay:has(#veil[hidden])::before{left:50%;bottom:.35cqh}
+html[data-channel=beta] #game.uh-field.touchPlay:has(#veil[hidden])::before{left:calc(var(--sl) + 1cqw);bottom:.35cqh;transform:none}
+html[data-channel=beta] #game.uh-field.touchPlay.padMirror:has(#veil[hidden])::before{left:auto;right:calc(var(--sr) + 1cqw)}
 .uh-field.touchPlay #hud #toast{bottom:5.8cqh}
 .uh-field #uhDanger{
  display:block;position:absolute;z-index:12;pointer-events:none;translate:2px -50%;
@@ -197,3 +198,74 @@ html[data-channel=beta] #game.uh-field.touchPlay:has(#veil[hidden])::before{left
  .uh-field #uhClock{font-size:11px}
  .uh-field:not(.touchPlay) #bar{bottom:3.3cqh}
 }
+
+/* U2-W · world prompts. Keep the touch layout editor and saved button anchors. */
+#game:is(.uh-field,.inCamp):not(.padsOpen) #hud :is(#interact,#groundBtn,#hint,#toast,#tip){
+ --cue:var(--u-gold);--cue-text:clamp(12px,min(1.21cqw,2.25cqh),26px);
+ font:500 var(--cue-text)/1.35 var(--u-face);font-variant-numeric:tabular-nums;
+ border-radius:0;letter-spacing:0;color:var(--u-ink);text-shadow:none;
+ background:#0d0a18ef;border:1px solid #5d4d48;box-shadow:0 2px 0 #08061385;
+ outline:none;animation:none;backdrop-filter:none
+}
+#game:not(.padsOpen) #hud :is(#interact,#groundBtn){
+ display:flex;align-items:center;justify-content:center;gap:.64em;white-space:normal;
+ padding:.44em .95em;max-width:55cqw;line-height:1.25
+}
+#game:not(.padsOpen) #hud :is(#interact,#groundBtn) svg{color:var(--cue);width:1.27em;height:1.27em;flex:none}
+#game:not(.padsOpen) #hud :is(#interact,#groundBtn):focus-visible{outline:2px solid var(--u-gold)}
+#game:not(.padsOpen) #hud :is(#interact,#groundBtn) :is(svg,span,kbd,b){pointer-events:none}
+#hud .uh-command{display:block}
+#hud .uh-command b{color:var(--cue);font-weight:700}
+#hud .uh-object{margin-left:.62em}
+#game:not(.padsOpen) #hud :is(#interact,#groundBtn,#hint,#tip) kbd{
+ display:inline-block;vertical-align:middle;white-space:nowrap;
+ background:#26202d;border:1px solid #756562;color:var(--u-ink);
+ box-shadow:0 1px #62534e;border-radius:2px;min-width:1.65em;
+ padding:.11em .4em;margin:0 .7em 0 0;text-align:center;
+ font:600 .91em/1.2 var(--u-face)
+}
+#game.uh-field:not(.padsOpen) #hud #interact[data-kind=exit]{--cue:var(--u-cyan);border-color:#418489}
+#game.uh-field:not(.padsOpen) #hud #interact[data-kind=far]{--cue:var(--u-muted);background:#0c0917c9;border-color:#483e4a}
+#game.uh-field:not(.padsOpen) #hud #groundBtn{--cue:var(--u-ink);right:calc(var(--sr) + 2cqw);font-size:clamp(11px,1.1cqw,23px)}
+#hud #groundBtn .uh-object{color:var(--u-gold);font-weight:700}
+#game:is(.inCamp,.uh-field):not(.padsOpen) #hud #toast{
+ width:max-content;max-width:45cqw;white-space:normal;overflow-wrap:anywhere;
+ font-size:clamp(12px,1.13cqw,24px);padding:.34em 1.05em;border-inline:0;
+ border-color:#8b735864;box-shadow:none;text-wrap:balance;
+ background:linear-gradient(90deg,transparent,#0b0816e8 1em calc(100% - 1em),transparent);
+ text-shadow:0 1px 2px #040312;pointer-events:none
+}
+#game:not(.padsOpen) #hud #toast::before{content:"";display:inline-block;width:.44em;height:.44em;margin:0 .72em .15em 0;background:var(--u-gold);transform:rotate(45deg)}
+#game:not(.padsOpen) #hud #hint{width:fit-content;padding:.46em .92em;white-space:normal}
+#game:not(.padsOpen) #hud #interact:not([hidden])~#hint{display:none}
+#game.uh-field:not(.touchPlay) #hud #interact:not([hidden])~#toast{bottom:calc(17.3cqh + max(38px,3.5cqw))}
+#game.inCamp:not(.padsOpen) #hud #toast{bottom:calc(var(--sb) + max(44px,12cqh) + max(46px,3.6cqw))}
+#game.uh-field.exScanning:not(.touchPlay) #hud #toast{left:74%;max-width:42cqw}
+#game.uh-field.touchPlay:not(.padsOpen) #hud #interact{
+ padding:.1em .36em;gap:.32em;line-height:1.12;font-size:clamp(11px,calc(var(--ph)*.325),17px)
+}
+#game.uh-field.touchPlay #hud #interact svg{width:1.05em;height:1.05em}
+#game.uh-field.touchPlay #hud #interact .uh-object{margin-left:.35em}
+#game.uh-field.touchPlay #interact .uh-command{text-wrap:balance}
+#game.uh-field.touchPlay #interact[data-kind=lock] .uh-object{margin-left:.2em}
+#game.uh-field.touchPlay #interact[data-kind=lock] svg{display:none}
+#game.uh-field.touchPlay #hud #groundBtn{
+ right:auto;left:calc(var(--sl) + 2.2cqw);bottom:calc(var(--sb) + var(--uh-ground,41cqh));
+ min-height:36px;padding:.35em .66em;gap:.34em;font-size:clamp(11px,1.46cqw,18px)
+}
+#game.uh-field.touchPlay.padMirror #hud #groundBtn{left:auto;right:calc(var(--sr) + 2.2cqw)}
+#game.uh-field.touchPlay:not(.padsOpen) #hud #toast{
+ max-width:27cqw;bottom:calc(var(--sb) + var(--uh-notice,16.4cqh));font-size:clamp(11px,1.46cqw,18px);
+ padding:.28em .72em;line-height:1.25
+}
+#game.uh-field.exScanning.touchPlay #hud #toast{bottom:calc(var(--sb) + 5.6cqh);max-width:29cqw}
+#game:is(.inCamp,.uh-field):not(.padsOpen) #hud #tip{
+ width:23.5cqw;bottom:17.3cqh;left:2cqw;transform:none;padding:.75em 1em;
+ font-size:clamp(11px,min(1.14cqw,2.3cqh),23px);line-height:1.52;pointer-events:none;
+ border-top-color:#b09167;color:#e2d9c9
+}
+#game.uh-field #hud #tip[data-side=right]{left:auto;right:2cqw}
+#game.uh-field #hud #groundBtn:not([hidden])~#tip[data-side=right]{bottom:calc(17.3cqh + max(35px,3.5cqw))}
+#game #hud #tip strong{font:700 1.18em/1.35 var(--u-title);color:var(--u-ink);margin-bottom:.45em}
+#game #hud #tip .uh-rank{color:var(--u-cyan);margin-top:.2em}
+#game #hud #tip .uh-values{margin-top:.5em;border-top:1px solid var(--u-line);padding-top:.45em;color:var(--u-gold)}

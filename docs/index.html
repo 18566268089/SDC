@@ -10992,7 +10992,6 @@ function resetHero(x,y){
  resetInput();recall=null;shake=hitstop=0;camZoom=1;screenFlash={a:0,col:'#fff4cc'};comboStreak=comboTimer=bossBannerTimer=0;
  el('comboHud')?.classList.remove('show','pop','tier2','tier3');el('bossBanner')?.classList.remove('show','angry','clear');
  labels=[];fx=[];particles=[];orbs=[];bossTarget=waypoint=selected=opened=visibleChest=guideTarget=null;region=-1;radarTime=0;hudState='';syncMusicState();
- el('hint').innerHTML=home?(mobile?'拖动左侧摇杆沿长街漫步，点选摊位或传送门':'<kbd>WASD</kbd> 移动　·　点击摊位或靠近按 <kbd>G</kbd> 交互'):'<kbd>Tab</kbd> 查看行图　·　<kbd>B</kbd> 背包　·　<kbd>V</kbd> 回城';
  updateKeys();el('hint').hidden=phase!=='ready'
 }
 function toCamp(result='extract'){
@@ -11507,7 +11506,7 @@ function useNearby(){
  updateRadar();
  if(guideTarget)callResident(guideTarget);else if(visibleEvent)openEvent(visibleEvent);else if(visibleChest)openBox(visibleChest);
  else if(exActive()&&exSearchHighlight())return;
- else toast(keyText(home?'靠近摊位或传送门，按 G 交互':'靠近宝箱、尸骸、奇遇或入口后按 G'),1.1)
+ else toast(U2Hud.nearbyHint(),1.1)
 }
 function readScroll(o=p.bag.find(v=>v.kind==='return')){
  if(gmTraining)return;
@@ -18117,27 +18116,16 @@ function updateRadar(){
  exHoveredBox=canPoint?(nearby.length?nearby:chests).find(b=>pointsAtBox(b)&&exSearchVisible(b)):null;
  const box=nearby.includes(exHoveredBox)?exHoveredBox:nearby[0];
  visibleChest=box;visibleEvent=ev;
- let trigger=el('interact');
- trigger.classList.toggle('expeditionAction',exActive());
  if(box||ev)guideTarget=null;
- trigger.hidden=(!box&&!ev&&!guideTarget)||!!modal||notice>0||!!recall||(home&&phase==='ready');
- if(guideTarget)trigger.innerHTML=(home&&gpState.connected?'A　':mobile?'':'<kbd>'+keyName('KeyG')+'</kbd>')+guideTarget.name;
- if(ev)trigger.textContent=fieldInteractPrefix()+'交互　'+eventTitle(ev);
- else if(box)trigger.textContent=fieldInteractPrefix()+(box.searched?(box.items.length?'查看':box.kind==='corpse'?'已搜空':'空箱'):box.revealed?'继续搜索':'搜索')+'　'+cacheTitle(box)+' · '+box.size+'×'+box.size;
- if(exActive()){
-  exSearchRadar(box,ev,trigger,exit);
-  if(exit&&!modal&&!recall&&!activeRift&&!exSearchState){
-   trigger.hidden=!!trip.ex.exit;
-   trigger.textContent=fieldInteractPrefix()+(exit.kind==='entry'?'原路回营':exit.kind==='rift'?'通过裂隙':'启动撤离')
-  }
- }
+ if(exActive()&&exSearchState)exSearchPrompt();
+ U2Hud.target(box,ev,exit);
  if(waypoint&&range(waypoint,p)<42&&exTrialReach(waypoint)){waypoint=null;toast('已抵达路标')}
  let gBtn=el('groundBtn');
  if(gBtn){
   let near=nearbyGroundDrops();
   let showGround=!home&&!modal&&near.some(g=>g.blocked||(g.wait||0)>0||(g.k==='gear'&&!canFitInBag(g.value)));
   gBtn.hidden=!showGround;
-  if(showGround)gBtn.innerHTML=(mobile?'':'<kbd>Z</kbd>')+'地面战利品 ('+near.length+') · 展开'
+  if(showGround)U2Hud.ground(gBtn,near.length)
  }
  let kind=tileAt(p.x,p.y);
  let surfaceHint=kind===SHALLOW?'浅滩 · 减速':kind===CROSSING?'桥面 · 加速':
@@ -18161,15 +18149,7 @@ function makeHUD(){
   (separate?el('hud'):el('bar')).append(btn);
   btn.onpointerenter=e=>{
    if(e.pointerType==='touch'||mobile||modal)return;
-   let tip=el('tip'),bounds=stage.getBoundingClientRect(),box=btn.getBoundingClientRect();
-   if(main){
-    const sk=equippedSkill(k),rk=slotSkillRank(k);
-    tip.innerHTML='<strong>'+sk.name+' '+['','Ⅰ','Ⅱ','Ⅲ'][rk]+'　'+(skillBaseCD(k)*stat('cd')).toFixed(1)+' 秒</strong>'+sk.t1+(rk>=2?'<br><span style="color:#ffd88c">Ⅱ '+sk.t2+'</span>':'')+(rk>=3?'<br><span style="color:#9ef2d2">Ⅲ '+sk.t3+'</span>':'')
-   }else{
-    tip.innerHTML=['light','heavy'].includes(k)?rhythmTip(k):'<strong>'+title+'</strong>'+info
-   }
-   tip.style.left=clamp((box.left+box.width/2-bounds.left)/bounds.width*100,10.5,89.5)+'%';
-   tip.style.bottom=(100-(box.top-bounds.top)/bounds.height*100+2)+'%';tip.hidden=false
+   U2Hud.describeSlot(btn,k,title,info,main)
   };
   btn.onpointerleave=()=>el('tip').hidden=true;
   btn.onpointerdown=e=>{
@@ -18184,7 +18164,6 @@ function makeHUD(){
   btn.onpointerup=dropKey;btn.onpointercancel=dropKey;btn.onlostpointercapture=dropKey;
   btn.onclick=e=>{if(e.detail===0){if(k==='bag')panel('inventory');else press(k)}}
  }
- el('hint').innerHTML=mobile?'拖动左侧摇杆移动，点击招式出击':'<kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>　移动　·　<kbd>Tab</kbd>　地图　·　<kbd>B</kbd>　背包';
  el('talentPortrait').onclick=()=>{if(!modal)openGrowthPanel('tree')};
  el('blessingMeter').onclick=()=>{if(!modal&&!home)openGrowthPanel('bless')};
  U2Camp.mount();
@@ -18292,8 +18271,7 @@ function hud(){
    if(!btn)continue;
    btn.querySelector('canvas').replaceWith(icon(sk.id,null,true));
    btn.lastChild.textContent=sk.name;
-   const branch=activeSkillGlyph(sk.id),title=sk.name+' '+A[k][1]+(branch?' · 铭文 '+branch+' '+skillGlyphs[sk.id][branch].name:'');
-   btn.setAttribute('aria-label',title);btn.title=title
+   U2Hud.skillLabel(btn,k,sk)
   }
   seed=prev
  }
@@ -21350,11 +21328,6 @@ function reachLabel(move){
  if(move.key==='katana'&&move.heavy)return `竖斩 · 满刀意蓄力 ${KR.minReach/10}~${KR.maxReach/10} 米`;
  return (move.reach/10).toFixed(1)+' 米 · '+(move.width?'直刺':move.sector===360?'全周':move.sector+'°')
 }
-function rhythmTip(k){
- let key=currentWeapon(),spec=weaponSpec(key),heavy=k==='heavy',m=weaponMove(key,heavy?3:0);
- return '<strong>'+(p.gear[0]?spec.title:'备用剑')+' · '+(heavy?m.name:spec.tech.slice(0,3).join(' / '))+'</strong>'+
- (heavy?spec.style+'<br>出手 '+(m.contact/stat('speed')).toFixed(2)+' 秒':'连击 '+weaponRate(spec)+' 次/秒<br>首击')+'　'+reachLabel(m)
-}
 function openArsenal(){
  demo={tab:U2Study.from()?'dummy':'rehearse',weapon:currentWeapon(),armor:family(p.gear[1]?.key)||'mail',accessory:family(p.gear[2]?.key)||'ring',mode:'light',speed:'full'};
  resetDummy();demoPanel()
@@ -22271,11 +22244,12 @@ function updateKeys(){
   let btn=slots[k];if(!btn)continue;
   let v=keyName(code),tag=btn.querySelector('.key');
   tag.textContent=v;tag.classList.toggle('long',v.length>1);
-  btn.setAttribute('aria-label',A[k][0]+' '+v)
+  if(skills.includes(k)&&p)U2Hud.skillLabel(btn,k,equippedSkill(k));
+  else btn.setAttribute('aria-label',A[k][0]+' '+v)
  }
  $('#radar span').textContent=keyName('Tab');el('radar').setAttribute('aria-label',keyText('区域地图 Tab'));
  el('help').title=keyText('操作指南 H');el('help').setAttribute('aria-label',el('help').title);
- if(!mobile)el('hint').innerHTML=keyText(home?'<kbd>WASD</kbd> 移动　·　点击摊位或靠近按 <kbd>G</kbd> 交互':'<kbd>Tab</kbd> 查看行图　·　<kbd>B</kbd> 背包　·　<kbd>V</kbd> 回城')
+ U2Hud.readyHint()
 }
 function setLayout(action,phys){
  if(action){
@@ -22584,6 +22558,7 @@ function redrawPads(){
   let q=placeFree(padBox(k,prefs,v),Object.values(boxes),v);
   boxes[k]=q;stylePad(q)
  }
+ U2Hud.placeMessages(v,boxes,prefs)
 }
 function recordPad(q){
  let v=lastPadView;
@@ -22634,7 +22609,7 @@ function closePads(save){
  stage.classList.remove('padsOpen');stage.classList.toggle('touchPlay',mobile);
  for(let k of padIds)padNode(k).classList.remove('chosenPad');
  el('layoutStudio').hidden=true;el('interact').hidden=true;
- redrawPads();updateKeys();if(mobile&&home)el('hint').textContent='拖动左侧摇杆沿长街漫步，点选摊位或传送门';panel('pause');if(msg)archiveMessage(msg)
+ redrawPads();updateKeys();panel('pause');if(msg)archiveMessage(msg)
 }
 function padPoint(e){
  let q=pointerPos(e);
@@ -22686,10 +22661,6 @@ function pointerPos(e){
 }
 function pointsAtBox(q){
  return abs(q.x+camera.x-mouse.x)<21&&abs(q.y-12+camera.y-mouse.y)<19
-}
-function fieldInteractPrefix(){
- if(mobile&&!mouse.field)return '';
- return gpState.connected&&!mouse.field?'↓ ':keyName('KeyG')+' / 中键　'
 }
 function trackMouse(e){
  Object.assign(mouse,pointerPos(e));
