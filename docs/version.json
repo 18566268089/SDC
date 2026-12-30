@@ -1,20 +1,20 @@
 {
   "channel": "beta",
-  "version": "0.35.0-beta.20",
-  "build": 3520,
-  "time": "2026-12-29T20:31:11.197Z",
-  "notes": "重构怪物图鉴和史官生态研读。按类别与地区查询对策，回看战报可定位当前待领物品。测试版仅本地存档。",
+  "version": "0.35.0-beta.21",
+  "build": 3521,
+  "time": "2026-12-30T02:16:17.527Z",
+  "notes": "重构巴顿保险匣扩容与牧师救济。交付前可核对实物和费用，旧版打捞件按原价取回。测试版仅本地存档。",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "233cb9d155a5ec6aca523a81187727f13ac6c34f21fdabd22415a754018de4fc",
-      "size": 1350488
+      "sha256": "6c79642284d737382892d162cc0119c2e532c2612ac71b556f3d1cf2a19ced38",
+      "size": 1350797
     },
     {
       "path": "platform.js",
-      "sha256": "a447fdff9c5a7157c3cc3e740567a39b3ca27a695c47c1aea61f7b8b86046c75",
-      "size": 15500
+      "sha256": "3b7d93aa4761f166dff4838ecbd711c3f7520770fc94845861ae3297973e04a9",
+      "size": 15464
     },
     {
       "path": "cloud.js",
@@ -58,8 +58,8 @@
     },
     {
       "path": "u2-bag.js",
-      "sha256": "c51a72d710c4173f836164a98bfffcdb897bf0b9db827b8be9af6fb8649c8521",
-      "size": 12236
+      "sha256": "f8d0c21282fea221d0c5149749eef0b99e190905b50d3e9aa96ae790684ad05d",
+      "size": 12364
     },
     {
       "path": "u2-bag.css",
@@ -68,8 +68,8 @@
     },
     {
       "path": "u2-camp.js",
-      "sha256": "cd430d7c89b238a9bf3aa5961621ec8a56ddcd535504fc597d774de06672268e",
-      "size": 13261
+      "sha256": "b02a7a0d933b4399e28ae4e9e82c1a33646e7c87fedac97297f94791e8b8f1f2",
+      "size": 13293
     },
     {
       "path": "u2-camp.css",
@@ -208,8 +208,8 @@
     },
     {
       "path": "u2-gate.js",
-      "sha256": "a69f4f3e93d1b8ffe47122884c9e88e72f8c2c59b3a133b1065128e60d99d6a7",
-      "size": 14661
+      "sha256": "6c897657b3d363bdc39033e9470c522bb27d50a165e813af7823d533239c4fef",
+      "size": 14815
     },
     {
       "path": "u2-gate.css",
@@ -348,8 +348,8 @@
     },
     {
       "path": "u2-recovery.css",
-      "sha256": "e26a8487c033ca3b8c117f731f0485a08449ad9a6f0658ca68b5ebb453b958cf",
-      "size": 6613
+      "sha256": "934c8770048b6ae35b4a430ff6791610b5c5379c528bc24b793c51fd5b9bb70e",
+      "size": 10558
     },
     {
       "path": "u2-bestiary.js",
@@ -365,6 +365,21 @@
       "path": "u2-specimens.js",
       "sha256": "1b434e2e8548e54aa40cdbfaee4c1d2c49877b4c7d036bb3f19008247b386b34",
       "size": 2411
+    },
+    {
+      "path": "u2-strongbox.js",
+      "sha256": "139f3b5004a315cf6b8f053fab6b2f6e106a5309333d59e5a42add9af94020a1",
+      "size": 17134
+    },
+    {
+      "path": "u2-strongbox.css",
+      "sha256": "5a64add834a3f959976503f1c0db84b436739d1133da91cd2646d640cc0c2c5a",
+      "size": 3699
+    },
+    {
+      "path": "assets/camp/strongbox.webp",
+      "sha256": "0d9475f8a9ab90aef6849f318726604adeaedb3c5c4405a4cadb28f7b53e1e95",
+      "size": 2262
     },
     {
       "path": "assets/gate/expedition.webp",
@@ -478,8 +493,8 @@
     },
     {
       "path": "expedition/cargo.js",
-      "sha256": "c781b74a88c7d4c314cbb698beb51481275f7abdcb80e91b39cfa4051e819464",
-      "size": 36414
+      "sha256": "a73ce41f87c234fd108bb7c663efbae6d3fd73df1ce0ac8147abe119dcc448f2",
+      "size": 34793
     },
     {
       "path": "expedition/core.js",
@@ -573,8 +588,8 @@
     },
     {
       "path": "expedition/recovery-ui.js",
-      "sha256": "93b56176958f43014536b61a5825689cf1dca9359ad7c961fcbaf7c6a22c3730",
-      "size": 13984
+      "sha256": "fef7b7fa10da89a3e7cb7f5f2ff74c3a0bc1035c0e01eda11c0384ff93e2c64c",
+      "size": 17482
     },
     {
       "path": "expedition/recovery.js",
