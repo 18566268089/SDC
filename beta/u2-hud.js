@@ -140,6 +140,18 @@ const U2Hud=(()=>{
      detail='普通重击命中得 '+KR.heavy+' 刀意。补满时继续按住可再付耐力蓄力居合，满蓄松开穿刺。';
      statLine='刀意 '+(trip.flags.katanaIntent||0)+'/'+KR.cap+'　每次耗耐 '+Number(heavyStaminaCost().toFixed(1))
     }else detail+='。命中依次得 '+KR.light+' / '+KR.light+' / '+KR.finisher+' 刀意，极限闪避后轻击可疾刺见切。'
+   }else if(weapon==='spear'){
+    if(heavy&&weaponBranch()==='B'){
+     const s=spearTiming();
+     detail='按住旋枪，每次命中一段点亮一格。松开或耐力耗尽时横扫。拦弹后整圈按枪尖结算。';
+     statLine='起手 '+Number(s.cost.toFixed(1))+' 耐，每秒 '+Number(s.drain.toFixed(1))+' 耐　'+reachLabel(m)
+    }else if(heavy)detail='踏步贯穿。对刻痕目标发动重击，按实际串敌数增伤。'
+    else detail+='。翻滚后轻击回马，极限闪避再强化。枪尖命中穿透 '+pct(WR.spear.pierce)+'。'
+   }else if(weapon==='sabre'){
+    if(heavy){
+     detail=weaponBranch()==='B'?'按住打出四拍，松开收刀。看见错步或追斩时重新按下轻击。':'满月回旋命中后重新按下轻击可折返。';
+     statLine=reachLabel(m)+'　起手耗耐 '+Number(heavyStaminaCost().toFixed(1))
+    }else detail+='。错步命中时交替换向可激活高层月舞，接两轻或直接重击。'
    }
   }
   tip.dataset.side=btn.getBoundingClientRect().left<stage.getBoundingClientRect().left+stage.clientWidth/2?'left':'right';
@@ -167,6 +179,15 @@ const U2Hud=(()=>{
  }
  function cue(w,k,f){
   const heavy=k==='heavy',low=heavy&&missingHeavyStamina(),act=p.act;
+  if(w==='spear'&&heavy&&act?.spearPhase){
+   if(act.spearPhase==='finish')return '横扫';
+   const reserveCost=rollStaminaCost();
+   return reserveCost>0&&p.st<=reserveCost?'低耐·松手':'松开横扫'
+  }
+  if(w==='sabre'&&!heavy&&!f.pMicroCC&&!f.pGuardCrush){
+   const next=sabreExit(f);
+   if(next)return ({return:'折返',chase:'追斩',step:'错步'})[next]
+  }
   if(w==='katana'){
    if(heavy&&act?.iai&&act.charging)return katanaPreview(act).blocked?'受阻':act.chargeFull?'满蓄':floor(act.charge*100)+'%';
    if(heavy&&act?.katanaChain&&heavyHeld(act)&&!buffer&&!low&&f.katanaIntent===KR.cap&&p.cd.heavy<=0)
@@ -174,7 +195,13 @@ const U2Hud=(()=>{
    if(!heavy&&f.katanaPending)return '待追'
   }
   if(p.cd[k]>0||!weaponAttackReady(w,k,f)||!canStart(k))return '';
-  if(low)return w==='sword'||w==='katana'?'缺耐':'';
+  if(low)return w==='sword'||w==='katana'||w==='spear'||w==='sabre'?'缺耐':'';
+  if(w==='spear'&&heavy)return weaponBranch(w)==='B'?'按住旋枪':f.spearMark?.left>0?'贯穿':'';
+  if(w==='spear'&&spearLink(act))return '横扫';
+  if(w==='sabre'){
+   if(heavy)return f.moonLinks===2?(weaponBranch(w)==='B'?'乱舞':'满月'):'';
+   if(!p.running&&!f.stepCut&&p.link>0&&p.combo===0)return '错步'
+  }
   if(w==='sword'){
    if(weaponBranch(w)==='A')return heavy&&f.swordPower?(f.swordPower===2?'决':'直刺'):'';
    if(heavy)return '御风';
@@ -185,6 +212,41 @@ const U2Hud=(()=>{
   const row=follow[w]||d4Follow[w];
   if(!row||row[2]!==k||(w==='axe'&&weaponBranch(w)==='B'))return '';
   return f[row[0]]>0||w==='sabre'&&p.running?short[w]||row[1]:''
+ }
+ // Only the held spear owns these indicators. Keep the reserve aligned with
+ // the actual stamina meter, including changes to the cost of a dodge.
+ let ring,reserve,prime;
+ function spearHints(show,f){
+  const act=show&&p.act?.spearPhase?p.act:null;
+  if(act&&!ring){
+   ring=document.createElement('span');ring.className='uh-spin';
+   for(let i=0;i<WR.spear.hCap;i++){
+    const mark=document.createElement('i');
+    mark.style.transform='rotate('+((i+.5)*360/WR.spear.hCap)+'deg)';
+    ring.append(mark)
+   }
+   slots.heavy.firstChild.append(ring);
+   reserve=document.createElement('span');reserve.className='uh-reserve';el('energy').append(reserve)
+  }
+  if(ring){
+   const count=act?.spearH||0,seen=ring.dataset.h;
+   if(ring.hidden===!!act)ring.hidden=!act;
+   if(act&&seen!==String(count)){
+    ring.dataset.h=count;
+    ring.classList.toggle('full',count>=WR.spear.hCap);
+    Array.from(ring.children).forEach((tick,i)=>tick.classList.toggle('lit',i<count))
+   }
+   ring.classList.toggle('deflected',!!act?.spearDeflect);
+   const cost=act&&act.spearPhase!=='finish'?rollStaminaCost():0;
+   if(reserve.hidden===!!cost)reserve.hidden=!cost;
+   if(cost)reserve.style.left=pct(unit(cost/stamina()))
+  }
+  if(show&&f.empowerSpear>0){
+   if(!prime){
+    prime=document.createElement('span');prime.className='uh-prime';slots.light.firstChild.append(prime)
+   }
+   setText(prime,'瞬充 '+f.empowerSpear.toFixed(1)+'s');if(prime.hidden)prime.hidden=false
+  }else if(prime&&!prime.hidden)prime.hidden=true
  }
  // Expiring follow-up windows are not part of the slower equipment/HUD cache.
  function frame(){
@@ -200,17 +262,20 @@ const U2Hud=(()=>{
   const device=input();
   stage.classList.toggle('uh-pad',device==='pad');
   if(!slots.light)return;
-  const f=trip.flags,w=currentWeapon(),hide=home||modal||gmTraining&&w!=='sword'&&w!=='katana';
+  const f=trip.flags,w=currentWeapon(),hide=home||modal||gmTraining&&w!=='sword'&&w!=='katana'&&w!=='spear'&&w!=='sabre';
+  spearHints(!hide&&w==='spear',f);
   for(const k of ['light','heavy']){
    const btn=slots[k],node=btn.querySelector('.uh-next'),txt=hide?'':cue(w,k,f);
    if(!node)continue;
-   const tone=txt==='缺耐'||txt==='受阻'?'low':txt==='待追'?'wait':w==='sword'&&weaponBranch()==='A'?'gold':w==='katana'?'red':'';
+   const tone=txt==='缺耐'||txt==='受阻'||txt==='低耐·松手'?'low':txt==='待追'?'wait':txt==='追斩'?'blood':
+    w==='sword'&&weaponBranch()==='A'||txt==='回马'&&f.spearPerfect||txt==='贯穿'||w==='sabre'&&k==='heavy'?'gold':w==='katana'?'red':'';
    if(node.dataset.tone!==tone)node.dataset.tone=tone;
    setText(node,txt);if(node.hidden!==!txt)node.hidden=!txt;
-   const remain=txt==='疾刺'?pct(unit(f.katanaWindow/stanceDuration(w))):'';
+   const remain=txt==='疾刺'?pct(unit(f.katanaWindow/stanceDuration(w))):txt==='回马'?pct(unit(f.returnThrust/stanceDuration(w))):'';
    if(node.style.getPropertyValue('--remain')!==remain)node.style.setProperty('--remain',remain);
    const key=device==='touch'?'':device==='pad'?padKeys[k]:keyName(primaryKey[k]);
-   const label=[A[k][0],key,txt].filter(Boolean).join(' ');
+   const spin=txt&&w==='spear'&&k==='heavy'&&p.act?.spearPhase;
+   const label=[A[k][0],key,txt,spin?(p.act.spearH||0)+'/'+WR.spear.hCap+(p.act.spearDeflect?' 全圈枪尖':''):''].filter(Boolean).join(' ');
    if(btn.getAttribute('aria-label')!==label)btn.setAttribute('aria-label',label)
   }
  }

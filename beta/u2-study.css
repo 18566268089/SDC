@@ -83,6 +83,10 @@
 .uc-kit,.uc-value{color:var(--u-muted)}
 .uc-kit strong,.uc-value b{color:var(--u-ink)}
 .uc-kit strong.uc-lit,#dmWeapon{color:var(--u-cyan)}
+#panel.uc-training .uc-inspect{font:600 max(10px,1.15cqw)/1.4 var(--u-face);color:var(--u-gold);padding:.35cqw .65cqw;background:#211226;border:1px solid var(--u-line);height:auto}
+.uc-inspecting h3{flex-shrink:0}
+#dmDetails{white-space:pre-line;overflow:auto;scrollbar-width:thin;font:1.28cqw/1.6 var(--u-face);color:var(--u-ink);border-top:1px solid var(--u-line);padding-top:.55cqw}
+#dmDetails::first-line{color:var(--u-cyan);font-weight:700}
 .uc-wait{color:var(--u-gold)}
 .uc-metrics{justify-content:space-between;padding:1.18cqw .23cqw;border-block:1px solid var(--u-line);margin:.65cqw 0;color:var(--u-muted);font-size:1.14cqw}
 .uc-metrics b{display:block;font:600 1.87cqw/1.5 Georgia;color:var(--u-ink)}
@@ -95,6 +99,7 @@
 #panel .uc-toggles span{margin-left:1.36cqw;color:var(--u-muted)}
 #panel .uc-toggles button,#panel .uc-hits button{background:#100e1c;border:1px solid var(--u-line);border-radius:0;box-shadow:none;color:var(--u-ink);padding:0 .41cqw;height:3.18cqw;font:600 1.17cqw/1.18 var(--u-face);flex:1;white-space:nowrap}
 #panel.uc-live .uc-toggles button{flex:0 1 auto;min-width:7.22cqw;padding-inline:1cqw}
+#panel.uc-live .uc-toggles:has([data-dummy=spearMotion]) button{min-width:0;flex:1 1 auto;padding-inline:.44cqw}
 html[data-channel=beta] #game:has(#veil:not([hidden]) .uc-training)::before{bottom:auto;left:33%;top:1.86cqw}
 #panel.uc-training button[data-dummy=reset]{margin-left:auto;color:var(--u-muted)}
 #panel .uc-toggles button[aria-pressed=true],#panel .uc-toggles button.on,#panel .uc-hits button.on{background:#391c2b;border-color:#a54b55;color:var(--u-ink)}
