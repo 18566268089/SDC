@@ -154,6 +154,7 @@ function exLandPass(q){
 }
 function exLandPaint(m){
  if(m.form==='dungeon'&&typeof exDungeonPaint==='function')return exDungeonPaint(m);
+ if(m.blueprint&&typeof exOrganicPaint==='function')return exOrganicPaint(m);
  const names=m.input.landforms.passNames,b=m.bonus;
  if(m.form==='canyon')exLandCliffs(m);
  if(m.form==='wild')exLandMeadow(m);
@@ -188,6 +189,7 @@ function exCaravanDraw(b){
 // tunnel or caravan must not change either the roads or the rendered SVG.
 function exLandSketch(m,interactive=false){
  if(m.form==='dungeon'&&typeof exDungeonSketch==='function')return exDungeonSketch(m,interactive);
+ if(m.blueprint&&typeof exOrganicSketch==='function')return exOrganicSketch(m,interactive);
  const r=exLandRoute(m),xy=a=>a.x+','+a.y,esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
  const names=m.input.landforms.passNames,land=m.land,cliff=m.form==='canyon',field=m.form==='wild';
  const label=(a,txt,dy,col,size)=>'<text x="'+a.x+'" y="'+(a.y+dy)+'" font-size="'+size+'" fill="'+col+'" stroke="#14111d" stroke-width="13" paint-order="stroke">'+esc(txt)+'</text>';

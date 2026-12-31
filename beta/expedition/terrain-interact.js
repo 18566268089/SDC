@@ -164,7 +164,9 @@ const exInteract=(()=>{
  }
 
  function isStealthed(foe=null){
-  if(home||gmTraining||!state.concealed)return false;
+  if(home||gmTraining)return false;
+  if(typeof exFloors==='object'&&exFloors.inDarkCorner(foe))return true;
+  if(!state.concealed)return false;
   if(foe&&range(foe,p)<(cfg().tallGrass.revealDist||48))return false;
   return true
  }
@@ -369,6 +371,8 @@ const exInteract=(()=>{
    return true
   }
   if(o.kind==='exCover'){
+   if(o.art==='bookshelf'&&typeof exMapAssets==='object'&&exMapAssets.drawSprite(c,'bookshelf',o.x,o.y+2,44,44,.86))return true;
+   if(o.art==='sarcophagus'&&typeof exMapAssets==='object'&&exMapAssets.drawSprite(c,'sarcophagus',o.x,o.y+2,48,34,.82))return true;
    local(o.x,o.y,1,()=>{
     oval(0,1,19,6,'#100b1a90');
     if(o.art==='bookshelf'){

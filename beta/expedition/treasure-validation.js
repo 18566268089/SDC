@@ -3,7 +3,9 @@
 // old rule revision. Unseen items must still match the shape and site stamped
 // at creation. Revealed items may have been moved, rotated or left behind.
 function exLootValidate(raw,level,valid,num,int){
- const m=level?.route?.exMap,boxes=level?.chests||[],x=raw.trip?.ex;
+ const m=level?.route?.exMap,x=raw.trip?.ex;
+ const onSub=!!(x?.curFloor&&typeof exFloors==='object'&&m?.floors?.length&&x.curFloor!==exFloors.mainFloorId(m));
+ const boxes=(onSub?x.floorCache?.[exFloors.mainFloorId(m)]?.chests:level?.chests)||[];
  if(!m?.lootVersion){
   valid(m?.lootVersion===undefined&&m?.lootState===undefined&&!x?.treasureLog&&
     boxes.every(b=>!b.exVault&&!b.exSearch?.site&&b.exSearch?.purpose!=='vault'),'珍宝版本缺失');
@@ -84,6 +86,22 @@ function exLootValidate(raw,level,valid,num,int){
  for(const b of exVaultPages(boxes))for(const o of b.items){
   const special=Econ.meta(o.key)?.relic;
   if(!o.known&&special&&special.pool!=='常规收藏品')valid(b.exSearch.slots[o.id]?.treasure&&seenSlots.has(o.id),'新增珍宝进入普通槽')
+ }
+ if(Array.isArray(m.floors)){
+  for(const f of m.floors){
+   if(f.main)continue;
+   const subBoxes=onSub&&x.curFloor===f.id?level?.chests:x?.floorCache?.[f.id]?.chests;
+   if(!Array.isArray(subBoxes)||!subBoxes.length)continue;
+   const lb=f.lootBonus||1;
+   for(const q of f.sites||[]){
+    const b=subBoxes.find(o=>o.exPlace===q.tag);
+    if(!b)continue;
+    const sz=Math.min(5,(q.size||4)+(lb>=1.3&&q.kind!=='medical'&&q.kind!=='key'?1:0));
+    const rich=!!(q.rich||lb>=1.2);
+    if(cfg.treasureSources.includes(q.kind))checkFace(b,{...q,size:sz,rich},rich?'rich':'normal',0);
+    else valid(!b.exSearch?.site,'禁止在多层搜点生成珍宝')
+   }
+  }
  }
  valid(log.every(row=>row.night!==state.night||seenSlots.has(row.id)),'宝库或珍宝记录不完整')
 }

@@ -122,8 +122,9 @@ const U2Field=(()=>{
   if(trail)trail.remove();
   const body=src.querySelector('#mapPane'),legend=src.querySelector('#legend');
   const pins=map?map.exits.map((q,i)=>selector('ufPin-'+i,'<i>◆</i> 固定出口 '+(i+1)+'<span></span>',false)).join(''):'';
-  return head('远征地图',heading.textContent)+
-   '<div class="uhf-chart"><div>'+body.outerHTML+legend.outerHTML+legend.nextElementSibling.outerHTML+'</div>'+
+  const floorTabs=map&&typeof exFloors==='object'?exFloors.atlasTabsHTML(map):'';
+  return head('远征地图',heading.textContent+(map&&typeof exFloors==='object'&&exFloors.hudBadge()?' · '+exFloors.hudBadge():''))+
+   '<div class="uhf-chart"><div>'+floorTabs+body.outerHTML+legend.outerHTML+legend.nextElementSibling.outerHTML+'</div>'+
    '<aside><h3>路线标记</h3><p id="uhf-marker" role="status"></p>'+
    (pins?'<div class="uhf-pins">'+pins+'</div><p>沿标记前往出口，到达后仍需守住光圈。</p>':'<p>点击已探索区域标记位置。</p>')+
    (trail?'<p class="uhf-trail">'+trail.textContent+'</p>':'')+

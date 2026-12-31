@@ -98,6 +98,12 @@ function exDefeat(e){
 }
 function exExitAt(){
  if(!exActive())return null;
+ if(typeof exFloors==='object'&&exFloors.isSubFloor()){
+  const sf=exFloors.floorExitAt();
+  if(sf)return {kind:'fixed',x:sf.x,y:sf.y};
+  const ev=events.find(o=>o.kind==='rift'&&o.exReady&&range(p,o)<=exCfg('core').exitRadius&&exTrialReach(o));
+  return ev?{kind:'rift',x:ev.x,y:ev.y}:null
+ }
  const rad=exCfg('core').exitRadius;
  const q=route.exMap.exits.find(v=>range(p,v)<=rad&&exTrialReach(v));
  if(q)return {kind:'fixed',x:q.x,y:q.y};
@@ -495,21 +501,30 @@ function exValidate(s,valid,num,int,item){
    list(x.shipped,o=>row(o)&&int(o.fresh,0,moneyMax))&&distinct(x.areas,zone)&&distinct(x.weapons,k=>Object.hasOwn(weaponFamilies,k))&&
    (exRecoveryVersion(s)||M6_ENABLED&&s.version===32||distinct(x.gear,k=>int(k,1,s.serial-1))&&x.gear.length<=GEAR_SLOTS)&&x.cargo,'王印或出征清单无效');
   if(x.brokenProps!==undefined)valid(distinct(x.brokenProps,n=>int(n,0,500)),'交互地物状态无效');
+  if(typeof exFloors==='object')valid(exFloors.validateState(x),'楼层存档状态无效');
   if(x.ledgerVersion!==undefined)valid(modern&&x.ledgerVersion===1&&!x.cargo.result&&int(x.opened??0,0,1e10)&&
    ids(x.shipped)&&x.shipped.every(shipment)&&x.gold<=x.start,'在途寄送账本不一致');
+  const onSub=!!(x.curFloor&&typeof exFloors==='object'&&m.floors?.length&&x.curFloor!==exFloors.mainFloorId(m));
   if(m.version===3){
-   valid(exWorldEntities(s.level),'地块物资或事件异常');
-   valid(exWorldPosition(s.level,s.hero),'角色位置与地形或在途记录不符')
+   if(onSub){
+    const sf=exFloors.byId(m,x.curFloor);
+    valid(!!sf&&num(s.hero.x,18,sf.w-18)&&num(s.hero.y,MINY,MINY+sf.h),'子层位置与楼层定义不符')
+   }else{
+    valid(exWorldEntities(s.level),'地块物资或事件异常');
+    valid(exWorldPosition(s.level,s.hero),'角色位置与地形或在途记录不符')
+   }
   }
   if(m.version===2)valid(exTrialEntities(s.level),'矿区物资或室内状态无效');
-  valid(exMapValidatePatrol(s.level.enemies,m),'巡逻状态无效');
-  const bosses=s.level.enemies.filter(e=>e.exSeat!==undefined);
-  valid(bosses.length===m.bosses.length&&distinct(bosses.map(e=>e.exSeat),z=>m.bosses.includes(z))&&
-   bosses.every(e=>e.boss&&e.zone===e.exSeat)&&bosses.filter(e=>e.exClaimed).length===s.slain,'区域首领状态无效');
+  if(!onSub){
+   valid(exMapValidatePatrol(s.level.enemies,m),'巡逻状态无效');
+   const bosses=s.level.enemies.filter(e=>e.exSeat!==undefined);
+   valid(bosses.length===m.bosses.length&&distinct(bosses.map(e=>e.exSeat),z=>m.bosses.includes(z))&&
+    bosses.every(e=>e.boss&&e.zone===e.exSeat)&&bosses.filter(e=>e.exClaimed).length===s.slain,'区域首领状态无效')
+  }
   if(x.exit){
-   const q=x.exit;
+   const q=x.exit,subExits=onSub?(exFloors.byId(m,x.curFloor)?.exits||[]):[];
    valid(!s.rift&&!s.recall&&num(q.left,0,exCfg('core').exitSeconds[s.mode])&&
-    (q.kind==='entry'&&!s.mode&&range(q,s.level.route.entry)<1||q.kind==='fixed'&&m.exits.some(v=>range(q,v)<1)),'撤离点无效')
+    (q.kind==='entry'&&!s.mode&&range(q,s.level.route.entry)<1||q.kind==='fixed'&&(m.exits.some(v=>range(q,v)<1)||subExits.some(v=>range(q,v)<1))),'撤离点无效')
   }
   valid(!s.recall||!s.mode,'当前难度禁用回城卷轴')
  }

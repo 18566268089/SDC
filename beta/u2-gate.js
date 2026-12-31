@@ -100,13 +100,30 @@ const U2Gate=(()=>{
  }
  function formName(m){
   const cfg=exCfg('map');
-  if(m.form==='dungeon')return '纯室内地宫';
+  if(m.form==='dungeon')return 'B1/B2 纯室内地宫';
+  if(m.blueprint)return (m.floors||[]).map(f=>f.id).join('/')+' 多层地图';
   return cfg.world.names[m.form]||''
  }
  function formTip(m){
   const cfg=exCfg('map');
-  if(m.form==='dungeon')return '7–9 座石室双环廊 · 塌方改道 · 钥匙密室与三色门灯导引';
+  if(m.blueprint?.tip)return m.blueprint.tip;
+  if(m.form==='dungeon')return 'B1/B2 纯室内咬合地宫 · 铁栅牢房 · 塌方改道 · B2 幽影深窟 +35% 价值';
   return cfg.world.tips?.[m.form]||''
+ }
+ const floorTag={crossing:'B1·1F·2F',catacombs:'B1·B2 纯室内',ridge:'B1·1F·2F',basin:'B1·1F',citadels:'B1·1F·2F·3F'};
+ function mapStrip(m){
+  if(!m||gateTab!=='expedition')return '';
+  const theaters=exTheaters(),track=exMapTrack(),river=m.version===2;
+  const pickCode=exProfile?.cargo?.pick||'',orderZone=pickCode?exCargoZone(pickCode,m):null;
+  if(!theaters.length)return '';
+  return '<div class="ug-mapstrip" role="group" aria-label="选择出征地图">'+theaters.map(t=>{
+   const on=!river&&!m.sample&&m.mapId===t.id;
+   const allZ=[...t.coreZones,...t.poolZones];
+   const marks=(track?.eligible&&allZ.includes(track.z)?' ◎':'')+(orderZone!=null&&allZ.includes(orderZone)?' ◆':'');
+   const fl=floorTag[t.id]||t.tag;
+   return option('<div class="ug-ms-top"><b>'+t.name+marks+'</b><em>'+fl+'</em></div><small>'+t.durationLabel+' · '+t.lootTags.slice(0,2).join('/')+'</small>',
+    'exmap-theater-'+t.id,on,'ug-mcard')
+  }).join('')+'</div>'
  }
  function routeName(m){
   const cfg=exCfg('map');
@@ -126,18 +143,21 @@ const U2Gate=(()=>{
    '<p class="ug-safe">连续击败四位首领领取通关奖励。中途退出无损，无通关奖励。</p><p>'+challengeSaveNote+'</p>';
   if(!m)return title('四首领撤离')+'<p class="ug-warn">阵亡损失随身装备和行囊。仓库与保险匣保留。</p>';
   const th=activeTheater(m);
-  const thLine=th?'<p class="ug-th-brief"><b>'+th.featureTitle+'</b> · '+th.lootTags.join(' / ')+' · 约 '+th.durationLabel+'（'+Math.round(th.stages[1]/60)+'分血月）</p>':'';
+  const tip=m.version===3?formTip(m):'';
+  const thLine=th?'<p class="ug-th-brief"><b>'+th.featureTitle+'</b> · '+(floorTag[th.id]||th.tag)+' · '+th.lootTags.join(' / ')+' · 约 '+th.durationLabel+'</p>':'';
+  const tipLine=tip?'<p class="ug-ftip">'+tip+'</p>':'';
   const loss=M5_ENABLED&&Econ.active?exRiskText('warning'):'阵亡保留离营穿戴和匣内物，丢失其他随身物与王印。';
-  return title(entryName(m),routeName(m))+thLine+restriction()+'<p class="ug-warn">'+loss+'</p>'+estimate()
+  return title(entryName(m),routeName(m))+thLine+tipLine+restriction()+'<p class="ug-warn">'+loss+'</p>'+estimate()
  }
  function altarPage(m){
   const part=gateTab==='abyss',rush=gateTab==='rush',hint=m?exMapTrackHint(m):'',th=activeTheater(m);
-  const planSub=th?(th.name+' · '+th.tag):(m?m.zones.length+' 区 · '+m.bosses.length+' 位首领':'');
+  const planSub=th?(th.name+' · '+(floorTag[th.id]||th.tag)):(m?m.zones.length+' 区 · '+m.bosses.length+' 位首领':'');
   const actions=part?go('跃入深渊 · 第 '+abyssStartFloor+' 层','abyssStart'):rush?go('开启首领连战','bossrush'):
-   (m?btn('<b>选择战区与规划 ›</b><small>'+planSub+'</small>','exmap-open','ug-plan-link')+orders(m):'')+
+   (m?btn('<b>放大蓝图与入口 ›</b><small>'+planSub+'</small>','exmap-open','ug-plan-link')+orders(m):'')+
    go('出发 · '+destination(m),'depart');
-  return heading(false)+tabRow()+'<div class="ug-panels"><section class="ug-settings ug-scroll">'+(part?checkpoints():settings(m))+
-   (hint?'<p class="ug-track">◎ '+hint+'</p>':'')+'</section><section class="ug-preview">'+banner()+'<div class="ug-read">'+preview(m)+
+  const visual=m?'<div class="ug-mini-chart">'+exMapSketch(m,false)+'</div>':banner();
+  return heading(false)+tabRow()+mapStrip(m)+'<div class="ug-panels"><section class="ug-settings ug-scroll">'+(part?checkpoints():settings(m))+
+   (hint?'<p class="ug-track">◎ '+hint+'</p>':'')+'</section><section class="ug-preview">'+visual+'<div class="ug-read">'+preview(m)+
    '</div></section></div><footer class="ug-foot">'+actions+'</footer>'
  }
  function options(m){
@@ -152,7 +172,7 @@ const U2Gate=(()=>{
     const hasTrack=track?.eligible&&allZ.includes(track.z);
     const hasOrder=orderZone!=null&&allZ.includes(orderZone);
     const badges=(hasTrack?' ◎':'')+(hasOrder?' ◆':'');
-    return option('<b>'+t.name+badges+'</b><span>'+t.tag+'</span><small>'+t.lootTags.join(' / ')+'</small>',
+    return option('<b>'+t.name+badges+'</b><span>'+(floorTag[t.id]||t.tag)+'</span><small>'+t.lootTags.join(' / ')+'</small>',
      'exmap-theater-'+t.id,on,'ug-tcard')
    }).join('')+'</div>':'';
   const thInfo=th&&!river?'<div class="ug-th-box"><div class="ug-th-head"><b>✦ '+th.featureTitle+'</b><span>'+th.indoorLabel+' · 约 '+th.durationLabel+'</span></div><p>'+th.featureDesc+'</p></div>':'';
