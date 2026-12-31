@@ -20,19 +20,30 @@
 .ug-head>span{border-left:var(--ug-rule);padding-left:1.45cqw;color:var(--u-gold)}
 #panel.ug-gate .uCampSwitch{margin:0 0 0 auto}
 #panel.ug-gate .ug-head button{min-height:3.6cqw}
-.ug-modes{gap:1.75cqw;margin-inline:1.9cqw;height:5.95cqw;flex:none;border-bottom:var(--ug-rule)}
+.ug-modes{gap:1.75cqw;margin-inline:1.9cqw;height:4.75cqw;flex:none;border-bottom:var(--ug-rule)}
+.ug-mapstrip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5cqw;padding:.65cqw 1.9cqw .55cqw;flex:none;border-bottom:var(--ug-rule);background:#130c1c}
+.ug-mapstrip .ug-mcard{display:flex;flex-direction:column;justify-content:center;gap:.14cqw;padding:.38cqw .56cqw;text-align:left;background:#1e1627;border:1px solid #49384a;min-height:4.1cqw;color:#e7dad0;min-width:0}
+.ug-mapstrip .ug-mcard[aria-pressed=true]{background:#412331;border-color:#d46874;box-shadow:inset 0 -.2cqw 0 #f2c06b}
+.ug-ms-top{display:flex;align-items:baseline;justify-content:space-between;gap:.28cqw;min-width:0}
+#panel.ug-gate .ug-mcard b{font:700 1.24cqw/1.2 var(--u-title);color:#f4e3c8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#panel.ug-gate .ug-mcard[aria-pressed=true] b{color:var(--u-gold)}
+.ug-mcard em{font:700 .86cqw/1.15 var(--u-face);color:var(--u-cyan);white-space:nowrap;flex:none}
+#panel.ug-gate .ug-mcard small{font-size:.9cqw;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#cabdb3}
+.ug-mini-chart{width:100%;height:13cqw;flex:none;background:#100d19;border:1px solid #443240;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ug-mini-chart svg{width:100%!important;height:100%!important}
+#panel.ug-gate .ug-ftip{font-size:.98cqw!important;color:#e5d2b3!important;margin:.18cqw 0!important}
 .ug-modes button{justify-content:center;gap:1.4cqw;flex:1;height:100%;font-size:1.68cqw}
 .ug-modes button>span{font:var(--ug-caption) var(--u-face);color:#ad9eaa}
 .ug-modes [aria-pressed=true] span{color:var(--u-cyan)}
 #panel.ug-gate .ug-modes [aria-pressed=true]::before{height:.22cqw;background:#cd3b51}
-.ug-panels,.ug-gate .expeditionPlan{flex:1;min-height:0;display:grid;grid-template-columns:49% 51%;padding:1.42cqw 0}
+.ug-panels,.ug-gate .expeditionPlan{flex:1;min-height:0;display:grid;grid-template-columns:49% 51%;padding:.95cqw 0}
 .ug-gate .expeditionPlan{grid-template-columns:55% 45%}
 #panel.ug-gate section{min-width:0;min-height:0;padding-inline:1.9cqw}
 #panel.ug-gate section+section{border-left:var(--ug-rule)}
 .ug-scroll,.ug-read,.ug-floors{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#825a60 #140e19}
 .ug-line{justify-content:space-between;gap:.8cqw;min-height:2.16cqw}
 #panel.ug-gate h3{color:var(--u-ink);font:700 1.53cqw/1.27 var(--u-title)}
-.ug-settings>.ug-line:not(:first-child){margin-top:1.5cqw}
+.ug-settings>.ug-line:not(:first-child){margin-top:.85cqw}
 .ug-settings .ug-line>span{color:var(--u-gold)}
 .ug-options,.ug-covs,.ug-floors,.ug-entries{display:grid;gap:.4cqw;margin:.54cqw 0}
 .ug-options,.ug-entries{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -47,11 +58,11 @@
 }
 #panel.ug-gate button:disabled{color:#938894;background:#17121d;cursor:default}
 .ug-options button:disabled::before{content:"";display:inline-block;width:.66em;height:.6em;background:currentColor;margin-right:.44em;box-shadow:0 -.31em 0 -.14em currentColor;opacity:.78}
-.ug-gate .ug-covs button{min-height:4.55cqw;text-align:left;padding-inline:.8cqw}
+.ug-gate .ug-covs button{min-height:3.65cqw;text-align:left;padding-inline:.7cqw}
 #panel .ug-covs small{font-size:.93em}
 #panel.ug-gate .ug-settings p{margin-top:.74cqw}
 #panel.ug-gate .ug-track{color:var(--u-cyan)}
-.ug-crowns{margin-top:1.44cqw}
+.ug-crowns{margin-top:.75cqw}
 .ug-crowns>div:last-child{display:flex;justify-content:space-between;padding:.88cqw .4cqw 0}
 .ug-crowns>div:last-child span{color:#c7b6aa;font-size:var(--ug-caption);display:flex;align-items:center;gap:.48cqw}
 .ug-crowns i{display:block;width:2.2cqw;height:1.96cqw;background:#976e60;clip-path:polygon(0 14%,13% 14%,13% 29%,25% 29%,25% 43%,38% 43%,38% 14%,44% 14%,44% 0,56% 0,56% 14%,62% 14%,62% 43%,75% 43%,75% 29%,87% 29%,87% 14%,100% 14%,100% 57%,88% 57%,88% 72%,12% 72%,12% 57%,0 57%,0 100%,12% 100%,12% 85%,88% 85%,88% 100%,0 100%)}
@@ -121,7 +132,13 @@
 #panel.ug-gate .ug-config .btn{margin:0;font:var(--ug-caption) var(--u-face);min-height:2.9cqw}
 html[data-channel=beta] #game:has(#veil:not([hidden]) .ug-gate)::before{top:calc(50% - min(25.9cqw,47.5cqh) + 2.5cqw);left:63%;bottom:auto;transform:translate(-50%,-50%)}
 @container (max-width:1030px){
- #veil #panel.ug-gate{width:98cqw;--ug-size:1.43cqw;--ug-caption:1.25cqw;--ug-option:4.15cqw}
+ #veil #panel.ug-gate{width:98cqw;--ug-size:1.43cqw;--ug-caption:1.25cqw;--ug-option:3.75cqw}
+ .ug-mapstrip{gap:.36cqw;padding:.45cqw 1.2cqw}
+ .ug-mapstrip .ug-mcard{padding:.28cqw .42cqw;min-height:3.8cqw}
+ #panel.ug-gate .ug-mcard b{font-size:1.3cqw}
+ .ug-mcard em{font-size:.88cqw}
+ #panel.ug-gate .ug-mcard small{font-size:.92cqw}
+ .ug-mini-chart{height:13.2cqw}
  #panel.ug-gate .ug-entries b{font-size:1.48cqw}
  #panel.ug-gate .ug-entries small{font-size:1.18cqw}
  #panel.ug-gate .ug-entries button{min-height:6.2cqw}
@@ -130,11 +147,14 @@ html[data-channel=beta] #game:has(#veil:not([hidden]) .ug-gate)::before{top:calc
  #panel.ug-gate .ug-go{height:4.8cqw;font-size:1.81cqw}
 }
 @container (min-aspect-ratio:19/10){
- .ug-modes{height:4.8cqw}
- .ug-panels,.ug-gate .expeditionPlan{padding-block:1.05cqw}
- .ug-settings>.ug-line:not(:first-child),.ug-crowns{margin-top:.55cqw}
- .ug-settings .ug-options button{min-height:3.85cqw}
- .ug-settings .ug-covs button{min-height:4.16cqw}
+ .ug-modes{height:4.1cqw}
+ .ug-mapstrip{padding:.38cqw 1.4cqw}
+ .ug-mapstrip .ug-mcard{min-height:3.35cqw;padding:.24cqw .45cqw}
+ .ug-mini-chart{height:11.6cqw}
+ .ug-panels,.ug-gate .expeditionPlan{padding-block:.72cqw}
+ .ug-settings>.ug-line:not(:first-child),.ug-crowns{margin-top:.42cqw}
+ .ug-settings .ug-options button{min-height:3.25cqw}
+ .ug-settings .ug-covs button{min-height:3.45cqw}
  #panel.ug-gate .ug-covs small{font-size:var(--ug-caption)}
  .ug-settings .ug-options,.ug-covs{margin:.32cqw 0}
  .ug-foot{height:5.8cqw}

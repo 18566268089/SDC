@@ -386,6 +386,7 @@ function exMapStart(){
  exMapPanel=false;
  flashLeft=0;clearFog();chests=[];events=[];enemies=[];drops=[];stains=[];visited=new Set();
  slain=winDelay=0;finished=false;activeEvent=visibleEvent=activeRift=recall=null;
+ if(typeof exFloors==='object'){exFloors.reset();if(trip?.ex)trip.ex.curFloor=exFloors.mainFloorId(m)}
  terrain(exMapRoute(m));
  Object.assign(p,route.entry);p.foot={...route.entry};p.face=p.x>W/2?-1:1;
  if(m.version===3){

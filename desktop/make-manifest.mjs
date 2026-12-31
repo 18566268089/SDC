@@ -51,7 +51,16 @@ for (const name of b35Assets) {
   if (!existsSync(resolve(docsDir, name))) throw Error('Missing '+name);
 }
 const shopAssets = ['buy','sell','alchemy','curio','raven','wares','relics','equipment','arsenal'].map(name => 'assets/shops/'+name+'.webp');
-const tracked = [...rootTracked, ...collectDataFiles(docsDir), ...collectDataFiles(docsDir,'expedition'), ...collectDataFiles(docsDir,'combat'), ...heroAssets, ...b35Assets, ...shopAssets];
+function collectWebpAssets(baseDir, prefix) {
+  const dir = resolve(baseDir, prefix);
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir, { withFileTypes: true })
+    .filter(e => !e.isDirectory() && (e.name.endsWith('.webp') || e.name.endsWith('.png')))
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .map(e => `${prefix}/${e.name}`);
+}
+const mapAssets = collectWebpAssets(docsDir, 'assets/maps');
+const tracked = [...rootTracked, ...collectDataFiles(docsDir), ...collectDataFiles(docsDir,'expedition'), ...collectDataFiles(docsDir,'combat'), ...heroAssets, ...b35Assets, ...shopAssets, ...mapAssets];
 
 let prev = { version: '0.28.1', build: 2801, notes: '版本更新' };
 if (existsSync(manifestPath)) {

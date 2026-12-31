@@ -66,6 +66,7 @@ function exWorldPlan(choice,base){
 }
 function exWorldBuild(input,entryIndex){
  if(input.form==='dungeon'&&typeof exDungeonBuild==='function')return exDungeonBuild(input,entryIndex);
+ if(input.mapId&&['crossing','ridge','basin','citadels'].includes(input.mapId)&&typeof exBlueprintBuild==='function')return exBlueprintBuild(input,entryIndex);
  const {seed,size,prefer,form,world,attempt,zones,bosses,deposits,order,surveyZone,muralZone,mapId,bounds,stages}=input;
  const mw=bounds?.w||BASE_W,mh=bounds?.h||(BASE_MAXY-MINY),mMaxY=MINY+mh,sx=mw/2640,sy=mh/1398,midX=Math.round(mw/2);
  const centerY=bounds?Math.round(MINY+(world.center-MINY)*sy):world.center;
@@ -165,7 +166,7 @@ function exWorldTerrain(r){
  relief=v.floorMap;landCols=v.cols;exTrialRoadMask=v.roads;glimmers=[]
 }
 function exWorldReserve(m,x,y){
- if(m.form==='dungeon')return true;
+ if(m.form==='dungeon'||m.blueprint)return true;
  const mw=exMapW(m),sx=mw/2640;
  if(x>=Math.round(962*sx)&&x<=Math.round(mw-962*sx))return true;
  const q={x,y};
@@ -175,6 +176,7 @@ function exWorldReserve(m,x,y){
 function exWorldLanes(m){
  const solids=[...m.plots.walls,...(m.land.walls||[])];
  const props=exPlotProps(m.plots);
+ if(m.blueprint&&typeof exOrganicProps==='function')props.push(...exOrganicProps(m));
  if(typeof exBiomeClusters==='function')props.push(...exBiomeClusters(m));
  if(typeof exInteractInit==='function')props.push(...exInteractInit(m));
  for(const a of m.scouts)props.push({...a,kind:'signal',prop:true});
@@ -205,6 +207,7 @@ function exWorldVisible(o,m){
 }
 function exWorldDeploy(m){
  if(m.form==='dungeon'&&typeof exDungeonDeploy==='function')return exDungeonDeploy(m);
+ if(m.blueprint&&typeof exBlueprintDeploy==='function')return exBlueprintDeploy(m);
  const choose=nightRoster(),cfg=exCfg('map'),rows=DB.all('enemy_spawn'),midX=Math.round(exMapW(m)/2);
  const pos=(a,x,y)=>({x:a.x+x*(a.x<midX?1:-1),y:a.y+y});
  function put(q,type,role,angle){

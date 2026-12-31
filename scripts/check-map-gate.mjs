@@ -50,6 +50,13 @@ try {
       panel('gate');
     });
     assert.match(await pane.innerText(), /水陆通衢/, 'altar preview missing theater feature');
+    // Map 3.0: Verify all 5 maps + live organic blueprint SVG are directly selectable on the Gate first screen!
+    assert.equal(await pane.locator('.ug-mapstrip .ug-mcard[data-do^="exmap-theater-"]').count(), 5, 'first screen must show all 5 map cards');
+    assert.equal(await pane.locator('.ug-mini-chart svg').count(), 1, 'first screen must show live organic blueprint SVG');
+    await press(pane.locator('.ug-mcard[data-do="exmap-theater-catacombs"]'));
+    assert.equal(await page.evaluate(() => exMapPreview().mapId), 'catacombs', 'first-screen click should switch map immediately');
+    await press(pane.locator('.ug-mcard[data-do="exmap-theater-crossing"]'));
+    assert.equal(await page.evaluate(() => exMapPreview().mapId), 'crossing');
     await press(action('exmap-open'));
     assert.equal(await pane.locator('[data-do^="exmap-theater-"].ug-tcard').count(), 5);
     assert.equal(await pane.locator('[data-do^="exmap-size-"],[data-do^="exmap-prefer-"]').count(), 0, 'obsolete map controls are still available');

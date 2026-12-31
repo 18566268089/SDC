@@ -1,20 +1,20 @@
 {
   "channel": "beta",
-  "version": "0.35.0-beta.35",
-  "build": 3535,
-  "time": "2026-12-31T02:20:08.337Z",
-  "notes": "长剑、太刀、长枪、弯刀的普通攻击取消自动前移，保留主动走砍和专属位移。长枪可原地控距，枪尖按命中时的实际距离判定。同步更新发力动作、脚音、装备说明和试武台。测试服仅本地存档。",
+  "version": "0.35.0-beta.36",
+  "build": 3536,
+  "time": "2026-12-31T02:56:48.998Z",
+  "notes": "地图与场景重构 3.0：五战区全面升级为非格子化有机地理蓝图与多楼层立体探索（B1/B2/1F/2F/3F，含高处破窗急坠逃生与地下暗区照明高回报），重构烬月地牢为纯室内咬合石砌双层地宫，接入方案C暗黑哥特WebP贴图与透明建筑精绘，出征圣坛首屏直出5图选择卡片与实时有机蓝图。测试服仅本地存档。",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "46c7d459e0e4d3fa33a775a239cfc6195b3a402494e6afbcb7fdb66582d6b791",
-      "size": 1483974
+      "sha256": "6f8ed95dc68c9f88bf2656ecab4a4e5b31b613cadc5610f9bdc63f582f6de1ff",
+      "size": 1485290
     },
     {
       "path": "platform.js",
-      "sha256": "9b0eb87618272fcf8bba41f1a57921867980c836fdd390936dda7004959edbbe",
-      "size": 16745
+      "sha256": "f5ed2365e2a190a0cf87e60652e780e24a279b7dbf6af33cc6e640e770633967",
+      "size": 16830
     },
     {
       "path": "cloud.js",
@@ -208,13 +208,13 @@
     },
     {
       "path": "u2-gate.js",
-      "sha256": "a20433cc35c0703f3898f2ce44407cac79ab7adb431d803fc62df55ec9387609",
-      "size": 17234
+      "sha256": "4995df46e6429cee1dde8968b14a187daa8c8914bc30e0643f96213e60b50bbc",
+      "size": 18576
     },
     {
       "path": "u2-gate.css",
-      "sha256": "5098dbf4e6eb71dc61129a74e6960151ed7987bd518e967d80187195f2ed1dbf",
-      "size": 11493
+      "sha256": "f64ac3e6daea52150751915cd0250b5b474894498e004dd12e1da8ef4a2f80bf",
+      "size": 13273
     },
     {
       "path": "u2-orders.js",
@@ -248,8 +248,8 @@
     },
     {
       "path": "u2-field.js",
-      "sha256": "70e3d2dec15106f9db3df340457afae0488fc4fb3c2b70c9be250cfcec81dca0",
-      "size": 20339
+      "sha256": "3362dd6783724245b13e945613b60c804f8fddc724669b104b1d4d9f1f80679a",
+      "size": 20516
     },
     {
       "path": "u2-field.css",
@@ -552,6 +552,11 @@
       "size": 15914
     },
     {
+      "path": "expedition/blueprints.js",
+      "sha256": "daca580b2853c5f95933149a9ef597eb16427cf612019523aaf76dfb3d6f7273",
+      "size": 45646
+    },
+    {
       "path": "expedition/camp-services.js",
       "sha256": "38a67fb336940d62ffb289d32b8a73da5fb7252c01e837068f625c67c259660e",
       "size": 3500
@@ -568,8 +573,8 @@
     },
     {
       "path": "expedition/core.js",
-      "sha256": "562cd279b194ed78f7fc5ee229e4b6df2beb02adc07a809a583c834c99d5ab9f",
-      "size": 27672
+      "sha256": "db6c08eb16e8d07560b5e2cbad02fa1da6e9f94dd6878c5f0657b9f97c666acc",
+      "size": 28468
     },
     {
       "path": "expedition/custody.js",
@@ -578,8 +583,8 @@
     },
     {
       "path": "expedition/dungeon.js",
-      "sha256": "ca83227738e7cd31ccb0101609d1bb715f7a490540ebdd51c54c51431c8f4dc2",
-      "size": 30844
+      "sha256": "aa4e8c7b4e21dc9e47e24d8f17eac5be449de9bf71a9524d1d70156b4fc506a4",
+      "size": 34046
     },
     {
       "path": "expedition/economy-save.js",
@@ -627,29 +632,44 @@
       "size": 8335
     },
     {
+      "path": "expedition/floors.js",
+      "sha256": "144dc04282a9e8db41a45ea5a2ab986d01d018469245b9bb3f5b2de4522b7538",
+      "size": 17686
+    },
+    {
       "path": "expedition/ground-gold.js",
       "sha256": "20fc28123b78d2d07edf7489f26f114952609f6c4a40911d54be17d9e108ab21",
       "size": 11250
     },
     {
       "path": "expedition/landart.js",
-      "sha256": "21a32969b647b8fdf3a11d260bad4b126f4bb10379be5b8f1614f7667d2d376d",
-      "size": 10265
+      "sha256": "f7b1de2b9ca7c8187b2cad23837d309c9335c0e39807a3ec02163253eba04168",
+      "size": 10435
     },
     {
       "path": "expedition/landforms.js",
-      "sha256": "b688745080d27812b1b4ad4982316d01f5fda45aaead10ec7f69dbdf47a4b67c",
-      "size": 10295
+      "sha256": "3c16a11242b21e65072cc70b7ac8bea0a894ba1796f757e88a764390cb110d17",
+      "size": 10470
+    },
+    {
+      "path": "expedition/map-assets.js",
+      "sha256": "2542757a3d8983fb8381ea73ba6fa7776f16b83dab9c12ff6c593838d06bf76e",
+      "size": 3150
     },
     {
       "path": "expedition/map.js",
-      "sha256": "7ad035c0f2c5c6521669462161155be0bfabecf1560aef992ef5e228c8140bdd",
-      "size": 40731
+      "sha256": "b03bdd71c5c40bca746c8b1283106fa12bdc216b31355a35c1d04e26195cff88",
+      "size": 40834
     },
     {
       "path": "expedition/mine.js",
       "sha256": "7d8bad5be1bb93dc1c4da6150f8ea5e6352014f123c47e5391baecd8658109a8",
       "size": 19027
+    },
+    {
+      "path": "expedition/organic-art.js",
+      "sha256": "d50360b6a8e4f2b11537b2183e592edca2317fabbaad7fb1b961faab3f5a465c",
+      "size": 14278
     },
     {
       "path": "expedition/plots.js",
@@ -703,8 +723,8 @@
     },
     {
       "path": "expedition/terrain-interact.js",
-      "sha256": "583c9ef5992242429dfa51a84bb72b9c2cec88de8b198e45ea2c8b5fc1a32820",
-      "size": 17082
+      "sha256": "91463ff23f38889229189ad2fba5664aff0232ed11864f1cac497363785f3326",
+      "size": 17435
     },
     {
       "path": "expedition/travel.js",
@@ -718,8 +738,8 @@
     },
     {
       "path": "expedition/treasure-validation.js",
-      "sha256": "ad283255afe53110f4a43e77ff32d3a4a4fdfac993023fd80961533d289e2a93",
-      "size": 5665
+      "sha256": "116bcc74cd4484a7a47b835d7a62f390d8fa3148a46850d9a15246ce492f4441",
+      "size": 6508
     },
     {
       "path": "expedition/treasure-vault.js",
@@ -738,8 +758,8 @@
     },
     {
       "path": "expedition/world.js",
-      "sha256": "74ed18d00b375fac33d2703062579c48535efa703a1cbdb96b4c1a4062074f98",
-      "size": 18690
+      "sha256": "970226590ceaa6e2ae7e560be33b023e138f36833f6e9aea7e4c9c36a35825c9",
+      "size": 19033
     },
     {
       "path": "combat/monster-data.js",
@@ -895,6 +915,91 @@
       "path": "assets/shops/arsenal.webp",
       "sha256": "62078fe043ae726f3400579dd15a59dbe1bc527c631591a68e36a57babc89a3d",
       "size": 1536
+    },
+    {
+      "path": "assets/maps/ground-basin.webp",
+      "sha256": "1f6053ad4eb00e6f9ff827b81039499e125119c33e148cdde5921ae157fbffc0",
+      "size": 10504
+    },
+    {
+      "path": "assets/maps/ground-citadels.webp",
+      "sha256": "3585015ee4d13514d097d79ab82c024a428442ddcb79b2945d6e0d62c5b2b1ac",
+      "size": 14146
+    },
+    {
+      "path": "assets/maps/ground-crossing.webp",
+      "sha256": "5a2445ac8154367794b09ee4c055d0847d8e6230f77fae75b3cdc6b05057f64a",
+      "size": 15784
+    },
+    {
+      "path": "assets/maps/ground-dungeon.webp",
+      "sha256": "c70ae95c8506ba511c942be406f48c4aa3c5c15e111040a3afe7bcf251bea78f",
+      "size": 10610
+    },
+    {
+      "path": "assets/maps/ground-ridge.webp",
+      "sha256": "2711da00b57c53af75c4479e3b72a0d436358e2149dba1d7a09047dd2f4b4cb8",
+      "size": 14716
+    },
+    {
+      "path": "assets/maps/prop-arch.webp",
+      "sha256": "3fe783c1faee530cb94257965e21d992790f15504e10813bb78b1db8488441ac",
+      "size": 5826
+    },
+    {
+      "path": "assets/maps/prop-basin.webp",
+      "sha256": "f1e87d7008270dc794dbbc604908bdd9e38123afd03f11914ce069a55d3476ab",
+      "size": 4650
+    },
+    {
+      "path": "assets/maps/prop-bookshelf.webp",
+      "sha256": "46a4149ad9d194de5bd7c2af559241e881055c7fded2dd8ce49f059861aa3c03",
+      "size": 6032
+    },
+    {
+      "path": "assets/maps/prop-cabin.webp",
+      "sha256": "9ff2bad061d1733f144a42a5104761b6220b4f7879348c1c7d19078627a4bad9",
+      "size": 10380
+    },
+    {
+      "path": "assets/maps/prop-crag.webp",
+      "sha256": "51819d68c59078a52079d841d6b44d29ee1614f75e174cf0359a49461de7dfbe",
+      "size": 8836
+    },
+    {
+      "path": "assets/maps/prop-furnace.webp",
+      "sha256": "9962eee928a85c3b756679b5c07e6b982585a8c3d4c9d42cfa3402f95b721498",
+      "size": 7490
+    },
+    {
+      "path": "assets/maps/prop-inn.webp",
+      "sha256": "31c29baef0955eb7c3ac3fbb7367237c3f845d34c6dbe1be16a5aa6d57d7ebbc",
+      "size": 10270
+    },
+    {
+      "path": "assets/maps/prop-pillar.webp",
+      "sha256": "90593c7da504a94cb27114f379e2d1b6cf029be560d3cec30589d6e7e7bd2c2b",
+      "size": 3048
+    },
+    {
+      "path": "assets/maps/prop-pine.webp",
+      "sha256": "347c48e4d26525c8c760c2262d793c33e8d874780bb087528783272c1a3e28fc",
+      "size": 8234
+    },
+    {
+      "path": "assets/maps/prop-sarcophagus.webp",
+      "sha256": "cecbae4ed6a32de92eb8e64553fc5ba24d6d2ac4fa054c4fa3af3343a651b475",
+      "size": 5970
+    },
+    {
+      "path": "assets/maps/prop-stairs.webp",
+      "sha256": "6243f898df6b7a7306c3de6b99716433ba6c607b1d9cf99e8de32ff313f307b9",
+      "size": 6362
+    },
+    {
+      "path": "assets/maps/prop-willow.webp",
+      "sha256": "93365acb646f39d2929b233eaf739e06f97094d7cfa91461a5be95011b8960ce",
+      "size": 12150
     }
   ]
 }

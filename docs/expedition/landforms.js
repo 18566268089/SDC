@@ -106,6 +106,7 @@ function exLandBank(land,y){
 
 function exLandRoute(m){
  if(m.form==='dungeon'&&typeof exDungeonRoute==='function')return exDungeonRoute(m);
+ if(m.blueprint&&typeof exBlueprintRoute==='function')return exBlueprintRoute(m);
  const pt=(x,y)=>({x:Math.round(x),y:Math.round(y)}),copy=q=>pt(q.x,q.y);
  const roads=exRiverStream(m.seed,306),main=m.areas.map(copy),arms=[],links=[],hubs=[];
  function road(nodes,mode){
@@ -187,6 +188,7 @@ function exLandLane(mask,cols,x,y,m){
 }
 function exLandSurface(r,publicOnly=false){
  if(r.exMap?.form==='dungeon'&&typeof exDungeonSurface==='function')return exDungeonSurface(r);
+ if(r.exMap?.blueprint&&typeof exBlueprintSurface==='function')return exBlueprintSurface(r);
  const m=r.exMap,mw=exMapW(m),mMaxY=exMapMaxY(m),s=bankSize,cols=Math.ceil(mw/s),size=cols*Math.ceil((mMaxY+80)/s);
  const floorMap=new Uint8Array(size),roads=new Uint8Array(size),bonus=publicOnly?null:m.bonus;
  for(let y=0;y<mMaxY+80;y+=s){

@@ -60,7 +60,7 @@ await isolated(async page=>{
   reset();
   const plan=exMapPrepare({mapId:'catacombs',seed:355100});
   const svg=exMapSketch(plan,true);
-  ensure(svg.includes('烬月地牢平面图')&&svg.includes('塌方')&&svg.includes('中庭圣堂'),'dungeon blueprint SVG missing key elements');
+  ensure(svg.includes('烬月地牢双层平面图')&&svg.includes('塌方')&&svg.includes('十字柱廊圣堂')&&svg.includes('▼B2'),'dungeon blueprint SVG missing key elements');
   panel('gate');commandClick('exmap-open');
   const panelText=el('panel').textContent;
   ensure(panelText.includes('烬月地牢')&&panelText.includes('幽廊伏击'),'gate panel missing catacombs details');
@@ -103,13 +103,36 @@ await isolated(async page=>{
   ensure(orbs.length===0,'dungeon bookshelf failed to block straight orb');
   enemies.pop();
 
-  // Save & restore roundtrip inside dungeon
+  // Save & restore roundtrip inside dungeon B1
   const oldFree=nav.free.slice(),oldRooms=route.exMap.dungeon.rooms.length;
   const rawSave=JSON.stringify(snapshot());
   restoreProgress(decodeProgress(rawSave));
   ensure(route.exMap.form==='dungeon'&&route.exMap.dungeon.rooms.length===oldRooms,'dungeon restore mismatch');
   ensure(nav.free.every((v,i)=>v===oldFree[i]),'dungeon nav grid changed after restore');
   ensure(exInteractState().explosives.find(o=>o.id===b0.id)?.state==='broken','dungeon broken brazier respawned after restore');
+
+  // 4. Multi-floor B1 <-> B2 seamless switching + cross-floor de-aggro + B2 save/restore!
+  leavePanel();begin();
+  const b1Stair=route.exMap.floors[0].stairs[0];
+  ensure(b1Stair&&b1Stair.toFloor==='B2','missing B1->B2 staircase');
+  // Aggro a B1 enemy before descending -> must de-aggro when returning!
+  const b1Foe=enemies.find(e=>e.alive&&!e.boss);
+  if(b1Foe)b1Foe.aggro=true;
+  p.x=b1Stair.x;p.y=b1Stair.y;p.foot={x:p.x,y:p.y};
+  ensure(exFloorUseStair()===true,'failed to descend B1 -> B2');
+  ensure(exFloors.currentId()==='B2'&&W===1880,'did not switch to B2 (1880px): '+exFloors.currentId()+' W='+W);
+  ensure(chests.length>=5&&enemies.some(e=>e.boss),'B2 entities not materialized');
+  // Save & restore while standing on B2!
+  const rawB2Save=JSON.stringify(snapshot());
+  restoreProgress(decodeProgress(rawB2Save));
+  leavePanel();begin();
+  ensure(exFloors.currentId()==='B2'&&W===1880,'B2 save/restore did not stay on B2');
+  // Return to B1 via B2 stair -> B1 foe must be cleanly de-aggroed & B1 bounds restored!
+  const b2Up=exFloors.current().stairs[0];
+  p.x=b2Up.x;p.y=b2Up.y;p.foot={x:p.x,y:p.y};
+  ensure(exFloorUseStair()===true,'failed to ascend B2 -> B1');
+  ensure(exFloors.currentId()==='B1'&&W===3280,'failed to return to B1 (3280px)');
+  ensure(enemies.every(e=>!e.aggro),'cross-floor de-aggro failed on return to B1');
 
   // Next night advance preserves catacombs theater & rolls fresh dungeon seed
   const prevSeed=route.exMap.seed;
