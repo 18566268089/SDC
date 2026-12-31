@@ -60,7 +60,7 @@ const U2Merchant=(()=>{
    const k=family(o.key),w=weaponFamilies[k],spec=weaponSpec(o.key);
    const rate=stat('speed')-itemAffixVal(p.gear[0],'speed')+itemAffixVal(o,'speed'),branch=weaponBranch(k);
    weapon=tip(!weaponAvailable(o.key)?esc(weaponLockHint):w?esc(w.name+' Lv.'+weaponLevel(k)+' · '+branch+' '+w['branch'+branch+'Name'])+'<br>'+esc(weaponBranchSummary(k,branch)):'')+
-    tip('轻击 '+weaponRate(spec,rate)+' 次/秒　首击 '+(spec.moves[0][2]/10)+' 米<br>'+esc(weaponHeavyLabel(k))+'　'+reachLabel(weaponMove(o.key,3)))
+    tip('轻击 '+weaponRate(spec,rate)+' 次/秒　首击 '+(weaponMove(k,0).reach/10)+' 米<br>'+esc(weaponHeavyLabel(k))+'　'+reachLabel(weaponMove(o.key,3)))
   }
   const brief=o.kind==='return'&&!expanded?'引导 '+market.castTime+' 秒安全撤回营地。<br>移动、出招或受击会打断。<br><small>'+(!mobile&&!gpState.connected?'远征中按 V 使用。':'')+'撤离后无法返回原地图。</small>':desc;
   const info=gear?(!expanded?tip(sub)+'<div class="umk-desc">'+gearStat(o)+'</div>':'')+gearCompareHTML(o):

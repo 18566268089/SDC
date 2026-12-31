@@ -145,11 +145,11 @@ const U2Hud=(()=>{
      const s=spearTiming();
      detail='按住旋枪，每次命中一段点亮一格。松开或耐力耗尽时横扫。拦弹后整圈按枪尖结算。';
      statLine='起手 '+Number(s.cost.toFixed(1))+' 耐，每秒 '+Number(s.drain.toFixed(1))+' 耐　'+reachLabel(m)
-    }else if(heavy)detail='踏步贯穿。对刻痕目标发动重击，按实际串敌数增伤。'
+    }else if(heavy)detail='原地贯穿。枪尖命中刻痕目标时，按刻痕和串敌层数中较高的一项增伤。'
     else detail+='。翻滚后轻击回马，极限闪避再强化。枪尖命中穿透 '+pct(WR.spear.pierce)+'。'
    }else if(weapon==='sabre'){
     if(heavy){
-     detail=weaponBranch()==='B'?'按住打出四拍，松开收刀。看见错步或追斩时重新按下轻击。':'满月回旋命中后重新按下轻击可折返。';
+     detail=weaponBranch()==='B'?'按住打出四拍，松开收刀。看见错步或追斩时重新按下轻击。':'原地回旋。按方向可弧步切入，移动足够距离并命中后重新按轻击折返。';
      statLine=reachLabel(m)+'　起手耗耐 '+Number(heavyStaminaCost().toFixed(1))
     }else detail+='。错步命中时交替换向可激活高层月舞，接两轻或直接重击。'
    }

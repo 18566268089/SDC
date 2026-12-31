@@ -192,8 +192,9 @@ const U2Study=(()=>{
   if(spear){
    const spin=r.rows.some(hit=>hit.beat==='终结'),counts={};
    for(const hit of r.rows)if(typeof hit.beat==='number')counts[hit.target]=(counts[hit.target]||0)+(hit.damage>0?1:0);
-   lines.push((r.moving?'距离模拟':'静止全中')+' · '+(spin?'维持 '+num(r.seconds)+' 秒 · 旋击 '+r.beats+' 段 · 积累 '+r.h+'/'+WR.spear.hCap:r.rows[0].source),
-    '耗耐 '+num(r.paid)+' · 回耐 '+num(r.refund)+' · 净耗 '+num(r.paid-r.refund));
+   const mode=r.moving?'距离模拟':r.rows.some(hit=>hit.type==='miss')?'静止测距':'静止全中';
+   lines.push(mode+' · '+(spin?'维持 '+num(r.seconds)+' 秒 · 旋击 '+r.beats+' 段 · 积累 '+r.h+'/'+WR.spear.hCap:r.rows[0].source),
+    '耗耐 '+num(r.paid)+' · 回耐 '+num(r.refund)+' · 净耗 '+num(r.paid-r.refund)+' · 木桩半径 '+practicePostRadius+' px');
    lines.push(Object.entries(counts).map(([id,n])=>'目标 '+id+' 命中 '+n+'/'+r.beats+' 段').join(' · '));
    for(const hit of r.rows){
     const prefix=hit.beat+' · 目标 '+hit.target+' · '+num(hit.distance)+' px'+
@@ -222,10 +223,12 @@ const U2Study=(()=>{
    row('出手 / 全程',heavy.contact.toFixed(2)+' / '+heavy.duration.toFixed(2)+' 秒')+
    row(k==='sword'||k==='katana'?'基础直击倍率':'伤害倍率','× '+heavy.mul.toFixed(2));
   const plan=k==='spear'?spearLesson(branch):k==='sabre'?'侧移够远并命中，换向激活高层。接两轻或直接重击。':'';
+  const scope=heavy.plant?row('三段射程',[0,1,2].map(i=>weaponMove(k,i).reach/10).join(' / ')+' 米'):row('首击范围',reachLabel(weaponMove(k,0)));
+  const note=heavy.plant?'普通攻击不自动前移，按方向走砍。':'基础数值，不含移步与攻速加成';
+  const light=k==='spear'?'快刺 · 横扫 '+s.sweepArc+'° · 上挑 '+s.liftArc+'°':w.tech.slice(0,3).join(' · ');
   return '<div class="uc-reading"><h3>'+w.title+'</h3><div class="uc-kit">'+detail+'</div>'+
-   '<h4>轻击　'+w.tech.slice(0,3).join(' · ')+'</h4>'+row('连击攻速',weaponRate(w,1)+' 次 / 秒')+
-   (k==='spear'?row('三段形状','直刺 / '+s.sweepArc+'° 横扫 / '+s.liftArc+'° 上挑'):row('首击范围',reachLabel(weaponMove(k,0))))+
-   '<h4>重击　'+weaponHeavyLabel(k)+'</h4>'+timing+row('重击范围',reachLabel(heavy))+'<small>'+plan+'基础数值，不含移步与攻速加成</small></div>'
+   '<h4>轻击　'+light+'</h4>'+row('连击攻速',weaponRate(w,1)+' 次 / 秒')+scope+
+   '<h4>重击　'+weaponHeavyLabel(k)+'</h4>'+timing+row('重击范围',reachLabel(heavy))+'<small>'+note+plan+'</small></div>'
  }
  function training(){
   const live=demo.tab==='dummy';
