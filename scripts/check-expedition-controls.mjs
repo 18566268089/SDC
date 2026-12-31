@@ -25,13 +25,25 @@ for(const input of ['gamepad','touch','keyboard'])await isolated(async page=>{
    gp.buttons[i].pressed=false;pollGamepad(performance.now())
   }
  },pad);
- if(pad){await key(8);await key(12);await key(12);await key(0)}
+ if(pad){
+  // The five-map altar starts at the current mode. Navigate through the
+  // selected theater, tier and difficulty to the planning action.
+  await key(8);
+  for(let n=0;n<4;n++)await key(13);
+  assert.equal(await page.evaluate(()=>gpState.focusEl?.dataset.do),'exmap-open');
+  await key(0)
+ }
  else{
   if(touch)await click('[data-dock="gate"]');else await page.keyboard.press('Tab');
   await click('[data-do="exmap-open"]')
  }
  await shot('plan');
- if(pad){await key(12);await key(0)}else await click('[data-do="exmap-entry-2"]');
+ if(pad){
+  await key(15);await key(15);await key(0);await key(0);
+  assert.deepEqual(await page.evaluate(()=>[home,gpState.focusEl?.dataset.do]),[true,'exmap-entry-2']);
+  await key(13);
+  assert.equal(await page.evaluate(()=>gpState.focusEl?.dataset.do),'depart')
+ }else await click('[data-do="exmap-entry-2"]');
  assert.equal(await page.evaluate(()=>exMapPreview().entryIndex),2);
  if(pad)await key(0);else await click('[data-do="depart"]');
  await page.evaluate(()=>{

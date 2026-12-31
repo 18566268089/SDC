@@ -100,7 +100,18 @@ function exercise(raw){
  beginOld();click('back');
  const bosses=enemies.filter(e=>e.alive&&e.boss);
  check(bosses.length===4,'four bosses');
- for(const e of bosses){e.hp=1;damage(e,8,0,0,false,false,'light')}
+ for(const e of bosses){
+  // The current boss must finish its phase transition before the killing
+  // blow. Drive the real damage and lock timer instead of forcing a win.
+  if(typeof triggerBossP2Now==='function'){
+   const here={x:p.x,y:p.y};visit(e);
+   e.aggro=true;damage(e,50000,0,0,false,false,'heavy');
+   check(e.alive&&e.phase===2&&e.phaseLock>0,'boss phase threshold');
+   for(let n=0;n<360&&e.phaseLock>0;n++)enemyStep(e,1/120);
+   check(!e.phaseLock,'end phase lock');visit(here)
+  }
+  e.hp=1;damage(e,8,0,0,false,false,'light')
+ }
  for(let i=0;i<240;i++)step(1/120);
  check(modal==='win'&&finished&&chronicle.bossKills===4&&chronicle.clears===1,'victory');
  const win=capture('victory');
@@ -130,10 +141,11 @@ function exercise(raw){
  return {results,dialogue}
 }
 let prior;
-for(const revision of ['ad6684f4df878555541857d043a57e74227892c7',null]){
+const beforeStoryFix='ad6684f4df878555541857d043a57e74227892c7';
+for(const revision of [process.argv.find(a=>a.startsWith('--baseline='))?.slice(11)||beforeStoryFix,null]){
  const {results:result,dialogue}=await economyTest(page=>page.evaluate(exercise,original),{revision});
  console.log(revision||'working tree',Object.keys(result).join(', '),dialogue);
- assert.deepEqual(dialogue,revision?[null]:['S3A','S4','S5'],'first victory dialogue sequence');
+ assert.deepEqual(dialogue,revision===beforeStoryFix?[null]:['S3A','S4','S5'],'first victory dialogue sequence');
  if(prior){
   assert.deepEqual(Object.keys(result),Object.keys(prior));
   for(const key of Object.keys(prior))assert.deepEqual(result[key],prior[key],key+' save, results or RNG changed')

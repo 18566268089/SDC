@@ -74,7 +74,11 @@ async function proof(page){
  for(const sample of samples)result.push(await page.evaluate(replayBox,sample));
  return result
 }
-const baseline=await session('9ce9c04c941e9bdd6b89865abf6315dfb57ddbf4',proof);
+// The monster overhaul added saved defence fields after U2-X. Always compare
+// whole saves, including those fields, to the release preceding the UI change.
+const base=process.argv.find(a=>a.startsWith('--baseline='))?.slice(11)||'9ce9c04c941e9bdd6b89865abf6315dfb57ddbf4';
+console.log('Compare to',base);
+const baseline=await session(base,proof);
 const current=await session(null,proof);
 for(const [i,row] of baseline.entries())for(const [j,f] of row.entries())
  assert.deepEqual(current[i][j],f,samples[i].kind+' '+f.event+' saved state, RNG or modal changed');

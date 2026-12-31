@@ -111,14 +111,22 @@ const U2Hud=(()=>{
   const branch=activeSkillGlyph(sk.id);
   return branch?'铭文 '+branch+' '+skillGlyphs[sk.id][branch].name:''
  }
+ function slotKey(k,device){
+  if(device==='touch')return '';
+  if(device==='pad')return k==='bag'&&exSearchState?'↓':padKeys[k];
+  return keyName(primaryKey[k])
+ }
  function skillLabel(btn,k,sk){
   const mark=glyph(sk);
-  btn.setAttribute('aria-label',sk.name+' '+keyName(primaryKey[k])+(mark?' · '+mark:''))
+  btn.setAttribute('aria-label',[sk.name,slotKey(k,input())].filter(Boolean).join(' ')+(mark?' · '+mark:''))
  }
  function describeSlot(btn,k,title,info,main){
-  const tip=el('tip'),key=input()==='pad'?padKeys[k]:keyName(primaryKey[k]);
+  const tip=el('tip'),key=slotKey(k,input());
   let head=title,detail=esc(info),statLine='';
-  if(main){
+  if(k==='bag'&&exSearchState){
+   head=el('exScanBag').getAttribute('aria-label');
+   detail='收展背包时搜索继续，移动或战斗会收起搜刮栏。'
+  }else if(main){
    const sk=equippedSkill(k),rank=slotSkillRank(k);
    head=sk.name+' '+['','Ⅰ','Ⅱ','Ⅲ'][rank];
    statLine=['冷却 '+(skillBaseCD(k)*stat('cd')).toFixed(1)+' 秒',glyph(sk)].filter(Boolean).join('　');
@@ -133,29 +141,29 @@ const U2Hud=(()=>{
     const wind=weaponBranch()==='B';
     if(heavy){
      detail=wind?'御风重击释放大型剑气，不消耗剑势。':'无势时坠剑，一势时破绽直刺，二势时决胜。直刺消耗全部剑势，首次命中回耐。';
-     statLine='剑势 '+(trip.flags.swordPower||0)+'/'+WR.sword.powerCap+'　重击耗耐 '+Number(heavyStaminaCost().toFixed(1))
+     statLine+='　剑势 '+(trip.flags.swordPower||0)+'/'+WR.sword.powerCap+'　重击耗耐 '+Number(heavyStaminaCost().toFixed(1))
     }else detail+=wind?'。第三剑的剑刃或剑气命中回两势，前两剑各可耗一势追加小剑气。':'。手动完美招架得两势，瞬充得一势。'
    }else if(weapon==='katana'){
     if(heavy){
      detail='普通重击命中得 '+KR.heavy+' 刀意。补满时继续按住可再付耐力蓄力居合，满蓄松开穿刺。';
-     statLine='刀意 '+(trip.flags.katanaIntent||0)+'/'+KR.cap+'　每次耗耐 '+Number(heavyStaminaCost().toFixed(1))
+     statLine+='　刀意 '+(trip.flags.katanaIntent||0)+'/'+KR.cap+'　每次耗耐 '+Number(heavyStaminaCost().toFixed(1))
     }else detail+='。命中依次得 '+KR.light+' / '+KR.light+' / '+KR.finisher+' 刀意，极限闪避后轻击可疾刺见切。'
    }else if(weapon==='spear'){
     if(heavy&&weaponBranch()==='B'){
      const s=spearTiming();
      detail='按住旋枪，每次命中一段点亮一格。松开或耐力耗尽时横扫。拦弹后整圈按枪尖结算。';
-     statLine='起手 '+Number(s.cost.toFixed(1))+' 耐，每秒 '+Number(s.drain.toFixed(1))+' 耐　'+reachLabel(m)
+     statLine+='　起手 '+Number(s.cost.toFixed(1))+' 耐，每秒 '+Number(s.drain.toFixed(1))+' 耐'
     }else if(heavy)detail='原地贯穿。枪尖命中刻痕目标时，按刻痕和串敌层数中较高的一项增伤。'
     else detail+='。翻滚后轻击回马，极限闪避再强化。枪尖命中穿透 '+pct(WR.spear.pierce)+'。'
    }else if(weapon==='sabre'){
     if(heavy){
      detail=weaponBranch()==='B'?'按住打出四拍，松开收刀。看见错步或追斩时重新按下轻击。':'原地回旋。按方向可弧步切入，移动足够距离并命中后重新按轻击折返。';
-     statLine=reachLabel(m)+'　起手耗耐 '+Number(heavyStaminaCost().toFixed(1))
+     statLine+='　起手耗耐 '+Number(heavyStaminaCost().toFixed(1))
     }else detail+='。错步命中时交替换向可激活高层月舞，接两轻或直接重击。'
    }
   }
   tip.dataset.side=btn.getBoundingClientRect().left<stage.getBoundingClientRect().left+stage.clientWidth/2?'left':'right';
-  tip.innerHTML='<strong><kbd>'+esc(key)+'</kbd>'+esc(head)+'</strong><div>'+detail+'</div>'+
+  tip.innerHTML='<strong>'+(key?'<kbd>'+esc(key)+'</kbd>':'')+esc(head)+'</strong><div>'+detail+'</div>'+
    (statLine?'<div class="uh-values">'+esc(statLine)+'</div>':'');
   tip.hidden=false
  }
@@ -248,6 +256,7 @@ const U2Hud=(()=>{
    setText(prime,'瞬充 '+f.empowerSpear.toFixed(1)+'s');if(prime.hidden)prime.hidden=false
   }else if(prime&&!prime.hidden)prime.hidden=true
  }
+ let lastSlotInput='',lastFold='';
  // Expiring follow-up windows are not part of the slower equipment/HUD cache.
  function frame(){
   if(phase==='ready'&&!draftPads&&lastInput!==input())readyHint();
@@ -262,6 +271,15 @@ const U2Hud=(()=>{
   const device=input();
   stage.classList.toggle('uh-pad',device==='pad');
   if(!slots.light)return;
+  const fold=exSearchState&&!exScan.hidden?el('exScanBag').getAttribute('aria-label'):'';
+  if(device!==lastSlotInput||fold!==lastFold){
+   for(const k of ['dash','wheel','star'])skillLabel(slots[k],k,equippedSkill(k));
+   for(const k of ['potion','roll','guard','run','bag']){
+    const title=k==='bag'&&fold?fold:A[k][0];
+    slots[k].setAttribute('aria-label',[title,slotKey(k,device)].filter(Boolean).join(' '))
+   }
+   lastSlotInput=device;lastFold=fold
+  }
   const f=trip.flags,w=currentWeapon(),hide=home||modal||gmTraining&&w!=='sword'&&w!=='katana'&&w!=='spear'&&w!=='sabre';
   spearHints(!hide&&w==='spear',f);
   for(const k of ['light','heavy']){
@@ -273,7 +291,7 @@ const U2Hud=(()=>{
    setText(node,txt);if(node.hidden!==!txt)node.hidden=!txt;
    const remain=txt==='疾刺'?pct(unit(f.katanaWindow/stanceDuration(w))):txt==='回马'?pct(unit(f.returnThrust/stanceDuration(w))):'';
    if(node.style.getPropertyValue('--remain')!==remain)node.style.setProperty('--remain',remain);
-   const key=device==='touch'?'':device==='pad'?padKeys[k]:keyName(primaryKey[k]);
+   const key=slotKey(k,device);
    const spin=txt&&w==='spear'&&k==='heavy'&&p.act?.spearPhase;
    const label=[A[k][0],key,txt,spin?(p.act.spearH||0)+'/'+WR.spear.hCap+(p.act.spearDeflect?' 全圈枪尖':''):''].filter(Boolean).join(' ');
    if(btn.getAttribute('aria-label')!==label)btn.setAttribute('aria-label',label)

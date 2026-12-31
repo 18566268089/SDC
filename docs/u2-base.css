@@ -43,3 +43,39 @@
 .u2-tab:is(.on,[aria-pressed=true])::before{content:"";position:absolute;bottom:0;left:3%;right:3%;height:.15cqw;background:#bd3749}
 .u2-tab:is(.on,[aria-pressed=true])::after{content:"";position:absolute;bottom:-.145cqw;left:calc(50% - .22cqw);height:.44cqw;width:.44cqw;background:var(--u-ink);transform:rotate(45deg)}
 @media (prefers-reduced-motion:reduce){#game .u2-btn,#game .u2-tab{transition:none}}
+
+/* U3. Keyboard and controller share an inset cursor. A selected tab or a
+   quality border is persistent and stays visible when focus moves away. */
+#game [data-u-keys][hidden]{display:none!important}
+#game :is(#veil,#u2Services) :is(button,input,select,a):is(.gpFocus,:focus-visible){
+ outline:2px solid var(--u-cyan)!important;outline-offset:-2px!important;
+ filter:none;box-shadow:none!important
+}
+#game #veil button:is(.primary,.u2-btn,.u2-close,.uf-action,.uf-cancel,.uk-primary):is(.gpFocus,:focus-visible){clip-path:none}
+#game #veil :is(button,input,select){scroll-margin-block:3px}
+#game #veil :is(button.u2-btn,button.btn,.u2-close,.u2-tab):enabled:active{filter:brightness(.88)}
+#game #veil :is(.u2-close,.uc-back) kbd{color:var(--u-muted);border-color:#71656e}
+#game #veil .panel{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){
+ #game #veil,#game #veil .panel{animation:none;transition:none}
+ #game #veil :is(.ue-art,.tile.pop,.newFind,.newFind canvas,.ut-sprite){animation:none;transition:none}
+}
+
+/* The channel label owns a slot at the end of the status strip. Its width
+   follows the minimum type size, even when the game is rotated to landscape. */
+html[data-channel=beta] #game:has(#veil:not([hidden]) #panel:is(.u2-trade,.u2-work))::before{
+ top:auto;left:auto;right:max(1cqw,var(--sr));bottom:.3cqw;transform:none;
+ font-size:clamp(10px,.9cqw,16px);line-height:1.2;letter-spacing:.08em;padding:.12em .45em
+}
+html[data-channel=beta] #veil #panel :is(.ue-foot,.uw-foot){
+ padding-right:calc(max(54px,5.6cqw) + var(--sr))
+}
+#veil #panel :is(.ue-foot,.uw-foot) [data-u-keys]{flex:none}
+@container (width < 1040px){
+ #veil #panel :is(.ue-foot,.uw-foot,.uc-foot){font-size:max(11px,1.18cqw);line-height:1.3}
+ #veil #panel :is(.uc-head,.ue-bar,.uf-head) :is(.uc-link,.uc-back,.u2-close,.u2-tab,.uc-context b){
+  font-size:max(12px,1.56cqw);min-height:28px;align-content:center
+ }
+ #veil #panel :is(.uc-head,.ue-bar,.uf-head) kbd{font-size:max(10px,1.2cqw)}
+ #veil #panel .uc-head .u2-heading h2{font-size:max(15px,2.15cqw)}
+}

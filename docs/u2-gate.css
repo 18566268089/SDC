@@ -35,7 +35,8 @@
 .ug-modes button{justify-content:center;gap:1.4cqw;flex:1;height:100%;font-size:1.68cqw}
 .ug-modes button>span{font:var(--ug-caption) var(--u-face);color:#ad9eaa}
 .ug-modes [aria-pressed=true] span{color:var(--u-cyan)}
-#panel.ug-gate .ug-modes [aria-pressed=true]::before{height:.22cqw;background:#cd3b51}
+#panel.ug-gate .ug-modes [aria-pressed=true]::before{height:.22cqw;bottom:.25cqw;background:#cd3b51}
+#panel.ug-gate .ug-modes [aria-pressed=true]::after{bottom:.14cqw}
 .ug-panels,.ug-gate .expeditionPlan{flex:1;min-height:0;display:grid;grid-template-columns:49% 51%;padding:.95cqw 0}
 .ug-gate .expeditionPlan{grid-template-columns:55% 45%}
 #panel.ug-gate section{min-width:0;min-height:0;padding-inline:1.9cqw}
@@ -167,3 +168,51 @@ html[data-channel=beta] #game:has(#veil:not([hidden]) .ug-gate)::before{top:calc
  .ug-zoom{min-height:3.4cqw}
 }
 html[data-channel=beta] #game:has(#veil:not([hidden]) .ug-expanded)::before{left:45%}
+
+/* U3. All five choices stay in view. In the compact layout the selected
+   theater's complete floor and loot list lives in the briefing below. */
+#panel.ug-gate .ug-mcard b{font-size:max(13px,1.3cqw)}
+#panel.ug-gate .ug-mcard small,.ug-mcard em{font-size:max(11px,.91cqw)}
+#panel.ug-gate .ug-mcard small{min-width:0}
+#panel.ug-gate .ug-mcard[aria-pressed=true]{box-shadow:inset 0 -2px var(--u-gold)}
+#panel.ug-gate .ug-formtip{white-space:normal;overflow:visible;flex:none}
+#panel.ug-gate :is(.ug-formtip,.ug-th-box p,.ug-th-head span,.ug-ztags span){font-size:max(11px,1cqw)}
+@container (max-width:1030px){
+ #veil #panel.ug-gate{--ug-caption:max(11px,1.25cqw);--ug-size:max(12px,1.43cqw);--ug-option:max(30px,3.75cqw)}
+ #panel.ug-gate .ug-mcard{min-height:35px}
+ #panel.ug-gate .ug-mcard em{display:none}
+ #panel.ug-gate .ug-ms-top{justify-content:center}
+ #panel.ug-gate .ug-mcard small{text-align:center}
+ #panel.ug-gate .ug-mcard small span{display:none}
+ #panel.ug-gate .ug-head h2{font-size:max(16px,2.02cqw)}
+ #panel.ug-gate :is(.ug-head button,.ug-plan-link b,.ug-modes button,.ug-tcard b,.ug-entries b,.ug-line h3){font-size:max(12px,1.55cqw)}
+ #panel.ug-gate :is(.ug-head,.ug-modes){min-height:31px}
+ #panel.ug-gate :is(.ug-options button,.ug-covs button,.ug-zoom){min-height:30px}
+ #panel.ug-gate .ug-go{font-size:max(13px,1.8cqw);min-height:35px}
+ #panel.ug-gate :is(.ug-tcard>span,.ug-entries small,.ug-th-head b){font-size:var(--ug-caption)}
+ .ug-foot{min-height:42px}
+ .ug-plan-link,.ug-job{min-height:34px}
+ .ug-mini-chart{height:clamp(46px,calc(95cqh - max(22cqw,158px) - 106px),12cqw)}
+ .ug-read:has(.ug-th-brief){display:flex;flex-direction:column}
+ .ug-read>*{flex-shrink:0}
+ #panel.ug-gate .ug-read p{font-size:var(--ug-caption);margin:.1cqw 0;line-height:1.35}
+ #panel.ug-gate .ug-read :is(.ug-ftip,.ug-th-brief){order:1;font-size:var(--ug-caption)!important}
+ .ug-chart .ug-line{flex-wrap:wrap}
+ .ug-chart .ug-line>span{display:flex;align-items:center;white-space:nowrap}
+ .ug-entries button{padding-inline:0}
+}
+@container (max-width:760px){
+ #panel.ug-gate .ug-modes button span{display:none}
+ .ug-line>span{font-size:11px}
+ .ug-chart>.ug-line{gap:0}
+ .ug-entries small{flex-wrap:wrap}
+ .ug-theaters .ug-tcard{display:flex;align-items:start;flex-direction:column}
+ .ug-theaters .ug-tcard:last-child{display:grid}
+}
+@container (max-width:640px){
+ .ug-entries b span{display:block}
+ .ug-crowns>div:last-child{padding:1px 0 0}
+ .ug-mini-chart{height:44px}
+ #panel.ug-gate .ug-entries small{font-size:10px}
+ .ug-modes{min-height:30px}
+}

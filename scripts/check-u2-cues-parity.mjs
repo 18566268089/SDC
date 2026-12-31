@@ -84,7 +84,8 @@ function exercise(){
  return steps
 }
 
-const baseline='138d0b5b5949754037efc2a14bddb9dc4d5af5b7';
+const baseline=process.argv.find(a=>a.startsWith('--baseline='))?.slice(11)||'138d0b5b5949754037efc2a14bddb9dc4d5af5b7';
+console.log('Compare to',baseline);
 const replay=revision=>economyTest(page=>page.evaluate(exercise),{revision});
 const previous=await replay(baseline),current=await replay(null);
 assert.deepEqual(Object.keys(current),Object.keys(previous));

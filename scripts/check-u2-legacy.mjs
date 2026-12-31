@@ -35,7 +35,18 @@ for(const touch of [true,false])await economyTest(async page=>{
   if(name==='death'){
    lastHit='钟楼守卫';endRun(false);return
   }
-  for(const e of enemies.filter(e=>e.boss&&e.alive)){e.hp=1;damage(e,8,0,0,false,false,'light')}
+  for(const e of enemies.filter(e=>e.boss&&e.alive)){
+   // The current boss must finish its phase transition before the killing
+   // blow. Drive the real damage and lock timer instead of forcing a win.
+   if(typeof triggerBossP2Now==='function'){
+    const here={x:p.x,y:p.y};visit(e);
+    e.aggro=true;damage(e,50000,0,0,false,false,'heavy');
+    check(e.alive&&e.phase===2&&e.phaseLock>0,'boss phase threshold');
+    for(let n=0;n<360&&e.phaseLock>0;n++)enemyStep(e,1/120);
+    check(!e.phaseLock,'end phase lock');visit(here)
+   }
+   e.hp=1;damage(e,8,0,0,false,false,'light')
+  }
   for(let i=0;i<240&&!modal;i++)step(1/120);
   check(modal==='win'&&finished&&slain===4,'real victory');
   if(name==='long'){

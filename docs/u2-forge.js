@@ -80,12 +80,12 @@ const U2Forge=(()=>{
   ctx={...state,note,previous};
   const title=modal==='smith'?'铁匠 · 铁山':'刻纹师 · 卢恩';
   const header='<header class="uc-head"><div><button class="uc-link" type="button" data-u2-services>营地服务</button></div>'+U2UI.heading(title)+
-   '<div class="uc-context">'+icon('coin')+'<b>'+fmt(campGold())+'</b>'+U2UI.close()+'</div></header>';
+   '<div class="uc-context">'+icon('coin')+'<b>'+fmt(campGold())+'</b>'+U2UI.close(U2Camp.returnService()?'返回目录':'返回营地')+'</div></header>';
   const rail='<nav class="uw-rail" aria-label="'+title+'">'+tabs.map(k=>'<button type="button" class="u2-tab'+(k===smithTab?' on':'')+'" data-work="'+k+'" aria-pressed="'+(k===smithTab)+'">'+titles[k]+'</button>').join('')+'</nav>';
   const v=mod.view(ctx);
   pane.className='panel u2-work';pane.dataset.workTab=smithTab;
   pane.innerHTML=header+rail+'<div class="uw-grid"><section class="uw-left">'+(v.left??list(ctx))+'</section><section class="uw-center">'+v.center+'</section><section class="uw-right">'+v.right+'</section></div>'+
-   '<footer class="uw-foot"><span id="feedback" role="status" class="'+(note?'uw-result':'')+'">'+esc(note||tips[smithTab])+'</span><span>'+(gpState.connected?'LB / RB 切换　B 返回':mobile?'':'Esc 返回')+'</span></footer>';
+   '<footer class="uw-foot"><span id="feedback" role="status" class="'+(note?'uw-result':'')+'">'+esc(note||tips[smithTab])+'</span>'+U2UI.hint('Esc 返回','LB / RB 切换　B 返回')+'</footer>';
   pane.scrollTop=0;
   fillArt(pane);mod.mount?.(ctx);hud();
   for(const n of pane.querySelectorAll('[data-uw-scroll]'))n.scrollTop=offsets[n.dataset.uwScroll]||0;

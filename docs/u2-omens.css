@@ -124,7 +124,7 @@ html[data-channel=beta] #game:has(#veil:not([hidden]) #panel.uo)::before{left:1c
  #veil #panel.uo{--gap:.75cqw;--row:30px;height:96cqh;padding:.55cqw 1.35cqw}
  #panel.uo .uo-scene{height:7.1cqw;aspect-ratio:auto}
  #panel.uo .uo-portrait{width:6.3cqw}
- #panel.uo footer{padding-left:5.65cqw}
+ html[data-channel=beta] #panel.uo footer{padding-left:max(48px,5.65cqw)}
  #panel.uo .uo-signs{gap:.23cqw}
  #panel.uo .uo-cov,#panel.uo .uo-world-row{padding:.15cqw 0}
  #panel.uo .uo-rule{margin-top:.4cqw;padding-top:.4cqw}

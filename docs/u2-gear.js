@@ -206,7 +206,7 @@ const U2Gear=(()=>{
   if(!o)return '<div class="ug-object ug-empty"><strong>◇</strong><span>当前穿戴</span><b>空槽</b><small>—</small></div>';
   const label=p.gear.includes(o)?'当前穿戴':o.kind==='gear'?'选中装备':'';
   return '<div class="ug-object">'+sprite(o.key)+'<span>'+label+'</span>'+title(o)+
-   '<small>'+quality(o)+(o.kind==='gear'?' · '+gearTiers[o.tier||0].label:' · '+itemClass(o))+' · '+size(o)+'</small></div>'
+   '<small>'+quality(o)+(o.kind==='gear'?' · '+gearTiers[o.tier||0].label:' · '+itemClass(o))+' · <span class="ug-size">'+size(o)+'</span></small></div>'
  }
  function compare(o){
   const worn=p.gear.includes(o),cur=worn?null:p.gear[o.type];

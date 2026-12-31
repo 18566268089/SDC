@@ -45,7 +45,6 @@
 .uw-foot{color:var(--u-muted);font-size:1.08cqw;border-top:1px solid var(--u-line);padding:0 .5cqw}
 #panel .uw-foot #feedback{max-width:80%;max-height:100%;overflow:auto;font:inherit;color:inherit;text-align:left}
 #panel .uw-foot #feedback.uw-result{color:var(--u-gold)}
-html[data-channel=beta] #game:has(#veil:not([hidden]) .u2-work)::before{left:85%;bottom:1.2cqw}
 .u2-work dialog{width:46cqw;border:1px solid #74624d;background:#0e0b19;color:var(--u-ink);padding:2cqw;margin:auto;font:1.22cqw/1.55 var(--u-face);max-height:86cqh;overflow:auto}
 .u2-work dialog[open]{display:flex;flex-direction:column;gap:1.3cqw}
 .u2-work dialog:has(.uf-review){width:66cqw}
@@ -92,4 +91,20 @@ html[data-channel=beta] #game:has(#veil:not([hidden]) .u2-work)::before{left:85%
  .uw-scroll .uw-hint{margin-block:.38cqw}
  #panel .uw-scroll h3{margin:.1cqw auto .42cqw}
  .uw-scroll .uw-pair small{line-height:1.26}
+}
+
+@container (width < 990px){
+ #veil #panel.u2-work{grid-template-rows:max(34px,4.7cqw) max(30px,3.9cqw) minmax(0,1fr) max(22px,3.4cqw);font-size:max(11px,1.32cqw)}
+ #panel.u2-work :is(.uw-rail .u2-tab,.uf-heading>b,.uw-tools b){font-size:max(12px,1.55cqw)}
+ #panel.u2-work :is(.uf-entry b,.uf-odds b,.uf-scroll,.uf-rail,.uw-scroll,.uw-review,.ur-row>span>b,.uw-row,.u2-btn){font-size:max(11px,1.36cqw)}
+ #panel.u2-work :is(.uf-heading>span,.uf-note,.uf-empty,.uf-terms,.uf-display small,.uf-entry small,.uw-group,.uw-row small,.uw-fee small,.uw-fee span:last-of-type,.ur-hint,.uf-odds,.ur-row>span>span){
+  font-size:max(10px,1.2cqw);line-height:1.34
+ }
+ #veil #panel.u2-work .uw-grid .u2-btn.primary{font-size:max(13px,1.75cqw);min-height:32px}
+ #panel.u2-work .uf-product>span{font-size:max(10px,1.2cqw)}
+ #panel.u2-work .uw-fee:not(.ut-quote *){grid-template-columns:auto 1fr auto}
+ #panel.u2-work .uw-fee:not(.ut-quote *)>span:last-of-type{grid-column:2/-1;text-align:right}
+ #panel.u2-work .uw-fee.short:not(.ut-quote *)>span:last-of-type{grid-column:2;text-align:left}
+ #panel.u2-work .uw-fee:not(.ut-quote *) :is(b,strong){text-align:right}
+ #panel.u2-work .uw-grid::before,#panel.u2-work .uw-grid::after{top:max(65px,9cqw);bottom:max(25px,4cqw)}
 }

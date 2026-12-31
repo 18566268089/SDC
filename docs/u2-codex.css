@@ -148,3 +148,12 @@ html[data-channel=beta] #game:has(#veil:not([hidden]) .uf-gallery .relicFoot)::b
  .uf-goals{padding-block:1cqw}
  .uf-goals .milestoneBar div{min-height:4.65cqw}
 }
+
+@container (width < 980px){
+ #veil #panel.uf-codex.uf-gallery{font-size:max(11px,1.28cqw)}
+ #veil #panel.uf-gallery .uf-head{min-height:32px}
+ #panel.uf-gallery :is(.relicIndex b,.uf-select b,.relicFilters button,.relicFoot button,.relicTitle strong){font-size:max(11px,1.54cqw)}
+ #panel.uf-gallery :is(.relicStory,.uf-select small,.uf-select span,.relicIndex small,.relicFoot,.uf-info p,.relicTitle small){font-size:max(10px,1.24cqw)}
+ #panel.uf-gallery .uf-action{min-height:30px;font-size:max(12px,1.62cqw)}
+ #panel.uf-gallery :is(.uf-select em,.uf-summary strong,.uf-summary p,.relicIndex em,.uf-info small){font-size:max(10px,1.23cqw)}
+}

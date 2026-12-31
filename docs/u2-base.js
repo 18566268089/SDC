@@ -7,9 +7,31 @@ const U2UI=(()=>{
  function tab(label,cmd,active=false,extra=''){
   return '<button type="button" class="u2-tab'+(active?' on':'')+'" aria-pressed="'+active+'" data-cmd="'+cmd+'" '+extra+'>'+label+'</button>'
  }
- function close(){
-  const hint=gpState.connected?'B':mobile?'':'Esc';
-  return '<button class="u2-close" type="button" data-do="back" aria-label="关闭">'+(hint?'<kbd>'+hint+'</kbd>':'')+'关闭</button>'
+ // The most recent device can change while a receipt, a text field or a drag
+ // is open. Refresh labels in place, without rebuilding or refocusing the view.
+ let lastInput='',connected=false;
+ const device=()=>lastInput&&connected===gpState.connected?lastInput:gpState.connected?'pad':mobile?'touch':'keys';
+ function hint(keys,pad,touch='',tag='span'){
+  const current={keys,pad,touch}[device()];
+  return '<'+tag+' data-u-keys="'+escape(keys)+'" data-u-pad="'+escape(pad)+'" data-u-touch="'+escape(touch)+'"'+
+   (current?'':' hidden')+'>'+escape(current)+'</'+tag+'>'
+ }
+ const shortcut=(key='Esc',pad='B')=>hint(key,pad,'','kbd');
+ function input(mode){
+  if(lastInput===mode&&connected===gpState.connected)return;
+  lastInput=mode;connected=gpState.connected;
+  const root=el('panel');
+  if(!root||el('veil').hidden)return;
+  for(const n of root.querySelectorAll('[data-u-keys]')){
+   const v=n.getAttribute('data-u-'+mode);
+   n.hidden=!v;n.textContent=v
+  }
+  if(root.classList.contains('u2-bag'))U2Bag.hints()
+ }
+ window.addEventListener('keydown',e=>{if(!e.isComposing)input('keys')},true);
+ window.addEventListener('pointerdown',e=>input(e.pointerType==='touch'?'touch':'keys'),true);
+ function close(label='关闭'){
+  return '<button class="u2-close" type="button" data-do="back" aria-label="'+escape(label)+'">'+shortcut()+escape(label)+'</button>'
  }
  // Work with the existing grid controller. Enter the surrounding action row
  // explicitly so that moving its focus cannot change the item being inspected.
@@ -34,5 +56,5 @@ const U2UI=(()=>{
   }
   focus(next||all[(current+(dx+dy>0?1:-1)+all.length)%all.length])
  }
- return {escape,heading,tab,close,actions,focus,moveFocus}
+ return {escape,heading,tab,close,actions,focus,moveFocus,device,hint,shortcut,input}
 })();

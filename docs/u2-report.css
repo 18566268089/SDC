@@ -149,3 +149,8 @@
  .ur-legacy .ur-marks{display:flex;justify-content:space-between}
  .ur-legacy .ur-marks strong{display:inline;margin-left:.45em;font-size:1.15em}
 }
+
+@container (width < 920px){
+ #veil #panel.ur-archive{font-size:max(12px,1.34cqw)}
+ #panel.ur-archive :is(.ur-field,.ur-field b,.ur-field strong,.ur-head b,small){font-size:max(11px,1.22cqw)}
+}
