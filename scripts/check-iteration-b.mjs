@@ -168,7 +168,11 @@ try{
      series.push([dummy.dummyStats.weapon,speed])
     }else if(k==='spear'){
      click('light');const tip=dummy.dummyStats.weapon;
-     click('distance');click('light');check(dummy.popups.at(-1).col!=='#bfc4ca','sweep has no inner penalty');
+     // Visit the inner preset through the new per-move reach stops.
+     const inner=weaponFamilies.spear.innerEnd*min(spearBand({combo:1}),spearBand({combo:2}));
+     for(let i=0;i<10&&dummySpearDistance()>=inner;i++)click('distance');
+     check(dummySpearDistance()<inner,'inner distance preset');
+     click('light');check(dummy.popups.at(-1).col!=='#bfc4ca','sweep has no inner penalty');
      click('light');check(dummy.popups.at(-1).col==='#bfc4ca','grey weak uppercut');
      series.push([tip,dummy.dummyStats.weapon-tip])
     }else{

@@ -28,7 +28,8 @@ const cases=[
  ['miss','sword','A',192,87,'重击落空'],
  ['cancel','sword','A',104,87,'判定前翻滚'],
  ['cycle','sword','B',60,170,'第三剑回势与小剑气'],
- ['far','sword','B',158,112,'远距剑气'],
+ // Full wave from a stationary combo, 128 + 9 px of extension + 14 px post.
+ ['far','sword','B',151,112,'远距剑气'],
  ['cover','sword','B',122,112,'障碍截断'],
  ['wind','sword','B',92,96,'御风重击'],
  ['circle','katana','A',49,111,'三轻圆切'],

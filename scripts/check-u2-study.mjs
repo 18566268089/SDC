@@ -58,6 +58,24 @@ for(const touch of [false,true]){
   await act('[data-fit="tab"][data-choice="rehearse"]');
   await shot('rehearse');await fit('rehearse');
   assert.equal(await page.locator('[data-fit=weapon]').count(),14);
+  assert.match(await page.locator('.uc-reading').innerText(),/10\.8 \/ 11 \/ 11\.7 米[\s\S]*枪尖起点/);
+  // Sample the actor's origin in the rehearsal, including prior beats. A
+  // single default pose cannot catch a preview that still adds old strides.
+  await page.evaluate(()=>{
+   const draw=heroMotion,weapon=demo.weapon;
+   try{
+    const roots=[];
+    heroMotion=(...args)=>{roots.push(p.x);return draw(...args)};
+    for(const key of ['sword','katana','spear','sabre']){
+     demo.weapon=key;
+     let time=.36;
+     for(const [duration,contact] of weaponSpec(key).moves.slice(0,3)){
+      showDemo(demo.start+(time+contact+.01)*1000);time+=duration
+     }
+    }
+    check(roots.length===12&&new Set(roots).size===1,'rehearsal actor moved '+roots)
+   }finally{heroMotion=draw;demo.weapon=weapon}
+  });
   await act('[data-choice="katana"]');await act('[data-choice="heavy"]');
   await page.evaluate(()=>{const m=weaponMove(demo.weapon,3);showDemo(demo.start+(m.contact+.4)*1000);check(el('beat').textContent==='命中','heavy rehearsal')});
   await act('[data-choice="dummy"]');assert.equal(await page.evaluate(()=>currentWeapon()),'spear');
@@ -126,6 +144,7 @@ for(const touch of [false,true]){
     await dummyAction('heavy');assert.equal(await page.evaluate(()=>dummy.swordPower),2);
     await fit('sword B');await shot('sword-wind');
     await act('[data-choice="rehearse"]');await act('[data-choice="heavy"]');
+    assert.match(await page.locator('.uc-reading').innerText(),/剑刃 9 米 · 剑气 16\.7 米/);
     await page.evaluate(()=>{
      const m=weaponMove('sword',3);
      showDemo(demo.start+(m.contact+.4)*1000);
@@ -138,11 +157,25 @@ for(const touch of [false,true]){
      career.weaponXp[key]=120;career.weaponBranches[key]='A';resetDummy();demoPanel()
     },k);
     if(k==='sabre'){
+     assert.equal(await page.evaluate(()=>reachLabel(weaponMove('sabre',3))),'原地 7.4 米 · 弧步 6.8 米');
      await dummyAction('sabreSide');await dummyAction('light');await dummyAction('light');
      assert.match(await page.locator('#dmWeapon').innerText(),/逆时针.*外部移速.*月舞移速.*转伤/);
      await dummyAction('details');assert.match(await page.locator('#dmDetails').innerText(),/有效换位.*净侧移/);
      await dummyAction('heavy');assert.match(await page.locator('#dmDetails').innerText(),/满月回旋/)
     }else{
+     await dummyAction('distance');
+     assert.match(await page.locator('[data-dummy=distance]').innerText(),/113px/);
+     for(const name of ['快刺','横扫','上挑','贯穿']){
+      await dummyAction(name==='贯穿'?'heavy':'light');
+      assert.deepEqual(await page.evaluate(()=>{
+       const row=dummy.spearReport.rows[0];
+       return [row.source,row.distance,row.damage>0]
+      }),[name,113,true])
+     }
+     for(let i=0;i<4;i++)await dummyAction('distance');
+     await dummyAction('heavy');await dummyAction('details');
+     assert.match(await page.locator('#dmDetails').innerText(),/静止测距[\s\S]*144 px.*未命中/);
+     await dummyAction('reset');
      await dummyAction('spearMulti');await dummyAction('light');await dummyAction('heavy');await dummyAction('details');
      assert.match(await page.locator('#dmDetails').innerText(),/目标 2[\s\S]*串敌/);
      await dummyAction('spearPerfectInput');await dummyAction('evade');await dummyAction('light');
@@ -158,6 +191,7 @@ for(const touch of [false,true]){
      await dummyAction('spearMotion');await dummyAction('spearHold');await dummyAction('heavy');
      assert.match(await page.locator('#dmDetails').innerText(),/距离模拟[\s\S]*未命中/)
     }else{
+     assert.equal(await page.evaluate(()=>reachLabel(weaponMove('sabre',3))),'6.8 米 · 四拍收圆');
      await dummyAction('heavy');await dummyAction('details');
      assert.match(await page.locator('#dmDetails').innerText(),/理论四拍[\s\S]*第 4 拍.*吸血/);
      await dummyAction('sabreBeats');await dummyAction('heavy');

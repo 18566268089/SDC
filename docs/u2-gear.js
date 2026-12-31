@@ -106,7 +106,7 @@ const U2Gear=(()=>{
    '<b>'+w.name+' Lv.'+weaponLevel(k)+' · '+b+' '+w['branch'+b+'Name']+(!home?' · 已锁定':'')+'</b><p>'+weaponBranchSummary(k,b)+'</p>':'')+
    (k==='sabre'&&o===p.gear[0]?'<p>'+sabreBonusLabel(trip?.flags||{},p.act?.moonActive||trip?.flags?.moonLinks>0)+'</p>':'')+
    (k==='spear'?'<p>'+spearLesson(b)+'</p>'+line(spec.tech.slice(0,3).join(' / '),'直刺 / '+WR.spear.sweepArc+'° / '+WR.spear.liftArc+'°'):'')+
-   line('轻击 · 每秒 '+weaponRate(spec,rate)+' 次','首击 '+(spec.moves[0][2]/10).toFixed(1)+' 米')+
+   line('轻击 · 每秒 '+weaponRate(spec,rate)+' 次','首击 '+(weaponMove(k,0).reach/10).toFixed(1)+' 米')+
    line(weaponHeavyLabel(k),reachLabel(weaponMove(o.key,3)))+'</div>'
  }
  function traits(o){

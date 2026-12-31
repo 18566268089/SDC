@@ -35,7 +35,8 @@ await isolated(async page=>{
   const kit=[0,1,2,3].map(i=>weaponMove('spear',i));
   near(kit.slice(0,3).reduce((n,o)=>n+o.duration,0),.93/.95,'cycle');
   eq(kit.map(o=>o.shape),[1,2,2,1],'shapes');
-  eq(kit.slice(1,3).map(o=>[o.reach,o.sector]),[[106,120],[106,60]],'sectors');
+  eq(kit.map(o=>[o.reach,o.advance,o.plant]),[[108,0,6],[110,0,4],[117,0,11],[138,0,23]],'planted reach');
+  eq(kit.slice(1,3).map(o=>o.sector),[120,60],'sectors');
   for(const level of [1,3])for(const i of [0,1,2,3]){
    const f=setup('A',level),a={k:i===3?'heavy':'light',combo:i,weapon:'spear',a:0};
    const m=moveFor(a),tip=level===3?.58:.65;
@@ -56,8 +57,8 @@ await isolated(async page=>{
   }
   {
    setup('A',1);const e=foe(90);strikeNow();
-   eq(hits()[0].spearTip,'距离','own stride compensation');
-   near(p.x-arena.start.x,23,'actual step');
+   eq(hits()[0].spearTip,'距离','planted thrust');
+   near(p.x-arena.start.x,0,'thrust keeps footing');
    setup('A',1);const v=foe(90);let a=go();playAction(a,a.hitAt*.4);v.x-=30;playAction(a,a.total);
    eq(hits()[0].spearTip,'','enemy moves in');
    setup('A',1);foe(90);a=go();p.x+=30;playAction(a,a.total);
@@ -187,9 +188,9 @@ await isolated(async page=>{
    report.practice.push([hold,q.beats,q.h,q.paid])
   }
   {
-   setup();resetDummy();dummy.spearPush=true;dummyHit('heavy');
+   setup();resetDummy();dummy.distance=1;dummy.spearPush=true;dummyHit('heavy');
    const row=dummy.spearReport.rows[0];
-   ensure(row.projected>row.distance,'thrust projects the push');
+   ensure(row.damage>0&&row.projected>kit[3].reach+5,'thrust projects the push past the extended reach');
    dummyHit('heavy');const again=dummy.spearReport.rows[0];
    near(again.distance,row.projected,'push persists between strikes');eq(again.damage,0,'pushed beyond reach');
    const f=setup('B');foe(50);

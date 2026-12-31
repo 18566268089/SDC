@@ -1,20 +1,20 @@
 {
   "channel": "beta",
-  "version": "0.35.0-beta.34",
-  "build": 3534,
-  "time": "2026-12-30T15:18:38.820Z",
-  "notes": "长枪与弯刀重构。长枪新增快刺、横扫、上挑，贯穿可接横扫，旋枪可长按维持、松手或耐尽终结。弯刀换向激活高层月舞，新增折返斩和血月追斩。同步动作、音效、战斗提示和试武台，修复换图与定身翻滚时的存档问题。",
+  "version": "0.35.0-beta.35",
+  "build": 3535,
+  "time": "2026-12-31T02:20:08.337Z",
+  "notes": "长剑、太刀、长枪、弯刀的普通攻击取消自动前移，保留主动走砍和专属位移。长枪可原地控距，枪尖按命中时的实际距离判定。同步更新发力动作、脚音、装备说明和试武台。测试服仅本地存档。",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "f0ced963e1e255879afd8ae0f98aa7c37ee157b85a0abd653ddb61ed340ef4c9",
-      "size": 1476864
+      "sha256": "46c7d459e0e4d3fa33a775a239cfc6195b3a402494e6afbcb7fdb66582d6b791",
+      "size": 1483974
     },
     {
       "path": "platform.js",
-      "sha256": "d97cad1408d34a3a44cc4607e3923e04ffa2911794fddfd4600a9aa0fc2f00ea",
-      "size": 16739
+      "sha256": "9b0eb87618272fcf8bba41f1a57921867980c836fdd390936dda7004959edbbe",
+      "size": 16745
     },
     {
       "path": "cloud.js",
@@ -48,8 +48,8 @@
     },
     {
       "path": "u2-gear.js",
-      "sha256": "2dd58227ca35e8550b1b32cd98cd8c803a8d955199bfb980c57c7dfc5539ca1b",
-      "size": 22326
+      "sha256": "e9ca6b5d5ff243d1e221490062e065c09f9817d3ffe5db3bb849e3ca13beefaf",
+      "size": 22331
     },
     {
       "path": "u2-gear.css",
@@ -78,8 +78,8 @@
     },
     {
       "path": "u2-study.js",
-      "sha256": "d7a46219b6b273dcca79503ab61b72e4295bac70b9f5112586144c409144c4e7",
-      "size": 16788
+      "sha256": "ec52ff3ef9c3cba191f2bc7d17da17fc52e741968daff1d6058179477b268175",
+      "size": 17097
     },
     {
       "path": "u2-study.css",
@@ -168,8 +168,8 @@
     },
     {
       "path": "u2-merchant.js",
-      "sha256": "acc1766e54286c1d0b1117996ba221d9e0ec981c396cf0a0dd6520571c022fb0",
-      "size": 15572
+      "sha256": "d709db7960455d0290529fc84768345f41aa1817bb1e9b335b832f4e8c0c2df4",
+      "size": 15577
     },
     {
       "path": "u2-merchant.css",
@@ -228,8 +228,8 @@
     },
     {
       "path": "u2-hud.js",
-      "sha256": "409290c550dfd56a06a2bd895e64c4a651fd34453b97f5772c19ae2fe62b9939",
-      "size": 19638
+      "sha256": "9534309da80ef54f3cbe8b5c45be0ae472e7f26f72af6dafca35e9992f1e455e",
+      "size": 19707
     },
     {
       "path": "u2-hud.css",

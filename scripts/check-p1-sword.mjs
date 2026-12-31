@@ -129,6 +129,13 @@ await isolated(async page=>{
   eq([f.swordPower,hits().length],[0,0],'empty third');
   f=setup('B');foe(99);p.combo=1;p.link=.4;
   blockWall(()=>{hit('light');eq([f.swordPower,hits().length],[0,0],'blocked wave')});
+  for(const [combo,reach] of [116,116,137,167].entries()){
+   f=setup('B',2);const edge=foe(reach+5);foe(reach+5.1);
+   if(combo===1||combo===2){p.combo=combo-1;p.link=.4}
+   hit(combo===3?'heavy':'light');
+   eq(hits().map(h=>[h.type,h.targetId]),[['extra',edge.id]],'wave edge '+combo);
+   near(range(p,arena.start),0,'no drift with wave')
+  }
   for(const level of [0,1,2]){
    f=setup('B',level);e=foe(135);e.stun=0;const wind=hit('heavy');
    eq([wind.swordWave,f.swordPower,...hits().map(t=>t.type)],[3,level,'extra'],'wind '+level);

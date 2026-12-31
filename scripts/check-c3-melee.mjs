@@ -2,6 +2,7 @@
 import {createRequire} from 'node:module';
 import {resolve,sep} from 'node:path';
 import {strict as assert} from 'node:assert';
+import {installWeaponFixture} from './p0-weapon-fixture.mjs';
 const {chromium}=createRequire(import.meta.url)('playwright-core');
 const browser=await chromium.launch({channel:process.env.SDC_BROWSER||'chrome',headless:true});
 try{
@@ -16,12 +17,13 @@ try{
   return route.fulfill({path})
  });
  await page.goto(origin+'/index.html');
+ await page.evaluate(installWeaponFixture);
  const report=await page.evaluate(()=>{
   const check=(ok,msg)=>{if(!ok)throw Error(msg)};
   const eq=(a,b,msg)=>check(Math.abs(a-b)<1e-6,msg+' got '+a+' expected '+b);
-  let seed=941;Math.random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
   init();pendingStoryQueue=[];dialogueState=null;
-  startExpedition();gmMode=true;phase='play';modal='';
+  const arena=startWeaponTrial(),nativeWalls=walls.slice();
+  gmMode=true;phase='play';modal='';
   const hammer='tollHammer',scythe='moonScythe',summary={};
   for(const w of [hammer,scythe])if(!career.unlockedWeapons.includes(w))career.unlockedWeapons.push(w);
   const save=()=>decodeProgress(JSON.stringify(snapshot()));
@@ -32,12 +34,10 @@ try{
   }
   function setup(w,b='A',level=1){
    phase='play';modal=null;
-   walls=[];relief.fill(LAND);enemies=[];orbs=[];drops=[];stains=[];dummy=null;
-   career.skills=newSkillState();p.gear.fill(null);p.gear[0]=loot(w,0);
+   walls=nativeWalls.slice();orbs=[];drops=[];stains=[];
+   career.skills=newSkillState();p.gear.fill(null);p.gear[0]=arena.rollWeapon(w);
    career.weaponXp[w]=mastery.kills[level-1];career.weaponBranches[w]=b;
-   trip.flags={};gmCombatReset();gmCombat.crit='off';
-   resetHero(W/2,341);Object.assign(p,{hp:100,face:1,combo:0,wait:30,inv:0,cd:{}});
-   mouse.aim=false;updateZone();
+   arena.reset();
    check(currentWeapon()===w&&weaponBranch()===b,'equip '+w+' '+b)
   }
   function foe(x,attrs={},type='bone'){
@@ -57,7 +57,7 @@ try{
   function resume(){
    const snapshot=save();
    init();restoreProgress(snapshot);modal=null;phase='play';
-   walls=[];relief.fill(LAND);gmMode=true;gmCombatReset();gmCombat.crit='off'
+   gmMode=true;gmCombatReset();gmCombat.crit='off'
   }
   setup(hammer);const shield=foe(53,{baseR:.5},'knight');
   for(let i=0;i<3;i++){
@@ -73,7 +73,7 @@ try{
   const knock={k:'light',combo:0,weapon:hammer,branch:'A',motion:comboNames[0],a:0,face:1};
   poise.cast={k:'slam'};strike(knock);eq(poise.axePoise,1+speed/2,'remaining speed becomes poise');
   setup(hammer);
-  const wall=foe(50);walls=[{x:p.x+150,y:p.y,r:12}];swing();tick(.04);render();
+  const wall=foe(50);walls.push({x:p.x+150,y:p.y,r:12});swing();tick(.04);render();
   const flight=save();flight.effects.find(f=>f.k==='tollFlight').target=9999;
   check(rejects(flight),'reject unknown flying enemy');
   tick(.16);check(wall.x<p.x+134&&wall.x>p.x+120&&wall.stun>0,'stops on front of pillar');
@@ -82,7 +82,7 @@ try{
   eq(hit.spec,stat('extraDmg')+stat('breakDef')*2.2,'hammer conversion');
   summary.wall=hit.n;
   const baselineStun=wall.stun;
-  setup(hammer,'A',5);const master=foe(50);walls=[{x:p.x+150,y:p.y,r:12}];swing();tick(.2);
+  setup(hammer,'A',5);const master=foe(50);walls.push({x:p.x+150,y:p.y,r:12});swing();tick(.2);
   eq(master.stun-baselineStun,.5,'master wall stun');
   function travel(level){
    setup(hammer,'A',level);const e=foe(50),from=e.x;
@@ -119,7 +119,7 @@ try{
   const cast=swing();eq(moveFor(cast).reach,180,'hook reach');render();save();
   const before=p.st;check(!action('heavy',false,{len:0})&&p.st===before,'cooldown before stamina');
   tick(.25);check(range(p,archer)<60&&archer.stun>0&&far.hp===far.max,'single pull nearest');
-  setup(scythe);const protectedByWall=foe(130);walls=[{x:p.x+70,y:p.y,r:9}];
+  setup(scythe);const protectedByWall=foe(130);walls.push({x:p.x+70,y:p.y,r:9});
   swing();tick(.24);eq(protectedByWall.hp,protectedByWall.max,'no hook through pillars');
   setup(scythe,'A',3);const boss=foe(201,{boss:true}),oldX=p.x;
   eq(moveFor(swing()).reach,210,'Lv3 hook reach');tick(.05);render();save();tick(.22);
@@ -133,9 +133,10 @@ try{
   swing('light');eq(trace('收割斩杀').length,1,'per-target cooldown');
   foe(45,{hp:29000});swing('light');eq(trace('收割斩杀').length,2,'other target independent');
   tick(1.21);check(!(weak.reapCd>0),'cooldown expired');
-  setup(scythe,'B');foe(46,{hp:30000});foe(68,{boss:true,hp:18000});swing('light');
+  // Low-health bosses have already crossed the phase transition and its immunity window.
+  setup(scythe,'B');foe(46,{hp:30000});foe(68,{boss:true,phase:2,hp:18000});swing('light');
   eq(trace('收割斩杀').length,0,'strict threshold');
-  setup(scythe,'B',5);foe(45,{hp:34000});foe(70,{boss:true,hp:21000});swing('light');
+  setup(scythe,'B',5);foe(45,{hp:34000});foe(70,{boss:true,phase:2,hp:21000});swing('light');
   eq(trace('收割斩杀').length,2,'Lv5 higher threshold');
   setup(scythe,'A');foe(50,{hp:31000});swing('light');
   check(trace('收割斩杀')[0]?.mul>execute.mul,'A higher threshold and extra multiplier');
@@ -147,12 +148,12 @@ try{
   eq(trip.flags.scytheWindow,.6,'dodge window');tick(.29);
   const follow=foe(91);check(swing('light').follow&&follow.bleed>0&&range(p,follow)<68,'dodge hook');
   check(consumeBleed(follow)>0&&follow.bleedStacks===0,'blood cleave consumes the same bleed');
-  setup(scythe,'B');foe(155,{boss:true,hp:17500});swing();tick(.05);
-  const invalid=save();invalid.level.enemies[0].reapCd=2;check(rejects(invalid),'invalid execution timer');
+  setup(scythe,'B');const reap=foe(155,{boss:true,phase:2,hp:17500});swing();tick(.05);
+  const invalid=save();invalid.level.enemies[reap.id].reapCd=2;check(rejects(invalid),'invalid execution timer');
   resume();tick(.56);
   eq(trace('收割斩杀').length,0,'restored hook cannot execute twice');
   eq(trace('旋镰斩').length,1,'restored hook finishes');
-  check(enemies[0].bleedStacks>0&&fields('moonBlood').length===1,'restored blood tether');
+  check(enemies[reap.id].bleedStacks>0&&fields('moonBlood').length===1,'restored blood tether');
   resetWeaponState();check(!fields('moonBlood').length&&!trip.flags.hookCd,'cleanup on swap');
   for(const w of [hammer,scythe])for(const branch of ['A','B']){
    setup(w,branch);resetDummy();const flags=JSON.stringify(trip.flags),hp=p.hp,st=p.st;
