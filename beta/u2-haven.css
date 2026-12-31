@@ -142,7 +142,7 @@ html[data-channel=beta] #game:has(#veil:not([hidden]) #panel.un)::before{left:1c
  #panel.un .un-costs{margin-top:.2cqw}
  #panel.un.un-camp .un-ops .btn{min-height:29px}
  #panel.un .un-cost button.btn{min-width:2.8em}
- #panel.un footer{padding-left:5.7cqw}
+ html[data-channel=beta] #panel.un footer{padding-left:max(52px,5.7cqw)}
  #panel.un .un-scene{display:none}
  #panel.un aside{grid-template-rows:minmax(0,1fr)}
  #panel.un .un-list button{flex-wrap:wrap}

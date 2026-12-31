@@ -229,8 +229,9 @@ window.U2Camp=(()=>{
    return
   }
   e.stopImmediatePropagation();e.preventDefault();
-  const dx=Number(['ArrowRight','KeyD'].includes(e.code))-Number(['ArrowLeft','KeyA'].includes(e.code));
-  const dy=Number(['ArrowDown','KeyS'].includes(e.code))-Number(['ArrowUp','KeyW'].includes(e.code));
+  const code=logicalKey(e.code);
+  const dx=Number(['ArrowRight','KeyD'].includes(code))-Number(['ArrowLeft','KeyA'].includes(code));
+  const dy=Number(['ArrowDown','KeyS'].includes(code))-Number(['ArrowUp','KeyW'].includes(code));
   if(dx||dy){move(dx,dy);return}
   if(e.code==='Tab'){
    const list=[...drawer.querySelectorAll('button')];focus(list[(list.indexOf(document.activeElement)+(e.shiftKey?-1:1)+list.length)%list.length]);return
@@ -244,7 +245,7 @@ window.U2Camp=(()=>{
   const dy=(cur[13]||y>.52)?1:(cur[12]||y<-.52)?-1:0;
   const dir=dx+','+dy;
   if(just(1)||just(9)){cancel();return}
-  if(just(0)){focusNode?.click();return}
+  if(just(0)){(document.activeElement?.closest('#u2Services button')||focusNode)?.click();return}
   if(just(4)||just(5)){move(0,just(4)?-1:1);return}
   if(!dx&&!dy){gpState.dirKey='';return}
   if(gpState.dirKey!==dir||now>=gpState.dirNextAt){

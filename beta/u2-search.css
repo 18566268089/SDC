@@ -163,3 +163,15 @@
  .touchPlay #exScan #exScanPack:has(.pageBar) #exScanSort::after{content:"整理";font-size:10px}
  .touchPlay #exScan #exScanPack .pageBar button{min-width:1.75em}
 }
+/* U3 · preserve the action labels at minimum font size. Keep the selected
+   item's comparison clear of the hero when the second grid is open. */
+#exScanTip .uh-pick button{flex:auto}
+@container (max-height:440px) or (max-width:740px){
+ #game:not(.touchPlay) #exScan{--gap:calc(.34 * var(--u));--box:calc(16.7 * var(--u))}
+ #game:not(.touchPlay) #exScanBag canvas{display:none}
+ #game:not(.touchPlay) #exScanBag{font-size:10px}
+ #game:not(.touchPlay) #exScanTip{min-width:114px;font-size:11px}
+}
+@container (max-width:620px){
+ .touchPlay #exScan{--pack:calc(41 * var(--v));--box:calc(31 * var(--v))}
+}

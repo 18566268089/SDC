@@ -64,3 +64,13 @@
  .ugo-pay{padding-block:.64cqw}
  .ugo-terms p{margin-top:.2cqw;line-height:1.4}
 }
+@container (max-width:1030px){
+ #veil #panel.ug-orders{--body:max(12px,1.48cqw);--caption:max(11px,1.3cqw);height:min(49cqw,92cqh)}
+ #panel.ug-orders .ugo-head{min-height:32px}
+ #panel.ug-orders :is(.ugo-head h2,.ugo-action){font-size:max(15px,1.9cqw)}
+ #panel.ug-orders :is(.ugo-head button,nav button,.ugo-mission h3,.ugo-pay b){font-size:max(12px,1.67cqw)}
+ #panel.ug-orders .ugo-action{min-height:34px}
+ #panel button.ugo-gate{font-size:max(12px,1.57cqw)}
+ #panel button.ugo-gate :is(em,small){font-size:max(11px,1.23cqw)}
+ #panel.ug-orders .ugo-terms p{line-height:1.35}
+}

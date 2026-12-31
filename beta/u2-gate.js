@@ -17,7 +17,7 @@ const U2Gate=(()=>{
  const current=()=>gateTab==='abyss'?'第 '+abyssStartFloor+' 层起点':summary();
  const backName=()=>source==='insure'?'返回巴顿':source==='astrologer'?'返回占星师':source==='camp'?'返回建设':'返回营地';
  const heading=plan=>'<header class="ug-head"><h2><i aria-hidden="true"></i>'+(plan?'规划远征':'出征圣坛')+
-  '</h2><span>'+current()+'</span>'+campNav()+btn((mobile&&!gpState.connected?'':'<kbd>'+(gpState.connected?'B':'Esc')+'</kbd>')+
+  '</h2><span>'+current()+'</span>'+campNav()+btn(U2UI.shortcut('Esc','B')+
    (plan?'返回圣坛':backName()),plan?'exmap-close':'back','u2-close')+'</header>';
  const title=(label,value='')=>'<div class="ug-line"><h3>'+label+'</h3><span>'+value+'</span></div>';
  const tabRow=()=>'<nav class="ug-modes" aria-label="出征模式">'+Object.entries(modesUI).map(([id,[label,tag]])=>
@@ -58,7 +58,7 @@ const U2Gate=(()=>{
   const estimate=pane.querySelector('.exRiskQuote[open]');
   if(estimate){estimate.open=false;return}
   if(modal==='exOrders'){el('panel').querySelector('[data-do="exCargo-back"]')?.click();return}
-  if(planning()){exMapCommand('exmap-close');return}
+  if(planning()){focus(find('exmap-close'));exMapCommand('exmap-close');return}
   if(source)panel(source,source==='insure'?'resume':undefined);else leavePanel()
  }
  function crowns(){
@@ -100,7 +100,8 @@ const U2Gate=(()=>{
  }
  function formName(m){
   const cfg=exCfg('map');
-  if(m.form==='dungeon')return 'B1/B2 纯室内地宫';
+  if(m.form==='dungeon')return 'B1·B2 纯室内地宫';
+  if(m.blueprint&&floorTag[m.mapId])return floorTag[m.mapId]+' 多层地图';
   if(m.blueprint)return (m.floors||[]).map(f=>f.id).join('/')+' 多层地图';
   return cfg.world.names[m.form]||''
  }
@@ -121,8 +122,9 @@ const U2Gate=(()=>{
    const allZ=[...t.coreZones,...t.poolZones];
    const marks=(track?.eligible&&allZ.includes(track.z)?' ◎':'')+(orderZone!=null&&allZ.includes(orderZone)?' ◆':'');
    const fl=floorTag[t.id]||t.tag;
-   return option('<div class="ug-ms-top"><b>'+t.name+marks+'</b><em>'+fl+'</em></div><small>'+t.durationLabel+' · '+t.lootTags.slice(0,2).join('/')+'</small>',
-    'exmap-theater-'+t.id,on,'ug-mcard')
+   const loot=t.lootTags.slice(0,2).join('/');
+   return option('<div class="ug-ms-top"><b>'+t.name+marks+'</b><em>'+fl+'</em></div><small>'+t.durationLabel+'<span> · '+loot+'</span></small>',
+    'exmap-theater-'+t.id,on,'ug-mcard','title="'+U2UI.escape([t.name,fl,t.durationLabel,loot].join('　'))+'"')
   }).join('')+'</div>'
  }
  function routeName(m){
@@ -194,7 +196,7 @@ const U2Gate=(()=>{
  function plan(m){
   const entries=m.entries.map((q,i)=>{
    const intel=exMapIntelligence(m,q.z);
-   return option('<b>入口 '+(i+1)+'　'+exMapSector(q.z)+'</b><small><span>物资 '+intel.loot+'</span><span>守备 '+intel.risk+'</span></small>',
+   return option('<b>入口 '+(i+1)+' <span>'+exMapSector(q.z)+'</span></b><small><span>物资 '+intel.loot+'</span><span>守备 '+intel.risk+'</span></small>',
     'exmap-entry-'+i,i===m.entryIndex)
   }).join('');
   const tip=m.version===3?formTip(m):'';
@@ -236,12 +238,11 @@ const U2Gate=(()=>{
   }
   const target=find(focusCmd==='exmap-close'?'exmap-open':focusCmd);
   if(focusPad||gpState.connected){
-   // Set a safe destination after editing a plan. Confirming a choice never
-   // starts a run in the same input event.
-   const entry=focusCmd.startsWith('exmap-entry-');
-   const anchor=pane.querySelector('.ug-go');
-   focus(entry?anchor:target||anchor)
+   // Do not land on the irreversible launch command after choosing an entry.
+   const anchor=pane.querySelector('.ug-entries [aria-pressed=true],.ug-mapstrip [aria-pressed=true]')||pane.querySelector('.ug-modes [aria-pressed=true]');
+   focus(target||anchor||pane.querySelector('.ug-go'))
   }else if(target)target.focus({preventScroll:true});
+  else if(planning())pane.querySelector('.ug-entries [aria-pressed=true]')?.focus({preventScroll:true});
   const detail=pane.querySelector('.exRiskQuote');
   if(detail){
    detail.dataset.key=gpState.connected?'X':mobile?'':'R';
@@ -274,10 +275,13 @@ const U2Gate=(()=>{
   if(dy&&quote){
    (quote.closest('.ug-read,.ug-scroll')).scrollBy(0,dy*48);return
   }
+  if(!pane.contains(gpState.focusEl)&&pane.contains(document.activeElement)&&document.activeElement.matches('button:enabled'))focus(document.activeElement);
   const cur=gpEnsureFocus(),action=cur?.dataset.do;
   if(!cur)return;
   if(dx>0&&action?.startsWith('ugOrder-'))return focus(pane.querySelector('.ugo-action:enabled')||find('exCargo-back'));
   if(dx<0&&cur.classList.contains('ugo-action'))return focus(pane.querySelector('.ugo-body [aria-pressed=true]'));
+  if(dy>0&&action?.startsWith('exmap-entry-'))return focus(find('depart'));
+  if(dy>0&&cur.closest('.ug-modes')&&pane.querySelector('.ug-mcard'))return focus(pane.querySelector('.ug-mcard[aria-pressed=true]')||pane.querySelector('.ug-mcard'));
   if(dy<0&&action==='depart'&&planning())return focus(pane.querySelector('.ug-entries button:last-child'));
   if(dy<0&&action==='depart'&&find('exmap-open'))return focus(find('exCargo-open'));
   if(dy<0&&action==='exCargo-open'&&!planning()&&find('exmap-open'))return focus(find('exmap-open'));

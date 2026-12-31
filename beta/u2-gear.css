@@ -113,6 +113,11 @@
 #panel .ug-flip.back::before{transform:translateY(18%) rotate(225deg)}
 #panel .ug-flip:hover{color:var(--u-ink);background:#ffffff0d}
 .ug-idle{align-items:center;justify-content:center;text-align:center}
+@container (width < 920px){
+ #panel .ug-stage .ug-slot>span,#panel .ug-idle p{font-size:max(10px,1.22cqw)}
+ #panel.u2-bag .board .tile i:not([class]){font-size:max(10px,1.32cqw)}
+ #panel.u2-bag .board .tile .u2-amount{font-size:clamp(8px,calc(var(--cell)*.34),11px);letter-spacing:-.05em;line-height:1.08}
+}
 #panel .ug-idle canvas{width:4.5cqw;height:4.5cqw;image-rendering:pixelated;margin:0 0 1.5cqw}
 #panel .ug-idle h3{font:bold 1.65cqw var(--u-title);margin:0 0 .75cqw}
 #panel :is(.ug-left,.ug-right) p{font-size:1.15cqw;line-height:1.48;margin:.35cqw 0;letter-spacing:normal}
@@ -124,6 +129,7 @@
 }
 .ug-object>span{font:600 1.16cqw/1.3 var(--u-title);color:var(--u-muted)}
 .ug-object>b,.ug-detail-title b{font:bold 1.54cqw/1.3 var(--u-title);text-wrap:balance}
+.ug-object .ug-size{white-space:nowrap}
 #panel .ug-object>small{font:500 1.08cqw/1.5 var(--u-face);color:var(--u-ink);margin:0}
 .ug-alone{padding-top:1.1cqw}
 #panel .ug-alone .ug-object>canvas{width:7.3cqw;height:7.3cqw}
@@ -178,4 +184,12 @@
  .ug-stat,.ug-stat>span:first-child{font-size:1.4cqw}
  .ug-stat{line-height:1.54}
  .ug-profile b{font-size:1.36cqw}
+}
+/* Keep gear information readable even when the grid shrinks on phones. */
+@container (width < 900px){
+ #panel.u2-bag :is(.ug-source,.ug-note,.ug-notice,.ug-risk,.ug-object>span,.ug-object>small,.ug-rune b,.ug-scroll summary),
+ #panel.u2-bag :is(.ug-effect,.ug-description) small{font-size:max(10px,1.32cqw)}
+ #panel.u2-bag :is(.ug-stat,.ug-stat>span:first-child,.ug-description,.ug-line,.ug-tabs .u2-tab,.ug-object>b,.ug-detail-title b){font-size:max(11px,1.54cqw)}
+ #panel.u2-bag .ug-main .u2-btn{font-size:max(12px,1.8cqw);min-height:max(24px,3.58cqw)}
+ #panel.u2-bag .ug-tools .u2-btn{font-size:max(10px,1.4cqw);min-height:max(23px,3.25cqw)}
 }

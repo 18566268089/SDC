@@ -49,7 +49,7 @@ const U2Codex=(()=>{
  const stageArt=k=>'<div class="uf-room" aria-hidden="true">'+art(k)+'</div>';
  const btn=(label,cmd,cls='',attrs='')=>'<button type="button" class="'+cls+'" data-do="'+cmd+'" '+attrs+'>'+label+'</button>';
  const choice=(label,cmd,on,cls='')=>btn(label,cmd,cls,'aria-pressed="'+on+'"');
- const exit=(label,cmd='back')=>btn((mobile&&!gpState.connected?'':'<kbd>'+(gpState.connected?'B':'Esc')+'</kbd>')+label,cmd,'u2-close');
+ const exit=(label,cmd='back')=>btn(U2UI.shortcut()+label,cmd,'u2-close');
  const title=label=>'<h2><i aria-hidden="true"></i>'+label+'</h2>';
  const stat=(label,value)=>'<span>'+label+' <b>'+value+'</b></span>';
  function inventory(){
@@ -117,7 +117,7 @@ const U2Codex=(()=>{
     btn('查看'+topic,(archive?'arcGo-':'')+section,'uf-action primary')+'</section>'
   }
   return '<header class="uf-head">'+title('守夜典籍')+'<span>'+(archive?'史官 · 艾琳':home?'余烬营地':'远征途中')+'</span>'+
-   (archive?campNav():'')+exit(archive?'返回':'返回暂停',archive?'back':'pview-root')+'</header>'+
+   (archive?campNav():'')+exit(archive?(U2Camp.returnService()?'返回目录':'返回营地'):'返回暂停',archive?'back':'pview-root')+'</header>'+
    '<div class="uf-library"><nav aria-label="典籍分类">'+nav+'</nav>'+info+'</div>'
  }
  function confirm(key,copies){

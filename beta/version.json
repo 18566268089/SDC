@@ -1,20 +1,20 @@
 {
   "channel": "beta",
-  "version": "0.35.0-beta.36",
-  "build": 3536,
-  "time": "2026-12-31T02:56:48.998Z",
-  "notes": "地图与场景重构 3.0：五战区全面升级为非格子化有机地理蓝图与多楼层立体探索（B1/B2/1F/2F/3F，含高处破窗急坠逃生与地下暗区照明高回报），重构烬月地牢为纯室内咬合石砌双层地宫，接入方案C暗黑哥特WebP贴图与透明建筑精绘，出征圣坛首屏直出5图选择卡片与实时有机蓝图。测试服仅本地存档。",
+  "version": "0.35.0-beta.37",
+  "build": 3537,
+  "time": "2026-12-31T08:27:01.791Z",
+  "notes": "精修营地整备、战区选择、战斗提示和搜刮界面。改善小屏阅读、设备切换和返回定位。测试服仅本地存档。",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "6f8ed95dc68c9f88bf2656ecab4a4e5b31b613cadc5610f9bdc63f582f6de1ff",
-      "size": 1485290
+      "sha256": "ab56292732a31ed4b3a1e3fb45117c2bd28e71a7752bc202f18a9a541bf8d4ae",
+      "size": 1485410
     },
     {
       "path": "platform.js",
-      "sha256": "f5ed2365e2a190a0cf87e60652e780e24a279b7dbf6af33cc6e640e770633967",
-      "size": 16830
+      "sha256": "160615cb99e37291485e0d9a5591fe3818bbc2da24e010718c5df6e76e64b07f",
+      "size": 16740
     },
     {
       "path": "cloud.js",
@@ -28,13 +28,13 @@
     },
     {
       "path": "u2-base.js",
-      "sha256": "5723e5e8fe555f413ecfe63ea9f292390faec1e4156a22793eafa36c11be067a",
-      "size": 2069
+      "sha256": "72ae4417d1979e87186cba6e4a1ed5b0c530ef41688212f5bc5214e0d895267f",
+      "size": 3253
     },
     {
       "path": "u2-base.css",
-      "sha256": "8603632497b73e166c42f448f85cb9a323023356490e9fda1ed2dbffda159eb1",
-      "size": 3649
+      "sha256": "249da70159140474d52121c5416662aeddeb291836f2cb5f72821458057e1cfd",
+      "size": 5718
     },
     {
       "path": "u2-vault.js",
@@ -43,33 +43,33 @@
     },
     {
       "path": "u2-vault.css",
-      "sha256": "1b695fd53713242ea70fdad52750f7bf74c07b8870528d5a46085a1238fb8ec1",
-      "size": 5783
+      "sha256": "8802421c5791e9246db36c0118397565c00eff40c8e5e944e21d48f0d8d339a7",
+      "size": 6678
     },
     {
       "path": "u2-gear.js",
-      "sha256": "e9ca6b5d5ff243d1e221490062e065c09f9817d3ffe5db3bb849e3ca13beefaf",
-      "size": 22331
+      "sha256": "66d50ee08938e763e2d957786c7328dc6c1bfc6d1303d82402554fc2f688d531",
+      "size": 22360
     },
     {
       "path": "u2-gear.css",
-      "sha256": "9be529de24b81cacf4221d3d5cee77951396e65a6f0383a48041f2d494caa29e",
-      "size": 11269
+      "sha256": "96c79517c8145d3e946647d73555036ab9a4fce4ea7f4ca34535b787994e082b",
+      "size": 12265
     },
     {
       "path": "u2-bag.js",
-      "sha256": "21ad8f9c2dd4cc6c7d900502176290c9645186e40b6b8ea319d8befc09233843",
-      "size": 12452
+      "sha256": "bb182044a071a878ad9fe0c529b0b279f293298cf1bc45f2bae8e556fef06e49",
+      "size": 14397
     },
     {
       "path": "u2-bag.css",
-      "sha256": "49698a536c0931ea0ac87abfedd90a4e954480657a8851e075d1205460b57806",
-      "size": 9271
+      "sha256": "b3e30e13c3937ef7b6bbc577a88b06eb740e87a3353991f3cf478cdfb73487e7",
+      "size": 9891
     },
     {
       "path": "u2-camp.js",
-      "sha256": "b02a7a0d933b4399e28ae4e9e82c1a33646e7c87fedac97297f94791e8b8f1f2",
-      "size": 13293
+      "sha256": "362c84ec7ce032f0641a40314fdc5ff3a22d57f09fb80c3fb3e8932a25ad795f",
+      "size": 13375
     },
     {
       "path": "u2-camp.css",
@@ -78,13 +78,13 @@
     },
     {
       "path": "u2-study.js",
-      "sha256": "ec52ff3ef9c3cba191f2bc7d17da17fc52e741968daff1d6058179477b268175",
-      "size": 17097
+      "sha256": "97302dce94234c1d1d50c780871a085148fba092d7617f651f26d5970964b54a",
+      "size": 17103
     },
     {
       "path": "u2-study.css",
-      "sha256": "e77cb14565463fdcf11aea7ea02923615eb33f0bac693e9e03a77c11360a58eb",
-      "size": 9438
+      "sha256": "4dedc72cc23f8a0447f905284c0cb24d096706b8e33abcf4ed1563710370fe76",
+      "size": 10455
     },
     {
       "path": "u2-stars.js",
@@ -118,13 +118,13 @@
     },
     {
       "path": "u2-forge.js",
-      "sha256": "a5f9b8208c700e13855cda17679f0f3dc51b1a6c5ba658fa677d869febe02d51",
-      "size": 16865
+      "sha256": "927750c526dbf79c091e5ed6b19c9f69a6a470c38ac5ccaf96c7b3cc7959b72f",
+      "size": 16885
     },
     {
       "path": "u2-forge.css",
-      "sha256": "c5a33d885c22caa46d1ec7385f8a9de4a00f753ffd3e8108e893b4e53741197b",
-      "size": 6754
+      "sha256": "40fec77386b421c4adb92370525c1c98c8bb4e8b359601ad5cbe921fddd27a7e",
+      "size": 7914
     },
     {
       "path": "u2-craft.js",
@@ -158,13 +158,13 @@
     },
     {
       "path": "u2-trade.js",
-      "sha256": "37b5d05cecc2aacc2bdfc1e2f017ea4ef55dad50e4f0d3a644ccd0b7703c4293",
-      "size": 12334
+      "sha256": "317d6e9fcc4f71ae0754c32e5b81263b5a26008df9279e51902721079e691cf4",
+      "size": 12307
     },
     {
       "path": "u2-trade.css",
-      "sha256": "463bbb0de754dfb67f1d3b0ba2e1585ad35f737313289d0ffb3c1a8f575ce332",
-      "size": 10061
+      "sha256": "fbd22bc7501fe7ba19d15e257da854ce1243e18419a83107f5063aab8d995085",
+      "size": 10825
     },
     {
       "path": "u2-merchant.js",
@@ -198,53 +198,53 @@
     },
     {
       "path": "u2-codex.js",
-      "sha256": "af18e4fc2dbe3be49a48e31c87eea4d51eb561242ecba7b3cfb8c424c180abcd",
-      "size": 21513
+      "sha256": "a6630f673253775e1092815218aa15596dccb83cad937a46fea48ea4940e1961",
+      "size": 21496
     },
     {
       "path": "u2-codex.css",
-      "sha256": "5dc4fdaad43a13ffeab4305b0f2e673f3a91348314c151685b50495cd353e1c2",
-      "size": 9960
+      "sha256": "d5b34715e57c0489c7693be69214774f6996efb040134b7faef8b82d8278d304",
+      "size": 10604
     },
     {
       "path": "u2-gate.js",
-      "sha256": "4995df46e6429cee1dde8968b14a187daa8c8914bc30e0643f96213e60b50bbc",
-      "size": 18576
+      "sha256": "b696d223dd60855445d8c954b5eba552537852cab23eab43330e141e72feaf0a",
+      "size": 19283
     },
     {
       "path": "u2-gate.css",
-      "sha256": "f64ac3e6daea52150751915cd0250b5b474894498e004dd12e1da8ef4a2f80bf",
-      "size": 13273
+      "sha256": "2cc5cdc6a2e1ea524d1d5dbba0c307220cbeb1e07881609d35ee66a9e75b62d7",
+      "size": 15913
     },
     {
       "path": "u2-orders.js",
-      "sha256": "d50e19c3c041ae4571e1c3e17185d43f77accd4de284640296d479958f324b1d",
-      "size": 5834
+      "sha256": "9b335332390ae82ca0a0e2f925858e36db8ffa0b154cac586fc09a98e897830d",
+      "size": 5797
     },
     {
       "path": "u2-orders.css",
-      "sha256": "4c6dfb3fef50a024e1ba587ef0acba229ca8ea99532a10b54e420557e97f83ba",
-      "size": 4850
+      "sha256": "c49856eb3722af253e9b31698888434183c6b2218a48dcdf95f79d75c74e5efe",
+      "size": 5428
     },
     {
       "path": "u2-hud.js",
-      "sha256": "9534309da80ef54f3cbe8b5c45be0ae472e7f26f72af6dafca35e9992f1e455e",
-      "size": 19707
+      "sha256": "4f594082de55a4207f4d9c70abfd28923e2ff23e3f32221b0bea8849cef828a0",
+      "size": 20473
     },
     {
       "path": "u2-hud.css",
-      "sha256": "356eb9dbb5de2a67b4341227ef44a04a8da38308d50e306bbd08e9353007dcb7",
-      "size": 20802
+      "sha256": "304418e44b3e4d22d0b4c0e464530918eba4d62d87397a351b1adfff97b9ebae",
+      "size": 21633
     },
     {
       "path": "u2-search.js",
-      "sha256": "85ce2f2e405cd977d2ce5d258f0f88b65c884a350cb6c0f6412aefb56b77956f",
-      "size": 10111
+      "sha256": "d3737b43e6f8ab348c14897c5685eb3262ab038de09b609a5e275c6f8f06036c",
+      "size": 10345
     },
     {
       "path": "u2-search.css",
-      "sha256": "d5b42bd63c8b1a0c3847e91d083a2fc49fe89b086c34dca730c4e86887e031a2",
-      "size": 10986
+      "sha256": "677add6e203a6a07fa909afbbf184fdcad475e17138ae6caab09025936fc02c6",
+      "size": 11590
     },
     {
       "path": "u2-field.js",
@@ -273,8 +273,8 @@
     },
     {
       "path": "u2-report.css",
-      "sha256": "7923307c861e19a17e773f7b264f98deaa88c380358f2fd027c344de1127219a",
-      "size": 10389
+      "sha256": "2ba77bcbe4d7e3a1083973ae6352b7b6500382aa508610a44df8153a277bc18d",
+      "size": 10583
     },
     {
       "path": "u2-challenge.js",
@@ -333,8 +333,8 @@
     },
     {
       "path": "u2-haven.css",
-      "sha256": "6937e3d55ca2e0be23520f29f0baf5d170f1396c44baca2f6e0bd95a02e49c07",
-      "size": 9364
+      "sha256": "09a55520e03e1eafca5db494ecabca2fc409e09115fe337773656e6bb5c4b921",
+      "size": 9398
     },
     {
       "path": "u2-omens.js",
@@ -343,8 +343,8 @@
     },
     {
       "path": "u2-omens.css",
-      "sha256": "e358fc46cc652e8e6f1be430826d06580f3f7df1d70bec97bedf0fe0a6f68c8c",
-      "size": 8520
+      "sha256": "af892eb336ceed08a62da03f6498f7fd5fcd43b45f2acf95ee06afa93f99e0d8",
+      "size": 8554
     },
     {
       "path": "u2-recovery.css",

@@ -109,3 +109,13 @@
  #panel.u2-bag .u2-row{gap:.24cqw}
  #panel.u2-bag .u2-row .btn{padding-inline:.45cqw;font-size:1.41cqw}
 }
+@container (width < 900px){
+ #panel.u2-bag .u2-top :is(button,.u2-close),#panel.u2-bag .u2-safe strong,
+ #panel.u2-bag .u2-field-head :is(strong,.u2-count){font-size:max(11px,1.65cqw)}
+ #panel.u2-bag .u2-field-head .pageBar :is(button,b),#panel.u2-bag .purse small,
+ #panel.u2-bag .u2-safe :is(button,small,.u2-count),#panel.u2-bag .u2-row .btn{font-size:max(10px,1.42cqw)}
+ #panel.u2-bag .u2-row .btn{min-height:max(23px,3.6cqw);padding-inline:.2cqw}
+ #panel.u2-bag .u2-safe .btn{font-size:max(10px,1.35cqw)}
+ #panel.u2-bag .u2-field-head{gap:.58cqw}
+ #panel.u2-bag .u2-foot .u2-hints{max-width:55%;text-align:right}
+}

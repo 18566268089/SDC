@@ -78,23 +78,24 @@ const U2Trade=(()=>{
   const back='<button class="uc-link" data-cmd="batchBack" type="button">'+(batch?.review?'返回调整':'退出批卖')+'</button>';
   const bulk=modal==='merchant'&&!!batch;
   if(bulk)toolsMode=false;
-  const title='<header class="uc-head"><div>'+(bulk?back:service)+'</div>'+U2UI.heading(v.title)+
-   '<div class="uc-context">'+icon('coin')+'<b>'+fmt(campGold())+'</b>'+(bulk?'':U2UI.close())+'</div></header>';
+  const exit=bulk?'':U2UI.close(U2Camp.returnService()?'返回目录':'返回营地');
   pane.className='panel u2-trade';pane.dataset.station=modal;pane.dataset.tradePage=v.page||'';
   const tabs='<nav class="ue-tabs" aria-label="'+esc(v.title)+'">'+v.nav+'</nav>';
   let body;
   if(v.scene){
    pane.dataset.scene=v.scene;
    const head=bulk?back:'<button class="ue-shop" data-u2-services type="button" aria-label="营地服务 · '+esc(v.title)+'" title="营地服务"><i aria-hidden="true"></i>'+esc(v.title)+'</button>';
-   body='<header class="ue-bar">'+head+tabs+'<div class="ue-wallet">'+price(campGold())+(bulk?'':U2UI.close().replace('关闭</button>','离开</button>'))+'</div></header>'+
+   body='<header class="ue-bar">'+head+tabs+'<div class="ue-wallet">'+price(campGold())+exit+'</div></header>'+
     '<div class="ue-grid"><div class="ue-stage">'+(v.left||'')+(v.center||'')+'</div><section class="ue-right">'+v.right+'</section></div>'
   }else{
    delete pane.dataset.scene;
+   const title='<header class="uc-head"><div>'+(bulk?back:service)+'</div>'+U2UI.heading(v.title)+
+    '<div class="uc-context">'+icon('coin')+'<b>'+fmt(campGold())+'</b>'+exit+'</div></header>';
    body=title+tabs+'<div class="ue-grid"><section class="ue-left">'+v.left+'</section><section class="ue-center">'+v.center+'</section><section class="ue-right">'+v.right+'</section></div>'
   }
   pane.innerHTML=body+
    '<footer class="ue-foot"><span role="status" class="'+(v.bad?'bad':v.note?'ue-result':'')+'" id="feedback">'+esc(v.note||v.tip)+'</span>'+
-   '<span>'+(gpState.connected?v.pad||'B 返回':mobile?'':v.keys||'Esc 返回')+'</span></footer>';
+   U2UI.hint(v.keys||'Esc 返回',v.pad||'B 返回')+'</footer>';
   pane.scrollTop=0;fillArt(pane);
   if(v.scene)labelUntilReady(pane);
   hud();

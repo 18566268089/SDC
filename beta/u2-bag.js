@@ -31,7 +31,9 @@ const U2Bag=(()=>{
    saved[modal]={area:bagCursor.area,x:bagCursor.x,y:bagCursor.y,idx:bagCursor.idx,id:selected?.id};
    if(bagCursor.area==='bag')shared=saved[modal];
    if(modal==='vault'){
-    if(k==='expand')U2Vault.rememberScroll();else U2Vault.reset()
+    // Expansion and the strongbox are return trips. Keep the matching list,
+    // including a selection on a different page, until the player leaves it.
+    if(k==='expand'||k==='insure'&&U2Strongbox.source()==='vault')U2Vault.rememberScroll();else U2Vault.reset()
    }
    locked=false;blur()
   }else if(active()||k==='inventory'||k==='vault')close()
@@ -43,7 +45,9 @@ const U2Bag=(()=>{
   shared=null;
   if(!prev)return;
   const o=prev.id&&findById(prev.id);
-  if(o&&(p.bag.includes(o)||k==='vault'&&vault.items.includes(o)||k==='inventory'&&p.gear.includes(o)||safeOpen()&&safe.items.includes(o))){
+  if(k==='vault'&&prev.area==='uvResults'&&U2Vault.searching()){
+   Object.assign(bagCursor,prev)
+  }else if(o&&(p.bag.includes(o)||k==='vault'&&vault.items.includes(o)||k==='inventory'&&p.gear.includes(o)||safeOpen()&&safe.items.includes(o))){
    focusItemInCursor(o)
   }else if(prev.area!=='uvResults'){
    Object.assign(bagCursor,prev)
@@ -145,7 +149,7 @@ const U2Bag=(()=>{
    const expand=price?cargoBtn('扩容 '+VW*vaultRules.addRows+' 格 · '+Econ.format(price)+' 金','upgradeVault'):vault.level<VAULT_MAX_LEVEL?cargoBtn('藏品扩仓 · Lv.'+(vault.level+1),'openExpandVault'):cargoBtn('容量已满级','upgradeVault',true);
    tools=cargoBtn('整理仓库','arrangeVault')+expand;
   }else{
-   tools=cargoBtn('一键整理'+(mobile?'':'  T'),'sort')+cargoBtn('转向'+(mobile?'':'  R'),'turn',!selected||selected.w===selected.h||p.gear.includes(selected)||bagCursor.area==='uvResults');
+   tools=cargoBtn('整理背包','sort')+cargoBtn('转向','turn',!selected||selected.w===selected.h||p.gear.includes(selected)||bagCursor.area==='uvResults');
    if(modal==='vault')tools+=U2Vault.storeButtons();
    else if(home&&BH>=8&&BH<BAG_MAX_ROWS)tools+=cargoBtn('藏品扩包','openExpandBag')
   }
@@ -162,7 +166,7 @@ const U2Bag=(()=>{
     '<button class="u2-tab u2-directory" type="button" data-u2-services>营地服务</button>':'<span class="u2-paused">战斗暂停</span>';
   const pending=bank&&exProfile.pending?.length?cargoBtn('待领 ×'+exProfile.pending.length,'ex-claim',false,true):'';
   const locate=arrival&&findById(arrival.id)?cargoBtn('定位','u2-locate'):'';
-  const hint=bagCursor.carry?cargoBtn('取消抓取','u2-cancel'):gpState.connected?'左摇杆选物　X 快捷　右摇杆选按钮':mobile?'点选物品后可拖放或点空格移动':'WASD 选格　空格 抓取　F 快捷　Tab 切栏　F2 按钮';
+  const hint=bagCursor.carry?cargoBtn('取消抓取','u2-cancel'):'';
   const empty=selected?'':bank?'选中物品后可存取':'选中物品查看详情';
   return '<header class="u2-top"><nav>'+choose+'</nav>'+heading(bank?'守夜库房':'随行背包')+
    '<div class="u2-money">'+pending+purseHTML(home&&npcRebuilt('vault'))+closeButton()+'</div></header>'+
@@ -172,7 +176,36 @@ const U2Bag=(()=>{
    (locked&&sealed?'<div class="u2-locknote" role="status">库房尚未修复　'+(u.ok?cargoBtn('前往重建','u2-rebuild'):escape(u.hint))+cargoBtn('返回','u2-bag')+'</div>':'')+
    (bank?U2Vault.morePanel():'')
  }
+ // renderCargo maps keyboard labels in the full panel. Set the actual input
+ // hints afterwards so remapping keyboard B or X cannot rename a pad button.
+ function hints(){
+  const pane=el('panel'),pad=U2UI.device()==='pad',keys=U2UI.device()==='keys';
+  if(!active()||!pane.classList.contains('u2-bag'))return;
+  const back=pane.querySelector('.u2-close'),guide=pane.querySelector('.u2-hints');
+  if(!back||!guide)return;
+  const label=U2Camp.returnService()?'返回目录':home?'返回营地':'继续探索';
+  const kbd=back.querySelector('kbd');
+  if(pad&&kbd)kbd.textContent='B';
+  back.lastChild.textContent=label;back.setAttribute('aria-label',label);
+  if(bagCursor.carry)return;
+  const list=bagCursor.area==='uvResults',bank=modal==='vault';
+  const sort=bank&&(bagCursor.area==='vault'||list)?'arrangeVault':'sort';
+  for(const cmd of ['sort','arrangeVault','turn']){
+   const b=pane.querySelector('[data-cmd="'+cmd+'"]');
+   if(!b)continue;
+   b.dataset.label??=b.textContent;
+   const show=cmd==='turn'?!list:cmd===sort;
+   const key=pad?(cmd==='turn'?'Y':'RT'):keys?keyName(cmd==='turn'?'KeyR':'KeyT'):'';
+   b.textContent=b.dataset.label+(show&&key?' '+key:'')
+  }
+  const quick=bank?(bagCursor.area==='safe'?'取回':'存取'):'快捷';
+  const hint=pane.querySelector('.uv-types')?(pad?'方向键选武器　A 确定　B 返回':keys?'方向键选武器　Enter 确定　Esc 返回':'点选武器类型'):
+   list?(pad?'方向键选物　A 定位　X 取回　B 返回格区':keys?'↑ ↓ 选物　Enter 定位　F 取回　Esc 返回格区':'点选比较 · 双击取回 · 定位回到格区'):
+   pad?'左摇杆选物　X '+quick+'　右摇杆选按钮':keys?'WASD 选格　空格抓取　F '+quick+'　Tab 切栏　F2 按钮':'点选物品后可拖放或点空格移动';
+  guide.textContent=keys?keyText(hint):hint
+ }
  function mount(){
+  hints();
   U2Gear.mount();
   if(arrival){
    const n=el('panel').querySelector('.board [data-item="'+arrival.id+'"]');if(n)n.classList.add('u2-arrival')
@@ -233,5 +266,5 @@ const U2Bag=(()=>{
   return input(a)||focused||!!el('panel').querySelector('.uv-sheet')
  }
  document.addEventListener('pointerdown',()=>{if(focused)blur()},true);
- return {page,mount,active,beforePanel,restore,close,command,arrived,routeAllowed,safeOpen,safeCommand,cycleArea,key,pad}
+ return {page,mount,hints,active,beforePanel,restore,close,command,arrived,routeAllowed,safeOpen,safeCommand,cycleArea,key,pad}
 })();

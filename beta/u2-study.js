@@ -65,11 +65,12 @@ const U2Study=(()=>{
   return '<nav class="uc-tabs" aria-label="切换内容">'+list.map(([key,name])=>'<button type="button" data-do="'+prefix+'-'+key+'" class="u2-tab'+(key===active?' on':'')+'" aria-pressed="'+(key===active)+'">'+name+'</button>').join('')+'</nav>'
  }
  function close(name){
-  return '<button type="button" class="close uc-back" data-do="back" aria-label="'+name+'">'+(gpState.connected?'<kbd>B</kbd>':mobile?'':'<kbd>Esc</kbd>')+name+'</button>'
+  return '<button type="button" class="close uc-back" data-do="back" aria-label="'+name+'">'+U2UI.shortcut()+name+'</button>'
  }
  function header(master){
   const list=master?[['weapons','武器精通'],...(advancedBuild()?[['oath','职业誓约']]:[]),['presets','流派方案']]:[['tree','星盘'],['skills','技能']];
-  const returnTo=root!==modal?(root==='master'?'返回宗师':growthTab==='skills'?'返回技能':'返回星盘'):source==='pause'?'返回暂停':'返回';
+  const returnTo=root!==modal?(root==='master'?'返回宗师':growthTab==='skills'?'返回技能':'返回星盘'):source==='pause'?'返回暂停':
+   U2Camp.returnService()?'返回目录':home?'返回营地':'继续探索';
   return '<header class="uc-head">'+tabs(list,master?masterTab:growthTab,master?'mTab':'gtab')+
    U2UI.heading(master?'宗师 · 格雷':'星盘与技能')+
    '<div class="uc-context">'+(home?'<button type="button" class="uc-link" data-u2-services>营地服务</button>':'<span>远征暂停</span>')+close(returnTo)+'</div></header>'
@@ -82,7 +83,7 @@ const U2Study=(()=>{
   const subject=skill?equippedSkill(skill.slot).name:weapon;
   const entry=master?masterTab==='weapons'?'weaponDummy':'mDummy':'skDummy';
   const test=home&&(master||skill)?'<div class="uc-test"><span>实测 <b>'+subject+'</b></span>'+action('用当前配装测伤　›',entry)+'</div>':'';
-  const hint=!home?(skill?'远征中仅可查看技能与铭文':'远征中可投入点数，回营后可重置'):!test?(gpState.connected?'方向键选择　A 确认　LB / RB 切页':mobile?'点选节点查看收益':'方向键选择节点　Tab 切换操作'):'';
+  const hint=!home?(skill?'远征中仅可查看技能与铭文':'远征中可投入点数，回营后可重置'):!test?U2UI.hint('方向键选择节点　Tab 切换操作','方向键选择　A 确认　LB / RB 切页','点选节点查看收益'):'';
   return '<footer class="uc-foot"><div class="uc-path">'+link+'</div>'+test+'<span class="uc-muted">'+hint+'</span></footer>'
  }
  function render(){

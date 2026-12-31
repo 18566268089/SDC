@@ -27,8 +27,11 @@ const U2Search=(()=>{
   clear();
   const toggle=el('exScanBag');
   toggle.querySelector('b').textContent=(pad?'↓ ':'')+(el('exScanPack').hidden?'展开 ›':'‹ 收起');
+  const key=pad?'↓':mobile?'':keyName('KeyB')+' / '+keyName('KeyG');
+  toggle.title=toggle.getAttribute('aria-label')+(key?'　'+key:'');
   el('exScanPadHint').hidden=!pad;
   el('exScanAll').dataset.key=pad?'→ ':mobile?'':keyName('KeyT')+' ';
+  el('exScanAll').title=el('exScanAll').textContent+'　'+el('exScanAll').dataset.key.trim();
   if(exScanPick&&!drag&&pad)card(exScanPick.o);
   else if(!pad&&el('exScanMove'))el('exScanMove').hidden=true
  }

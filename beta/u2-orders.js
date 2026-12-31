@@ -63,9 +63,8 @@ const U2Orders=(()=>{
    const state=profile.pending?.code===code?'待领':profile.pick===code?'已接取':'';
    return '<button type="button" data-do="ugOrder-'+code+'" aria-pressed="'+(code===selected)+'">'+art(icons[code])+name+(state?'<small>'+state+'</small>':'')+'</button>'
   }).join('');
-  const key=gpState.connected?'B':mobile?'':'Esc';
   return '<header class="ugo-head"><h2><i aria-hidden="true"></i>出征委托</h2><span>自选一项</span>'+
-   '<button type="button" class="u2-close" data-do="exCargo-back">'+(key?'<kbd>'+key+'</kbd>':'')+
+   '<button type="button" class="u2-close" data-do="exCargo-back">'+U2UI.shortcut('Esc','B')+
    (exCargoFromGate?(exMapPanel?'返回规划':'返回圣坛'):'返回悬赏板')+'</button></header>'+
    '<div class="ugo-body"><nav aria-label="委托人">'+list+
    '<button type="button" data-do="exCargo-barton">巴顿 · 保险匣押运　›</button></nav>'+
@@ -80,7 +79,7 @@ const U2Orders=(()=>{
  function after(){
   const b=el('panel').querySelector('.ugo-body [aria-pressed=true]');
   if(!b)return;
-  if(gpState.focusEl)gpSetFocus(b);
+  if(gpState.connected||gpState.focusEl)gpSetFocus(b);
   b.focus({preventScroll:true})
  }
  return {enter,gate,board,command,after}

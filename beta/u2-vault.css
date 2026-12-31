@@ -28,7 +28,7 @@
 }
 .u2-bag .uv-list .uv-result:hover {background:#ffffff0b}
 .u2-bag .uv-list .uv-result[aria-pressed=true] {background:#78253540;box-shadow:inset .18cqw 0 var(--u-gold)}
-.u2-bag .uv-icon canvas {display:block;width:2.85cqw;height:2.85cqw;margin:0;box-shadow:none;image-rendering:pixelated}
+#panel.u2-bag .uv-icon canvas {display:block;width:2.85cqw;height:2.85cqw;margin:0;box-shadow:none;image-rendering:pixelated}
 .u2-bag .uv-info {display:grid;gap:.16cqw;text-align:left;white-space:normal}
 .u2-bag .uv-info b,.u2-bag .uv-info small,.u2-bag .uv-page {
  display:block;color:var(--u-muted);line-height:1.3;font-size:1.04cqw;text-align:left;padding:0;margin:0;font-weight:400
@@ -84,3 +84,15 @@
  .u2-bag .uv-actions small,.u2-bag .uv-page,.u2-bag .uv-info small {font-size:1.21cqw}
  .u2-bag .uv-choose {width:51cqw}
 }
+@container (width < 900px){
+ #panel.u2-bag :is(.uv-info small,.uv-page,.uv-count,.uv-actions small,.uv-toggle,.uv-find .uv-filter){font-size:max(10px,1.33cqw)}
+ #panel.u2-bag .uv-find .uv-filter{min-height:max(22px,2.9cqw)}
+ #panel.u2-bag .uv-find .uv-info b,#panel.u2-bag .uv-actions button{font-size:max(11px,1.45cqw)}
+ #panel.u2-bag .uv-find .uv-types button{white-space:normal;overflow-wrap:anywhere}
+ #panel.u2-bag .uv-store .u2-btn{font-size:max(10px,1.4cqw);padding-inline:.24cqw;min-height:max(23px,3.6cqw)}
+}
+/* The quote can be twice as wide as the sort command. Size the pair
+   from the labels, keeping the price inside its own hit target. */
+#panel.u2-bag .u2-vault .u2-row{flex-wrap:nowrap}
+#panel.u2-bag .u2-vault .u2-row .btn{flex:1 1 auto;white-space:normal;text-wrap:balance;padding-inline:.35cqw}
+#panel.u2-bag .u2-vault .u2-row [data-cmd="arrangeVault"]{flex-shrink:0}

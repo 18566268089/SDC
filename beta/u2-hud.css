@@ -307,3 +307,16 @@ html[data-channel=beta] #game.uh-field.touchPlay.padMirror:has(#veil[hidden])::b
 #game #hud #tip strong{font:700 1.18em/1.35 var(--u-title);color:var(--u-ink);margin-bottom:.45em}
 #game #hud #tip .uh-rank{color:var(--u-cyan);margin-top:.2em}
 #game #hud #tip .uh-values{margin-top:.5em;border-top:1px solid var(--u-line);padding-top:.45em;color:var(--u-gold)}
+
+/* U3 · two branch names can be wider than the adjacent action icons.
+   Keep the inner edges on either side of the gap. Do not move hitboxes. */
+@container (max-width:970px) or (max-height:510px){
+ .uh-field:not(.touchPlay) #bar:has([data-pad=heavy] .uh-next:not([hidden])) [data-pad=light] .uh-next,
+ .uh-field:not(.touchPlay) #bar .uh-prime{left:100%;translate:-100% 0}
+ .uh-field:not(.touchPlay) #bar:has([data-pad=light] .uh-next:not([hidden])) [data-pad=heavy] .uh-next{left:0;translate:0 0}
+}
+@container (max-height:440px){
+ #game.uh-field:not(.touchPlay) #hud :is(#interact,#hint,#toast,#groundBtn){bottom:21cqh}
+ #game.uh-field:not(.touchPlay) #hud #interact:not([hidden])~#toast{bottom:calc(21cqh + 38px)}
+ #game.uh-field:not(.touchPlay) #hud #groundBtn:not([hidden])~#tip[data-side=right]{bottom:calc(21cqh + 35px)}
+}
