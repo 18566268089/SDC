@@ -1,20 +1,20 @@
 {
   "channel": "beta",
-  "version": "0.35.0-beta.37",
-  "build": 3537,
-  "time": "2026-12-31T08:27:01.791Z",
-  "notes": "精修营地整备、战区选择、战斗提示和搜刮界面。改善小屏阅读、设备切换和返回定位。测试服仅本地存档。",
+  "version": "0.35.0-beta.38",
+  "build": 3538,
+  "time": "2027-01-02T04:45:55.260Z",
+  "notes": "弯刀「流风收割」重击切入后，朝起点回拉并新按轻击才会折返，其他方向可在落点继续攻击。折返途中也能命中，沿途与收刀合计每名敌人最多中一刀。测试服仅本地存档。",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "ab56292732a31ed4b3a1e3fb45117c2bd28e71a7752bc202f18a9a541bf8d4ae",
-      "size": 1485410
+      "sha256": "4062d9a71acf3ca949af71e3ab64dae4b2fef880836064296fc920661fef9742",
+      "size": 1487775
     },
     {
       "path": "platform.js",
-      "sha256": "160615cb99e37291485e0d9a5591fe3818bbc2da24e010718c5df6e76e64b07f",
-      "size": 16740
+      "sha256": "80103bd37c0ab09b400ec453265801b1c541acec02335675ec64c7f4a2ea15f2",
+      "size": 16586
     },
     {
       "path": "cloud.js",
@@ -228,8 +228,8 @@
     },
     {
       "path": "u2-hud.js",
-      "sha256": "4f594082de55a4207f4d9c70abfd28923e2ff23e3f32221b0bea8849cef828a0",
-      "size": 20473
+      "sha256": "3f93ed6ba35a59914e144d05609df13c4fa2d4258f162b79df9273d20a743010",
+      "size": 20418
     },
     {
       "path": "u2-hud.css",
@@ -493,8 +493,8 @@
     },
     {
       "path": "data/bundle.js",
-      "sha256": "37c36e4f858273d4e355d8f3d6ce42d647608ea253f3d44a995c3475cc099781",
-      "size": 246197
+      "sha256": "9eaff5889c9940a9ec5e3963f175c2a1dd250ea1901773a1e59720936df36f3c",
+      "size": 246248
     },
     {
       "path": "data/camp.json",
@@ -513,8 +513,8 @@
     },
     {
       "path": "data/item.json",
-      "sha256": "0239cb1aad5a6f8186f4d9afc9c511d2cfb1b413037d1477a0fd0b762ebf4018",
-      "size": 100583
+      "sha256": "636d4fad166762c68fb456dd59b69b3101f1cb56afaa98f2f1eb543a6e67a3d3",
+      "size": 100634
     },
     {
       "path": "data/locale.json",
