@@ -216,6 +216,15 @@ try {
   startAbyss(); abyssSpawnFloor(5);
   check(enemies.some(e => e.boss && e.phase === 1 && e.postureMax === 180), 'abyss floor 5 boss 2.0 init failed');
 
+  // Render while both shadows are alive. The frame loop catches drawing errors before pageerror sees them.
+  abyssSpawnFloor(10);
+  const abyssWolf = enemies.find(e => e.type === 'alpha');
+  check(abyssWolf?.phase === 1, 'abyss floor 10 missing alpha');
+  damage(abyssWolf, 50000, 0, 0, false, false, 'heavy');
+  check(abyssWolf.phase === 2 && enemies.filter(e => e.alive && e.type === 'wolfShadow').length === 2,
+   'abyss floor 10 failed to summon both shadows');
+  render(); hud();
+
   return {
    granted3: Math.round(granted3),
    granted0: Math.round(granted0),
