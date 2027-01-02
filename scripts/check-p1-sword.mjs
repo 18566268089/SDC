@@ -178,6 +178,27 @@ await isolated(async page=>{
   for(const [key,values] of [['clearedZones',[first.zone,first.zone]],['revealedSecrets',[999]],['clearedZones',[999]],['other',[]]]){
    const changed=structuredClone(clear);changed.trip.flags[key]=values;reject(changed,'invalid zone data '+key)
   }
+  // Hold light through the finisher. A frame error after act.hit can otherwise look like a missed wave.
+  toCamp();p.gear[0]=arena.rollWeapon('uEmberBlade');career.oath='tempest';
+  career.weaponBranches.sword='B';career.weaponXp.sword=mastery.kills[2];
+  startAbyss(1);modal='';gmMode=true;gmFlags.god=false;
+  for(const core of [true,false]){
+   abyssSpawnFloor(10);walls=[];gmCombatReset();
+   career.ranks[5]=+core;career.cores=core?[5]:[];bonus.drum=core?0:1;
+   const wolf=enemies.find(o=>o.type==='alpha');
+   enemies=[Object.assign(wolf,{x:p.x+40,y:p.y,delay:0,stun:30,aggro:true})];
+   const counts=[];let last;
+   controlDown('light','KeyJ');
+   for(let i=0;i<480&&counts.length<6;i++){
+    heroStep(1/120);
+    if(!p.act?.hit||last===p.act)continue;
+    last=p.act;hud();counts.push(el('weaponCount').dataset.count)
+   }
+   controlUp('light','KeyJ');
+   eq(counts,['0/2','0/2','2/2','1/2','0/2','2/2'],'abyss held light '+(core?'backslash':'drum'));
+   eq(hits().filter(h=>h.label==='剑气').length,2,'two full waves');
+   ensure(core?trip.flags.backslash:trip.flags.drum,'finisher must still prime heavy')
+  }
   return total
  });
  console.log('P1 sword',JSON.stringify(results))

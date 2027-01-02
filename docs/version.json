@@ -1,20 +1,20 @@
 {
   "channel": "beta",
-  "version": "0.35.0-beta.39",
-  "build": 3539,
-  "time": "2027-01-02T05:23:20.349Z",
-  "notes": "修复蚀日魔狼进入第二阶段召唤月影分身时画面卡死的问题。测试服仅本地存档。",
+  "version": "0.35.0-beta.40",
+  "build": 3540,
+  "time": "2027-01-02T05:40:41.110Z",
+  "notes": "修复「回锋追影」或「破阵鼓」导致轻击末段中断的问题。长剑 B「连斩御风」第三剑恢复完整剑气，剑刃或剑气命中后回满两层剑势。测试服仅本地存档。",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "2107ae0a585508d16918e5f07ced19ebd1e5be9142ac471c8af093b69f3a0c6c",
-      "size": 1487784
+      "sha256": "4257c368a9d4b7027b1d915930b239524f08d34df8b67496e59e58831de0f398",
+      "size": 1487802
     },
     {
       "path": "platform.js",
-      "sha256": "1f0efdb7ceb395a1a291ae55eb840f4f81f757e645bc915d10336e883cb20d73",
-      "size": 16397
+      "sha256": "6914777a2ac1f0f2f834cd991872b5d02013f048e0ef03292947ff3dde971a07",
+      "size": 16342
     },
     {
       "path": "cloud.js",
