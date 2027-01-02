@@ -157,7 +157,7 @@ const U2Hud=(()=>{
     else detail+='。翻滚后轻击回马，极限闪避再强化。枪尖命中穿透 '+pct(WR.spear.pierce)+'。'
    }else if(weapon==='sabre'){
     if(heavy){
-     detail=weaponBranch()==='B'?'按住打出四拍，松开收刀。看见错步或追斩时重新按下轻击。':'原地回旋。按方向可弧步切入，移动足够距离并命中后重新按轻击折返。';
+     detail=weaponBranch()==='B'?'按住打出四拍，松开收刀。看见错步或追斩时重新按下轻击。':esc(weaponFamilies.sabre.branchADesc);
      statLine+='　起手耗耐 '+Number(heavyStaminaCost().toFixed(1))
     }else detail+='。错步命中时交替换向可激活高层月舞，接两轻或直接重击。'
    }
@@ -194,7 +194,7 @@ const U2Hud=(()=>{
   }
   if(w==='sabre'&&!heavy&&!f.pMicroCC&&!f.pGuardCrush){
    const next=sabreExit(f);
-   if(next)return ({return:'折返',chase:'追斩',step:'错步'})[next]
+   if(next)return ({return:'回拉折返',chase:'追斩',step:'错步'})[next]
   }
   if(w==='katana'){
    if(heavy&&act?.iai&&act.charging)return katanaPreview(act).blocked?'受阻':act.chargeFull?'满蓄':floor(act.charge*100)+'%';

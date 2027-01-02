@@ -110,7 +110,8 @@ await isolated(async page=>{
   playAction(a,a.total*.8-a.age);
   ensure(sabreExit(trip.flags)==='return','no return window');
   const paid=p.st;
-  controlDown('light','KeyJ');heroStep(.001);controlUp('light','KeyJ');
+  keys.add('KeyW');controlDown('light','KeyJ');keys.delete('KeyW');
+  heroStep(.001);controlUp('light','KeyJ');
   const back=p.act;
   ensure(back?.sabreVariant==='return','return input not consumed');
   playAction(back,back.total);heroStep(.01);

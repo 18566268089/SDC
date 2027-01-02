@@ -128,7 +128,16 @@ await isolated(async page=>{
   const arc=finish('heavy',side);
   ensure(arc.sabreArc&&moveFor(arc).reach===68,'arc reach');
   near(range(p,start),WR.sabre.arcStep,'arc landing');
+  ensure(sabreExit(trip.flags)==='return','return window at landing');
+  const landing={x:p.x,y:p.y};
   controlDown('light','test');heroStep(.001);controlUp('light','test');
+  const light=p.act;
+  ensure(light?.k==='light'&&light.combo===0&&!light.sabreVariant&&moveFor(light).reach===reach.sabre[0],'neutral light after arc');
+  near(range(p,landing),0,'neutral arc follow-up start');
+  for(let i=0;p.act&&i<60;i++){heroStep(1/60);near(range(p,landing),0,'neutral arc follow-up drift')}
+  ensure(!p.act&&light.hit,'neutral arc follow-up stalled');
+  equip('sabre');foe(40);finish('heavy',side);
+  keys.add('KeyW');controlDown('light','test');heroStep(.001);controlUp('light','test');keys.delete('KeyW');
   const reverse=p.act;ensure(reverse?.sabreVariant==='return'&&moveFor(reverse).reach===60,'return reach');
   playAction(reverse,reverse.total);near(range(p,start),0,'arc return');
   for(const [w,stride] of [['knife',4],['axe',6],['arcaneBlade',5],['tollHammer',6],['moonScythe',4]]){

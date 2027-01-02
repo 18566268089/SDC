@@ -110,17 +110,93 @@ await isolated(async page=>{
   const budget=p.st,arc=hit('heavy',side);
   near(arc.paid,15.04,'A paid');near(budget-p.st,7.52,'A group refund');
   equal([arc.sabreHits,f.moonDance,sabreExit(f)],[2,4,'return'],'arc');
-  controlDown('light','test');heroStep(.001);
+  keys.add('KeyW');controlDown('light','test');keys.delete('KeyW');heroStep(.001);
   const back=p.act;ensure(back?.sabreVariant==='return'&&back.combo===0,'fresh return');
   controlUp('light','test');playAction(back,back.total);
   near(range(p,arena.start),0,'return ends at origin');near(budget-p.st,7.52,'no repeat refund');
   equal([f.moonDance,back.sabreHits],[6,2],'one light per target');
-  f=setup();e=foe(40);held.add('light');hit('heavy',side);heroStep(.01);
+  f=setup();e=foe(40);held.add('light');hit('heavy',side);keys.add('KeyW');heroStep(.01);
   ensure(p.act?.k==='light'&&!p.act.sabreVariant,'old held light cannot return');
   f=setup();e=foe(40);e.boss=true;hit('heavy',side);
   ensure(sabreExit(f)==='return','single boss return');
-  e.alive=false;controlDown('light','test');heroStep(.01);
+  e.alive=false;keys.add('KeyW');controlDown('light','test');heroStep(.01);
   ensure(p.act?.combo===0&&!p.act.sabreVariant,'missing target falls back');
+  // Direction belongs to the new press, even when the arc is still recovering.
+  for(const [x,y,returns] of [[0,0,false],[0,1,false],[1,0,false],[0,-w.deadZone/2,false],[1,-1,true],[0,-1,true]]){
+   f=setup();foe(40);
+   const a=start('heavy',side);playAction(a,a.hitAt);
+   const landing={x:p.x,y:p.y};
+   stick.x=x;stick.y=y;controlDown('light','tap');controlUp('light','tap');
+   stick.x=0;stick.y=returns?0:-1;
+   for(let i=0;p.act===a&&i<60;i++)heroStep(1/120);
+   stick.y=0;
+   const light=p.act;
+   equal([light?.k,light?.combo,light?.sabreVariant],['light',0,returns?'return':''],'buffered direction '+[x,y]);
+   ensure(a.age<a.total,'recovery input was delayed');
+   playAction(light,light.total);
+   ensure(range(p,returns?arena.start:landing)<1,'wrong landing '+[x,y]);
+   equal(hit('light').combo,1,'continue into light two')
+  }
+  // In order: trail only, trail + final sector, final sector only.
+  function returnTrial(){
+   const flags=setup(),trail=foe(68);
+   const arc=start('heavy',{len:1,angle:0});
+   for(let i=0;p.act===arc&&i<120;i++)playAction(arc,1/60);
+   ensure(arc.sabrePath.some(q=>q.y>arena.start.y+w.arcBend*depth/2),'curved approach');
+   const both=foe(37-w.arcStep),end=foe(40-w.arcStep,38*depth);
+   const hp=[trail.hp,both.hp,end.hp],moon=flags.moonDance;
+   keys.add('KeyA');controlDown('light','tap');controlUp('light','tap');keys.delete('KeyA');heroStep(.001);
+   const a=p.act;ensure(a?.sabreVariant==='return','return toward start');
+   return {flags,trail,both,end,hp,moon,a}
+  }
+  for(const hz of [30,60,120,1]){
+   const {flags,trail,both,end,hp,moon,a}=returnTrial();
+   for(let i=0;!a.hit&&i<hz;i++)playAction(a,1/hz);
+   const rows=cuts().filter(h=>h.label==='折返斩');
+   ensure(rows.every(h=>h.spec===rows[0].spec),'same moon conversion on trail and final sector');
+   near(range(p,arena.start),0,'reverse end '+hz);
+   equal([a.sabreHits,flags.moonDance,rows.length],[3,moon+3,3],'combined sweep '+hz);
+   for(const target of [trail,both,end])equal(rows.filter(h=>h.targetId===target.id).length,1,'one hit '+[hz,target.id]);
+   ensure(trail.hp<hp[0]&&both.hp<hp[1]&&end.hp<hp[2],'all contacts deal damage');
+   ensure(!hitTestShape(p,trail,a.a,moveFor(a))&&hitTestShape(p,both,a.a,moveFor(a)),'trail and overlap geometry');
+   equal(gmCombat.events.find(v=>v.phase==='本体结算').contacts,3,'single combined GM strike')
+   equal(gmCombat.events.filter(v=>v.phase==='接触'&&v.kind==='light').length,1,'one light beat')
+  }
+  {
+   const {a,trail,both,end,hp,moon}=returnTrial();
+   playAction(a,a.hitAt*.5);
+   ensure(!a.hit&&trail.hp<hp[0]&&both.hp<hp[1]&&end.hp===hp[2],'damage while returning');
+   const saved=replay(),after=[trail.hp,both.hp];
+   const bad=structuredClone(saved);bad.hero.act.seen.pop();reject(bad,'incomplete return hit list');
+   restoreProgress(saved);gmMode=true;phase='play';modal='';
+   const resumed=p.act;ensure(resumed?.sabreReverse&&!resumed.hit,'resume partial return');
+   playAction(resumed,resumed.total);
+   equal([enemies[trail.id].hp,enemies[both.id].hp],after,'no duplicate contacts after load');
+   equal([resumed.sabreHits,trip.flags.moonDance],[3,moon+3],'finish after load');
+   near(resumed.moonBonus,a.moonBonus,'same bonus after load');
+   ensure(enemies[end.id].hp<hp[2],'remaining sector after load')
+  }
+  {
+   const {a,trail,both,end,hp,moon,flags}=returnTrial();
+   playAction(a,a.hitAt*.5);
+   const after=[trail.hp,both.hp];
+   const roll=hit('roll');
+   ensure(roll.k==='roll'&&!a.hit&&!p.act,'roll cancels the remaining path');
+   equal([trail.hp,both.hp,end.hp,flags.moonDance],[...after,hp[2],moon+2],'cancel keeps only committed hits')
+  }
+  {
+   const {a,trail,both,hp}=returnTrial();
+   // A new pillar cuts the return path after the first contacts.
+   const behind=foe(-w.arcStep);
+   walls.push({x:p.x-w.arcStep/2,y:p.y,r:12,kind:[...highCover][0]});
+   playAction(a,a.total);walls.pop();
+   ensure(a.sabreBlocked&&a.sabreTravel>0&&range(p,arena.start)>w.threshold,'return stops at cover');
+   ensure(trail.hp<hp[0]&&both.hp<hp[1]&&behind.hp===behind.max,'sweep respects cover')
+  }
+  f=setup();resetDummy();dummy.sabreSide=1;dummyHit('heavy');dummyHit('light');
+  ensure(!dummy.anim.sabreVariant,'practice same direction stays');
+  dummyHit('heavy');dummy.sabreSide=-1;dummyHit('light');
+  equal(dummy.anim.sabreVariant,'return','practice reversal');
   for(const count of [1,2,3,4]){
    f=setup('B');e=foe(40);const initial=p.st;
    held.add('heavy');const spin=start('heavy');

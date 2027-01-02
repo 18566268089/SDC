@@ -115,7 +115,11 @@ export async function capture({key,title,weapon,branch,record,rate,fps,frames,di
    tap('heavy',8,key==='return'?3:key==='step'?24:57);
    const kind=sabreExit(trip.flags);
    if(exitAt==null&&kind===(key==='blood'?'chase':key))exitAt=frame;
-   if(exitAt!=null)tap('light',exitAt+2,3)
+   if(exitAt!=null){
+    if(key==='return'&&frame===exitAt+2)keys.add('KeyW');
+    tap('light',exitAt+2,3);
+    if(key==='return'&&frame===exitAt+5)keys.delete('KeyW')
+   }
   }else tap('heavy',8,4);
   const now=performance.now();
   step(1/fps);render();costs.push(performance.now()-now);
