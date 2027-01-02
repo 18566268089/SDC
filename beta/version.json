@@ -1,20 +1,20 @@
 {
   "channel": "beta",
-  "version": "0.35.0-beta.38",
-  "build": 3538,
-  "time": "2027-01-02T04:45:55.260Z",
-  "notes": "弯刀「流风收割」重击切入后，朝起点回拉并新按轻击才会折返，其他方向可在落点继续攻击。折返途中也能命中，沿途与收刀合计每名敌人最多中一刀。测试服仅本地存档。",
+  "version": "0.35.0-beta.39",
+  "build": 3539,
+  "time": "2027-01-02T05:23:20.349Z",
+  "notes": "修复蚀日魔狼进入第二阶段召唤月影分身时画面卡死的问题。测试服仅本地存档。",
   "baseUrl": "https://18566268089.github.io/SDC/beta/",
   "files": [
     {
       "path": "index.html",
-      "sha256": "4062d9a71acf3ca949af71e3ab64dae4b2fef880836064296fc920661fef9742",
-      "size": 1487775
+      "sha256": "2107ae0a585508d16918e5f07ced19ebd1e5be9142ac471c8af093b69f3a0c6c",
+      "size": 1487784
     },
     {
       "path": "platform.js",
-      "sha256": "80103bd37c0ab09b400ec453265801b1c541acec02335675ec64c7f4a2ea15f2",
-      "size": 16586
+      "sha256": "1f0efdb7ceb395a1a291ae55eb840f4f81f757e645bc915d10336e883cb20d73",
+      "size": 16397
     },
     {
       "path": "cloud.js",
